@@ -4,6 +4,21 @@
 
 Built for **Miyahthon 3** — Water Production & Resource Sustainability track (Saudi Water Authority).
 
+## Run the Frontend MVP
+
+The Next.js / TypeScript command center is implemented with an interactive offline-capable map, centralized demo telemetry, a full bloom replay, and operator-authorized simulated treatment.
+
+```sh
+npm install
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). The app starts in a clearly labeled healthy **DEMO** baseline. Press Play, watch the bloom approach, and review/authorize treatment when replay pauses. LIVE sources currently report UNAVAILABLE; no commands are sent to hardware.
+
+Production: `npm run build` then `npm start`. Checks: `npm test`, `npm run typecheck`, `npm run lint`.
+
+See [Frontend & Presenter Guide](docs/FRONTEND.md) and [Frontend Architecture](docs/ARCHITECTURE.md#6-implemented-frontend-mvp-september-2026).
+
 ---
 
 ## The Problem
@@ -33,9 +48,17 @@ BloomShield is a **single solar-powered buoy** deployed near the intake, combini
 
 ```
 Satellite (Sentinel-3/CMEMS) ──┐
-                                ├──▶ Bloom-risk model ──▶ crosses threshold? ──▶ ultrasonic treatment fires
-On-buoy sensors (DO/pH/temp/   ┘         (on dashboard,                          (duty-cycled, not continuous —
-turbidity) ── continuous ──────▶          on buoy or shore)                       protects the power budget)
+                              ├──▶ Bloom-risk assessment
+On-buoy DO/pH/temp/turbidity ──┘             │
+                                Risk / approach threshold crossed
+                                           │
+                                Mitigation recommendation
+                                           │
+                                OPERATOR REVIEWS & AUTHORIZES
+                                           │
+                                Duty-cycled ultrasound response
+                                           │
+                                Continued local monitoring
 ```
 
 ### Roadmap (not built yet — the future vision)
@@ -90,7 +113,7 @@ Tier 1 and Tier 2 have never been built or tested together on one physical platf
 
 ## Status
 
-🚧 Early-stage hackathon project — Digital Camp submission for Miyahthon 3, September 2026. No production code yet; this repo will track dashboard development and bench-test results as they're produced.
+🚧 Early-stage hackathon project — Digital Camp submission for Miyahthon 3, September 2026. The frontend demonstration is implemented. Live satellite/hardware integrations, the scientific fusion model, and marine treatment validation remain in progress. Demonstrated outcomes are simulated, not measured field results.
 
 ## License
 

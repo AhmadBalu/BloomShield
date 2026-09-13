@@ -82,9 +82,15 @@ BloomShield is a single deployable unit: a solar-powered buoy anchored near a SW
                      │            │
                      ▼            ▼
      ┌───────────────────────┐   (continue monitoring)
-     │  Trigger: fire         │
-     │  ultrasonic treatment  │
-     │  on buoy (duty-cycled) │
+     │  Recommend mitigation │
+     │  Operator reviews and │
+     │  explicitly authorizes│
+     └───────────────────────┘
+                 │
+                 ▼
+     ┌───────────────────────┐
+     │  Duty-cycled response │
+     │  Continued monitoring │
      └───────────────────────┘
 ```
 
@@ -117,3 +123,57 @@ BloomShield is a single deployable unit: a solar-powered buoy anchored near a SW
 - What telemetry method (cellular/LoRa/satellite) is appropriate given expected distance from shore at a target pilot site?
 - What is the actual power draw of the ultrasonic transducer at the frequency/duration parameters that prove effective in bench testing — this determines final solar panel and battery sizing.
 - What sensor housing and mounting design best resists biofouling and wave action at a real coastal intake site, versus the calmer conditions existing commercial buoy products are designed for?
+
+---
+
+## 6. Implemented Frontend MVP (September 2026)
+
+The repository now contains a Next.js App Router / React / TypeScript frontend. The current demonstrable product is a **simulation**, with no live satellite ingestion, physical telemetry, validated fusion model, or hardware command path. The fundamental single-buoy architecture is unchanged.
+
+### Authoritative MVP control flow
+
+```text
+Satellite observation + BS-01 sensor telemetry
+  → fused intake-risk assessment
+  → warning and predicted intake approach
+  → mitigation recommendation
+  → operator opens review and checks acknowledgment
+  → operator explicitly authorizes the cycle
+  → duty-cycled simulated ultrasound response
+  → continued local sensing and incident summary
+```
+
+The trigger diagram in Section 2 includes this operator authorization gate. **Crossing a risk threshold alone never starts treatment.** Autonomous actuation is a future phase after validation.
+
+### Application boundaries
+
+- `src/types/operations.ts`: typed observation envelopes, telemetry, risk, bloom geography, events, and replay state.
+- `src/data/scenario.ts`: centralized site, sensor baselines, policy parameters, and eleven scenario frames.
+- `src/lib/replay.ts`: a pure reducer owns playback, authorization, treatment timing, emergency stop, and reset. No view independently controls treatment.
+- `src/services/providers.ts`: separate satellite, buoy, and risk adapters return `{ status, observedAt, data, note }`. Demo adapters return DEMO. The disconnected live adapters return UNAVAILABLE with null data; they never substitute simulation.
+- `src/hooks/use-operations.ts`: one replay clock and one derived snapshot drive every view.
+- `src/components`: map, telemetry, fusion, operator control, incident timeline, and navigation are separate components. The five views share the same session state.
+
+### Geography and offline operation
+
+Leaflet loads only in the browser via a dynamic import with SSR disabled. Real, public-domain Natural Earth country/coastline geometry is bundled locally for the Gulf region. Local fonts and map geometry make the demonstration independent of external tile services. The intake and buoy positions near Fujairah are illustrative, not a connected facility or surveyed deployment. This is not a navigation chart.
+
+Satellite cells, irregular bloom polygons, and drift paths are generated from centralized scenario geography. The chlorophyll overlay is **simulated**, not a Sentinel-3 raster. There is one buoy and one protected zone. The 1.6 km protection visualization is illustrative; it is not a claim of acoustic treatment range.
+
+### Demonstration semantics
+
+The app starts paused in a healthy **DEMO** baseline. The contemporary reenactment is inspired by the documented 2008–09 Gulf bloom; neither exact telemetry nor Sentinel-3 observations are represented as historical measurements. Play, pause, restart, step, and 1×/2×/4× speed drive application state. Environmental stages last seven demo seconds. Playback halts at recommendation until acknowledgment and explicit authorization.
+
+The accelerated illustrative cycle runs for 36 simulated seconds, with 4 seconds on and 8 seconds resting. Pulse and rest stages, elapsed/remaining time, estimated power, battery, map protection, sensor charts, and the event log follow that same state. These are UI demonstration parameters, **not validated acoustic settings**. Emergency Stop immediately de-energizes the simulated transducer and latches the scenario; a restart is required for another run. Restart and mode changes atomically clear authorization, timing, telemetry, and events.
+
+Local simulated risk decreases during the scripted response. The regional bloom and latest elevated satellite observation remain visible, avoiding any claim that local treatment eliminates a regional bloom. The incident summary labels lead time and exposure reduction as simulated estimates. No real-world protection outcome is claimed.
+
+### Live integration contract and remaining work
+
+LIVE means real observations; STALE means an existing real observation exceeds its freshness budget; UNAVAILABLE means no usable observation. The provider module includes timestamp-based freshness classification. Satellite and buoy freshness budgets must be chosen independently when real feeds are connected. Satellite observation timestamps change only when a new observation arrives; buoy timestamps follow the local sampling clock.
+
+Real integrations must add authenticated operators, server-side authorization and audit storage, backend command transport, device acknowledgments, interlocks, timeout/failure handling, appropriate permissions, and bench/field-validated treatment settings. A frontend confirmation dialog alone is not sufficient to control real equipment. The current app sends no physical commands and stores incident history only in memory, with an explicitly simulated JSON export.
+
+### Validation
+
+`npm test` checks reducer authorization barriers, automatic replay gating at all speeds, pause, pulse/rest timing, completion, emergency stop, atomic reset, live-source separation, freshness classification, and risk bands. `npm run typecheck`, `npm run lint`, and `npm run build` check static and production correctness. Browser testing covers the replay, interactive layers, confirmation modal, stop/reset, navigation, responsive layout, and refresh.
