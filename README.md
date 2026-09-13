@@ -83,9 +83,10 @@ Tier 1 and Tier 2 have never been built or tested together on one physical platf
 
 | Name | Role |
 |---|---|
-| _TBD_ | Water / desalination engineering |
-| _TBD_ | Remote sensing & data |
-| _TBD_ | Commercial / business lead |
+| Ahmad Balubaid | Feasibility & Platform Engineer & Leader |
+| Mohammed Foad | Hardware Engineer |
+| Ahmad Hakeem | AI/ML Engineer |
+| Faisal alKhalili | Commercial / business lead |
 
 ## Status
 
