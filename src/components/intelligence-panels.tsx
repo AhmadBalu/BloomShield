@@ -143,7 +143,9 @@ export function FusionPanel({
             : snapshot.bloom?.approaching
               ? "Predicted drift toward Intake A"
               : state.stage >= 8
-                ? "Regional bloom remains offshore"
+                ? state.treatment === "completed"
+                  ? "Simulated bloom footprint cleared"
+                  : "Simulated bloom footprint dissipating"
                 : "No predicted intake intersection"}
         </span>
       </div>
@@ -349,7 +351,7 @@ export function SystemView() {
           Phase 2 · after model and field validation
         </DataRow>
         <DataRow label="Map data">
-          Bundled Natural Earth coastline · offline
+          Esri imagery · OpenStreetMap · offline chart
         </DataRow>
         <p className="microcopy">
           LIVE requires genuine source observations. STALE indicates a real

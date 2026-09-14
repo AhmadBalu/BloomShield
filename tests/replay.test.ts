@@ -78,7 +78,7 @@ test("duty cycle transitions to rest and settles through warning and watch to no
   assert.equal(s.treatmentElapsed, 36);
   const data = getSnapshot(s);
   assert.equal(data.risk.data?.level, "NORMAL");
-  assert.ok(data.bloom);
+  assert.equal(data.bloom, null);
   assert.equal(data.satellite.data?.chlorophyll, 21.7);
   assert.equal(
     data.satellite.observedAt,
@@ -160,4 +160,42 @@ test("risk bands and scenario peak are coherent", () => {
     "CRITICAL",
   ]);
   assert.equal(Math.max(...FRAMES.map((f) => f.risk)), DEMO.peakRisk);
+});
+
+test("authorized treatment shrinks in place on every tick and clears completely", () => {
+  let s = replayReducer(atRecommendation(), {
+    type: "AUTHORIZE",
+    acknowledged: true,
+  });
+  const original = getSnapshot(s).bloom!;
+  let previous = original.areaKm2;
+  for (let i = 1; i < DEMO.treatmentSeconds; i++) {
+    s = replayReducer(s, { type: "TICK" });
+    const bloom = getSnapshot(s).bloom!;
+    assert.deepEqual(bloom.center, original.center);
+    assert.equal(bloom.distanceKm, original.distanceKm);
+    assert.ok(bloom.areaKm2 < previous);
+    assert.ok(bloom.radiusKm > 0 && bloom.intensity! > 0);
+    previous = bloom.areaKm2;
+  }
+  s = replayReducer(s, { type: "TICK" });
+  assert.equal(getSnapshot(s).bloom, null);
+});
+
+test("pause and emergency stop preserve the partially cleared footprint", () => {
+  let s = replayReducer(atRecommendation(), {
+    type: "AUTHORIZE",
+    acknowledged: true,
+  });
+  for (let i = 0; i < 9; i++) s = replayReducer(s, { type: "TICK" });
+  const bloom = getSnapshot(s).bloom;
+  s = replayReducer(s, { type: "PAUSE" });
+  assert.deepEqual(
+    getSnapshot(replayReducer(s, { type: "TICK" })).bloom,
+    bloom,
+  );
+  s = replayReducer(s, { type: "STOP" });
+  for (const type of ["PLAY", "TICK", "STEP"] as const)
+    s = replayReducer(s, { type });
+  assert.deepEqual(getSnapshot(s).bloom, bloom);
 });

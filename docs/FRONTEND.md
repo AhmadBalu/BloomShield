@@ -25,7 +25,7 @@ Checks: `npm run typecheck`, `npm run lint`, `npm test`.
 3. Watch the regional chlorophyll anomaly, local sensor changes, fusion warning, red geographic bloom, and predicted approach.
 4. Replay pauses at **Mitigation recommended**. The control panel moves above the fusion panel when action is needed.
 5. Choose **Review & Authorize Treatment**. Read the simulated configuration, check the acknowledgment, then choose **Authorize Treatment**.
-6. The 36-second accelerated duty cycle runs through pulse/rest stages and local stabilization. The offshore regional bloom remains visible.
+6. The 36-second accelerated duty cycle runs through pulse/rest stages and local stabilization. The modeled bloom contracts and fades in place, disappearing completely at completion. This is a simulated outcome, not verified biological efficacy.
 7. Review the **Scenario complete** summary. Open Incidents to inspect/export the simulated event history.
 8. Restart returns every source, chart, map region, event, timer, and authorization to the initial state.
 
@@ -36,12 +36,12 @@ Emergency Stop is available throughout an active cycle, including while playback
 - Drag/pan and zoom the Leaflet chart. Recenter returns to the intake sector.
 - Select BS-01, the intake, or the bloom to inspect details.
 - Layer controls toggle the buoy, bloom, satellite context, trajectory, and protection zone.
-- The map, fonts, and simulated data are local assets; there are no required external map requests.
+- Satellite uses Esri World Imagery; Street uses OpenStreetMap. Both need internet access but no API key for this demo. Chart uses bundled Natural Earth geometry as an offline fallback. Attribution stays visible. No offline tile download or prefetch is implemented.
 - Command center, BloomShield unit, Satellite intelligence, Incidents, and System & demo share one replay state.
 - The interface supports desktop, tablet, and mobile, keyboard focus, native modal focus trapping, and reduced motion.
 
 ## Design and implementation
 
-Manrope for operator-facing text, IBM Plex Mono for instrument values. Near-black navy panels, subdued geographic context, cyan/green telemetry, amber warnings, and restrained red for critical bloom regions. Plain CSS owns the responsive layout; Phosphor provides icons; SVG renders lightweight sensor plots. No external image, chart, state-management, or tile-service dependency is required.
+Manrope for operator-facing text, IBM Plex Mono for instrument values. Near-black navy panels, subdued geographic context, cyan/green telemetry, amber warnings, and restrained red for critical bloom regions. Plain CSS owns the responsive layout; Phosphor provides icons; SVG renders lightweight sensor plots. GSAP animates the modeled bloom; reduced-motion users receive immediate updates. Tile services supply geographic context, not live environmental observations.
 
 See ARCHITECTURE.md Section 6 for the state machine, provider contract, physical-control boundaries, and remaining integrations. The original product concept is unchanged.

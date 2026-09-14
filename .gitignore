@@ -8,3 +8,6 @@ test-results/
 .env*
 !.env.example
 *.log
+.test-python/
+artifacts/
+__pycache__/

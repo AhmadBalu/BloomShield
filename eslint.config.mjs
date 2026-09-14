@@ -6,6 +6,8 @@ export default defineConfig([
   ...nextTs,
   globalIgnores([
     ".next/**",
+    ".test-python/**",
+    "artifacts/**",
     "next-env.d.ts",
     ".npm-cache/**",
     "test-results/**",

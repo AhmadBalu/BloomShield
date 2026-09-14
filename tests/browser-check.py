@@ -1,0 +1,52 @@
+import sys,json,os
+from pathlib import Path
+sys.path.insert(0,str(Path('.test-python').resolve()))
+from playwright.sync_api import sync_playwright,expect
+with sync_playwright() as p:
+ browser=p.chromium.launch(headless=True,executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe')
+ page=browser.new_page(viewport={"width":1440,"height":1100},device_scale_factor=1)
+ errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ page.route('**/tile.openstreetmap.org/**',lambda r:r.abort())
+ page.goto(os.environ.get('BLOOMSHIELD_TEST_URL','http://localhost:3002'),wait_until='networkidle')
+ page.locator('.leaflet-tile-loaded').first.wait_for(timeout=20000)
+ assert page.locator('.leaflet-tile-loaded').first.evaluate('(el)=>el.naturalWidth')>0
+ Path('artifacts').mkdir(exist_ok=True)
+ page.screenshot(path='artifacts/map-initial.png',full_page=True)
+ for _ in range(6):page.get_by_role('button',name='Step forward',exact=True).click()
+ expect(page.locator('.bloom-polygon')).to_have_count(3)
+ page.screenshot(path='artifacts/map-critical.png',full_page=True)
+ page.get_by_role('button',name='Review & Authorize Treatment').click()
+ expect(page.get_by_role('button',name='Authorize Treatment',exact=True)).to_be_disabled()
+ page.get_by_role('checkbox',name='I confirm authorization').check()
+ page.get_by_role('button',name='Authorize Treatment',exact=True).click()
+ page.get_by_role('button',name='Pause replay',exact=True).click()
+ for _ in range(3):page.get_by_role('button',name='Step forward',exact=True).click()
+ expect(page.locator('.bloom-polygon')).to_have_count(0)
+ expect(page.get_by_role('heading',name='Bloom footprint cleared')).to_be_visible()
+ page.screenshot(path='artifacts/map-complete.png',full_page=True)
+ page.get_by_role('button',name='Restart replay',exact=True).click()
+ for _ in range(6):page.get_by_role('button',name='Step forward',exact=True).click()
+ page.get_by_role('combobox',name='Playback speed').select_option('4')
+ page.get_by_role('button',name='Review & Authorize Treatment').click()
+ page.get_by_role('checkbox',name='I confirm authorization').check()
+ page.get_by_role('button',name='Authorize Treatment',exact=True).click()
+ expect(page.get_by_role('heading',name='Bloom footprint cleared')).to_be_visible(timeout=18000)
+ expect(page.locator('.bloom-polygon')).to_have_count(0)
+ page.get_by_role('button',name='Expand map',exact=True).click()
+ expect(page.locator('.map-expanded')).to_have_count(1)
+ page.keyboard.press('Escape')
+ expect(page.locator('.map-expanded')).to_have_count(0)
+ page.get_by_role('button',name='Map layers',exact=True).click()
+ page.get_by_role('checkbox',name='Bloom-risk region').uncheck()
+ page.get_by_role('button',name='Map layers',exact=True).click()
+ page.get_by_role('button',name='Street',exact=True).click()
+ expect(page.get_by_text('Imagery unavailable · offline chart')).to_be_visible(timeout=15000)
+ page.get_by_role('button',name='Chart',exact=True).click()
+ for width in [1024,390]:
+  page.set_viewport_size({'width':width,'height':900})
+  page.screenshot(path=f'artifacts/map-{width}.png',full_page=True)
+  assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'),f'overflow at {width}'
+ print(json.dumps({'result':'PASS','errors':errors,'checks':['real imagery','authorization gate','complete disappearance','expand / Escape','layer toggle','offline fallback','tablet / mobile overflow']}))
+ assert not errors
+ browser.close()

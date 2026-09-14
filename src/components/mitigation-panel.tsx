@@ -121,7 +121,7 @@ export function MitigationPanel({
               : stopped
                 ? "The simulated transducer is de-energized. The current risk remains unresolved. Restart to run a new scenario."
                 : completed
-                  ? "Operator-authorized cycle complete. Continue monitoring the remaining regional bloom."
+                  ? "Simulated bloom footprint cleared. Operator-authorized cycle complete; continue monitoring."
                   : recommended
                     ? "Risk exceeds 75% and the predicted drift approaches Intake A. Review a localized non-lytic ultrasound cycle."
                     : "BS-01 is standing by. Treatment requires a risk recommendation and explicit operator authorization."}

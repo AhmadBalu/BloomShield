@@ -39,6 +39,7 @@ export interface BloomRegion {
   distanceKm: number;
   exposureHours: number;
   approaching: boolean;
+  intensity?: number;
 }
 export interface ScenarioFrame {
   title: string;

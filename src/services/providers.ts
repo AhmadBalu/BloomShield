@@ -1,5 +1,6 @@
 import { DEMO, FRAMES, riskLevel, SENSORS } from "@/data/scenario";
 import { timeAt } from "@/lib/replay";
+import { responseFrame, responseBloom } from "@/lib/treatment-response";
 import type {
   BuoyTelemetry,
   OperationsSnapshot,
@@ -41,7 +42,7 @@ export const demoBuoyProvider: DataProvider<BuoyTelemetry> = {
     status: "DEMO",
     observedAt: timeAt(s.clock),
     data: {
-      ...FRAMES[s.stage].sensors,
+      ...responseFrame(s).sensors,
       battery: DEMO.initialBattery - Math.floor(s.treatmentElapsed / 12),
       connected: true,
       solarWatts: 26,
@@ -73,10 +74,10 @@ export const demoRiskProvider: DataProvider<RiskAssessment> = {
     status: "DEMO",
     observedAt: timeAt(s.clock),
     data: {
-      score: FRAMES[s.stage].risk,
-      confidence: FRAMES[s.stage].confidence,
-      exposure: FRAMES[s.stage].exposure,
-      level: riskLevel(FRAMES[s.stage].risk),
+      score: responseFrame(s).risk,
+      confidence: responseFrame(s).confidence,
+      exposure: responseFrame(s).exposure,
+      level: riskLevel(responseFrame(s).risk),
       note: "Scripted fusion output; not a validated prediction model.",
     },
     note: "Model-derived / simulated",
@@ -94,6 +95,7 @@ export function getSnapshot(s: ReplayState): OperationsSnapshot {
             )
             .concat(
               FRAMES.slice(0, s.stage + 1).map((f) => f.sensors[sensor.key]),
+              s.authorizedAt ? [responseFrame(s).sensors[sensor.key]] : [],
             )
         : [],
     ]),
@@ -110,7 +112,7 @@ export function getSnapshot(s: ReplayState): OperationsSnapshot {
       s.mode === "demo"
         ? demoRiskProvider.read(s)
         : unavailable("A validated live fusion model is not connected."),
-    bloom: s.mode === "demo" ? FRAMES[s.stage].bloom : null,
+    bloom: responseBloom(s),
     history,
     riskHistory:
       s.mode === "demo"

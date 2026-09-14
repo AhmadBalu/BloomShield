@@ -210,8 +210,8 @@ export const FRAMES: ScenarioFrame[] = [
   {
     title: "Localized treatment",
     narrative:
-      "Operator-authorized duty cycle is running. Continued sensing tracks simulated intake exposure.",
-    risk: 86,
+      "Operator-authorized ultrasound is running. The simulated bloom footprint contracts as local conditions recover.",
+    risk: 89,
     confidence: 90,
     exposure: 82,
     sensors: { oxygen: 5, ph: 8.44, temperature: 31.4, turbidity: 16.7 },
@@ -223,40 +223,41 @@ export const FRAMES: ScenarioFrame[] = [
   {
     title: "Exposure declining",
     narrative:
-      "The scenario models localized aggregation and settling. The regional bloom remains offshore.",
+      "Simulated aggregation and settling reduce the bloom footprint in place. This is a demonstration response, not measured effectiveness.",
     risk: 63,
     confidence: 86,
     exposure: 51,
     sensors: { oxygen: 5.7, ph: 8.3, temperature: 31, turbidity: 10.4 },
     chlorophyll: 21.7,
-    bloom: bloom(25.184, 56.448, 2.25),
+    bloom: bloom(25.184, 56.438, 1.92),
     event: "Simulated intake exposure declining · monitoring continues",
     severity: "WARNING",
   },
   {
     title: "Conditions stabilizing",
     narrative:
-      "Local readings trend toward baseline. The regional satellite observation has not changed.",
+      "The simulated bloom overlay is dissipating. Local readings trend toward baseline while sensing continues.",
     risk: 38,
     confidence: 88,
     exposure: 28,
     sensors: { oxygen: 6.2, ph: 8.2, temperature: 30.5, turbidity: 6.7 },
     chlorophyll: 21.7,
-    bloom: bloom(25.19, 56.463, 2.2),
+    bloom: bloom(25.184, 56.438, 1.36),
     event: "Local risk downgraded to WATCH · cycle nearing completion",
     severity: "WATCH",
   },
   {
     title: "Scenario complete",
     narrative:
-      "Treatment cycle complete. Local simulated conditions stabilized; regional bloom monitoring continues.",
+      "Treatment complete. The simulated bloom footprint has cleared from the map. Continue monitoring; this is not a verified field outcome.",
     risk: 18,
     confidence: 90,
     exposure: 15,
     sensors: { oxygen: 6.6, ph: 8.14, temperature: 30.1, turbidity: 4.1 },
     chlorophyll: 21.7,
-    bloom: bloom(25.199, 56.479, 2.2),
-    event: "Cycle complete · intake monitoring resumed · demo summary ready",
+    bloom: null,
+    event:
+      "Cycle complete · simulated bloom overlay cleared · monitoring resumed",
     severity: "INFO",
   },
 ];

@@ -156,7 +156,7 @@ The trigger diagram in Section 2 includes this operator authorization gate. **Cr
 
 ### Geography and offline operation
 
-Leaflet loads only in the browser via a dynamic import with SSR disabled. Real, public-domain Natural Earth country/coastline geometry is bundled locally for the Gulf region. Local fonts and map geometry make the demonstration independent of external tile services. The intake and buoy positions near Fujairah are illustrative, not a connected facility or surveyed deployment. This is not a navigation chart.
+Leaflet loads only in the browser via a dynamic import with SSR disabled. Real, public-domain Natural Earth country/coastline geometry is bundled locally for the Gulf region. Local fonts and the offline Chart view remain available without network access. Satellite (Esri World Imagery) and Street (OpenStreetMap) use external tiles with visible attribution and an explicit offline fallback. Providers are centralized in `src/data/basemaps.ts`. `treatment-response.ts` drives continuous sensor/risk interpolation and stationary bloom contraction; at completion the modeled bloom is null. The last satellite acquisition is retained independently. The intake and buoy positions near Fujairah are illustrative, not a connected facility or surveyed deployment. This is not a navigation chart.
 
 Satellite cells, irregular bloom polygons, and drift paths are generated from centralized scenario geography. The chlorophyll overlay is **simulated**, not a Sentinel-3 raster. There is one buoy and one protected zone. The 1.6 km protection visualization is illustrative; it is not a claim of acoustic treatment range.
 
@@ -166,7 +166,7 @@ The app starts paused in a healthy **DEMO** baseline. The contemporary reenactme
 
 The accelerated illustrative cycle runs for 36 simulated seconds, with 4 seconds on and 8 seconds resting. Pulse and rest stages, elapsed/remaining time, estimated power, battery, map protection, sensor charts, and the event log follow that same state. These are UI demonstration parameters, **not validated acoustic settings**. Emergency Stop immediately de-energizes the simulated transducer and latches the scenario; a restart is required for another run. Restart and mode changes atomically clear authorization, timing, telemetry, and events.
 
-Local simulated risk decreases during the scripted response. The regional bloom and latest elevated satellite observation remain visible, avoiding any claim that local treatment eliminates a regional bloom. The incident summary labels lead time and exposure reduction as simulated estimates. No real-world protection outcome is claimed.
+Local simulated risk decreases continuously during the scripted response. The modeled bloom contracts and fades at its original coordinates, then clears completely. This visual demonstration does not establish biological efficacy. The latest elevated satellite observation remains unchanged until a new acquisition; its optional map layer is independent of the modeled response. The incident summary labels lead time and exposure reduction as simulated estimates. No real-world protection outcome is claimed.
 
 ### Live integration contract and remaining work
 
