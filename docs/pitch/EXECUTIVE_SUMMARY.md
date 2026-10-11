@@ -14,20 +14,40 @@ membrane damage never materialised. **The loss was uptime, chemicals and pretrea
 not dead membranes.** And the emergency answer was an aerial copper algicide spray whose results
 were never published.
 
-**Why the current tools don't fix it.** Bloom forecasts are free and already exist (CMEMS and
-national services). What does not exist is the layer that answers the operator's actual question
-during those days: *what is this going to cost me, what do I do first, and did it work?* Meanwhile
-the plant's own pretreatment is measurably bad at the fouling driver: at the Adom plant
-(Ashkelon, 300,000 m³/d) conventional pretreatment removed ~90% of chlorophyll and SDI — and only
-**~30% of TEP**, the polysaccharide that actually fouls RO membranes.
+**Why the current tools don't fix it — CORRECTED (v4.1).** We previously implied that bloom
+prediction was the missing piece. **It is not, and we were wrong to suggest it.** Saudi Arabia
+already runs **35 smart monitoring buoys** across ~3,400 km of Red Sea and Arabian Gulf
+coastline, feeding a central control room, on top of a satellite → drone → buoy → mobile-lab
+stack. **SWCC, ACWA Power and TAQA already run AI intake-quality models that predict blooms and
+high-turbidity events 24–72 hours ahead.** Treatment hardware is not missing either: DAF was
+designed into Ghallilah specifically for red tides, and UF with in-line coagulation is the
+proven bloom-mode fix at Evides. Pitching prediction or hardware would be wrong.
 
-**What BloomShield is.** A software layer — no hardware, no chemicals — that:
-1. Turns a bloom signal into a **Fouling-Cost Impact (FCI)** number in riyals, with an error band;
-2. Recommends and sequences the response — depth-selective draw → gentle coagulation + DAF →
-   UF with in-line coagulation — with a hard **no-oxidant** guardrail, because lysing cells
-   releases more of the foulant;
-3. Produces an auditable **record** of what happened, what it cost, and what was recommended —
+**The gap that actually exists: nobody picks the method by species.** Every incumbent either
+*forecasts* (useful, free, already done) or runs **one fixed treatment train regardless of what
+is blooming**. Those are not interchangeable responses. Ultrasonic disruption only works on
+buoyancy-regulating taxa, and only with the right program — the wrong one does nothing and algae
+develop resistance. DAF captures buoyant cells and particulate TEP but misses the dissolved
+fraction. Depth-selective draw is void in well-mixed water. A *Cochlodinium* or *Noctiluca*
+bloom and a diatom bloom are **not the same problem at the same chlorophyll reading** — and
+treating them the same is money burned on the wrong lever. We found no one selecting the method
+by the species present.
+
+**What BloomShield is.** A software decision layer — no hardware, no chemicals — that:
+1. Takes the bloom signal your forecast already gives you, and **identifies what is blooming**;
+2. **Selects which method for that species**, prices each candidate against your own cost
+   structure, and returns a **Fouling-Cost Impact (FCI)** number in riyals with an error band;
+3. Sequences the response — depth-selective draw → gentle coagulation + DAF → UF in-line →
+   **species-selected ultrasonic in an enclosed pre-intake basin** → controlled throttle — with
+   a hard **no-oxidant** guardrail, because lysing cells releases more of the foulant;
+4. Produces an auditable **record** of what happened, what it cost, and what was recommended —
    the artefact finance and regulators ask for after an event.
+
+On ultrasonic specifically: it is a **different mechanism from the acoustophoresis dead end**
+(that was acoustic trapping in flowing water — still infeasible). Ultrasonic algae control
+disrupts buoyancy regulation, is proven in enclosed water bodies, and is **species- and
+program-specific**. We scope it to a pre-intake basin, never the open intake, and we only
+recommend it for taxa the evidence supports.
 
 **Evidence status, all of it.** TEP as the primary RO foulant (peer-reviewed), TEP passing
 pretreatment (full-scale plant data), DAF as the standard algal-water pretreatment (Ghallilah,

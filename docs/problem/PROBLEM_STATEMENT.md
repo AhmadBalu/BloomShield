@@ -8,10 +8,11 @@
 
 ## 0. One-line thesis
 
-> A bloom does not have to destroy your membranes to cost you money. It costs you when it
-> arrives faster than your pretreatment can respond. We sell the **number** (what this bloom
-> is about to cost) and the **control loop** (how to stay ahead of it) — measured in
-> fouling-$, not in cells removed.
+> A bloom does not have to destroy your membranes to cost you money. It costs you when the
+> response is **wrong for the species** — or arrives after the load. We don't forecast
+> (Saudi already forecasts 24–72 h ahead) and we don't sell treatment hardware (they have DAF
+> and UF). We sell the **choice**: which method, for *this* species, at the least cost — priced
+> in fouling-$, not in cells removed.
 
 ---
 
@@ -67,6 +68,16 @@ are honest about what was *not* proven.
 | The authors explicitly call for monitoring programmes **and technology to prevent desalination plant closures** during severe HABs | Richlen et al. 2010 | A |
 | Gulf/Red-Sea SWRO pilot: TEP in RO feed correlates with membrane fouling; the 2008 shutdowns are attributed to TEP/pretreatment clogging | Li et al. 2016, *Desalination* 383 (KAUST) | A |
 
+### 2.2b Shuqaiq, Red Sea — Aug 2021 (verified, added v4.1)
+| Fact | Source | Grade |
+|---|---|---|
+| Bloom at the Shuqaiq intake: fish kills, reddish-brown discoloration, odour | *Desal. Water Treat.* 252 (2022) review | A |
+| **RO production suspended**; pretreatment clogging + unacceptable feedwater quality (high SDI) | same | A |
+| **~28% of total daily production lost**; pumping to Asir and Jazan cut **30%** | same | A |
+
+**This is the closest thing we have to a Saudi plant-level bloom cost** — and it is a
+production-loss event, not a membrane-death event, which is exactly the v4 latency framing.
+
 ### 2.3 The mechanism that makes a *software* intervention plausible (verified)
 | Fact | Source | Grade |
 |---|---|---|
@@ -83,21 +94,80 @@ design result, not proof our controller works.
 
 ---
 
-## 3. The metric: Fouling-Cost Impact (FCI)
+## 3. The gap — CORRECTED (v4.1)
+
+> **v4 got this wrong.** v4 implied the missing piece was prediction. It is not.
+
+### 3.1 What Saudi Arabia already has (verified, Oct 2026)
+
+| What | Detail | Grade |
+|---|---|---|
+| **Monitoring buoys** | **35 smart buoys** across ~3,400 km of Red Sea + Arabian Gulf coast, streaming real-time data to a central control room | B (E25) |
+| **Full detection stack** | satellite detection → drone field verification → smart buoys → mobile-lab confirmation | B (E26) |
+| **AI forecasting, already deployed** | **SWCC, ACWA Power and TAQA run intake-quality models predicting HABs and high-turbidity events 24–72 h ahead**; ACWA attributes part of its 2025 Rabigh/Jubail efficiency gains to this | C (E27) |
+| **Treatment trains** | DAF designed in for red tides (Ghallilah); UF in-line coagulation proven as bloom mode (Evides) | A/B (E9–E11) |
+
+**Conclusion: prediction is solved in this market. Treatment hardware is solved. Pitching either
+as our innovation would be wrong and a judge would catch it.**
+
+### 3.2 The gap that actually exists
+
+Every incumbent does one of two things:
+
+1. **Forecast** — "a bloom is coming in 48 h" (E27). True, useful, and free.
+2. **Apply a fixed treatment train** — DAF, or UF, or coagulation, the same way regardless of
+   what is blooming (E9–E11).
+
+**What nobody was found doing: selecting *which* treatment, for *which* species, at the lowest
+cost.** The methods are not interchangeable:
+
+- Ultrasonic disruption works on **buoyancy-regulating** species (gas vesicles) and is
+  **species- and program-specific** — the wrong program does nothing, and algae develop
+  resistance to a fixed one (E29/E30).
+- DAF suits **buoyant cells + particulate TEP**; it is poor at the dissolved fraction.
+- Coagulation chemistry, oxidant tolerance and shear sensitivity all differ by taxon.
+- A *Cochlodinium* or *Noctiluca* bloom and a diatom bloom at the same chlorophyll reading are
+  **not the same problem** and should not get the same response.
+
+So the operator's real question is not *"is a bloom coming?"* — they know. It is:
+
+> **"Which of my available levers do I pull, in what order, for *this* species — and which
+> combination costs me least?"**
+
+That is a **decision problem**, and it is the product. It sits *on top of* the free forecast and
+*on top of* the existing treatment hardware; it does not replace either.
+
+### 3.3 The method set the decision layer chooses among
+
+| Method | Best for | Constraint |
+|---|---|---|
+| **Depth-selective intake** | stratified column, clean layer exists | void in well-mixed water (E12) |
+| **Gentle coagulation + DAF** | buoyant cells, particulate TEP | poor at dissolved/colloidal TEP (E10) |
+| **UF + in-line coagulation** | dissolved/colloidal TEP residual | needs the in-line fix (E11) |
+| **Ultrasonic (species-selected program)** | buoyancy-regulating taxa, **enclosed pre-intake basin only** | species-specific, resistance, non-target organisms; **not for flowing open-sea intake** (E29/E30/E32) |
+| **Controlled throttle** | load beyond pretreatment capacity | direct production loss |
+| **Oxidant** | — | **flagged and logged against**; lysis adds foulant (design rule §1) |
+
+The FCI model prices each candidate against the plant's own cost structure and returns the
+cheapest adequate sequence **for the species detected**. That is the sale.
+
+Every incumbent sells *"we removed X% of algae."* Nobody was found selling *"here is which
+method for this species, here is what it will cost, and here is the evidence afterwards."*
+That narrower gap is graded **D/X** — our reasoning plus a failed search — so we hold it
+skeptically, not triumphantly.
+
+### 3.4 The metric: Fouling-Cost Impact (FCI)
 
 > **FCI (SAR per event, or SAR/month)** = lost-production cost + chemical & pretreatment cost +
 > accelerated membrane/CIP amortisation attributable to a bloom's load, **given the chosen
 > response** and the plant's own tariff and COGS.
 
 FCI is a **decision number**, not a forecast: it takes a bloom signal (forecast or observed),
-prices it against the plant's actual cost structure, and prices each candidate response
-(depth-switch / gentle coag + DAF / UF in-line / throttle) against it. Full specification:
-`../architecture/FCI_MODEL.md`. Calibration protocol: `../feasibility/RETROSPECTIVE_PROTOCOL.md`.
-
-Every incumbent sells *"we removed X% of algae."* Nobody sells *"here is what this bloom will
-cost you, here is the cheapest response that doesn't make it worse, and here is the evidence
-afterwards."* That gap is the product — and it is graded **D/X** (nobody found doing it), which
-means we must hold it skeptically, not triumphantly.
+prices it against the plant's actual cost structure, and prices **each candidate response**
+(depth-switch / gentle coag + DAF / UF in-line / species-selected ultrasonic / throttle)
+against it — then returns the cheapest adequate option **for the species detected**. Full
+specification: `../architecture/FCI_MODEL.md`. Calibration protocol:
+`../feasibility/RETROSPECTIVE_PROTOCOL.md`.
 
 ---
 
@@ -106,11 +176,14 @@ means we must hold it skeptically, not triumphantly.
 | Layer | What it is | Why an operator pays |
 |---|---|---|
 | **A — Fouling-$ Copilot** | Bloom signal → FCI + response recommendation + post-event savings report | Replaces guesswork during the weeks a bloom is live; produces a defensible number for finance, regulators and insurers |
-| **B — Response Control** | Closed-loop sequencing: depth selection → gentle coagulation + DAF → UF in-line coagulation backup, with a hard **no-oxidant** guardrail | Cuts response latency; prevents the "dial everything up at once" reaction that raises chemical cost and adds lysis |
+| **B — Response Control** | Closed-loop sequencing: depth selection → gentle coagulation + DAF → UF in-line coagulation backup, **with species-selected ultrasonic available for an enclosed pre-intake basin**, and a hard **no-oxidant** guardrail | Cuts response latency; prevents the "dial everything up at once" reaction that raises chemical cost and adds lysis |
 
-Layer B is the only mitigation that scales without fighting m³/s of water: you move a **tap**
-and a **dose**, not a water mass (v2's plant-scale acoustic treatment is dead — 400–700 mL/min
-per channel, ~1,000 channels for a 1% slipstream of a 100k m³/d plant).
+Layer B works *with* the plant's existing hardware rather than against m³/s of water: for the
+in-line train you move a **tap** and a **dose**. The one physical-treatment option we admit —
+**ultrasonic** — is scoped to an **enclosed pre-intake basin**, where residence time exists and
+the vendor evidence base (lakes, reservoirs, storage ponds) actually applies (E29/E32). It is
+**not** the v2 acoustophoresis claim: acoustic trapping in flowing water remains infeasible
+(E15), and that distinction is the whole point (E33).
 
 ---
 

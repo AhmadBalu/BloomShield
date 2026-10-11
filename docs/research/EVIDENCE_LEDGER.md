@@ -35,6 +35,15 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
 | E22 | 0.4–0.8 mg Fe/L optimum at the UF feed-pump suction | v3, source not located | **X** | **RETRACTED** — do not cite |
 | E23 | Marine HAB forecast onset TPR 45–60% | v3 attributed to Lin 2023 | **X** | **RETRACTED — mis-attribution; the figure is not in the paper** |
 | E24 | One avoided shutdown day is worth $100k–270k | v2 deck, unsourced for our case | **X** | do not quote until sourced per plant |
+| E25 | Saudi Arabia deployed **35 smart monitoring buoys** across ~3,400 km of Red Sea + Arabian Gulf coast, transmitting real-time data to a central control room | Arab News, National Center for Environmental Compliance | **B** | verified this round |
+| E26 | Saudi marine monitoring is an **integrated stack**: satellite detection → drone field verification → smart buoys → mobile-lab confirmation | Arab News (NCEC) | **B** | verified this round |
+| E27 | **AI intake-quality forecasting is already deployed in the Gulf**: SWCC, ACWA Power and TAQA run models predicting HABs and high-turbidity events **24–72 h ahead**; ACWA attributes part of its 2025 Rabigh/Jubail efficiency gains to this | aiinarabia.com (industry analysis) | **C** | secondary — re-verify before quoting in a deck |
+| E28 | Shuqaiq (Red Sea, Aug 2021): bloom caused fish kills + discoloration; RO production suspended; **~28% of total daily production lost**, pumping to Asir/Jazan cut 30% | *Desal. Water Treat.* 252 (2022) review | **A** | verified this round |
+| E29 | **Ultrasonic algae control** (low-power ultrasound, upper water layer) disrupts **buoyancy regulation** — the gas vesicles cells use to float. Effective at 49–70% removal in studies; AWWA (2015) found it effective "when the correct ultrasonic program was used" | LG Sonic; *Ecotox. Environ. Saf.* (2021); AWWA 107(10) 2015 | **A/B** | verified this round |
+| E30 | Ultrasonic efficacy is **species- and program-specific**; algae can develop resistance to a fixed program, so programs must rotate. Commercial systems already ship a species→program parameter database | LG Sonic technical documentation; Florida Specifier 2023 | **B** | vendor-sourced — treat as vendor claim |
+| E31 | An **MPC-Buoy** product already couples predictive algorithms to species-targeted ultrasonic actuation in lakes/reservoirs | LG Sonic (Envirotech 2025) | **B** | vendor claim; the closest existing analogue to our decision layer |
+| E32 | Ultrasonic treatment of **open, high-flow intakes** is not demonstrated; deployments are enclosed water bodies (lakes, reservoirs, storage ponds) | LG Sonic deployments (Sellafield, American Water) | **B** | verified this round — scope limit |
+| E33 | **Acoustophoresis** (acoustic trapping in flowing water, E15) and **ultrasonic algae control** (buoyancy disruption) are *different mechanisms*; E15 does not rule out ultrasonic treatment of an enclosed pre-intake basin | our synthesis of E15 + E29 | **D** | our reasoning — state as such |
 
 ---
 
@@ -46,8 +55,13 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
    colloidal TEP; coagulation captures only part of it.
 3. ❌ Never claim membrane replacement will occur because of a bloom — the best-documented
    modern event showed the feared deterioration did **not** appear (E7).
-4. ❌ Never claim plant-scale physical treatment of bloom water (acoustics, bubble curtains,
-   phototaxis). Documented dead ends (E15 and v3 lineage).
+4. ⚠️ **REVISED (v4.1).** Plant-scale **acoustophoresis** (acoustic trapping in flowing
+   water) remains a documented dead end — E15. But **ultrasonic algae control is a different
+   mechanism** (buoyancy disruption, E29/E33) and is allowed **as an option** subject to the
+   limits below. Never claim ultrasonic treatment of a **flowing, open-sea intake** (E32) —
+   scope it to an enclosed pre-intake basin/lagoon. Never claim a fixed ultrasonic program
+   works on all species: efficacy is species- and program-specific and algae can become
+   resistant (E30). Say "species-selected ultrasonic program", never "ultrasound kills algae".
 5. ❌ Never claim a forecast accuracy figure we cannot cite. We sell the cost layer, not the model.
 6. ❌ Never claim validated savings, %-removal or $ figures from a plant that has not given us
    data. Label SIMULATED / ESTIMATED, or do not show it.
@@ -68,3 +82,16 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
 | TPR 45–60% forecast accuracy | **Retracted** (E23); forecast skill stated qualitatively (E13) |
 | Gulf TEP evidence "thin/absent" | **Closed** (E4, E12) — Red Sea SWRO + Jeddah intake data found |
 | TEP dominance in Gulf SWRO unproven | **Partially closed**: pilot-level Red Sea evidence exists; plant-level Saudi time series still missing (open) |
+
+---
+
+## 4. Corrections ledger v4 → v4.1 (Oct 11, 2026)
+
+The "gap we fill" claim was **wrong** and is corrected here.
+
+| v4 claim | v4.1 disposition |
+|---|---|
+| "Bloom forecasts exist and are free, but nobody sells *what this bloom will cost you*" — implying prediction is the missing piece | **Corrected.** Prediction is *already solved in our market*: Saudi Arabia runs **35 smart buoys** across 3,400 km of coast (E25), a satellite→drone→buoy→lab stack (E26), and **SWCC, ACWA Power and TAQA already run AI intake-quality models predicting blooms 24–72 h ahead** (E27). Do not pitch prediction as novel. |
+| "The gap is bloom→cost translation with a response loop" (E21, grade X) | **Narrowed and sharpened.** The gap is not *forecasting* and not *costing* alone — it is **choosing which treatment for which species, at least cost**. Every incumbent either forecasts (E27) or applies a fixed treatment train (E9–E11). None was found to select the *method* by *species*. That narrower claim is defensible. |
+| Physical treatment ruled out wholesale (E15) | **Corrected.** E15 covers *acoustophoresis* only. **Ultrasonic algae control** is a distinct buoyancy-disruption mechanism (E29/E33) and is reinstated as a **species-selected option** within an enclosed pre-intake basin — with E30/E32 limits stated. |
+| Saudi market framed as "no monitoring" | **Corrected.** Saudi monitoring is mature (E25/E26); our buyer already has the data we would consume. This *helps* the sale (data exists) and *raises the bar* (they are not naive). |

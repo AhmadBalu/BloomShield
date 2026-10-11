@@ -78,10 +78,11 @@ v4/
 
 ## 4. The one-line v4 thesis
 
-> A bloom does not have to kill your membranes to cost you money. It costs you when it
-> arrives faster than your pretreatment can respond. We sell the **number and the control
-> loop** that keeps a plant's response ahead of the bloom — measured in fouling-$, not
-> in cells removed.
+> A bloom does not have to kill your membranes to cost you money. It costs you when the
+> response is **wrong for the species** — or arrives after the load. Saudi Arabia already
+> forecasts blooms 24–72 h ahead and already owns the treatment hardware. We sell the
+> **choice**: which method, for *this* species, at the least cost — priced in fouling-$,
+> not in cells removed.
 
 ---
 
@@ -91,7 +92,8 @@ v4/
 |---|---|
 | Problem is real and evidenced | **A/B** — verified news + peer-reviewed chemistry; no plant-level $ breakdown in public |
 | TEP survives conventional pretreatment | **A** — full-scale data |
-| FCI metric is novel and unsold | **D/X** — no competitor found; apply a skeptical lens, not a victory lap |
+| Saudi already monitors + forecasts | **B/C** — 35 smart buoys (NCEC); SWCC/ACWA/TAQA AI forecasts 24–72 h (E25–E27). **Do not pitch prediction.** |
+| **Method-by-species selection** is novel and unsold | **D/X** — no competitor found; apply a skeptical lens, not a victory lap |
 | Our controller improves outcomes | **UNPROVEN** — simulation + one plant pilot required; this is the whole bet |
 | Market | niche B2B, **single-digit-$M ARR** ceiling; wins MiyahThon, not a unicorn |
 

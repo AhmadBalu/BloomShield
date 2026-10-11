@@ -70,13 +70,17 @@ out loud is a feature: judges and plant managers both punish inflation.
 | Alternative | What they do | Our gap |
 |---|---|---|
 | CMEMS / IEO / ASIMUTH forecast bulletins | Free or subsidised bloom forecasts | No cost translation, no response loop, no plant history |
-| LG Sonic / ultrasound vendors | Sell transducers to suppress algae in reservoirs/stagnant water | Hardware-heavy; no fouling-$ metric; marine intake scale unproven |
-| The plant's own pretreatment train | Dial up coagulant/oxidant by instinct | No economics, no sequencing, and the instinct route (oxidant) adds lysis |
+| **Gulf operators' own AI intake models** (SWCC, ACWA Power, TAQA) | Predict HABs/high turbidity **24–72 h ahead** (E27) | They predict *that* a bloom comes; they do not select the *method by species* or price the options. **We sit downstream of these, not against them.** |
+| LG Sonic / ultrasound vendors | Sell transducers + species-program libraries for reservoirs/stagnant water | They own the ultrasonic actuator; they have no fouling-$ metric and no marine-intake scope. **We can select their device as one option** rather than compete with it |
+| The plant's own pretreatment train | Dial up coagulant/oxidant by instinct | No economics, no sequencing, no species logic; the instinct route (oxidant) adds lysis |
 | Consultants / lab studies | Ad-hoc bloom studies and jar tests | Not a recurring product; no control loop |
-| Plant historian / SCADA analytics | Trends and alarms | No bloom-exposure model, no cost model, no response recommendation |
+| Plant historian / SCADA analytics | Trends and alarms | No bloom-exposure model, no cost model, no method selection |
 
-**Defensible edge:** the FCI metric plus the plant's accumulated bloom-response history inside
-our model. Both get stronger every bloom season and neither is available off the shelf.
+**Defensible edge:** the **species→method selection table** (which method, for which taxon, at
+what price) plus the plant's accumulated bloom-response history inside our model. Both get
+stronger every bloom season and neither is available off the shelf. Note the honest flip side:
+our buyers already have forecasting and monitoring, so we must sell *on top of* mature systems,
+not into a vacuum — a harder sale, and a more defensible one.
 
 ---
 
