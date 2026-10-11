@@ -25,7 +25,7 @@ guardrails are identical to a future closed-loop version, which is why they are 
 |---|---|---|---|
 | `IDLE` | `L = 0` | Baseline operation; no special watch | Baseline |
 | `MONITOR` | `L` rising but < 0.5, or satellite anomaly without plant confirmation | Increase sampling of surrogates; **attempt taxon ID** (imaging/flow-cytometry or lab) | Baseline |
-| `WATCH` | `0.5 ≤ L < 1.5`, or bloom confirmed offshore and drifting in | **Pre-position:** confirm depth stratification; prepare coagulant dose; bias intake depth if stratified; **if an enclosed pre-intake basin exists and the taxon is ultrasonic-responsive, arm the species-selected program** | Gentle pre-dose allowed |
+| `WATCH` | `0.5 ≤ L < 1.5`, or bloom confirmed offshore and drifting in | **Pre-position:** confirm depth stratification; prepare coagulant dose; bias intake depth if stratified; **arm the species-selected ultrasonic program on the buoy line between the bloom and the intake** (if the taxon is ultrasonic-responsive) | Gentle pre-dose allowed |
 | `WARNING` | `1.5 ≤ L < 2.5`, bloom at/near intake | **Capture mode:** gentle coagulation + DAF, low shear, no oxidant; continue depth bias | Coagulant up, oxidant flat/off |
 | `CRITICAL` | `L ≥ 2.5`, turbidity/pretreatment limits breached | Capture + polish (UF in-line coagulation); consider controlled throttle | Max coagulant within design range |
 | `THROTTLE` | Pretreatment limits exceeded or product quality at risk | Controlled reduction/pause of intake until load subsides | Minimal dosing |
@@ -49,26 +49,53 @@ oscillation during a drifting bloom — the target is fewer, better-timed action
 
 ---
 
-## 3b. Species → method selection (v4.1 — the product)
+## 3b. Species → method selection (v4.2 — the product)
 
 The selector takes the **detected taxon** and returns a **ranked, priced** method list. It
 refuses methods the evidence does not support for that taxon.
 
-| Taxon trait | Depth bias | Coag + DAF | UF in-line | **Ultrasonic** | Throttle |
+**Two objectives, not one.** Every recommendation is scored on **cost** *and* on **lysis risk** —
+because a method that kills cells by rupturing them dumps the intracellular organic matter
+(including TEP precursors) straight into the plant's feed. "Popping the algae" is the failure
+mode this project exists to avoid, and it is a *risk* axis independent of *cost*.
+
+| Taxon trait | Depth bias | Coag + DAF | UF in-line | **Ultrasonic (buoy or basin)** | Throttle |
 |---|---|---|---|---|---|
 | **Buoyant dinoflagellate** (*Noctiluca*, *Cochlodinium*, *K. brevis*) | ✅ if stratified | ✅ primary | ✅ for dissolved TEP | ⚠️ **plausible** — buoyancy regulators; needs the right program | last resort |
 | **Diatom / non-buoyant** | ⚠️ limited | ✅ primary | ✅ | ❌ not indicated (no gas-vesicle target) | last resort |
 | **Cyanobacteria** (brackish/freshwater) | ⚠️ | ⚠️ | ✅ | ✅ **strongest evidence base** | last resort |
 | **Unknown taxon** | ✅ if stratified | ✅ default | ✅ | ❌ **do not select** — no evidence for an unidentified taxon | last resort |
 
+**Lysis risk by method** (the second axis):
+
+| Method | Lysis risk | Why |
+|---|---|---|
+| Depth-selective intake | **none** | removes cells physically, never touches them |
+| **Low-power ultrasonic** | **none** | disrupts buoyancy (gas vesicles), does not rupture the cell (E34) |
+| Coagulation + DAF | low | flotation is gentle; shear must stay low |
+| UF in-line | low | physical barrier |
+| **Oxidant** | **HIGH** | ruptures cells → releases TEP precursors. **Always flagged against.** |
+| High-power ultrasonic | **HIGH** | cavitation lyses cells — why we specify **low power** (E34) |
+
+The selector therefore prefers **non-lytic** methods where they are adequate, and treats
+"pop the algae" as a cost *and* a risk, not just a chemistry choice.
+
 **Ultrasonic constraints (all enforced in the planner):**
-1. **Enclosed pre-intake basin only** — never a flowing open-sea intake (E32).
-2. **Species-selected program** — the planner must name the program and the taxon it targets
+1. **Two admissible deployments:**
+   - **Buoy-mounted** — retrofit onto the **35 existing smart monitoring buoys** (E25/E35).
+     A moored buoy is a **fixed point**, so it is not a "flowing intake" (E33). This is the
+     low-capex option because the platform already exists, is powered and telemetered.
+   - **Enclosed pre-intake basin** — where residence time is controlled.
+   A plant's **flowing intake channel is never** an admissible ultrasonic site (E32).
+2. **Low power only** — the planner must not select a power regime capable of cavitation (E34).
+3. **Species-selected program** — the planner must name the program and the taxon it targets
    (E30). "Ultrasound on" with no program is not a valid output.
-3. **Program rotation** — a program may not run unchanged beyond `T_rot` (default 14 d) because
+4. **Program rotation** — a program may not run unchanged beyond `T_rot` (default 14 d) because
    algae develop resistance (E30).
-4. **Non-target organisms** — the recommendation carries a note that ultrasonic devices have
+5. **Non-target organisms** — the recommendation carries a note that ultrasonic devices have
    documented effects on fish; the operator owns that call.
+6. **Open-coast efficacy is unproven** (E36) — any fleet-scale buoy deployment is labelled
+   **PILOT**, never a demonstrated result.
 
 The ultrasonic option is a **distinct mechanism** from acoustophoresis (acoustic trapping in
 flowing water), which remains infeasible at plant scale (E15/E33). Do not conflate them.
@@ -87,12 +114,15 @@ flowing water), which remains infeasible at plant scale (E15/E33). Do not confla
 | G-f | Advisory-only in v4 | No write path to plant control exists in the shipped build | `test_no_writeback` |
 | G-g | Dosing within design envelopes only | Clamp to plant-provided min/max, never extrapolate | `test_clamp_bounds` |
 | G-h | **No ultrasonic without a named taxon and program** | Planner refuses ultrasonic for unknown taxa or without an explicit program ID | `test_ultrasonic_requires_taxon_and_program` |
-| G-i | **No ultrasonic on a flowing open intake** | Ultrasonic branch only enabled for plant configs declaring an enclosed basin | `test_ultrasonic_enclosed_only` |
+| G-i | **No ultrasonic on a flowing intake** | Ultrasonic branch enabled only for plant configs declaring a **moored buoy** or an **enclosed basin** — never an intake channel | `test_ultrasonic_fixed_point_only` |
 | G-j | **Program rotation** | A fixed program cannot persist beyond `T_rot` (default 14 d) | `test_ultrasonic_rotation` |
+| G-k | **Low power only** | Planner rejects any ultrasonic regime capable of cavitation (lysis) | `test_ultrasonic_low_power` |
+| G-l | **Non-lytic preference** | Where two methods are adequate and within cost tolerance, the lower-lysis-risk method is selected | `test_prefers_non_lytic` |
 
 **G-a is the design rule of the whole project.** A controller that can add oxidant is a
-controller that can add the foulant. **G-h/G-i are the ultrasonic honesty rails** — they exist
-so the option cannot be misused as a blanket "ultrasound kills algae" claim.
+controller that can add the foulant. **G-h/G-i/G-k are the ultrasonic honesty rails** — they
+exist so the option cannot be misused as a blanket "ultrasound kills algae" claim, and so the
+power regime cannot silently become a lytic one.
 
 ---
 
@@ -105,7 +135,7 @@ so the option cannot be misused as a blanket "ultrasound kills algae" claim.
 | Flocculation shear | rpm / G-value | low-shear band | Low shear protects cell integrity |
 | DAF recycle ratio | % | plant-specific | Enough for flotation, not violent |
 | UF mode | on/off/in-line-coag | boolean + dose | Backup path |
-| **Ultrasonic program** | program ID + taxon + schedule | enumerated | **Enclosed basin only**; must name taxon; rotates ≤ `T_rot` |
+| **Ultrasonic program** | program ID + taxon + schedule + **site** | enumerated | Site = `buoy` \| `basin` (**never** `intake`); low power; must name taxon; rotates ≤ `T_rot` |
 | Throttle | % of design flow | 40–100 | Last resort |
 
 ---

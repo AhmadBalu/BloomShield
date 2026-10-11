@@ -33,21 +33,33 @@ bloom and a diatom bloom are **not the same problem at the same chlorophyll read
 treating them the same is money burned on the wrong lever. We found no one selecting the method
 by the species present.
 
+**Two things improve at once: cost *and* risk.** Method selection is not only about not wasting
+money — it is about **not popping the algae**. Lysis is what releases intracellular organic
+matter, including TEP precursors, into the plant's feed. **Low-power ultrasonic is non-lytic**
+(it disrupts buoyancy, not the cell wall) and **depth-selective intake never touches the cell at
+all**. Chemical oxidants rupture cells and are the highest-lysis option in the set. So a selector
+that prefers non-lytic methods where they are adequate **lowers cost and lowers fouling risk at
+the same time** — which is the whole point of the project.
+
 **What BloomShield is.** A software decision layer — no hardware, no chemicals — that:
 1. Takes the bloom signal your forecast already gives you, and **identifies what is blooming**;
 2. **Selects which method for that species**, prices each candidate against your own cost
    structure, and returns a **Fouling-Cost Impact (FCI)** number in riyals with an error band;
 3. Sequences the response — depth-selective draw → gentle coagulation + DAF → UF in-line →
-   **species-selected ultrasonic in an enclosed pre-intake basin** → controlled throttle — with
-   a hard **no-oxidant** guardrail, because lysing cells releases more of the foulant;
+   **species-selected low-power ultrasonic on the existing buoy line** → controlled throttle —
+   with a hard **no-oxidant** guardrail, because lysing cells releases more of the foulant;
 4. Produces an auditable **record** of what happened, what it cost, and what was recommended —
    the artefact finance and regulators ask for after an event.
 
-On ultrasonic specifically: it is a **different mechanism from the acoustophoresis dead end**
-(that was acoustic trapping in flowing water — still infeasible). Ultrasonic algae control
-disrupts buoyancy regulation, is proven in enclosed water bodies, and is **species- and
-program-specific**. We scope it to a pre-intake basin, never the open intake, and we only
-recommend it for taxa the evidence supports.
+**The buoy retrofit.** Saudi Arabia already operates **35 moored, powered, telemetered monitoring
+buoys** across its coastline. Mounting a low-power ultrasonic transducer on that fleet is a
+**retrofit, not new infrastructure** — the platform, power and communications are already paid
+for, and the buoys already sit between the open bloom and the coast. This matters because a
+**moored buoy is a fixed point**, so it is not the "flowing open-sea intake" that rules ultrasound
+out of the plant itself. Ultrasonic is a **different mechanism from the acoustophoresis dead end**
+(acoustic trapping in flowing water — still infeasible), and we only recommend it for taxa the
+evidence supports, at low power, with program rotation. **Open-coast efficacy at fleet scale is
+unproven — we call it a pilot, not a result.**
 
 **Evidence status, all of it.** TEP as the primary RO foulant (peer-reviewed), TEP passing
 pretreatment (full-scale plant data), DAF as the standard algal-water pretreatment (Ghallilah,

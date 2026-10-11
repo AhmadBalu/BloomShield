@@ -144,9 +144,28 @@ That is a **decision problem**, and it is the product. It sits *on top of* the f
 | **Depth-selective intake** | stratified column, clean layer exists | void in well-mixed water (E12) |
 | **Gentle coagulation + DAF** | buoyant cells, particulate TEP | poor at dissolved/colloidal TEP (E10) |
 | **UF + in-line coagulation** | dissolved/colloidal TEP residual | needs the in-line fix (E11) |
-| **Ultrasonic (species-selected program)** | buoyancy-regulating taxa, **enclosed pre-intake basin only** | species-specific, resistance, non-target organisms; **not for flowing open-sea intake** (E29/E30/E32) |
+| **Ultrasonic — buoy-mounted** | buoyancy-regulating taxa; **fixed point, so not a "flowing intake"** | low power only (high power lyses, E34); species/program-specific (E30); **open-coast efficacy unproven → PILOT** (E36) |
+| **Ultrasonic — enclosed pre-intake basin** | buoyancy-regulating taxa | same limits; controlled residence time |
 | **Controlled throttle** | load beyond pretreatment capacity | direct production loss |
 | **Oxidant** | — | **flagged and logged against**; lysis adds foulant (design rule §1) |
+
+**Why this reduces cost *and* risk.** Two independent axes:
+
+- **Cost** — a fixed treatment train spends on the wrong lever. A diatom bloom does not respond
+  to ultrasonic disruption (no gas vesicles to target), so running it wastes energy and time;
+  a buoyant dinoflagellate bloom does. Matching method to taxon stops paying for the wrong thing.
+- **Risk of "popping the algae"** — lysis is the mechanism that releases intracellular organic
+  matter, including TEP precursors, into the plant's feed. **Low-power ultrasonic is non-lytic**
+  (E34) and **depth-selective intake never touches the cell at all**; chemical oxidants rupture
+  cells and are the highest-lysis option in the set. So choosing a non-lytic method where it is
+  adequate lowers cost *and* lowers the fouling risk the whole project exists to avoid.
+
+**The buoy insight.** Saudi already operates **35 moored, powered, telemetered monitoring buoys**
+(E25). Mounting a low-power transducer on that existing fleet is a **retrofit, not new
+infrastructure** — the platform, power and comms are already paid for, and the buoys already sit
+between the open bloom and the coast. A moored buoy is a **fixed point**, so it is not the
+"flowing open-sea intake" that E32 rules out. What remains unproven is **open-coast efficacy at
+fleet scale** (E36) — which is why we call it a pilot, not a result.
 
 The FCI model prices each candidate against the plant's own cost structure and returns the
 cheapest adequate sequence **for the species detected**. That is the sale.
