@@ -1,0 +1,111 @@
+# BloomShield v4 — Business Model
+## Selling avoided bloom cost to SWRO operators
+
+**Date:** Oct 10, 2026 · **Status:** v4 · **Author:** Ahmd + Hermes
+
+---
+
+## 1. Value proposition (one line)
+
+> We price the bloom before it costs you, and we run the response sequence that stops the
+> train from being swamped — so a plant keeps producing through the event, and finance gets
+> a number instead of an incident report.
+
+---
+
+## 2. What we sell (three products, one ladder)
+
+| # | Product | What the operator gets | Price (draft) | Type |
+|---|---|---|---|---|
+| **P0** | **Bloom-Cost Retrospective** | One-off audit: what past bloom events cost *this* plant (CIP, chemicals, uptime, membrane amortisation), with assumptions listed | **SAR 60–120k** ($16–32k) | one-time, paid pilot wedge |
+| **P1** | **Fouling-$ Copilot** | Live FCI, response recommendation, event log, post-event savings report | **SAR 15–35k/plant/month**, tiered by capacity | **recurring — the engine** |
+| **P2** | **Response Control** | Closed-loop sequencing of depth / dose / mode, no-oxidant guardrail, audit trail for regulators | **SAR 250–600k** one-time integration + SAR 15k/month | license + SaaS |
+| **P3** | **Share-of-savings option** | Same as P1 with fees tied to verified avoided cost | 20–30% of verified avoided cost, year 1 | alternative to P1 |
+
+**Why P0 first:** operators do not buy metrics they cannot check. A retrospective on *their own*
+records is the cheapest way to make the number credible — and it is the same work as the M2
+demo, so the marketing asset and the product asset are one artifact.
+
+**Why P1 is the engine:** pure software, no hardware, 85–90% gross margin, recurring, and it
+compounds in value as the plant's history accumulates inside the model.
+
+---
+
+## 3. Buyer, champion, channel
+
+| Role | Who | What they care about |
+|---|---|---|
+| Economic buyer | Corporate/SPV owner (SWCC under the new structure, ACWA Power, Veolia Arabia, Doosan, Metito) | Water security, OPEX per m³, penalty/uptime clauses |
+| User-champion | Plant manager / operations & automation head | Not being surprised; chemicals budget; CIP pain; regulator questions |
+| Blocker | Whoever owns data governance | No raw plant data leaves the site — must be designed for, not argued away |
+| Channel | Pretreatment EPCs, membrane suppliers, chemical vendors, SWCC's own R&D arm | Attaching a decision layer to kit they already sell |
+
+**Entry motion:** mentor/SWCC introduction → retrospective conversation (not a demo) →
+free/subsidised P0 on one event → paid P1 pilot on one plant → reference plant → regional rollout.
+
+**National-priority framing:** Vision 2030 water security + the Sept 2026 regional shock makes
+this a resilience story for Saudi regulators, not just an efficiency story for a plant.
+
+---
+
+## 4. Unit economics (draft — reproducible in `FINANCIALS.xlsx`)
+
+| Line | Value | Note |
+|---|---|---|
+| ACV per plant (P1, mid-capacity) | SAR 300k (~$80k) | SAR 25k/month |
+| Incremental COGS | ~10–15% | cloud + Copernicus access + model maintenance |
+| **Gross margin** | **~85–88%** | software only |
+| CAC (P0-led, high-touch B2B) | SAR 150–400k | 3–6 months of selling, one plant per quarter realistically |
+| Payback | 6–16 months | improving as the reference plant shortens the cycle |
+| Renewal logic | Switching cost rises with history depth (their hydrography + fouling history lives in our model) | target >90% gross retention |
+
+**Ceiling, stated honestly:** 10–20 plants in the Gulf over 5 years ≈ **single-digit-$M ARR**.
+That is a real, fundable, niche B2B software business — not a venture-scale unicorn. Saying this
+out loud is a feature: judges and plant managers both punish inflation.
+
+---
+
+## 5. Competitive positioning
+
+| Alternative | What they do | Our gap |
+|---|---|---|
+| CMEMS / IEO / ASIMUTH forecast bulletins | Free or subsidised bloom forecasts | No cost translation, no response loop, no plant history |
+| LG Sonic / ultrasound vendors | Sell transducers to suppress algae in reservoirs/stagnant water | Hardware-heavy; no fouling-$ metric; marine intake scale unproven |
+| The plant's own pretreatment train | Dial up coagulant/oxidant by instinct | No economics, no sequencing, and the instinct route (oxidant) adds lysis |
+| Consultants / lab studies | Ad-hoc bloom studies and jar tests | Not a recurring product; no control loop |
+| Plant historian / SCADA analytics | Trends and alarms | No bloom-exposure model, no cost model, no response recommendation |
+
+**Defensible edge:** the FCI metric plus the plant's accumulated bloom-response history inside
+our model. Both get stronger every bloom season and neither is available off the shelf.
+
+---
+
+## 6. Revenue plan by milestone (no invented revenue)
+
+| Milestone | Date | Honest revenue | Ask |
+|---|---|---|---|
+| MiyahThon final | Dec 14–16, 2026 | **SAR 0** — concept + working demo + one LOI | Prize (non-dilutive) + mentor intros |
+| Senior project | Semester 2027 | **SAR 0–120k** if the retrospective converts to a paid P0 | University/partner support |
+| Pre-seed | 2027 | **SAR 0 recurring; 1 paid pilot** | SAR 600k–1.5M (~$160–400k) to fund one plant integration + 2 hires |
+| Seed-ready | post-pilot | 2–4 plants on P1 | Only if the pilot shows verified avoided cost |
+
+---
+
+## 7. Business risks
+
+| Risk | Severity | Mitigation |
+|---|---|---|
+| Long B2B cycle; water procurement is slow | High | Mentor intros; P0 wedge is cheap and fast; share-of-savings (P3) removes budget friction |
+| Operator does not believe a new metric | High | P0 on their own records before any subscription talk; publish model error openly |
+| Data governance blocks access | High | Design for on-premise/aggregated ingestion; NDA-first; never request raw operational dumps |
+| Niche ceiling | Medium | Accept and state it; grow by adding hazards (turbidity events, oil, brine intrusion), not by pretending to be bigger |
+| Hardware dependency for P2 | Medium | P2 is optional; P0/P1 stand alone on data alone |
+| A supplier bundles a free copy | Low/Medium | Move fast on the reference plant; own the plant-history data moat |
+
+---
+
+## 8. What we will not claim
+- No revenue figure we have not been paid.
+- No "market size" number without a source and a grade (`../research/EVIDENCE_LEDGER.md`).
+- No claim that a plant *will* replace membranes because of a bloom — the Sept 2026 event went
+  the other way (see v3→v4 change item 1 in `../README.md`).

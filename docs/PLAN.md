@@ -1,0 +1,127 @@
+# BloomShield v4 — Plan
+## What we build, in what order, with what gate, by when
+
+**Date:** Oct 10, 2026 · **Owner:** Ahmd (lead) · **Horizon:** MiyahThon prototype phase → final (Dec 14–16) → senior project semester
+
+---
+
+## 0. The plan in one paragraph
+
+BloomShield v4 is **software**: a fouling-cost (FCI) model plus a control loop that keeps a
+desalination plant's pretreatment response ahead of an algal bloom. Three workstreams run in
+parallel — **DATA (get one plant's records)**, **MODEL (FCI + controller, built and validated
+in simulation on public data first)**, **MARKET (a business case an operator or judge believes)**.
+Gates are pass/fail: if the DATA gate fails we ship the simulation-only product and say so;
+if the MODEL gate fails on the retrospective, the thesis is falsified and we say that instead.
+
+---
+
+## 1. Workstreams
+
+### W1 — DATA (the gate)
+**Objective:** obtain one real SWRO plant's records: bloom/diatom & chlorophyll observations,
+CIP (clean-in-place) log, chemical dosing log, SDI/TMP trends, production/uptime, membrane
+replacement history, tariff/COGS.
+
+| Step | Action | Output | Due |
+|---|---|---|---|
+| W1.1 | Mentor/SWCC intro — ask for a named operations contact at one Gulf SWRO plant | contact + meeting | Oct 20 |
+| W1.2 | Send the **data request sheet** (see `../feasibility/RETROSPECTIVE_PROTOCOL.md` §2) — minimal viable fields, aggregated, NDA-first | signed NDA + first data drop | Nov 3 |
+| W1.3 | Confirm the correlation exists: bloom exposure vs CIP/chemical/production cost | corr. plot + verdict | Nov 15 |
+| W1.4 | If no plant responds: fall back to public-data-only FCI and label every number SIMULATED | fallback build | Nov 15 |
+
+**Gate G1 (kill/continue):** by Nov 15 we hold (a) a signed NDA + at least 12 months of
+records from one plant, or (b) an explicit written "no" from our top 3 targets. A written
+no is a result: it tells us to pitch the simulation product and keep hunting.
+
+### W2 — MODEL (the product)
+**Objective:** a working FCI model + controller, validated on whatever real data exists and
+demonstrated end-to-end on the public-data simulation.
+
+| Step | Action | Output | Due |
+|---|---|---|---|
+| W2.1 | Implement FCI v0 with **literature-default coefficients** (§`../architecture/FCI_MODEL.md`) | running model, SIMULATED label | Oct 24 |
+| W2.2 | Build the data pipeline: CMEMS/satellite chlorophyll + Copernicus + plant record ingestion | replay engine | Oct 31 |
+| W2.3 | Implement the controller state machine (IDLE/MONITOR/WATCH/WARN/CRITICAL) + "no oxidant" guardrail | controller + unit tests | Nov 7 |
+| W2.4 | Retrospective replay: last bloom → "this is what it cost, this is what the accelerations would have saved" | M2 demo | Nov 15 |
+| W2.5 | Calibrate FCI coefficients on plant data (if G1 passes) | calibrated model + ±error band | Nov 22 |
+| W2.6 | Freeze model version for the hackathon; publish the residual error honestly on the demo page | frozen v1.0-frozen | Nov 30 |
+
+**Gate G2:** the retrospective must show the model reproduces at least one real bloom's cost
+direction and magnitude within the stated error band, or it is not shown to a judge as proof.
+
+### W3 — MARKET (business model + pitch)
+**Objective:** a business case that survives a domain expert asking "who pays, how much, why you".
+
+| Step | Action | Output | Due |
+|---|---|---|---|
+| W3.1 | Finalise pricing + unit economics | `../business/BUSINESS_MODEL.md`, `FINANCIALS.xlsx` | Oct 20 |
+| W3.2 | 10 operator conversations (SWCC, ACWA, Veolia Arabia, Doosan, Metito, MEDRC) — ask cost questions, not pitch questions | quote sheet of real pain language | Nov 23 |
+| W3.3 | One pilot LOI (intent, not revenue) | LOI PDF | Nov 30 |
+| W3.4 | Deck + 90-second backup video, tested twice | deck + video | Dec 7 |
+| W3.5 | Rehearse the 5 hostile questions in `../pitch/PITCH_DECK.md` §6 | dry run done | Dec 10 |
+
+### W4 — ASSURANCE (cross-cutting)
+Evidence ledger kept current; every number in the deck traced to a grade A/B source or
+labelled SIMULATED; forbidden-claims list enforced at every review. No exceptions.
+
+---
+
+## 2. Nine-week schedule (Oct 10 → Dec 16)
+
+| Week | W1 DATA | W2 MODEL | W3 MARKET |
+|---|---|---|---|
+| Oct 10–16 | mentor intros; data request drafted | FCI v0 equations + defaults | pricing draft |
+| Oct 17–23 | Rabigh bootcamp (Oct 13–15) follow-ups; data request sent | pipeline skeleton (CMEMS ingest) | operator outreach starts |
+| Oct 24–30 | NDA negotiation | replay engine on 2008/2026 events | 4 operator calls |
+| Oct 31–Nov 6 | first data drop expected | controller state machine + tests | 3 operator calls |
+| Nov 7–13 | clean + label the record set | retrospective run #1 | unit economics signed off |
+| Nov 14–20 | **G1 read-out (Nov 15)** | retrospective run #2 / calibration | LOI drafted |
+| Nov 21–27 | calibration data (if G1 passes) | error band published | LOI chased |
+| Nov 28–Dec 4 | fallback labelling if G1 failed | **freeze v1.0 (Nov 30)** | deck built |
+| Dec 5–13 | — | demo hardening, backup video | rehearse ×3 |
+| **Dec 14–16** | — | live demo | pitch |
+
+---
+
+## 3. Definition of done (per deliverable)
+
+| Deliverable | Done means |
+|---|---|
+| FCI model | Runs on a replay of at least one historical event; every input sourced; every default labelled; error band stated |
+| Controller | State machine implemented with unit tests; mode switches are logged and reversible; oxidant path blocked by an explicit guardrail + test |
+| Retrospective (M2) | Produces "$X cost, $Y avoidable" from real or explicitly-simulated records; assumptions listed on the same page |
+| Business model | Buyer named, price named, payback arithmetic reproducible in `FINANCIALS.xlsx`, ceiling stated honestly |
+| Deck | Every quantitative claim carries a source or a SIMULATED tag; 5 hostile questions answered; backup video tested twice |
+| Evidence ledger | No claim in the deck that is not graded in the ledger |
+
+---
+
+## 4. Roles (4-person team)
+
+| Person | Owns | Secondary |
+|---|---|---|
+| Ahmad Balubaid | Lead, architecture, FCI model | Plant/partner conversations |
+| Ahmad Hakeem | Data pipeline, ML/forecast ingestion, replay engine | Controller tests |
+| Mohammed Foad | Controller spec, sensor/integration realism, pilot measurement plan | Bench-free validation design |
+| Faisal alKhalili | Business model, financials, operator calls, LOI, deck | Evidence ledger upkeep |
+
+---
+
+## 5. Risks to the plan (and the trigger to act)
+
+| Risk | Trigger to act |
+|---|---|
+| G1 fails — no plant data | Nov 15: switch to simulation-only narrative; still pitch; keep the ask for data as the funding ask |
+| Bloom correlation absent in plant data | Immediately reframe from "fouling-$ avoided" to "pretreatment-response latency" — do not hide it |
+| Judge discounts a software-only entry in the desalination track | Lead with verified 2026 evidence + working demo, never with ambition |
+| Team bandwidth (university load) | Cut W2.6 scope, never cut W1 or the evidence discipline |
+
+---
+
+## 6. What we deliberately do NOT do in v4
+- No wet-lab bench (v2's Chamber Gate is dead — physics wall documented in v3).
+- No physical device claims; we orchestrate published unit processes.
+- No forecast-accuracy claims — forecasting is commodity; we sell the cost + control layer.
+- No membrane-replacement-profit claim from the Sept 2026 event; the observed loss was
+  downtime and pretreatment overload (see `README.md` §3, item 1).

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+.next/
+.npm-cache/
+out/
+*.tsbuildinfo
+playwright-report/
+test-results/
+.env*
+!.env.example
+*.log
+.test-python/
+artifacts/
+__pycache__/
+
+# Large raw data files (>100MB GitHub limit)
+data/raw/gulf_oman/*.nc
+data/raw/satellite/*.nc
+data/raw/nerrs/*.csv
+data/raw/station.json

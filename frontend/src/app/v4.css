@@ -1,0 +1,204 @@
+/* ==========================================================================
+   BloomShield v4 — additions on top of the inherited v3 site styles
+   ========================================================================== */
+
+/* ---------- FCI / "the number" section ---------- */
+.fci-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  margin-top: 34px;
+}
+@media (max-width: 960px) {
+  .fci-grid { grid-template-columns: 1fr; }
+}
+
+.fci-card {
+  border: 1px solid var(--line, #1c3242);
+  border-radius: 14px;
+  padding: 22px 22px 18px;
+  background: #07172266;
+}
+
+.fci-number {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.fci-number strong {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -1.6px;
+}
+.fci-range {
+  font-size: 13px;
+  color: var(--muted, #8aa1b1);
+}
+.fci-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.fci-tag {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--line, #1c3242);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--muted, #8aa1b1);
+}
+.fci-tag.simulated {
+  color: #ffd166;
+  border-color: #6b5a20;
+}
+.fci-tag.observed {
+  color: #5fd5c6;
+  border-color: #24564f;
+}
+
+.fci-terms {
+  list-style: none;
+  margin: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fci-terms li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 14px;
+  border-bottom: 1px dashed #16293a;
+  padding-bottom: 9px;
+}
+.fci-terms li:last-child { border-bottom: none; }
+.fci-terms small {
+  color: var(--faint, #6b8296);
+  font-size: 12px;
+}
+.fci-terms .conf {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint, #6b8296);
+}
+.fci-terms .conf.high { color: #5fd5c6; }
+.fci-terms .conf.low { color: #ff8f8f; }
+.fci-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, #1c3242);
+}
+
+.fci-note {
+  font-size: 12.5px;
+  color: var(--faint, #6b8296);
+  line-height: 1.6;
+  margin-top: 14px;
+}
+.fci-note strong { color: #ffd166; font-weight: 600; }
+
+/* ---------- controller state ladder ---------- */
+.states {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.states li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line, #1c3242);
+  border-radius: 10px;
+  background: #06131c;
+}
+.states .state-name {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+}
+.states .state-body strong { display: block; font-size: 14px; }
+.states .state-body small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted, #8aa1b1);
+  margin-top: 4px;
+  line-height: 1.55;
+}
+.states li.idle .state-name { color: #6b8296; }
+.states li.monitor .state-name { color: #7fb2c9; }
+.states li.watch .state-name { color: #5fd5c6; }
+.states li.warning .state-name { color: #ffd166; }
+.states li.critical .state-name { color: #ff9f6b; }
+.states li.throttle .state-name { color: #ff8f8f; }
+
+.guardrail {
+  margin-top: 18px;
+  border-left: 3px solid #5fd5c6;
+  padding: 10px 0 10px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2, #cfe0ea);
+}
+.guardrail strong { color: #5fd5c6; }
+
+/* ---------- v4 banner on the demo ---------- */
+.v4-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 18px;
+  border-bottom: 1px solid #1c3242;
+  background: #071722;
+  font-size: 12.5px;
+  color: #8aa1b1;
+}
+.v4-banner strong { color: #5fd5c6; }
+.v4-banner .v4-tag {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid #6b5a20;
+  color: #ffd166;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.v4-banner .v4-link { color: #5fd5c6; margin-left: auto; }
+
+/* ---------- correction callout (v3 -> v4) ---------- */
+.correction {
+  margin-top: 26px;
+  border: 1px solid #4a3a12;
+  background: #1a1406;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.correction h3 {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd166;
+}
+.correction ul {
+  list-style: none;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2, #cfe0ea);
+}
+.correction li strong { color: #ffd166; font-weight: 600; }

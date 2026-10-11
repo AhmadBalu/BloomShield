@@ -1,0 +1,99 @@
+# BloomShield v4 — The Bloom-Fouling Avoidance Platform
+## Version index & what changed from v3
+
+**Date:** Oct 10, 2026 · **Status:** v4 kickoff · **Author:** Ahmd + Hermes
+**Team:** 4-person Effat University CS team · **Target:** MiyahThon 3 (Jeddah, Dec 2026)
+
+---
+
+## 1. What v4 is
+
+v3 pivoted from physics (a device that kills algae) to economics (**a control layer that
+tells an operator what a bloom will cost and how to avoid the cost**). v4 is the version
+that turns that pivot into a **defensible, evidence-graded, buildable product plan** —
+and it is the first version whose central claims were re-verified against primary sources
+before being written down.
+
+Three things define v4:
+
+1. **Evidence hardening.** Every load-bearing citation was re-checked this round. Two v3
+   claims failed verification or were mis-attributed and are corrected below.
+2. **Sharpened problem statement.** The Sept 2026 Israel event is now documented well
+   enough to say precisely what the loss was — and, honestly, what it was *not*.
+3. **A build plan with numbers.** The FCI model, the controller state machine, the
+   retrospective protocol and the pilot measurement plan are now specified, not gestured at.
+
+---
+
+## 2. Document map
+
+```
+v4/
+├── README.md                      ← (this file) index + v3→v4 change log
+├── PLAN.md                        ← the v4 work plan: workstreams, gates, 9-week plan
+├── problem/PROBLEM_STATEMENT.md   ← problem as money; Sept 2026 evidence; FCI metric
+├── business/
+│   ├── BUSINESS_MODEL.md          ← segments, pricing, unit economics, ceiling
+│   ├── GTM.md                     ← go-to-market, pilot LOI path, channel partners
+│   └── FINANCIALS.xlsx            ← 3-year model, pricing sheet, scenario table
+├── feasibility/
+│   ├── FEASIBILITY.md             ← honest dimension-by-dimension verdict + kill criteria
+│   └── RETROSPECTIVE_PROTOCOL.md  ← M2: how to prove fouling-$ on one plant's records
+├── lit/LITERATURE_REVIEW.md       ← re-verified evidence base, gaps stated plainly
+├── research/
+│   ├── EVIDENCE_LEDGER.md         ← every claim → source → grade → forbidden claims
+│   └── INDEX.md                   ← change log (v3→v4) and open to-verify list
+├── architecture/
+│   ├── SYSTEM_ARCHITECTURE.md     ← 3-tier system, data flow, what we build vs buy
+│   ├── FCI_MODEL.md               ← the Fouling-Cost Impact model, equations + calibration
+│   ├── CONTROLLER_SPEC.md         ← control states, setpoints, interlocks, fail-safes
+│   ├── MITIGATION_REDESIGN.md     ← carried from v3 (divert → capture → polish)
+│   └── TIER2_LAYERED_DESIGN.md    ← carried from v3 (lineage of the Tier-2 decision)
+├── regulatory/REGULATORY.md       ← KSA permits, data-sharing, chemical & discharge rules
+├── risk/RISK_REGISTER.md          ← rescored risks with owners + triggers
+├── test_plan/TEST_PLAN.md         ← bench-free validation: simulation + pilot protocol
+├── pitch/
+│   ├── EXECUTIVE_SUMMARY.md       ← one-page, for a plant manager or a judge
+│   └── PITCH_DECK.md              ← slide-by-slide deck plan + judge Q&A
+└── competition/MIYAHTHON_PLAN.md  ← track choice, schedule, deliverables, Q&A
+```
+
+---
+
+## 3. v3 → v4 change log (what research changed, and what we corrected)
+
+| # | v3 statement | v4 status | Detail |
+|---|---|---|---|
+| 1 | "State bought ~$15M of replacement membranes *fearing deterioration*" as evidence of membrane loss | **CORRECTED** | Verified (Calcalist, Oct 2026): the state *did* buy ~NIS 45M of membranes; but "so far, no such deterioration has been observed." The proven loss in that event was **downtime + turbidity/pretreatment overload + chemical spend**, not membrane death. v4 must not pitch membrane replacement as an observed certainty. |
+| 2 | "ML forecast onset accuracy TPR 45–60% (Lin 2023)" | **CORRECTED — mis-attributed** | Lin, Pierson & Mesman 2023 (GMD 16:35–53) exists and does show data-driven bloom forecasting — in a **well-monitored freshwater mesotrophic lake**, not marine/coastal HABs, and the 45–60% figure is not in it. v4 cites it as "forecasting is feasible but skill-limited" and states plainly that **we have no verified marine-HAB TPR figure**. |
+| 3 | "TEP dominance in Gulf SWRO is unproven" | **CLOSED** | Verified Gulf/Red-Sea evidence found: Red Sea SWRO pilot study links TEP in RO feed to fouling (Li et al., *Desalination* 383, 2016, KAUST); 2008 Gulf shutdowns attributed to TEP/pretreatment clogging; full-scale Adom (Ashkelon, 300,000 m³/d) data shows conventional pretreatment cut chlorophyll/SDI ~90% but TEP only **~30%**. |
+| 4 | "UF + in-line coagulation at 0.4–0.8 mg Fe/L (Evides)" | **DOWNGRADED** | Evides Oosterschelde (3 years of UF-as-SWRO-pretreatment during algal blooms) is real; the **verified** figure is that buffer-tank dosing was **unstable at 1–4 mg Fe/L** in 2010 and the fix was **moving coagulation in-line** for the 2011 bloom. The 0.4–0.8 figure was not verified → do not cite it. |
+| 5 | "DAF is the industry standard for algal water" | **CONFIRMED + strengthened** | Ghallilah (RAK, 68 Ml/d, FEWA/Aquatech) DAF for red tide — confirmed. DAF > conventional gravity settling for algal-laden water — confirmed (*Desal. Water Treat.* 245 (2022) 45). |
+| 6 | "Intake depth switching avoids the bloom" | **STRENGTHENED, with a caveat** | Saudi-specific evidence: subsurface (well) intakes at three Jeddah SWRO plants removed ~all algae, up to 99% of bacteria, 84–100% of biopolymer NOM and a high share of TEP. Caveat: that is a **capex intake-design** result, not a moving-tap result — it proves intake choice is a fouling lever, not that our controller works. |
+| 7 | Tier-2 stack (depth-select → gentle coag + DAF → UF + in-line coag) | **KEPT** | No research overturned it; only the Fe/L figure moved. |
+| 8 | "No oxidant → no added lysis" | **KEPT, and vindicated narratively** | Israel's emergency response (Sept 2026) was **aerial copper-sulfate spraying** — an algicidal, lytic route — with results never published. That is the paradigm our thesis argues against, in the wild. |
+| 9 | Software/control-only, IP-clean | **KEPT** | Still orchestrating published unit processes; no device patents claimed. |
+
+---
+
+## 4. The one-line v4 thesis
+
+> A bloom does not have to kill your membranes to cost you money. It costs you when it
+> arrives faster than your pretreatment can respond. We sell the **number and the control
+> loop** that keeps a plant's response ahead of the bloom — measured in fouling-$, not
+> in cells removed.
+
+---
+
+## 5. Honest status (do not dress this up)
+
+| Claim | Status |
+|---|---|
+| Problem is real and evidenced | **A/B** — verified news + peer-reviewed chemistry; no plant-level $ breakdown in public |
+| TEP survives conventional pretreatment | **A** — full-scale data |
+| FCI metric is novel and unsold | **D/X** — no competitor found; apply a skeptical lens, not a victory lap |
+| Our controller improves outcomes | **UNPROVEN** — simulation + one plant pilot required; this is the whole bet |
+| Market | niche B2B, **single-digit-$M ARR** ceiling; wins MiyahThon, not a unicorn |
+
+**The gate has not moved: one real plant's bloom + CIP/chemical/production records (M1).**
+Everything else in v4 is buildable without it; the product is not provable without it.
