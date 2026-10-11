@@ -145,10 +145,31 @@ That is a **decision problem**, and it is the product. It sits *on top of* the f
 | **Controlled throttle** | load beyond pretreatment capacity | direct production loss |
 | **Oxidant** | — | **flagged and logged against**; lysis adds foulant (design rule §1) |
 
-**The method set is the plant's own treatment train — no hardware.** We deliberately propose no
-physical treatment device: acoustophoresis (acoustic trapping in flowing water) is a documented
-dead end at plant scale (E15). The decision layer is the product; the plant already owns every
-lever it selects among.
+Those five are **operational** — they move a tap or a dose during a bloom. There is a sixth
+answer that is not a lever at all but a **plant-design choice**, and it carries the strongest
+evidence in this document:
+
+| Method | Best for | Constraint |
+|---|---|---|
+| **Subsurface intake** (wells / beach or seabed galleries) | removing the *dissolved and colloidal* organic load — **SDI −75–90%, nearly all algae, biopolymers/polysaccharides that foul membranes virtually eliminated, opex −5–30%** (E29) | **capital project, years not hours**; capacity may be limiting; site-specific feasibility |
+
+![Surface intake vs subsurface intake](../figures/intake-types.svg)
+
+*Conventional **surface intake** (left) vs **subsurface intake** (right) — a beach well drawing
+through sand/alluvial material. Figure after Missimer et al. 2013 (E29), KAUST WDRC.*
+
+Subsurface intake is the one method that removes the fouling **precursor** rather than the
+bloom, and it does so by **filtration, not lysis** — the same "don't pop the algae" principle,
+executed at the intake. It is a different horizon from the rest of the set and is priced
+accordingly (see `../architecture/CONTROLLER_SPEC.md` §3c).
+
+**The operational method set is the plant's own treatment train — no hardware of ours.** We
+deliberately propose no physical treatment device we would build or sell: acoustophoresis
+(acoustic trapping in flowing water) is a documented dead end at plant scale (E15). The
+decision layer is the product; the plant already owns every operational lever it selects
+among. The one structural option we may *recommend* — subsurface intake — is likewise not our
+hardware: it is a plant-design choice the operator would build, and the layer only makes the
+capex case for it (E29, §3c of the controller spec).
 
 **Why this reduces cost *and* risk.** Two independent axes:
 

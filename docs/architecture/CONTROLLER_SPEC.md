@@ -86,6 +86,65 @@ product — not hardware.
 
 ---
 
+## 3c. The structural horizon — subsurface intake
+
+The levers above are **operational**: they move a tap or a dose during a bloom. There is a
+second class of answer that is not a lever at all — it is a **plant-design choice**, and it is
+the single best-evidenced method in this entire document.
+
+**Subsurface intakes** — vertical, angle or radial wells, or seabed/beach galleries — draw
+seawater *through* sand and alluvial material before it reaches the plant. They act as intake
+**and** as the first pretreatment stage, because the seabed does the filtration and the
+attached biology does the biotreatment:
+
+| Measured effect | Value | Source |
+|---|---|---|
+| Silt Density Index reduction | **75–90%** | E29 |
+| Algae removal | **nearly all** | E29 |
+| Bacteria removal | **>90%** | E29 |
+| TOC / DOC | reduced | E29 |
+| **Biopolymers + polysaccharides that cause organic membrane biofouling** | **virtually eliminated** | E29 |
+| SWRO operating cost | **−5 to −30%** | E29 |
+| Capital cost | higher | E29 |
+
+![Surface intake vs subsurface intake](../figures/intake-types.svg)
+
+*Left: a conventional **surface intake** — open-ocean intake, intake tunnel, wet well, pump
+station. Right: a **subsurface intake** — a vertical beach well drawing through sand/alluvial
+material. (Figure after Missimer et al. 2013, E29.)*
+
+**Why this matters to the argument, not just the method list.** E29 is the strongest statement
+in the ledger that removing the *dissolved and colloidal organic load* — the TEP precursors —
+is achievable, and it does so by the one mechanism this project's design rule already favours:
+**without lysing a single cell.** The water is filtered, not poisoned. It is the same "don't pop
+the algae" principle as §3b, executed at the intake instead of at the membrane.
+
+**The honest catch — this is why it sits in a different horizon.** A subsurface intake is not
+something a controller can select at 03:00 during a bloom. It is a **capital project** with a
+10–30 year life-cycle case (E29), a site-specific feasibility question (does this coast have
+permeable seabed and adequate aquifer yield?), and a permitting path. Capacity is also
+**limited** — the original paper's title is *"Capacity limitation…"* for a reason, and a
+large-capacity SWRO plant may not be able to draw its full flow through wells.
+
+So the decision layer has **two horizons**:
+
+| Horizon | Options | Time constant | What the layer returns |
+|---|---|---|---|
+| **Operational** | depth bias · coag + DAF · UF in-line · throttle | hours | a setpoint sequence for *this* bloom |
+| **Structural** | subsurface intake (wells / galleries) | years | a **retrofit case**: does this plant's own bloom record justify the capex? |
+
+The same FCI engine serves both. For the operational horizon it prices a response against one
+event; for the structural horizon it prices the plant's *recurring* bloom cost over a decade
+against the retrofit's capex and opex — which is exactly the life-cycle comparison E29 reports
+as favourable.
+
+**Guardrail G-j.** The structural recommendation is **advisory and capex-framed**: the layer may
+recommend a subsurface-intake study, but it must state (a) that capacity may be limiting, (b)
+that feasibility is site-specific, and (c) the payback horizon it assumed. It never presents a
+retrofit as a cheap fix.
+
+---
+
 ## 4. Guardrails (hard constraints, with tests)
 
 | # | Guardrail | Behaviour | Test |
@@ -99,6 +158,7 @@ product — not hardware.
 | G-g | Dosing within design envelopes only | Clamp to plant-provided min/max, never extrapolate | `test_clamp_bounds` |
 | G-h | **No physical-treatment device** | The planner's method set contains no hardware we would add; only the plant's own levers | `test_no_device_methods` |
 | G-i | **Non-lytic preference** | Where two methods are adequate and within cost tolerance, the lower-lysis-risk method is selected | `test_prefers_non_lytic` |
+| G-j | **Structural advice is capex-framed** | A subsurface-intake recommendation must state capacity limits, site-specific feasibility, and its assumed payback horizon; never presented as a cheap fix | `test_structural_advice_qualified` |
 
 **G-a is the design rule of the whole project.** A controller that can add oxidant is a
 controller that can add the foulant. **G-h keeps the product a decision layer** — it cannot

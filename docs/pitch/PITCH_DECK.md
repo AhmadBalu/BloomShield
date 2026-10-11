@@ -7,7 +7,7 @@ tagged **SIMULATED** before rehearsal.
 
 ---
 
-## 1. Deck structure (12 slides / 3 minutes)
+## 1. Deck structure (13 slides / 3 minutes)
 
 > **v4.1 correction:** slide 6 ("The gap") was wrong — it implied prediction was missing.
 > Saudi Arabia already predicts. Slides 5–8 are rewritten around the real gap: **method

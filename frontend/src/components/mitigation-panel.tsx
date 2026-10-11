@@ -88,13 +88,7 @@ export function MitigationPanel({
               Battery <b>{snapshot.buoy.data?.battery}%</b>
             </span>
             <span>
-              Draw{" "}
-              <b>
-                {dutyStage(state) === "PULSE ON"
-                  ? DEMO.treatmentWatts
-                  : DEMO.idleWatts}{" "}
-                W est.
-              </b>
+              Phase <b>{dutyStage(state)}</b>
             </span>
           </div>
           <DataRow label="Intake exposure index (simulated)">
@@ -107,10 +101,10 @@ export function MitigationPanel({
             <Stop size={16} weight="fill" /> Emergency Stop
           </button>
           <p className="microcopy">
-            Simulated cycle · {DEMO.pulseSeconds}s pulse / {DEMO.restSeconds}s
-            rest · {DEMO.treatmentSeconds}s total.
+            Simulated response sequence · active / monitoring phases ·{" "}
+            {DEMO.treatmentSeconds}s total.
             <br />
-            Parameters pending bench validation.
+            Sequence timings pending one plant's records.
           </p>
         </>
       ) : (
@@ -123,7 +117,7 @@ export function MitigationPanel({
                 : completed
                   ? "Simulated bloom footprint cleared. Operator-authorized cycle complete; continue monitoring."
                   : recommended
-                    ? "Risk exceeds 75% and the predicted drift approaches Intake A. Review a lysis-free response."
+                    ? "Risk exceeds 85% and the predicted drift approaches Intake A. Review a lysis-free response."
                     : "BS-01 is standing by. Treatment requires a risk recommendation and explicit operator authorization."}
           </p>
           {recommended && (
@@ -236,8 +230,8 @@ function AuthorizationModal({
       <div className="modal-warning">
         <Warning size={19} />
         <p>
-          Simulated configuration only. Marine acoustic parameters and treatment
-          effectiveness are pending bench and field validation.
+          Simulated configuration only. Response effectiveness and the
+          cost figures shown are pending one plant's records.
         </p>
       </div>
       <p className="authorization-reason">

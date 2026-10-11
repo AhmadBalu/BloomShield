@@ -284,17 +284,20 @@ slides.append(page(f"""<div class="wrap">
   <h1 class="xs">Your own levers — we add no hardware</h1>
   <div class="rule"></div>
   <ul class="b">
-    <li class="hi">Every method the selector chooses among <b>already exists in the plant</b></li>
+    <li class="hi">Every <b>operational</b> method the selector chooses among <b>already exists in the plant</b></li>
     <li class="dim">Depth-selective intake · coagulation + DAF · UF in-line · controlled throttle</li>
     <li>We do not propose physical treatment devices — acoustophoresis is a documented dead end</li>
     <li class="warn">That is why this is software, not a hardware sale</li>
   </ul>
-  <div class="mrow" style="margin-top:44px">
+  <div class="mrow" style="margin-top:40px">
     <div class="mcard ok"><div class="t">depth draw</div><div class="d">no chemical, no lysis</div></div>
     <div class="mcard ok"><div class="t">coag + DAF</div><div class="d">buoyant cells, particulate TEP</div></div>
     <div class="mcard ok"><div class="t">UF in-line</div><div class="d">dissolved TEP residual</div></div>
     <div class="mcard mid"><div class="t">throttle</div><div class="d">last resort — direct production loss</div></div>
     <div class="mcard no"><div class="t">oxidant</div><div class="d">flagged against — lysis adds foulant</div></div>
+  </div>
+  <div class="mrow" style="margin-top:22px">
+    <div class="mcard ok" style="flex:1"><div class="t">+ structural horizon: subsurface intake (wells / seabed galleries)</div><div class="d">Missimer et al. 2013 (KAUST): SDI −75–90%, nearly all algae, biopolymers &amp; polysaccharides that foul membranes virtually eliminated, opex −5–30% — filtered, not lysed. A capital project, so we price it as a retrofit case, not a lever.</div></div>
   </div>
 </div>""", 10))
 

@@ -4,7 +4,7 @@ Copy everything below the line into Gamma / Copilot / ChatGPT / any deck generat
 
 ---
 
-You are generating a **12-slide investor/competition pitch deck** for a project called
+You are generating a **13-slide investor/competition pitch deck** for a project called
 **BloomShield**. Output a complete deck, one slide at a time, with a headline and 3–6 short
 bullets per slide. Write it as slides — not as an essay.
 
@@ -30,7 +30,7 @@ Desalination plant managers, an operator's innovation team, and competition judg
 university water-technology hackathon in Saudi Arabia. They are technically literate and
 **hostile to hype**. Precision reads as competence; exaggeration reads as inexperience.
 
-## The 12 slides
+## The 13 slides
 
 1. **Title** — BloomShield. Subtitle: *The bloom-cost control layer for SWRO intakes. Forecasts
    say a bloom is coming. We say which response, for this species.*
@@ -75,24 +75,35 @@ university water-technology hackathon in Saudi Arabia. They are technically lite
    depth-selective draw → coagulation + DAF → UF in-line → controlled throttle. **We add no
    hardware.** Oxidant is always flagged against.
 
-9. **Two things improve at once: cost AND risk** — COST: a fixed train spends on the wrong
-   lever; matching method to taxon stops the waste. RISK: "don't pop the algae" — lysis releases
-   the organic matter that fouls the membrane. Depth-selective intake never touches the cell at
-   all, and gentle coagulation + DAF is low-shear. Oxidants rupture cells and are the highest
-   lysis risk in the set. So the selector prefers non-lytic methods wherever they are adequate.
+9. **The method set** — Five **operational** levers, every one already in the plant: depth draw
+   (no chemical, no lysis) · coagulation + DAF (buoyant cells, particulate TEP) · UF in-line
+   (dissolved TEP residual) · throttle (last resort, direct production loss) · oxidant (**flagged
+   against** — lysis adds foulant). Then one **structural** option in a different horizon:
+   **subsurface intake** — wells or beach/seabed galleries that draw seawater through sand and
+   alluvial material. Missimer et al. 2013 (KAUST, *Desalination* 322:37–51): SDI **−75–90%**,
+   **nearly all algae** removed, biopolymers and polysaccharides that foul membranes **virtually
+   eliminated**, SWRO opex **−5–30%** — filtered, not lysed. State the catch: it is a **capital
+   project** with a 10–30 year case and site-specific feasibility, so we price it as a retrofit
+   case, not a lever.
 
-10. **How we prove it — or kill it** — Pre-registered tests on one plant's own records. We beat
+10. **Two things improve at once: cost AND risk** — COST: a fixed train spends on the wrong
+    lever; matching method to taxon stops the waste. RISK: "don't pop the algae" — lysis releases
+    the organic matter that fouls the membrane. Depth-selective intake never touches the cell at
+    all, and gentle coagulation + DAF is low-shear. Oxidants rupture cells and are the highest
+    lysis risk in the set. So the selector prefers non-lytic methods wherever they are adequate.
+
+11. **How we prove it — or kill it** — Pre-registered tests on one plant's own records. We beat
     the naive baseline, or we report the null. Kill criteria are written down *before* we see
     any data (K2: if the records show no bloom cost, we report the null and stop selling avoided
     cost). What is NOT proven: that our selector improves outcomes — that needs a pilot, and we
     say so.
 
-11. **Business** — P0 Retrospective: SAR 60–120k per plant (what did your last bloom actually
+12. **Business** — P0 Retrospective: SAR 60–120k per plant (what did your last bloom actually
     cost? delivered under NDA, free first). P1 Copilot: SAR 15–35k per plant per month.
     P2 Control integration, with a share-of-savings alternative. Honest ceiling: a handful of
     Gulf plants — a single-digit-$M ARR business. Real, fundable, and small.
 
-12. **The ask** — One plant. One dataset. 12–24 months of production, dosing, CIP and turbidity
+13. **The ask** — One plant. One dataset. 12–24 months of production, dosing, CIP and turbidity
     records under NDA. We return a retrospective on what the last bloom actually cost — free.
     Only then do we discuss a paid pilot. Money asked at this stage: prize/grant funding for
     ~$150–600 of compute and team travel — not a product sale.
@@ -136,4 +147,4 @@ Plain, direct, unhurried. Short sentences. No marketing adjectives ("revolutiona
 "game-changing", "cutting-edge", "seamless"). Conceding what we do not know is a feature of
 this deck, not a weakness — the audience trusts the team that says "this part is unproven".
 
-Deliver all 12 slides.
+Deliver all 13 slides.

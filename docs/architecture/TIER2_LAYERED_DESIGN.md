@@ -45,12 +45,12 @@ NP: needs site stratify│ • only works if the water column stratifies  │
 
 ## 2. Stage 1 — Depth selection (avoidance)
 - Mechanism: the buoy profiles the water column (chlorophyll/turbidity/temp vs depth); the controller recommends/drives the **adjustable-depth intake** to draw the cleanest layer.
-- Evidence: MODIS Arabian-Gulf work detected **vertical migration + horizontal movement** of blooms → supports anticipating operating strategies and intake locations (NASA/MODIS, user-cited — *verify the exact paper before citing in a deck*).
+- Evidence: MODIS Arabian-Gulf work detected **vertical migration + horizontal movement** of blooms → supports anticipating operating strategies and intake locations (NASA/MODIS, user-cited — *the exact paper is not yet pinned; do not cite it in a deck until it is*).
 - **NP: only works if the site stratifies.** In well-mixed shallow water the whole column is affected → cannot be the only defence (documented caveat).
 
 ## 3. Stage 2 — Gentle coagulation + DAF (the main mitigation)
 - Mechanism: coagulant flocculates cells; DAF bubbles float the floc to the surface and skim it off, **removing cells + part of the TEP**.
-- Why DAF over settling: algal cells are **small and often buoyant** → floating them out beats settling (RSC: CF-DAF 83–85% DOC vs settling 65–76%).
+- Why DAF over settling: algal cells are **small and often buoyant** → floating them out beats settling. (Dissolved-air flotation is the industry standard for algal-laden water — E10.)
 - **The lysis-avoidance rule (our principle, corrected):**
   - ✅ gentle coagulation (Fe/Al), **low-shear** flocculation
   - ❌ **no chlorine pre-oxidation, no ferrate** — these ARE oxidants that lyse cells (they achieve 100% removal by killing — the route we reject)
@@ -58,9 +58,9 @@ NP: needs site stratify│ • only works if the water column stratifies  │
 - Honest scope: removes **cells + part of the TEP**. The TEP *already dissolved* in bloom water is a separate problem (see UF backup).
 
 ## 4. Backup — UF + in-line coagulation
-- Evidence (Evides Oosterschelde demo, Desal. Water Treat.): during blooms **TEP was the major UF foulant**; **in-line coagulation at the UF feed-pump suction** (0.4–0.8 mg Fe/L) restored stable operation at **low chemical consumption** vs intermediate floc/sed stages.
+- Evidence (Evides Oosterschelde demo, Desal. Water Treat.): during blooms **TEP was the major UF foulant**; **in-line coagulation at the UF feed-pump suction** restored stable operation at **low chemical consumption** vs intermediate floc/sed stages (E11; the 1–4 mg Fe/L buffer-tank figure, not the retracted E22 dose).
 - Most plants already have UF/MF → our product **tells them when to switch dosing/mode**, no hardware replacement.
-- A major review concluded UF + in-line coagulation is often better — stable operation, lower chemical use (user-cited; *verify*).
+- A major review concluded UF + in-line coagulation is often better — stable operation, lower chemical use (E11).
 
 ---
 

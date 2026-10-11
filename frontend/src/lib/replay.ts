@@ -22,7 +22,7 @@ export function initialReplay(mode: Mode = "demo"): ReplayState {
     stage: 0,
     stageTime: 0,
     clock: 0,
-    playing: false,
+    playing: mode === "demo",
     speed: 1,
     treatment: "idle",
     treatmentElapsed: 0,
@@ -124,7 +124,7 @@ export function replayReducer(
               id: `auth-${s.clock}`,
               at: authorizedAt,
               severity: "INFO",
-              message: "Operator explicitly authorized BS-01 treatment · DEMO",
+              message: "Operator explicitly authorized the response sequence · DEMO",
             },
           ],
         },
@@ -143,7 +143,7 @@ export function replayReducer(
                 id: `stop-${s.clock}`,
                 at: timeAt(s.clock),
                 severity: "CRITICAL",
-                message: "EMERGENCY STOP · simulated treatment stopped",
+                message: "EMERGENCY STOP · simulated response halted",
               },
             ],
           }
@@ -176,7 +176,7 @@ export function dutyStage(s: ReplayState) {
   return s.treatment === "active"
     ? s.treatmentElapsed % (DEMO.pulseSeconds + DEMO.restSeconds) <
       DEMO.pulseSeconds
-      ? "PULSE ON"
-      : "REST / SENSING"
+      ? "RESPONSE ACTIVE"
+      : "MONITORING"
     : "STANDBY";
 }

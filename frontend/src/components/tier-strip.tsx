@@ -76,7 +76,7 @@ export function TierStrip({
       <div className="tier-meta">
         <SourceBadge status={demo ? "DEMO" : "UNAVAILABLE"} />
         <span className="tier-threshold">
-          Watch ≥ 55 · Respond ≥ 85 (threshold {DEMO.threshold}% demo config)
+          Watch ≥ 55 · Respond ≥ 85
         </span>
       </div>
     </section>

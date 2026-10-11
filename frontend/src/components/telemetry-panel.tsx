@@ -181,8 +181,8 @@ export function BuoyView({
         <p>
           BS-01 measures dissolved oxygen, pH, temperature, and turbidity.
           Chlorophyll-a comes from regional satellite observations. Sensor
-          biofouling mitigation, marine housing, telemetry choice, and acoustic
-          parameters remain engineering work.
+          biofouling mitigation, marine housing and telemetry choice remain
+          engineering work.
         </p>
       </div>
     </>

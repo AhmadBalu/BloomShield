@@ -60,7 +60,7 @@ export function Navigation({
           </span>
           <span>
             Bloom<span className="brand-light">Shield</span>
-            <small>BLOOM DEFENSE SYSTEM · v3</small>
+            <small>BLOOM DEFENSE SYSTEM · v4</small>
           </span>
         </a>
         <button
@@ -115,7 +115,7 @@ export function Navigation({
                 : "No live sources connected"}
             </small>
           </div>
-          <span className="version">v3</span>
+          <span className="version">v4</span>
         </div>
       </aside>
     </>

@@ -39,6 +39,7 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
 | E26 | Saudi marine monitoring is an **integrated stack**: satellite detection → drone field verification → smart buoys → mobile-lab confirmation | Arab News (NCEC) | **B** | verified this round |
 | E27 | **AI intake-quality forecasting is already deployed in the Gulf**: SWCC, ACWA Power and TAQA run models predicting HABs and high-turbidity events **24–72 h ahead**; ACWA attributes part of its 2025 Rabigh/Jubail efficiency gains to this | aiinarabia.com (industry analysis) | **C** | secondary — re-verify before quoting in a deck |
 | E28 | Shuqaiq (Red Sea, Aug 2021): bloom caused fish kills + discoloration; RO production suspended; **~28% of total daily production lost**, pumping to Asir/Jazan cut 30% | *Desal. Water Treat.* 252 (2022) review | **A** | verified this round |
+| E29 | **Subsurface intakes** (vertical/angle/radial wells, beach or seabed galleries) act as intake **and** pretreatment: SDI lowered **75–90%**, **nearly all algae removed**, >90% bacteria removed, TOC/DOC reduced, and **biopolymers + polysaccharides that cause organic membrane biofouling virtually eliminated**; SWRO **opex reduced 5–30%**, higher capex but life-cycle saving over 10–30 yr | Missimer et al. 2013, *Desalination* 322:37–51 (KAUST WDRC), doi:10.1016/j.desal.2013.04.021 | **A** | verified this round (KAUST repository) |
 
 ---
 

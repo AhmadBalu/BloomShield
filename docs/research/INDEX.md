@@ -17,7 +17,7 @@ v4/
 ├── feasibility/FEASIBILITY.md           ← dimension verdicts, K1–K5 kill criteria
 ├── feasibility/RETROSPECTIVE_PROTOCOL.md← the M2/P0 measurement protocol + pre-registered tests
 ├── lit/LITERATURE_REVIEW.md             ← re-verified evidence base (2 corrections applied)
-├── research/EVIDENCE_LEDGER.md          ← E1–E24 grades + forbidden-claims list
+├── research/EVIDENCE_LEDGER.md          ← E1–E29 grades + forbidden-claims list
 ├── research/INDEX.md                    ← (this file)
 ├── architecture/SYSTEM_ARCHITECTURE.md  ← three-tier system, data flow, build/buy boundary
 ├── architecture/FCI_MODEL.md            ← FCI equations, defaults, calibration, error bands
