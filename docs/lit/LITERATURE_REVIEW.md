@@ -95,7 +95,7 @@ exactly the failure mode domain judges punish.
 | Anchor | Why flagged |
 |---|---|
 | CN107986412B (modified clay HAB mitigation) | Formulation likely patent-covered — not our play |
-| US10399867B2 (ultrasonic algae control, ~2037) | Patented — not our play |
+| US10399867B2 (acoustic algae control, ~2037) | Patented — not our play |
 | WO2013055207A1 (LG Sound, ceased) | Patent ceased; company/tech still active |
 | Copernicus data + ML forecasting | Open / non-encumbering |
 | **FCI-as-a-metric + response sequencing** | **Our claimed contribution; graded D/X — nobody found doing it** |

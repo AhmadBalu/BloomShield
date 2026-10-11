@@ -220,12 +220,12 @@ slides.append(page(f"""<div class="wrap">
     <li class="dim">But the methods are not interchangeable:</li>
   </ul>
   <div class="mrow">
-    <div class="mcard mid"><div class="t">Ultrasonic</div><div class="d">Only works on
-      buoyancy-regulating taxa — and only with the right program</div></div>
     <div class="mcard mid"><div class="t">DAF</div><div class="d">Captures buoyant cells and
       particulate TEP — misses the dissolved fraction</div></div>
     <div class="mcard mid"><div class="t">Depth draw</div><div class="d">Void in well-mixed
       water — no clean layer to select</div></div>
+    <div class="mcard mid"><div class="t">UF in-line</div><div class="d">Catches the dissolved
+      TEP residual — needs in-line coagulation</div></div>
   </div>
   <ul class="b" style="margin-top:38px">
     <li class="hi">A Cochlodinium bloom and a diatom bloom are NOT the same problem at the same chlorophyll reading</li>
@@ -247,7 +247,6 @@ slides.append(page(f"""<div class="wrap">
     <div class="mcard ok"><div class="t">depth draw</div></div>
     <div class="mcard ok"><div class="t">coag + DAF</div></div>
     <div class="mcard ok"><div class="t">UF in-line</div></div>
-    <div class="mcard ok"><div class="t">ultrasonic on the buoy line</div></div>
     <div class="mcard no"><div class="t">oxidant — flagged against</div></div>
   </div>
 </div>""", 8))
@@ -261,7 +260,7 @@ slides.append(page(f"""<div class="wrap">
     <div class="col good">
       <h3>COST — stop paying for the wrong lever</h3>
       <ul class="b">
-        <li>A diatom has no gas vesicles — running ultrasound on it just burns energy</li>
+        <li>A diatom bloom and a buoyant dinoflagellate bloom do not take the same sequence</li>
         <li>Matching method to taxon stops the waste</li>
       </ul>
     </div>
@@ -274,24 +273,29 @@ slides.append(page(f"""<div class="wrap">
     </div>
   </div>
   <ul class="b" style="margin-top:30px">
-    <li class="hi">Low-power ultrasonic disrupts buoyancy — it does NOT rupture the cell</li>
     <li class="hi">Depth-selective intake never touches the cell at all</li>
+    <li class="hi">Gentle coagulation + DAF is low-shear — cells come out intact</li>
   </ul>
 </div>""", 9))
 
-# 10 BUOY RETROFIT
+# 10 THE METHOD SET
 slides.append(page(f"""<div class="wrap">
-  <div class="kicker">The buoy retrofit</div>
-  <h1 class="xs">Transducers on the buoys you already own</h1>
+  <div class="kicker">The method set</div>
+  <h1 class="xs">Your own levers — we add no hardware</h1>
   <div class="rule"></div>
   <ul class="b">
-    <li class="hi">Saudi already operates <b>35 moored, powered, telemetered</b> monitoring buoys</li>
-    <li>Mount a low-power ultrasonic transducer on that fleet — a <b>retrofit, not new infrastructure</b></li>
-    <li class="dim">Platform, power and comms are already paid for</li>
-    <li class="dim">The buoys already sit between the open bloom and the coast</li>
-    <li class="hi">A moored buoy is a <b>FIXED POINT</b> — not the "flowing intake" that rules ultrasound out</li>
-    <li class="warn">Open-coast efficacy at fleet scale is UNPROVEN — we call this a pilot, not a result</li>
+    <li class="hi">Every method the selector chooses among <b>already exists in the plant</b></li>
+    <li class="dim">Depth-selective intake · coagulation + DAF · UF in-line · controlled throttle</li>
+    <li>We do not propose physical treatment devices — acoustophoresis is a documented dead end</li>
+    <li class="warn">That is why this is software, not a hardware sale</li>
   </ul>
+  <div class="mrow" style="margin-top:44px">
+    <div class="mcard ok"><div class="t">depth draw</div><div class="d">no chemical, no lysis</div></div>
+    <div class="mcard ok"><div class="t">coag + DAF</div><div class="d">buoyant cells, particulate TEP</div></div>
+    <div class="mcard ok"><div class="t">UF in-line</div><div class="d">dissolved TEP residual</div></div>
+    <div class="mcard mid"><div class="t">throttle</div><div class="d">last resort — direct production loss</div></div>
+    <div class="mcard no"><div class="t">oxidant</div><div class="d">flagged against — lysis adds foulant</div></div>
+  </div>
 </div>""", 10))
 
 # 11 PROVE OR KILL
@@ -300,7 +304,7 @@ slides.append(w("How we prove it — or kill it", "Validation", [
     ("We beat the naive baseline, or we report the null", ""),
     ("Kill criteria are written down <b>before</b> we see any data", ""),
     ("K2: if the records show no bloom cost, we report the null and stop selling avoided cost", "dim"),
-    ("What is NOT proven: that our selector improves outcomes, and open-coast ultrasonic efficacy", "warn"),
+    ("What is NOT proven: that our selector improves outcomes", "warn"),
 ], 11))
 
 # 12 BUSINESS

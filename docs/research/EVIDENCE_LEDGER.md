@@ -39,14 +39,6 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
 | E26 | Saudi marine monitoring is an **integrated stack**: satellite detection → drone field verification → smart buoys → mobile-lab confirmation | Arab News (NCEC) | **B** | verified this round |
 | E27 | **AI intake-quality forecasting is already deployed in the Gulf**: SWCC, ACWA Power and TAQA run models predicting HABs and high-turbidity events **24–72 h ahead**; ACWA attributes part of its 2025 Rabigh/Jubail efficiency gains to this | aiinarabia.com (industry analysis) | **C** | secondary — re-verify before quoting in a deck |
 | E28 | Shuqaiq (Red Sea, Aug 2021): bloom caused fish kills + discoloration; RO production suspended; **~28% of total daily production lost**, pumping to Asir/Jazan cut 30% | *Desal. Water Treat.* 252 (2022) review | **A** | verified this round |
-| E29 | **Ultrasonic algae control** (low-power ultrasound, upper water layer) disrupts **buoyancy regulation** — the gas vesicles cells use to float. Effective at 49–70% removal in studies; AWWA (2015) found it effective "when the correct ultrasonic program was used" | LG Sonic; *Ecotox. Environ. Saf.* (2021); AWWA 107(10) 2015 | **A/B** | verified this round |
-| E30 | Ultrasonic efficacy is **species- and program-specific**; algae can develop resistance to a fixed program, so programs must rotate. Commercial systems already ship a species→program parameter database | LG Sonic technical documentation; Florida Specifier 2023 | **B** | vendor-sourced — treat as vendor claim |
-| E31 | An **MPC-Buoy** product already couples predictive algorithms to species-targeted ultrasonic actuation in lakes/reservoirs | LG Sonic (Envirotech 2025) | **B** | vendor claim; the closest existing analogue to our decision layer |
-| E32 | Ultrasonic treatment of **flowing, high-throughput open intakes** is not demonstrated; deployments are enclosed water bodies (lakes, reservoirs, storage ponds) | LG Sonic deployments (Sellafield, American Water) | **B** | verified this round — scope limit |
-| E33 | **Acoustophoresis** (acoustic trapping in flowing water, E15) and **ultrasonic algae control** (buoyancy disruption) are *different mechanisms*; E15 does not rule out ultrasonic treatment at a fixed point | our synthesis of E15 + E29 | **D** | our reasoning — state as such |
-| E34 | **Low-power ultrasonic is non-lytic**: it interferes with buoyancy rather than rupturing the cell, so it does **not** release the intracellular organic matter that a chemical oxidant does. High-power ultrasonic *can* cause cavitation and lysis — power regime is the deciding variable | LG Sonic mechanism documentation; *Ecotox. Environ. Saf.* (2021) | **B** | mechanism claim — vendor + peer-reviewed; state the power caveat |
-| E35 | **Buoy-mounted transducers are a retrofit onto infrastructure Saudi already operates** — 35 moored buoys (E25) give fixed, powered, telemetered platforms in the water. This is a *fixed-point* treatment zone, not a flowing intake | our synthesis of E25 + E29 | **D** | our reasoning; deployment not demonstrated — pilot only |
-| E36 | A moored buoy is a **fixed point**, so the E32 scope limit (no flowing intake) does not apply by construction — but **open-coast efficacy at 3,400 km scale is unproven** and must be labelled as a pilot | our synthesis of E25 + E32 | **D** | our reasoning — do not overclaim |
 
 ---
 
@@ -58,19 +50,8 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
    colloidal TEP; coagulation captures only part of it.
 3. ❌ Never claim membrane replacement will occur because of a bloom — the best-documented
    modern event showed the feared deterioration did **not** appear (E7).
-4. ⚠️ **REVISED (v4.2).** Plant-scale **acoustophoresis** (acoustic trapping in flowing
-   water) remains a documented dead end — E15. **Ultrasonic algae control is a different
-   mechanism** (buoyancy disruption, E29/E33) and is allowed **as an option**, deployed either
-   **on a moored monitoring buoy** (retrofit onto existing infrastructure, E35/E36) or in an
-   enclosed pre-intake basin. Limits that must be stated:
-   - **Low power only** — say "non-lytic". High-power ultrasonic can cavitate and lyse cells,
-     which releases the very foulant we are avoiding (E34). Never claim lysis.
-   - **Species- and program-specific** — never a fixed program; algae develop resistance (E30).
-     Say "species-selected ultrasonic program", never "ultrasound kills algae".
-   - **Never a flowing open-sea intake** (E32). A moored buoy is a *fixed point*, so it is
-     admissible; a plant intake channel is not.
-   - **Open-coast efficacy is unproven** (E36) — label any buoy-fleet deployment as a **pilot**,
-     never as a demonstrated result.
+4. ❌ Never claim plant-scale physical treatment of bloom water (acoustics, bubble curtains,
+   phototaxis). Documented dead ends (E15 and v3 lineage).
 5. ❌ Never claim a forecast accuracy figure we cannot cite. We sell the cost layer, not the model.
 6. ❌ Never claim validated savings, %-removal or $ figures from a plant that has not given us
    data. Label SIMULATED / ESTIMATED, or do not show it.
@@ -102,15 +83,5 @@ The "gap we fill" claim was **wrong** and is corrected here.
 |---|---|
 | "Bloom forecasts exist and are free, but nobody sells *what this bloom will cost you*" — implying prediction is the missing piece | **Corrected.** Prediction is *already solved in our market*: Saudi Arabia runs **35 smart buoys** across 3,400 km of coast (E25), a satellite→drone→buoy→lab stack (E26), and **SWCC, ACWA Power and TAQA already run AI intake-quality models predicting blooms 24–72 h ahead** (E27). Do not pitch prediction as novel. |
 | "The gap is bloom→cost translation with a response loop" (E21, grade X) | **Narrowed and sharpened.** The gap is not *forecasting* and not *costing* alone — it is **choosing which treatment for which species, at least cost**. Every incumbent either forecasts (E27) or applies a fixed treatment train (E9–E11). None was found to select the *method* by *species*. That narrower claim is defensible. |
-| Physical treatment ruled out wholesale (E15) | **Corrected.** E15 covers *acoustophoresis* only. **Ultrasonic algae control** is a distinct buoyancy-disruption mechanism (E29/E33) and is reinstated as a **species-selected option** within an enclosed pre-intake basin — with E30/E32 limits stated. |
+| Physical treatment ruled out wholesale (E15) | **Kept.** Acoustophoresis is a documented dead end (E15). No physical treatment option is offered. |
 | Saudi market framed as "no monitoring" | **Corrected.** Saudi monitoring is mature (E25/E26); our buyer already has the data we would consume. This *helps* the sale (data exists) and *raises the bar* (they are not naive). |
-
----
-
-## 5. Corrections ledger v4.1 → v4.2 (Oct 11, 2026)
-
-| v4.1 claim | v4.2 disposition |
-|---|---|
-| Ultrasonic scoped to an **enclosed pre-intake basin only** | **Widened.** The E32 limit is about **flowing** water, not about being at sea. A **moored buoy is a fixed point**, so a **buoy-mounted transducer** is admissible (E33/E35/E36). The 35 existing smart buoys (E25) become the deployment platform — a **retrofit onto infrastructure Saudi already operates**, not new capex. |
-| Ultrasonic framed as a "method" among others | **Sharpened to a cost *and* risk story.** Low-power ultrasonic is **non-lytic** (E34): it disrupts buoyancy without rupturing the cell, so it does **not** dump intracellular organic matter into the water. Chemical oxidants do. So method selection by species reduces **cost** *and* reduces **the risk of popping the algae** — the second is the TEP-release mechanism this whole project exists to avoid. |
-| "Never a flowing open-sea intake" | **Kept and clarified.** A plant's intake channel is still off-limits. A moored buoy in open coast is a fixed point and is allowed — **as a pilot**, since open-coast efficacy is unproven (E36). |

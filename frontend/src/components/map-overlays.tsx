@@ -100,7 +100,7 @@ export function MapOverlays({
             opacity: 0.5 - i * 0.12,
             fill: false,
             interactive: false,
-            className: `acoustic-ring ring-${i} ${state.playing ? "running" : "paused"}`,
+            className: `site-ring ring-${i} ${state.playing ? "running" : "paused"}`,
           }).addTo(group),
         );
     }

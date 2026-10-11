@@ -262,7 +262,7 @@ export default function OceanMap({
                 </DataRow>
                 <DataRow label="Location">25.145° N, 56.371° E</DataRow>
                 <DataRow label="Monitoring unit">BS-01</DataRow>
-                <p>{SITE.note} Acoustic range is pending validation.</p>
+                <p>{SITE.note}</p>
               </>
             )}
           </div>

@@ -3532,16 +3532,16 @@ button:hover:not(:disabled) {
   filter: drop-shadow(0 2px 3px #000);
   text-shadow: 0 1px 3px #000;
 }
-.acoustic-ring.running {
-  animation: acoustic-breathe 2.5s ease-in-out infinite;
+.site-ring.running {
+  animation: site-breathe 2.5s ease-in-out infinite;
 }
-.acoustic-ring.ring-1 {
+.site-ring.ring-1 {
   animation-delay: 0.4s;
 }
-.acoustic-ring.ring-2 {
+.site-ring.ring-2 {
   animation-delay: 0.8s;
 }
-@keyframes acoustic-breathe {
+@keyframes site-breathe {
   50% {
     stroke-opacity: 0.12;
   }
@@ -3600,7 +3600,7 @@ button:hover:not(:disabled) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .acoustic-ring.running {
+  .site-ring.running {
     animation: none;
   }
   .map-clearance i,
@@ -3849,11 +3849,6 @@ button:hover:not(:disabled) {
   fill: #10202a;
   stroke: #2f4b58;
   stroke-width: 2;
-}
-.pid-transducer {
-  fill: #2c5f6b;
-  stroke: #5fd5c6;
-  stroke-width: 1.4;
 }
 .pid-reflector {
   fill: #274351;

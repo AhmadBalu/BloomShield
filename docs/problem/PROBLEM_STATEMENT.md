@@ -121,9 +121,7 @@ Every incumbent does one of two things:
 **What nobody was found doing: selecting *which* treatment, for *which* species, at the lowest
 cost.** The methods are not interchangeable:
 
-- Ultrasonic disruption works on **buoyancy-regulating** species (gas vesicles) and is
-  **species- and program-specific** — the wrong program does nothing, and algae develop
-  resistance to a fixed one (E29/E30).
+- Depth-selective draw is void in **well-mixed** water — no clean layer to select.
 - DAF suits **buoyant cells + particulate TEP**; it is poor at the dissolved fraction.
 - Coagulation chemistry, oxidant tolerance and shear sensitivity all differ by taxon.
 - A *Cochlodinium* or *Noctiluca* bloom and a diatom bloom at the same chlorophyll reading are
@@ -144,28 +142,24 @@ That is a **decision problem**, and it is the product. It sits *on top of* the f
 | **Depth-selective intake** | stratified column, clean layer exists | void in well-mixed water (E12) |
 | **Gentle coagulation + DAF** | buoyant cells, particulate TEP | poor at dissolved/colloidal TEP (E10) |
 | **UF + in-line coagulation** | dissolved/colloidal TEP residual | needs the in-line fix (E11) |
-| **Ultrasonic — buoy-mounted** | buoyancy-regulating taxa; **fixed point, so not a "flowing intake"** | low power only (high power lyses, E34); species/program-specific (E30); **open-coast efficacy unproven → PILOT** (E36) |
-| **Ultrasonic — enclosed pre-intake basin** | buoyancy-regulating taxa | same limits; controlled residence time |
 | **Controlled throttle** | load beyond pretreatment capacity | direct production loss |
 | **Oxidant** | — | **flagged and logged against**; lysis adds foulant (design rule §1) |
 
+**The method set is the plant's own treatment train — no hardware.** We deliberately propose no
+physical treatment device: acoustophoresis (acoustic trapping in flowing water) is a documented
+dead end at plant scale (E15). The decision layer is the product; the plant already owns every
+lever it selects among.
+
 **Why this reduces cost *and* risk.** Two independent axes:
 
-- **Cost** — a fixed treatment train spends on the wrong lever. A diatom bloom does not respond
-  to ultrasonic disruption (no gas vesicles to target), so running it wastes energy and time;
-  a buoyant dinoflagellate bloom does. Matching method to taxon stops paying for the wrong thing.
+- **Cost** — a fixed treatment train spends on the wrong lever. A diatom bloom and a buoyant
+  dinoflagellate bloom do not respond to the same sequence; matching method to taxon stops
+  paying for the wrong thing.
 - **Risk of "popping the algae"** — lysis is the mechanism that releases intracellular organic
-  matter, including TEP precursors, into the plant's feed. **Low-power ultrasonic is non-lytic**
-  (E34) and **depth-selective intake never touches the cell at all**; chemical oxidants rupture
-  cells and are the highest-lysis option in the set. So choosing a non-lytic method where it is
+  matter, including TEP precursors, into the plant's feed. **Depth-selective intake never touches
+  the cell at all**, and gentle coagulation + DAF is low-shear; chemical oxidants rupture cells
+  and are the highest-lysis option in the set. So choosing a non-lytic method where it is
   adequate lowers cost *and* lowers the fouling risk the whole project exists to avoid.
-
-**The buoy insight.** Saudi already operates **35 moored, powered, telemetered monitoring buoys**
-(E25). Mounting a low-power transducer on that existing fleet is a **retrofit, not new
-infrastructure** — the platform, power and comms are already paid for, and the buoys already sit
-between the open bloom and the coast. A moored buoy is a **fixed point**, so it is not the
-"flowing open-sea intake" that E32 rules out. What remains unproven is **open-coast efficacy at
-fleet scale** (E36) — which is why we call it a pilot, not a result.
 
 The FCI model prices each candidate against the plant's own cost structure and returns the
 cheapest adequate sequence **for the species detected**. That is the sale.
@@ -183,7 +177,7 @@ skeptically, not triumphantly.
 
 FCI is a **decision number**, not a forecast: it takes a bloom signal (forecast or observed),
 prices it against the plant's actual cost structure, and prices **each candidate response**
-(depth-switch / gentle coag + DAF / UF in-line / species-selected ultrasonic / throttle)
+(depth-switch / gentle coag + DAF / UF in-line / throttle)
 against it — then returns the cheapest adequate option **for the species detected**. Full
 specification: `../architecture/FCI_MODEL.md`. Calibration protocol:
 `../feasibility/RETROSPECTIVE_PROTOCOL.md`.
@@ -195,14 +189,11 @@ specification: `../architecture/FCI_MODEL.md`. Calibration protocol:
 | Layer | What it is | Why an operator pays |
 |---|---|---|
 | **A — Fouling-$ Copilot** | Bloom signal → FCI + response recommendation + post-event savings report | Replaces guesswork during the weeks a bloom is live; produces a defensible number for finance, regulators and insurers |
-| **B — Response Control** | Closed-loop sequencing: depth selection → gentle coagulation + DAF → UF in-line coagulation backup, **with species-selected ultrasonic available for an enclosed pre-intake basin**, and a hard **no-oxidant** guardrail | Cuts response latency; prevents the "dial everything up at once" reaction that raises chemical cost and adds lysis |
+| **B — Response Control** | Closed-loop sequencing: depth selection → gentle coagulation + DAF → UF in-line coagulation backup, with a hard **no-oxidant** guardrail | Cuts response latency; prevents the "dial everything up at once" reaction that raises chemical cost and adds lysis |
 
-Layer B works *with* the plant's existing hardware rather than against m³/s of water: for the
-in-line train you move a **tap** and a **dose**. The one physical-treatment option we admit —
-**ultrasonic** — is scoped to an **enclosed pre-intake basin**, where residence time exists and
-the vendor evidence base (lakes, reservoirs, storage ponds) actually applies (E29/E32). It is
-**not** the v2 acoustophoresis claim: acoustic trapping in flowing water remains infeasible
-(E15), and that distinction is the whole point (E33).
+Layer B works *with* the plant's existing hardware rather than against m³/s of water: you move a
+**tap** and a **dose**. No physical treatment device is proposed — acoustophoresis in flowing
+water remains infeasible (E15), and the product is the decision layer, not hardware.
 
 ---
 

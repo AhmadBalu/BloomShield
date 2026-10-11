@@ -96,10 +96,10 @@ export function System() {
         <div className="problem-callout">
           <span className="rule-tag">WHAT WE DON&rsquo;T BUILD</span>
           <p>
-            No transducers, no chambers, no chemicals of our own. Plant-scale acoustic
-            treatment of bloom water was ruled out on throughput grounds and documented in the
-            repo, and patented routes (modified clay, ultrasonic control) are deliberately
-            avoided. Our contribution is the <em>metric, the sequencing and the record</em>.
+            No hardware, no chambers, no chemicals of our own. Plant-scale physical treatment
+            of bloom water was ruled out on throughput grounds and documented in the repo, and
+            patented routes are deliberately avoided. Our contribution is the{" "}
+            <em>decision layer: the metric, the species-to-method selection and the record</em>.
           </p>
         </div>
       </div>

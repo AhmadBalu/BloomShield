@@ -71,7 +71,6 @@ out loud is a feature: judges and plant managers both punish inflation.
 |---|---|---|
 | CMEMS / IEO / ASIMUTH forecast bulletins | Free or subsidised bloom forecasts | No cost translation, no response loop, no plant history |
 | **Gulf operators' own AI intake models** (SWCC, ACWA Power, TAQA) | Predict HABs/high turbidity **24–72 h ahead** (E27) | They predict *that* a bloom comes; they do not select the *method by species* or price the options. **We sit downstream of these, not against them.** |
-| LG Sonic / ultrasound vendors | Sell transducers + species-program libraries for reservoirs/stagnant water | They own the ultrasonic actuator; they have no fouling-$ metric and no marine-intake scope. **We can select their device as one option** rather than compete with it |
 | The plant's own pretreatment train | Dial up coagulant/oxidant by instinct | No economics, no sequencing, no species logic; the instinct route (oxidant) adds lysis |
 | Consultants / lab studies | Ad-hoc bloom studies and jar tests | Not a recurring product; no control loop |
 | Plant historian / SCADA analytics | Trends and alarms | No bloom-exposure model, no cost model, no method selection |

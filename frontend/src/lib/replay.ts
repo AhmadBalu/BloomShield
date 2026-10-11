@@ -143,7 +143,7 @@ export function replayReducer(
                 id: `stop-${s.clock}`,
                 at: timeAt(s.clock),
                 severity: "CRITICAL",
-                message: "EMERGENCY STOP · simulated transducer de-energized",
+                message: "EMERGENCY STOP · simulated treatment stopped",
               },
             ],
           }
