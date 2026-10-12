@@ -40,7 +40,22 @@
 
 ---
 
-## 4. Top 5 to watch (weekly review)
+## 4. Forecast & decision-layer risks (new in v4.1)
+
+These risks belong specifically to the forecast-aware framing: an alert (probability + lead time)
+and a threshold that decides act-versus-wait. They are scored in the same format.
+
+| ID | Risk | L | I | Score | Mitigation | Trigger to act | Owner |
+|---|---|---|---|---|---|---|---|
+| R18 | **Forecast skill for marine HABs at the site is unproven** — the alert's probability p is not trustworthy | 4 | 4 | **16** | Calibrate p against plant records (T8, `../feasibility/RETROSPECTIVE_PROTOCOL.md` §4b); ship as **modelled/labelled**, never as an accuracy claim (no marine-HAB skill figure exists — E13 is a freshwater lake); expose a confidence floor below which the alert is downgraded | Any backtest where p fails to separate hit from no-hit events | Ahmad H. |
+| R19 | **Operator distrusts a probabilistic recommendation** — wants a yes/no, not a number | 4 | 3 | 12 | Show the threshold *with the costs* so the number is auditable; offer a deterministic-rule mode; sell to the champion who owns the SOP | ≥2 of 10 discovery calls reject probability framing | Faisal |
+| R20 | **False-alarm fatigue erodes trust** if the threshold is set too low (the p\* ≈ 9% default may over-trigger) | 3 | 3 | 9 | Hysteresis (test D2); log every decision and its outcome so the true false-alarm rate is visible; keep p\* adjustable and show the trade-off | >2 pre-doses the plant judges unwarranted in a season | Mohammed |
+| R21 | **Over-fitting the decision model to one plant** | 3 | 4 | 12 | Keep the rule to three interpretable cost terms (`C_fa`, `C_hit`, `C_mit`), no learned black box; report `R` with a CI; re-derive per plant, never transfer | A second plant's `R` differs >2× with no explanation | Ahmad H. |
+| R22 | **Reliance on a third-party forecast feed we do not control** (accuracy, rate-limits, ToS, outage) | 3 | 3 | 9 | Treat the feed as a replaceable input behind an adapter; degrade to plant-observation surrogates and `HOLD` on stale data (G-c); never build on a single vendor | Any feed outage or ToS change | Mohammed |
+
+---
+
+## 5. Top 5 to watch (weekly review)
 
 1. **R1** — nothing else matters until a contact is in motion.
 2. **R4** — the cheapest falsification test available; run conversations before building more.
@@ -48,9 +63,12 @@
 4. **R16** — the failure mode that loses hackathons a domain expert is judging.
 5. **R14** — academic calendars always win arguments with plans.
 
+*(Once a forecast path is on the critical path, R18 — unproven marine-HAB skill — joins this list;
+it is the decision layer's version of R1.)*
+
 ---
 
-## 5. Risks we have accepted (and why)
+## 6. Risks we have accepted (and why)
 
 | Accepted risk | Why |
 |---|---|

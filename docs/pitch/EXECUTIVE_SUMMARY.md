@@ -40,20 +40,43 @@ and are the highest-lysis option in the set. So a selector that prefers non-lyti
 they are adequate **lowers cost and lowers fouling risk at the same time** — which is the whole
 point of the project.
 
-**What BloomShield is.** A software decision layer — no hardware, no chemicals — that:
-1. Takes the bloom signal your forecast already gives you, and **identifies what is blooming**;
-2. **Selects which method for that species**, prices each candidate against your own cost
-   structure, and returns a **Fouling-Cost Impact (FCI)** number in riyals with an error band;
-3. Sequences the response — depth-selective draw → gentle coagulation + DAF → UF in-line →
-   controlled throttle — with a hard **no-oxidant** guardrail, because lysing cells releases
-   more of the foulant;
-4. Produces an auditable **record** of what happened, what it cost, and what was recommended —
-   the artefact finance and regulators ask for after an event.
+**What BloomShield is.** A **forecast-aware adaptive pretreatment controller** — software only, no
+hardware, no chemicals. It does **not** forecast; it consumes the forecast your plant already gets
+(24–72 h ahead in the Gulf) and turns it into a decision:
 
-**The method set is the plant's own treatment train.** We propose no physical treatment device:
-acoustophoresis (acoustic trapping in flowing water) is a documented dead end at plant scale.
-The plant already owns every lever the selector chooses among, which is why this is software
-rather than a hardware sale.
+1. **A forecast alert with lead time and probability** — e.g. *"bloom expected to reach the intake
+   in ~8 hours, P = 62%"* — giving the plant a working window to top up coagulant and chemical
+   stocks, prepare storage, staff the shift and pre-position DAF/UF. Latency, not membrane
+   destruction, is the dominant verified bloom cost.
+2. **A risk-and-cost decision layer** that decides when to pre-dose or throttle versus wait, by
+   weighing the false-alarm cost against the shutdown cost: **act when p exceeds
+   p* = C_fa / (C_fa + (C_hit − C_mit))** — equivalently **p* = 1/(1+R)** with
+   **R = (C_hit − C_mit)/C_fa**. With the default benefit of avoiding the hit at 250,000 SAR and a
+   false-alarm cost of 25,000 SAR, R = 10 and **p* ≈ 9%** (*SIMULATED*). Because the payoff is
+   **asymmetric, a bloom probability as low as ~10% already justifies pre-dosing** — a call a raw
+   forecast never makes.
+3. **Species-aware method selection across the industry-standard five**, priced against your own
+   cost structure into a **Fouling-Cost Impact (FCI)** number in riyals with an error band.
+4. An auditable **record** of what happened, what it cost, and what was recommended — the
+   artefact finance and regulators ask for after an event.
+
+**The five responses are the industry's own, not ours** (IOC/UNESCO–IDA Guide No. 78, Ch. 9;
+cited page-by-page in `research/RESPONSE_OPTIONS.md`), and they are the plant's own treatment
+train — we propose no physical device:
+
+1. **Subsurface / beach-well intake** — *avoid* the load at the intake (the strongest lever; a
+   capital project, not an overnight fix);
+2. **Coagulation + DAF** — *separate gently* (seawater practical removal only 40–50%);
+3. **Coagulation + granular media filtration** — *separate conventionally*; the most commonly
+   used SWRO pretreatment today;
+4. **Coagulation + UF/MF** — *polish* the residual;
+5. **Containment** — throttle/stop, suspend chlorination, non-oxidizing biocide (DBNPA), CIP
+   afterwards.
+
+**Oxidative lysis (chlorination, copper, ferrate) is the rejected counterfactual** — the guide
+states that broken cells release AOM and that **the AOM matters more than the intact cells**. The
+plant already owns every lever the controller chooses among, which is why this is software rather
+than a hardware sale.
 
 **Evidence status, all of it.** TEP as the primary RO foulant (peer-reviewed), TEP passing
 pretreatment (full-scale plant data), DAF as the standard algal-water pretreatment (Ghallilah,

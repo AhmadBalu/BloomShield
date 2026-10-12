@@ -25,6 +25,7 @@ guardrails are identical to a future closed-loop version, which is why they are 
 |---|---|---|---|
 | `IDLE` | `L = 0` | Baseline operation; no special watch | Baseline |
 | `MONITOR` | `L` rising but < 0.5, or satellite anomaly without plant confirmation | Increase sampling of surrogates; **attempt taxon ID** (imaging/flow-cytometry or lab) | Baseline |
+| `LEAD-TIME` | **A forecast alert**, not a load index: e.g. "bloom expected in ~8 h, P = 62%" (§3d) | **Pre-position:** run the preparation checklist while the bloom is still offshore | Top up stock; pre-dose only if the ACT rule (§3e) passes |
 | `WATCH` | `0.5 ≤ L < 1.5`, or bloom confirmed offshore and drifting in | **Pre-position:** confirm depth stratification; prepare coagulant dose; bias intake depth if stratified | Gentle pre-dose allowed |
 | `WARNING` | `1.5 ≤ L < 2.5`, bloom at/near intake | **Capture mode:** gentle coagulation + DAF, low shear, no oxidant; continue depth bias | Coagulant up, oxidant flat/off |
 | `CRITICAL` | `L ≥ 2.5`, turbidity/pretreatment limits breached | Capture + polish (UF in-line coagulation); consider controlled throttle | Max coagulant within design range |
@@ -33,6 +34,10 @@ guardrails are identical to a future closed-loop version, which is why they are 
 **Transitions require persistence** (hysteresis): a state change needs the trigger held for
 `T_up` (default 6 h) to advance and `T_down` (default 24 h) to retreat. This prevents
 oscillation during a drifting bloom — the target is fewer, better-timed actions, not reactive churn.
+The same anti-churn discipline applies to the **probability** that drives `LEAD-TIME`: a
+dead-band around `p*` plus a shorter persistence window `T_alert` (default 2 h) keeps the
+controller from flipping on noisy forecast updates (§3f). The product is **fewer, better-timed
+actions** — acting early when the odds justify it, and *not* acting when they do not.
 
 ---
 
@@ -145,6 +150,98 @@ retrofit as a cheap fix.
 
 ---
 
+### 3d. Forecast-driven pre-positioning — the `LEAD-TIME` state
+
+The controller does not wait for the bloom to arrive. When a Tier 0 forecast alert arrives with
+`{lead time, p = P(bloom reaches the intake within the lead time), confidence}` — for example
+**"bloom expected in ~8 h, P = 62%"** — the controller enters `LEAD-TIME` and executes a
+**preparation checklist** so the plant is positioned *before* the load lands:
+
+| # | Preparation action | Why | Cost side if wrong |
+|---|---|---|---|
+| P1 | Top up coagulant stock to cover the projected event window | dosing capacity, not shelf stock, is the binding constraint at peak | `C_fa` |
+| P2 | Confirm polymer / flocculant supply and delivery lead time | flocculation cannot start without it | `C_fa` |
+| P3 | Clear / prepare clear-water and buffer storage; line up filtrate tank space | storage buys reaction time and smooths the dose ramp | operational |
+| P4 | Stage DAF and UF availability — confirm train health, valves, recycle pumps | a mode that is not staged is not available when needed | operational |
+| P5 | Staff the shift / call the standby roster | blooms peak off-hours | labour |
+| P6 | Verify CIP chemicals on hand (caustic to pH 12 for biofilm; ~2% citric acid for iron, E35) | post-event cleaning is the largest modelled cost term | operational |
+| P7 | Pre-position the alternate draw depth (stratified sites only) | the free lever — removes load with no chemical and no lysis | none |
+
+Every preparation action is **cheap, reversible and low-consequence** next to throttling the
+intake. That asymmetry is exactly what sets their *low* thresholds in §3g.
+
+---
+
+### 3e. The ACT-vs-WAIT rule (expected value) — the gate on every action
+
+Pre-positioning and every other action is gated by an explicit expected-value test, so the
+controller acts when the odds justify it and — just as important — **waits when they do not**.
+With
+
+- `p` = probability the bloom reaches the intake within the lead time,
+- `C_hit` = cost if it hits while you waited (production loss + extra chemicals + CIP + membrane
+  amortisation),
+- `C_mit` = residual cost if it hits but you had already prepared, and
+- `C_fa` = cost of acting and being wrong (a wasted pre-dose, or an unnecessary throttle),
+
+the two arms are:
+
+```
+EV(act)  = (1 - p) * C_fa + p * C_mit
+EV(wait) = p * C_hit
+```
+
+Acting wins when `(1 - p) * C_fa < p * (C_hit - C_mit)`, which rearranges to:
+
+```
+p  >  C_fa / ( C_fa + (C_hit - C_mit) )     equivalently     p  >  p* = 1 / (1 + R)
+where   R = (C_hit - C_mit) / C_fa
+```
+
+**Worked default (kept consistent across the repo):** `C_hit - C_mit = 250,000 SAR` and
+`C_fa = 25,000 SAR` give **R = 10** and **p\* ≈ 9%** — act once the bloom is a better than
+~1-in-11 chance. `p`, `C_fa`, `C_hit`, `C_mit` and `p*` are shown with every recommendation
+(guardrail G-e); the FCI model (`FCI_MODEL.md` §6) owns these quantities and their uncertainty
+bands. Because `R` is set by the *ratio* of downside to false-alarm cost, the rule is cheap to
+state and cheap to audit — and it is what a raw forecast does **not** give a plant.
+
+---
+
+### 3f. Hysteresis and anti-churn (probability is noisy)
+
+`p` is a running estimate and will jitter. Three rules stop the controller churning the plant:
+
+1. **Dead-band on `p`.** An action flips only when `p` crosses `p*` by a margin `Δp` (default
+   ±0.05 probability) — ON above `p* + Δp/2`, OFF below `p* − Δp/2`. This is the same
+   Schmitt-trigger pattern the load-index states already use via `T_up`/`T_down` (§2).
+2. **Persistence.** A forecast-driven transition must hold for `T_alert` (default 2 h — shorter
+   than `T_up`, because the point of `LEAD-TIME` is to act *before* the load arrives).
+3. **No de-prepare/re-prepare within a window.** A rising `p` may ladder the controller *up* the
+   preparation steps without re-arming the whole decision; a falling `p` steps *down* one level
+   at a time and never fully de-prepares and re-prepares inside one event window.
+
+---
+
+### 3g. One rule, many thresholds — cheap actions fire early, expensive ones don't
+
+`p* = 1 / (1 + R)` is computed **per action**, because `C_fa` differs enormously between them.
+A coagulant top-up costs a few thousand SAR if it is wasted; throttling the intake costs lost
+production and is hard to undo. The same formula therefore yields a **low** threshold for cheap
+reversible actions and a **high** one for expensive, hard-to-reverse actions:
+
+| Action | Reversibility | Modelled `C_fa` (SAR) | `R` (Δ = 250k) | Threshold `p*` |
+|---|---|---|---|---|
+| Cheap polish pre-dose at low dose | cheap, reversible | ~5,000 | 50 | **≈ 2%** |
+| Stage DAF/UF, staff shift (P4–P6) | operational, reversible | ~10,000 | 25 | **≈ 4%** |
+| Coagulant / chemical top-up (P1–P3) | cheap, self-reversing | ~25,000 *(worked default)* | 10 | **≈ 9%** |
+| Throttle / pause the intake | expensive, lost production, hard to reverse | ~100,000–250,000 | 2.5–1 | **≈ 29–50%** |
+
+The asymmetry is the design: **do the cheap reversible thing early, and demand much stronger
+evidence before doing the expensive thing.** The thresholds are derived and banded in
+`FCI_MODEL.md` §6b (the `C_fa` cells there are labelled SIMULATED).
+
+---
+
 ## 4. Guardrails (hard constraints, with tests)
 
 | # | Guardrail | Behaviour | Test |
@@ -159,10 +256,17 @@ retrofit as a cheap fix.
 | G-h | **No physical-treatment device** | The planner's method set contains no hardware we would add; only the plant's own levers | `test_no_device_methods` |
 | G-i | **Non-lytic preference** | Where two methods are adequate and within cost tolerance, the lower-lysis-risk method is selected | `test_prefers_non_lytic` |
 | G-j | **Structural advice is capex-framed** | A subsurface-intake recommendation must state capacity limits, site-specific feasibility, and its assumed payback horizon; never presented as a cheap fix | `test_structural_advice_qualified` |
+| G-k | **Forecast alert is unclaimed input** | The alert shows provenance, lead time and confidence; the system never publishes or implies a forecast skill/accuracy figure (no marine-HAB skill number is held) | `test_no_forecast_skill_claim` |
+| G-l | **No probability churn** | Probability-driven transitions obey the dead-band + persistence of §3f; action toggles are rate-limited | `test_no_prob_churn` |
+| G-m | **Threshold ordering** | If action A costs less to get wrong than action B (`C_fa,ᴬ < C_fa,ᴮ`), the controller must never use a threshold for B below A's (§3g) | `test_threshold_ordering` |
+| G-n | **Toxin barrier is never waived** | Where a toxin-forming taxon is present or cell counts cross the plant's toxin-trigger, any recommendation to suspend or withhold intake oxidant must carry the toxin-barrier requirement and the monitoring obligation alongside it. The controller may not present lysis-avoidance as removing the toxin barrier, and may not suppress a plant's oxidant barrier without that statement attached | `test_toxin_barrier_stated`, `test_no_toxin_waiver` |
 
 **G-a is the design rule of the whole project.** A controller that can add oxidant is a
 controller that can add the foulant. **G-h keeps the product a decision layer** — it cannot
-drift into proposing devices the plant would have to buy.
+drift into proposing devices the plant would have to buy. **G-n is the rule that keeps the design
+rule honest:** lysis-avoidance must never be presented as a substitute for the plant's toxin
+barrier. The guide gives the toxin justification for avoiding lysis (E39) *and* the reason the
+rule is not absolute (E40) — the controller carries both, or it carries neither.
 
 ---
 
@@ -179,6 +283,20 @@ drift into proposing devices the plant would have to buy.
 
 ---
 
+### 5b. Preparation outputs (emitted in `LEAD-TIME`)
+
+| Output | Units | Notes |
+|---|---|---|
+| Coagulant stock target | days of cover | top-up instruction to stores |
+| Chemical-supply confirm | boolean / lead time | polymer, CIP chemicals |
+| Storage readiness | tank index | clear-water / buffer space reserved |
+| DAF / UF availability | boolean | train staged and healthy |
+| Shift / standby call | roster | staff the projected window |
+| Alternate draw depth | m or tap index | stratified sites only |
+| Pre-dose setpoint | mg/L | emitted only if §3e passes; otherwise 0 |
+
+---
+
 ## 6. Simulation & validation (no bench, no plant needed)
 
 1. **Replay engine:** feed historical exposure series (Sept 2026 Israel, 2008–09 Gulf, plus a
@@ -189,6 +307,10 @@ drift into proposing devices the plant would have to buy.
    (b) the planner's WATCH-time sequence. Report the difference with all assumptions visible.
 4. **Adversarial cases:** satellite gap during WARNING; contradictory plant observation; SOP
    conflict; sensor drift — the controller must degrade to `HOLD`, not to a guess.
+5. **Forecast-driven replay:** drive the state machine with a forward-probability series (from a
+   public event) plus the plant configuration, and assert the ACT/WAIT decisions, the `p*` per
+   action, the dead-band and the persistence behave; report the FCI difference between a
+   `LEAD-TIME`-led response and a CRITICAL-only reaction. **Label SIMULATED.**
 
 **Acceptance for the demo build:** guardrail tests green; hysteresis verified; at least one
 replay where the planner's sequence costs less under the model than CRITICAL-only reaction, with
@@ -197,7 +319,10 @@ the mechanical assumption stated on the same page. **This is a simulation result
 ---
 
 ## 7. What we deliberately did not specify
-- Predictive control tuning (no plant model exists to tune against).
+- Predictive control tuning (no plant model exists to tune against); we *consume* a forecast,
+  we do not train or validate one, and we claim no forecast skill (G-k).
+- Thresholds `C_hit`, `C_mit`, `C_fa` calibrated to a specific plant: the worked default
+  (R = 10, p* ≈ 9%) is a SIMULATED starting point until one plant's records set them.
 - Sensor hardware selection (plant-specific; a partner decision).
 - Full safety-case documentation for write-back (belongs to the plant's own engineering
   authority, and is the phase after a successful pilot).

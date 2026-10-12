@@ -1,5 +1,5 @@
 # BloomShield v4 — Literature Review
-## Re-verified evidence base (Oct 10, 2026) — with the two corrections v3 needed
+## Re-verified evidence base (Oct 10, 2026) — the two corrections v3 needed, plus the industry reference text mined Oct 11
 
 **Rule:** no invented citations; weak evidence is labelled weak; anything unverified is marked
 UNVERIFIED and must not be quoted in a deck. Every row here also appears, graded, in
@@ -64,7 +64,79 @@ series*. That specific dataset does not exist in public — it is exactly the M1
 
 ---
 
-## 5. Scale constraint that killed v2's physics (carried forward)
+## 5. The industry's own reference text — mined this session
+
+Two authoritative sources were mined directly this round (not via summaries). Both are recorded,
+page-cited and graded in `../research/EVIDENCE_LEDGER.md` (E30–E37) and expanded with page-level
+quotations in `../research/RESPONSE_OPTIONS.md`; citations below use the guide's own page numbers.
+
+### 5a. IOC/UNESCO–IDA Guide No. 78 (2017), Chapter 9 — "Algal biomass pretreatment in SWRO"
+
+**Dixon, Boerlage, Voutchkov, Henderson, Wilf, Zhu, Tabatabai, Amato, Resosudarmo, Pearce,
+Kennedy, Schippers & Winters**, *Harmful Algal Blooms (HABs) and desalination: a guide to impacts,
+monitoring and management*, IOC Manuals and Guides No. 78, UNESCO-IOC / International Desalination
+Association (2017), 268 pp. Grade **B** — a **consensus manual**, not peer-reviewed primary
+literature. It is the industry's own reference manual, written by the pretreatment practitioners
+themselves, so it is *high-authority* B (regraded from A in v4.2 after hostile review).
+
+| Source (§) | Claim | Strength |
+|---|---|---|
+| Guide Ch. 9 §9.11, p. 307 | **Avoiding chlorination–dechlorination during a bloom prevents downstream fouling:** "While chlorination will destroy HAB cells, broken cells will release AOM, causing downstream fouling. The AOM is more important in terms of negative impacts than the intact cells, which are more easily removed during pretreatment" | **B — verified this round. The no-lysis design rule, stated as industry consensus** |
+| Guide Ch. 6 §6.2 p. 200, §6.6 p. 199; Ch. 8 §8.3 p. 228 | **The no-lysis rule has a public-health justification, not only a fouling one.** Chlorine lyses cells and releases AOM *and* intracellular toxins; "**Retaining toxins inside the algal cells will improve their removal in SWRO pretreatment processes.**" Suspending intake chlorination retains toxins intracellularly and allows "*intracellular toxin removal upstream of the RO step*" | **B — added v4.2 (E39). Three independent locations agree. Closes the "public-health gap" objection to the no-lysis rule** |
+| Guide Ch. 7 §7.3.3 p. 210; Ch. 8 §8.3 p. 228 | **The limit on the above:** oxidants *do* degrade some toxins — ozonation significantly reduced but did not eliminate brevetoxin (above commercial oxidant levels); distribution chlorination adds a barrier for e.g. saxitoxin | **B — added v4.2 (E40). Lysis-avoidance is the better default, not a toxin-control strategy** |
+| Guide Ch. 9 §9.5.4/§9.5.6, pp. 277–278 | Seawater DAF practical algal removal is **40–50%** ("can be as low as 40%") vs freshwater 90–99%; up to 99% only with optimised coagulation-flocculation; full-scale seawater experience "very limited"; seawater needs ~30% more pressure or ~20% more recycle | **B** |
+| Guide Ch. 9 §9.6.1/§9.6.6 | Coagulation + granular media filtration is "the most commonly used source water pretreatment process for SWRO desalination plants today"; algal removal 20–90%+; TOC 20–30% single-stage, 40–60% two-stage; first stage 60–80% of solids, second >99%; **UF 99%+ vs dual media 74% for algae** (Gustalli et al. 2013) | **B** |
+| Guide Ch. 9 §9.8.5, p. 296 | UF bloom-mode stabilised by coagulation at **0.5–1.5 mg Fe/L**; HAB cells removed >99%; >80% biopolymer removal needs **5–10 mg Fe/L** (extra cost, sludge complexity); "shear stress and pressure can damage cells and cause a release of AOM"; large cells (_Noctiluca_) plug UF fibres | **B** |
+| Guide Ch. 9 §9.10.6–9.10.7, pp. 306–307 | At severe algal concentrations operators reduce capacity or **shut down the RO**; suspend chlorination–dechlorination; a non-oxidizing biocide (**DBNPA**) to the RO may be considered; CIP afterwards (pH 12 for biofilm, ~2% citric acid for iron). Lowering flux/recovery gives only minor benefit — **optimising pretreatment is the better lever** | **B** |
+| Guide Ch. 6 §6.6, p. 199 | Subsurface intakes act as engineered pretreatment, eliminating algae, a high share of bacteria and a significant share of NOM including sticky biopolymers; "it is likely that most of the subsurface intake systems would allow a SWRO plant to operate continuously during a bloom without interruption"; but motile and diel-migrating species move through the water column, so a fixed deep intake is not a guarantee | **B** |
+| Guide Ch. 7 §7.4, p. 214 | Most bloom prevention/control is beyond the operator's control and "remain[s] experimental or [is] practical only on a small scale"; copper sulfate is "cell lysis but little toxin degradation"; ultrasound appears only as "perhaps"; "high costs will likely prohibit the frequent use of these methods" | **B** |
+
+> **The finding that validates the thesis:** the guide states the core BloomShield rule unprompted,
+> in its own words — **broken cells release AOM, and the AOM matters more than the intact cells**.
+> That is the no-lysis design rule as industry consensus, and it makes "kill the bloom" the
+> *documented* standard error rather than a straw man.
+>
+> **And it is not a fouling argument alone** (added v4.2, E39): the same rule has an explicit
+> **public-health** justification — *"Retaining toxins inside the algal cells will improve their
+> removal in SWRO pretreatment processes"* (Ch. 6 §6.2, p. 200), *"retain toxins intracellularly"*
+> (§6.6, p. 199), *"intracellular toxin removal upstream of the RO step"* (Ch. 8 §8.3, p. 228).
+> Three independent locations. The limit is stated with equal force at E40: oxidants degrade some
+> toxins, so no-lysis is the better **default**, not a toxin-control strategy.
+
+**The industry-standard five response options** (the operators' own menu, read off the guide):
+
+1. **Avoid** — subsurface / beach-well intake (the single best-evidenced option; structural, capex-framed; Missimer et al. 2013 = ledger E29).
+2. **Separate, gently** — coagulation + DAF (the guide's preference for heavy-cell blooms; low shear).
+3. **Separate, conventionally** — coagulation + granular media filtration (the most widely installed SWRO pretreatment in the world).
+4. **Polish** — coagulation + UF/MF (bloom-mode dose 0.5–1.5 mg Fe/L; targets the dissolved-AOM residual).
+5. **Contain and re-tune** — throttle/pause + suspend chlorination + DBNPA + CIP.
+
+Full detail, page-level citations and the "what is **not** a solution" list (velocity caps,
+microstrainers, cartridge filters, oxidants, copper sulfate, ultrasound) are in
+`../research/RESPONSE_OPTIONS.md`.
+
+### 5b. Neumann et al., IDRA World Congress 2024 — the one-year SWRO pilots
+
+**Neumann et al.**, *"Advantages of ultrafiltration as pretreatment for SWRO during seasonal organic
+load variations and algae bloom,"* IDRA World Congress 2024, Abu Dhabi (REF: IDRAWC24-Neumann),
+DuPont Water Solutions; two one-year pilot campaigns — **Sohar Industrial Port (Oman)** and
+**Jamnagar (India)**. Grade **B** — vendor-authored, with named sites and raw data (regraded from
+B/A to B in v4.2 after hostile review: a vendor conference paper is not independent).
+
+| Source | Claim | Strength |
+|---|---|---|
+| Neumann et al., IDRA WC 2024 | Severe bloom (chl-a baseline <100, outliers <250 µg/L) made UF **non-sustainable even at reduced flux and recovery**; switching on **in-line coagulation at 0.5 mg/L Fe³⁺ stabilised permeability above 300 L/(m²·h·bar)** in the dosed line while the undosed line collapsed | **B — verified** |
+| Neumann et al., IDRA WC 2024 | Jamnagar (pre-coagulation → DAF → coarse sand → UF) achieved **COD removal 70–90%, filtrate turbidity <0.1 NTU, SDI <3**, and UF gave **0.2 bar lower RO differential pressure** than GMF | **B — verified** |
+| Neumann et al., IDRA WC 2024, Fig. 3 | Chl-a impact categories for a warm-coast SWRO site: **I <1, II <10, III (bloom) <20** (outliers <100), **IV (severe) <100** (outliers <250) µg/L | **B — verified. Usable as a load-index banding anchor** |
+
+**Why both sources matter for the framing.** The guide is the *consensus on what to do*; the pilot
+is the *full-scale ceiling on how far UF alone holds*. Together they define the response menu the
+forecast-aware adaptive controller sequences, and they supply the chl-a banding (I–IV) that lets the
+decision layer speak in the plant's own load units rather than in chlorophyll alone.
+
+---
+
+## 6. Scale constraint that killed v2's physics (carried forward)
 
 | Source | Claim | Strength |
 |---|---|---|
@@ -75,7 +147,7 @@ parallel channels. v4 does not treat water mass; it moves a tap and a dose.
 
 ---
 
-## 6. Forecasting is real but commodity — **with a correction**
+## 7. Forecasting is real but commodity — **with a correction**
 
 | Source | Claim | Strength |
 |---|---|---|
@@ -88,9 +160,20 @@ instead: *"data-driven bloom forecasting is feasible and skill-limited, demonstr
 freshwater systems; we hold no verified marine-HAB accuracy figure."* Mis-citing a number is
 exactly the failure mode domain judges punish.
 
+**The narrower, defensible claim (v4.1).** Prediction is a *commodity input* in the Gulf: Saudi
+Arabia runs **35 smart buoys** across ~3,400 km of coast (E25), an integrated
+satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and TAQA already run AI intake-quality
+models predicting blooms and high-turbidity events **24–72 h ahead** (E27, grade C). We therefore
+never pitch forecasting as novel. What we have **not** found anyone doing is **selecting which
+treatment for which species, at least cost, from a probabilistic forecast** — or pricing the
+*act-versus-wait* decision against the cost of a false alarm. That is the claim we make, and it is
+graded D/X (unproven novelty, carried as a risk, not an asset). The decision rule and the
+buildability conditions are in `../feasibility/FEASIBILITY.md` §3 and the response menu in
+`../research/RESPONSE_OPTIONS.md`.
+
 ---
 
-## 7. Prior art / IP flags (unchanged, still not re-verified this round)
+## 8. Prior art / IP flags (unchanged, still not re-verified this round)
 
 | Anchor | Why flagged |
 |---|---|
@@ -102,8 +185,9 @@ exactly the failure mode domain judges punish.
 
 ---
 
-## 8. To-verify shortlist (v4)
-1. A Saudi/Gulf **plant-level** TEP series or bloom-cost series (the M1 ask).
+## 9. To-verify shortlist (v4.1)
+1. A Saudi/Gulf **plant-level** TEP series or bloom-cost series (the M1 ask). *Also the one input
+   that would let us replace every modelled decision threshold with a calibrated one.*
 2. The Evides bloom-mode dose figure (replace the unverified 0.4–0.8 mg Fe/L with a citable one).
 3. The "UF + in-line coagulation" review that v3 cited without a full reference.
 4. Any published marine-HAB forecast skill figure (to replace the retracted 45–60%).

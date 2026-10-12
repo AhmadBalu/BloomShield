@@ -16,6 +16,12 @@
 If a term cannot be measured at the partner plant, it is driven by a **stated default** and the
 output carries a wider error band. Nothing is silently imputed.
 
+**It now prices a *decision*, not just an event.** Because the product is a forecast-aware
+adaptive pretreatment controller (`CONTROLLER_SPEC.md` §3e), the model computes both sides of
+the act-or-wait choice — the cost of being caught (`C_hit` vs `C_mit`) and the cost of acting
+needlessly (`C_fa`) — and derives the threshold probability `p*` below which acting is not
+worth it (§6b). The event terms are unchanged; §6b only re-buckets them for the decision.
+
 ---
 
 ## 2. State variables & notation
@@ -116,6 +122,66 @@ uptime, not membranes, is the headline term.
 
 ---
 
+### 6b. Decision-rule economics: pricing both sides of the decision
+
+The controller needs three quantities, all built from the §3/§6 terms — no new economy is
+invented:
+
+| Symbol | Meaning | Built from FCI terms | Default (SIMULATED) |
+|---|---|---|---|
+| `C_hit` | cost if the bloom **hits while you waited** | the full event under the baseline response: `PL + CC + CIP + EN + MEM` | **531,894** = `C_mit` (281,894, §6 *WATCH-time* row) + the 250,000 net downside below — **derived, not independent** |
+| `C_mit` | residual cost if it hits but you **had prepared** | the same terms under the WATCH-time / prepared response | **281,894** — §6 row *WATCH-time response* |
+| `C_fa` | cost of **acting and being wrong** (wasted pre-dose, or unnecessary throttle) | the added chemical/operational cost of the preparation itself | worked default **25,000** |
+
+> **Note on `C_hit` (v4.2).** Earlier drafts gave `C_hit` only as "§6 row *baseline response*"
+> while the demo hard-coded an absolute of 531,894 that appeared nowhere here — a documentation
+> gap found in hostile review. `C_hit` is **derived** as `C_mit + (C_hit − C_mit)`, both of which
+> are stated below, and the code derives it the same way so the two cannot drift. The absolute
+> matters only for the expected-value display; the **threshold depends solely on the ratio `R`**.
+
+The **net downside** of being caught unprepared is `C_hit − C_mit`; the controller acts when
+`p > p*`, where
+
+```
+p* = 1 / (1 + R),      R = (C_hit - C_mit) / C_fa        (equivalently p* = C_fa / (C_fa + (C_hit - C_mit)))
+```
+
+**Worked default — kept consistent across the whole repo:** `C_hit − C_mit = 250,000 SAR` and
+`C_fa = 25,000 SAR` → **R = 10, p\* ≈ 9%.** Both anchors tie straight to the §6 magnitudes:
+
+- **`C_fa ≈ 25,000 SAR` is the chemical top-up** — §6's *extra coagulant (15,000)* + *extra other
+  chemicals (5,000)* ≈ 20,000, rounded up to 25,000 to cover a false-alarm window with labour.
+- **`C_hit − C_mit = 250,000 SAR` is the conservative one-production-day net downside** — §6
+  states a full production day here is worth `Q·t` = 250,000. It is deliberately **below** §6's
+  modelled event-avoidable of 615,288, so the decision default leans only on the High-confidence
+  anchors (production, chemicals) and not on the weakest terms (CIP, MEM). It is a **floor, not
+  the ceiling.**
+
+**Sensitivity of `p*` to `C_fa`** (with `C_hit − C_mit` = 250,000 fixed) — this is the number a
+plant manager actually sets:
+
+| `C_fa` (SAR) | R | `p*` | action class |
+|---|---|---|---|
+| 5,000 | 50 | ≈ 2% | cheap reversible low-dose polish |
+| 10,000 | 25 | ≈ 4% | operational staging (DAF/UF, shift) |
+| **25,000** | **10** | **≈ 9%** | **worked default — coagulant/chemical top-up** |
+| 50,000 | 5 | ≈ 17% | a costlier pre-dose |
+| 100,000 | 2.5 | ≈ 29% | light throttle |
+| 250,000 | 1 | 50% | full stop — act only when a hit is more likely than not |
+
+**This table is the point of the layer: a cheap reversible pre-dose must trigger at a far lower
+probability than an expensive throttle.** The threshold is therefore computed **per action** from
+that action's own `C_fa` (`CONTROLLER_SPEC.md` §3g), and the guardrail G-m enforces the ordering.
+
+**Calibration dependencies (stated plainly).** Every cell above is **SIMULATED** until one
+plant's records set the three costs. `C_fa` is the most tractable to observe (a dosing-log line);
+`C_mit` inherits the uncertainty of the terms it is built from (CIP = Medium, MEM = Low per §3);
+`C_hit` carries the production-loss and tariff records the plant already holds. **Nothing here
+resolves without one real plant's bloom + CIP + chemical + production records** — the single hard
+dependency, unchanged from the rest of the model.
+
+---
+
 ## 7. Calibration (with one plant's records)
 
 ```
@@ -140,6 +206,9 @@ FCI = SAR 897k   [P10 640k · P50 897k · P90 1.28M]   α = 0.8   data: SIMULATE
 2. Always a data provenance tag: `OBSERVED` / `PARTIAL` / `SIMULATED`.
 3. Always α visible.
 4. The three terms that dominate the uncertainty are listed under the number (CIP, MEM, α).
+5. When a decision is shown, `p`, `p*` and the `C_fa` that set it appear *next to the FCI*, e.g.
+   `decision: p = 0.62 > p* = 0.09 (C_fa 25k) → ACT`, so an operator can see both the money and
+   the odds that produced the recommendation.
 
 ---
 

@@ -7,12 +7,14 @@
 
 ## 0. The plan in one paragraph
 
-BloomShield v4 is **software**: a fouling-cost (FCI) model plus a control loop that keeps a
-desalination plant's pretreatment response ahead of an algal bloom. Three workstreams run in
-parallel — **DATA (get one plant's records)**, **MODEL (FCI + controller, built and validated
-in simulation on public data first)**, **MARKET (a business case an operator or judge believes)**.
-Gates are pass/fail: if the DATA gate fails we ship the simulation-only product and say so;
-if the MODEL gate fails on the retrospective, the thesis is falsified and we say that instead.
+BloomShield v4 is **software**: a **forecast-aware adaptive pretreatment controller**. It consumes
+the incoming bloom forecast (we do not forecast) and decides **which** pretreatment response to
+run, **when**, and **at what confidence**, using a fouling-cost (FCI) model plus a risk-and-cost
+decision rule. Three workstreams run in parallel — **DATA (get one plant's records)**, **MODEL
+(forecast alert + decision layer + FCI, built and validated in simulation on public data first)**,
+**MARKET (a business case an operator or judge believes)**. Gates are pass/fail: if the DATA gate
+fails we ship the simulation-only product and say so; if the MODEL gate fails on the
+retrospective, the thesis is falsified and we say that instead.
 
 ---
 
@@ -35,20 +37,23 @@ records from one plant, or (b) an explicit written "no" from our top 3 targets. 
 no is a result: it tells us to pitch the simulation product and keep hunting.
 
 ### W2 — MODEL (the product)
-**Objective:** a working FCI model + controller, validated on whatever real data exists and
-demonstrated end-to-end on the public-data simulation.
+**Objective:** a working forecast-aware controller (alert + decision rule) + FCI model, validated
+on whatever real data exists and demonstrated end-to-end on the public-data simulation.
 
 | Step | Action | Output | Due |
 |---|---|---|---|
 | W2.1 | Implement FCI v0 with **literature-default coefficients** (§`../architecture/FCI_MODEL.md`) | running model, SIMULATED label | Oct 24 |
 | W2.2 | Build the data pipeline: CMEMS/satellite chlorophyll + Copernicus + plant record ingestion | replay engine | Oct 31 |
 | W2.3 | Implement the controller state machine (IDLE/MONITOR/WATCH/WARN/CRITICAL) + "no oxidant" guardrail | controller + unit tests | Nov 7 |
+| W2.3b | Implement the **forecast alert** (lead time + probability) and the **risk-and-cost decision rule** (act when p > p* = 1/(1+R); default R = 10 → **p* ≈ 9%**) | alert + decision layer + unit tests | Nov 7 |
+| W2.3c | Encode the **industry-standard five** response set (subsurface / DAF / GMF / UF / containment) from `../research/RESPONSE_OPTIONS.md` as the controller's option menu | response menu + no-oxidant guardrail | Nov 10 |
 | W2.4 | Retrospective replay: last bloom → "this is what it cost, this is what the accelerations would have saved" | M2 demo | Nov 15 |
-| W2.5 | Calibrate FCI coefficients on plant data (if G1 passes) | calibrated model + ±error band | Nov 22 |
+| W2.5 | Calibrate FCI coefficients and the C_hit / C_mit / C_fa decision constants on plant data (if G1 passes) | calibrated model + ±error band | Nov 22 |
 | W2.6 | Freeze model version for the hackathon; publish the residual error honestly on the demo page | frozen v1.0-frozen | Nov 30 |
 
 **Gate G2:** the retrospective must show the model reproduces at least one real bloom's cost
 direction and magnitude within the stated error band, or it is not shown to a judge as proof.
+The decision constants stay labelled SIMULATED until G1 passes.
 
 ### W3 — MARKET (business model + pitch)
 **Objective:** a business case that survives a domain expert asking "who pays, how much, why you".
@@ -62,8 +67,9 @@ direction and magnitude within the stated error band, or it is not shown to a ju
 | W3.5 | Rehearse the 5 hostile questions in `../pitch/PITCH_DECK.md` §6 | dry run done | Dec 10 |
 
 ### W4 — ASSURANCE (cross-cutting)
-Evidence ledger kept current; every number in the deck traced to a grade A/B source or
-labelled SIMULATED; forbidden-claims list enforced at every review. No exceptions.
+Evidence ledger kept current (**now running E1–E38**, including the response-options entries
+E30–E37 in `../research/RESPONSE_OPTIONS.md`); every number in the deck traced to a grade A/B
+source or labelled SIMULATED; forbidden-claims list enforced at every review. No exceptions.
 
 ---
 
@@ -122,6 +128,10 @@ labelled SIMULATED; forbidden-claims list enforced at every review. No exception
 ## 6. What we deliberately do NOT do in v4
 - No wet-lab bench (v2's Chamber Gate is dead — physics wall documented in v3).
 - No physical device claims; we orchestrate published unit processes.
-- No forecast-accuracy claims — forecasting is commodity; we sell the cost + control layer.
+- **No forecast product and no forecast-accuracy claim** — forecasting is a commodity the Gulf
+  already has (E25–E27); we consume it and sell the *decision* on top. The forecast alert is a
+  translation of the plant's own signal into a lead time + probability, not our own prediction.
 - No membrane-replacement-profit claim from the Sept 2026 event; the observed loss was
   downtime and pretreatment overload (see `README.md` §3, item 1).
+- No channel-lock on the response set: we encode the industry-standard five
+  (`../research/RESPONSE_OPTIONS.md`), we do not invent a sixth treatment.

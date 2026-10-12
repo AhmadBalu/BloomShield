@@ -1,18 +1,43 @@
 # BloomShield v4 — Problem Statement & Positioning
 ## From "algae present" to "response latency": the bloom-cost problem, stated as money
 
-**Date:** Oct 10, 2026 · **Status:** v4 · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v4.2 (forecast-aware adaptive pretreatment controller) · **Author:** Ahmd + Hermes
 **Supersedes:** v3 `problem/PROBLEM_STATEMENT.md` (v3 remains in the repo as lineage)
 
 ---
 
 ## 0. One-line thesis
 
+> **BloomShield is a forecast-aware adaptive pretreatment controller: it consumes the bloom
+> forecast the plant already receives — it does not forecast — and decides *which* pretreatment
+> response to run, *when*, and *at what confidence*, so the plant acts before the bloom reaches
+> the intake rather than after.**
+>
 > A bloom does not have to destroy your membranes to cost you money. It costs you when the
 > response is **wrong for the species** — or arrives after the load. We don't forecast
-> (Saudi already forecasts 24–72 h ahead) and we don't sell treatment hardware (they have DAF
-> and UF). We sell the **choice**: which method, for *this* species, at the least cost — priced
-> in fouling-$, not in cells removed.
+> (Saudi already forecasts 24–72 h ahead; see §3.1) and we don't sell treatment hardware (they
+> have DAF and UF). We sell the **decision**: which method, for *this* species, at what
+> confidence and what cost — priced in fouling-$, not in cells removed.
+>
+> **Forecasting is an input we consume, not our claim.** Prediction is already a commodity in
+> this market: **35 smart buoys** across ~3,400 km of coast (E25) and **SWCC, ACWA Power and
+> TAQA running AI intake-quality models 24–72 h ahead** (E27). We exist *downstream* of those
+> forecasts, converting them into a decision a plant can act on.
+
+**Scope of the claim — narrowed in v4.2 after hostile review.** The controller does **not** claim
+to control fouling. A senior process engineer reviewing the design put the objection exactly right:
+the controller would be optimising a quantity it **cannot measure** online (there is no TEP sensor —
+by our own admission), **cannot control** with the levers it offers (coagulation is already baseline
+plant practice), and **cannot verify** without a pilot. That objection stands, and we accept it
+rather than argue around it.
+
+What the artefact can actually do is narrower and defensible: it **times** a response and **selects**
+one, to reduce **avoided production loss**. So the product is sold as a **response-timing and
+production-loss decision layer** — not as a fouling controller, and not as a treatment.
+
+Every document, deck and demo must use that narrower wording. Any sentence claiming we control,
+reduce or optimise the fouling load is out of scope and must be rewritten. Tracked as **C14** in
+`../research/EVIDENCE_LEDGER.md` §5.
 
 ---
 
@@ -129,47 +154,45 @@ cost.** The methods are not interchangeable:
 
 So the operator's real question is not *"is a bloom coming?"* — they know. It is:
 
-> **"Which of my available levers do I pull, in what order, for *this* species — and which
-> combination costs me least?"**
+> **"Which of my available levers do I pull, in what order, for *this* species — at what
+> confidence that it reaches me — and which combination costs me least?"**
 
-That is a **decision problem**, and it is the product. It sits *on top of* the free forecast and
-*on top of* the existing treatment hardware; it does not replace either.
+That is a **decision problem**, and it is the product. It sits *on top of* the forecast and
+*on top of* the existing treatment hardware; it does not replace either. **We consume the
+forecast; we do not produce it** — a raw forecast is our input, and the controller's output is a
+response, a timing and a confidence.
 
-### 3.3 The method set the decision layer chooses among
+### 3.3 The response set the controller chooses among — the industry-standard five
 
-| Method | Best for | Constraint |
-|---|---|---|
-| **Depth-selective intake** | stratified column, clean layer exists | void in well-mixed water (E12) |
-| **Gentle coagulation + DAF** | buoyant cells, particulate TEP | poor at dissolved/colloidal TEP (E10) |
-| **UF + in-line coagulation** | dissolved/colloidal TEP residual | needs the in-line fix (E11) |
-| **Controlled throttle** | load beyond pretreatment capacity | direct production loss |
-| **Oxidant** | — | **flagged and logged against**; lysis adds foulant (design rule §1) |
+The controller arbitrates among the five responses the industry's own reference manual prescribes
+for a bloom, **named and ordered as that manual emphasises them**. Page-level citations and the
+mined text are in `../research/RESPONSE_OPTIONS.md` (ledger E30–E37).
 
-Those five are **operational** — they move a tap or a dose during a bloom. There is a sixth
-answer that is not a lever at all but a **plant-design choice**, and it carries the strongest
-evidence in this document:
+| # | Response | Action word | What it is | Best for / honest limit |
+|---|---|---|---|---|
+| **1** | **Subsurface / beach-well intake** | *avoid* | intercepts the load through the intake itself, acting as engineered pretreatment (E30) | removes nearly all algae and >90% bacteria, biopolymers virtually eliminated, SDI −75–90%, opex −5 to −30% (E29); **a capital project — years, not hours**; site hydrogeology must allow it |
+| **2** | **Coagulation + DAF** | *separate gently* | low-shear flotation — the guide's "good choice for cell removal in areas likely to experience heavy algal blooms" (E30) | heavy-cell blooms; **but seawater practical removal is only 40–50%** (as low as 40%), full-scale seawater experience "very limited" (E31); poor at dissolved TEP |
+| **3** | **Coagulation + granular media filtration** | *separate conventionally* | the **most commonly used SWRO pretreatment today** (E32) | algal removal **20–90%+**, TOC 20–30% single-stage / 40–60% two-stage (E32) |
+| **4** | **Coagulation + UF/MF** | *polish* | membrane barrier for the residual | **>99% cell removal**; UF bloom-mode is stabilised by in-line coagulation at **0.5–1.5 mg Fe/L** (E33); shear can itself damage cells and *release* AOM, and large cells (_Noctiluca_) plug fibres (E33) |
+| **5** | **Containment** | *throttle or stop* | the consented severe-bloom actions | reduce capacity or **shut down the RO**; **suspend chlorination**; add a non-oxidizing biocide (**DBNPA**); **CIP afterwards** (E35); direct production loss |
+| — | **Oxidative lysis** (chlorination, copper, ferrate) | **rejected** | the counterfactual we never select | chlorination destroys cells, but "broken cells will release AOM, causing downstream fouling. **The AOM is more important in terms of negative impacts than the intact cells**" (E30) |
 
-| Method | Best for | Constraint |
-|---|---|---|
-| **Subsurface intake** (wells / beach or seabed galleries) | removing the *dissolved and colloidal* organic load — **SDI −75–90%, nearly all algae, biopolymers/polysaccharides that foul membranes virtually eliminated, opex −5–30%** (E29) | **capital project, years not hours**; capacity may be limiting; site-specific feasibility |
+Options 1–4 *avoid, separate, capture or polish* the load; option 5 is the last resort. The guide
+also lists what is **not** a solution, and we keep these out of the set: velocity caps (algal
+entrainment), microstrainers and cartridge filters (both foul during blooms) (E36), and
+oxidants/copper (lysis) (E30). Ultrasound remains a documented dead end at plant scale (E15).
 
 ![Surface intake vs subsurface intake](../figures/intake-types.svg)
 
 *Conventional **surface intake** (left) vs **subsurface intake** (right) — a beach well drawing
 through sand/alluvial material. Figure after Missimer et al. 2013 (E29), KAUST WDRC.*
 
-Subsurface intake is the one method that removes the fouling **precursor** rather than the
-bloom, and it does so by **filtration, not lysis** — the same "don't pop the algae" principle,
-executed at the intake. It is a different horizon from the rest of the set and is priced
-accordingly (see `../architecture/CONTROLLER_SPEC.md` §3c).
-
-**The operational method set is the plant's own treatment train — no hardware of ours.** We
-deliberately propose no physical treatment device we would build or sell: acoustophoresis
-(acoustic trapping in flowing water) is a documented dead end at plant scale (E15). The
-decision layer is the product; the plant already owns every operational lever it selects
-among. The one structural option we may *recommend* — subsurface intake — is likewise not our
-hardware: it is a plant-design choice the operator would build, and the layer only makes the
-capex case for it (E29, §3c of the controller spec).
+**The response set is the plant's own treatment train — no hardware of ours.** The controller
+proposes no physical treatment device we would build or sell; acoustophoresis (acoustic trapping
+in flowing water) is a documented dead end at plant scale (E15). Every operational lever above
+already belongs to the plant. The one structural option — subsurface intake — is likewise not our
+hardware: it is a plant-design choice the operator would build, and the controller only makes the
+capex case for it (E29, §3c of `../architecture/CONTROLLER_SPEC.md`).
 
 **Why this reduces cost *and* risk.** Two independent axes:
 
@@ -177,13 +200,15 @@ capex case for it (E29, §3c of the controller spec).
   dinoflagellate bloom do not respond to the same sequence; matching method to taxon stops
   paying for the wrong thing.
 - **Risk of "popping the algae"** — lysis is the mechanism that releases intracellular organic
-  matter, including TEP precursors, into the plant's feed. **Depth-selective intake never touches
-  the cell at all**, and gentle coagulation + DAF is low-shear; chemical oxidants rupture cells
-  and are the highest-lysis option in the set. So choosing a non-lytic method where it is
-  adequate lowers cost *and* lowers the fouling risk the whole project exists to avoid.
+  matter, including TEP precursors, into the plant's feed. **Subsurface intake never touches the
+  cell at all**, DAF is low-shear, and GMF/UF remove rather than rupture; chemical oxidants are
+  the **rejected counterfactual** and the highest-lysis option in the set (E30). So choosing a
+  non-lytic method where it is adequate lowers cost *and* lowers the fouling risk the whole
+  project exists to avoid.
 
 The FCI model prices each candidate against the plant's own cost structure and returns the
-cheapest adequate sequence **for the species detected**. That is the sale.
+cheapest adequate response **for the species detected and the confidence that it arrives**. That
+is the sale.
 
 Every incumbent sells *"we removed X% of algae."* Nobody was found selling *"here is which
 method for this species, here is what it will cost, and here is the evidence afterwards."*
@@ -197,24 +222,72 @@ skeptically, not triumphantly.
 > response** and the plant's own tariff and COGS.
 
 FCI is a **decision number**, not a forecast: it takes a bloom signal (forecast or observed),
-prices it against the plant's actual cost structure, and prices **each candidate response**
-(depth-switch / gentle coag + DAF / UF in-line / throttle)
-against it — then returns the cheapest adequate option **for the species detected**. Full
-specification: `../architecture/FCI_MODEL.md`. Calibration protocol:
-`../feasibility/RETROSPECTIVE_PROTOCOL.md`.
+prices it against the plant's actual cost structure, and prices **each candidate response** from
+the industry-standard five of §3.3 (subsurface intake / coagulation + DAF / coagulation + GMF /
+coagulation + UF-MF / containment) against it — then returns the cheapest adequate option **for
+the species detected and the confidence it arrives**. Full specification:
+`../architecture/FCI_MODEL.md`. Calibration protocol: `../feasibility/RETROSPECTIVE_PROTOCOL.md`.
 
 ---
 
-## 4. The two layers (unchanged from v3, repriced)
+## 4. The controller: a forecast alert and a risk-and-cost decision layer
 
-| Layer | What it is | Why an operator pays |
-|---|---|---|
-| **A — Fouling-$ Copilot** | Bloom signal → FCI + response recommendation + post-event savings report | Replaces guesswork during the weeks a bloom is live; produces a defensible number for finance, regulators and insurers |
-| **B — Response Control** | Closed-loop sequencing: depth selection → gentle coagulation + DAF → UF in-line coagulation backup, with a hard **no-oxidant** guardrail | Cuts response latency; prevents the "dial everything up at once" reaction that raises chemical cost and adds lysis |
+BloomShield adds two capabilities on top of the forecast and the hardware the plant already owns.
+Everything below is **software-only** — it moves a tap and a dose, nothing physical.
 
-Layer B works *with* the plant's existing hardware rather than against m³/s of water: you move a
-**tap** and a **dose**. No physical treatment device is proposed — acoustophoresis in flowing
-water remains infeasible (E15), and the product is the decision layer, not hardware.
+### 4.1 Forecast alert — lead time and probability
+
+The controller raises an alert in the form an operator can actually act on:
+
+> **Bloom expected to reach the intake in ~8 hours, P = 62%.**
+
+The alert carries two things a raw forecast does not: a **lead time** (the working window before
+the load arrives) and a **probability** (the confidence that it does). That window is the whole
+point — it is time to **top up coagulant and chemical stocks, prepare storage, staff the shift,
+and pre-position DAF or UF** so the response is already running when the load arrives. Response
+**latency — not membrane destruction — is the dominant verified bloom cost** (E20): both the Sept
+2026 Israeli event and Shuqaiq 2021 were *production-loss* events, and the feared membrane
+deterioration in Sept 2026 never materialised (E7). A raw 24–72 h forecast (E27) tells the plant
+*that* a bloom is coming; it does not turn that into a lead time, a probability, or a decision.
+
+### 4.2 Risk-and-cost decision layer — when to act, and at what confidence
+
+A bloom warning is not a decision. The operator still has to weigh the cost of acting and being
+wrong against the cost of waiting and being hit. The controller does that explicitly:
+
+> **Act when** p > p* = C_fa / (C_fa + (C_hit − C_mit)), equivalently **p* = 1 / (1 + R)** with
+> **R = (C_hit − C_mit) / C_fa**, where
+> **p** = probability the bloom reaches the intake within the lead time;
+> **C_fa** = cost of acting and being wrong (wasted pre-dosing or an unnecessary throttle);
+> **C_hit** = cost if the bloom hits while you waited (production loss + extra chemicals + CIP +
+> membrane amortisation);
+> **C_mit** = residual cost if it hits but you had prepared.
+
+**Worked default:** C_hit − C_mit = **250,000 SAR** and C_fa = **25,000 SAR** give R = 10 and
+**p* ≈ 9%**. *SIMULATED — consistent with the FCI model's event magnitudes (total bloom event
+897,181 SAR; `../architecture/FCI_MODEL.md`).*
+
+**The insight, stated plainly:** because the payoff is **asymmetric** — the hit costs ten times
+what a false alarm costs — a bloom probability as low as **roughly 10% already justifies
+pre-dosing**. A raw forecast gives the operator no way to know that, so the rational move on a
+10% warning stays invisible without the cost layer. This is the decision the product sells.
+
+**The threshold moves with the action — and it should.** The rule applies **per response**, not
+once for the whole plant, because each response carries its own C_fa:
+
+- A cheap, reversible **coagulant top-up** has a low C_fa, so it trips at a low p — worth doing
+  early and often.
+- An expensive, hard-to-reverse **throttle or shutdown** has a high C_fa, so it must demand a
+  **much higher p** before it is worth doing.
+
+**We cannot calibrate C_hit, C_mit or C_fa without one real plant's bloom + CIP + chemical +
+production records (M1/G1).** Until then every figure in this subsection is **SIMULATED** and the
+threshold is illustrative, not a setpoint.
+
+Layer behaviour: the controller works *with* the plant's existing hardware rather than against
+m³/s of water — it moves a **tap** and a **dose**. No physical treatment device is proposed —
+acoustophoresis in flowing water remains infeasible (E15) — and the product is this decision
+layer, not hardware.
 
 ---
 
@@ -240,9 +313,10 @@ water remains infeasible (E15), and the product is the decision layer, not hardw
 2. **FCI can be computed from public bloom data + plant records within a stated error band**
    (target ±40% on event cost). *Falsified if the model cannot beat a naive "average bloom
    month" baseline.*
-3. **Earlier response reduces cost** — reacting at WATCH (pre-dose, depth bias) costs less than
-   reacting at CRITICAL (full train + throttle). *Testable in simulation, then pilot. Falsified
-   if the CRITICAL-only strategy is never more expensive.*
+3. **Earlier response reduces cost** — acting at the low threshold p* (a cheap pre-dose while the
+   lead time is still open) costs less than reacting only at CRITICAL (full train + throttle).
+   *Testable in simulation, then pilot. Falsified if the CRITICAL-only strategy is never more
+   expensive.*
 4. **The no-oxidant rule does not cost performance** — the lysis-avoiding sequence does not
    leave a higher TEP/fouling load than the oxidant route. *Weakest claim; needs a partner
    plant or literature-only hedging. Say so out loud rather than papering over it.*

@@ -8,6 +8,11 @@
 
 ## 1. What v4 is
 
+**BloomShield is a forecast-aware adaptive pretreatment controller.** It consumes the bloom
+forecast a plant already receives — it does **not** forecast — and decides **which** pretreatment
+response to run, **when**, and **at what confidence**. Forecasting is an input, not our claim:
+Saudi Arabia already runs smart buoys and AI intake models 24–72 h ahead (E25–E27).
+
 v3 pivoted from physics (a device that kills algae) to economics (**a control layer that
 tells an operator what a bloom will cost and how to avoid the cost**). v4 is the version
 that turns that pivot into a **defensible, evidence-graded, buildable product plan** —
@@ -22,6 +27,11 @@ Three things define v4:
    enough to say precisely what the loss was — and, honestly, what it was *not*.
 3. **A build plan with numbers.** The FCI model, the controller state machine, the
    retrospective protocol and the pilot measurement plan are now specified, not gestured at.
+
+**v4.2 adds the product framing above** and two controller capabilities: a **forecast alert**
+(lead time + probability) and a **risk-and-cost decision layer** (act when p exceeds
+p* = 1/(1+R); default R = 10 → p* ≈ 9%). The response menu is now the **industry-standard five**.
+§3b logs the change.
 
 ---
 
@@ -41,7 +51,8 @@ v4/
 │   └── RETROSPECTIVE_PROTOCOL.md  ← M2: how to prove fouling-$ on one plant's records
 ├── lit/LITERATURE_REVIEW.md       ← re-verified evidence base, gaps stated plainly
 ├── research/
-│   ├── EVIDENCE_LEDGER.md         ← every claim → source → grade → forbidden claims
+│   ├── EVIDENCE_LEDGER.md         ← every claim → source → grade → forbidden claims (E1–E38)
+│   ├── RESPONSE_OPTIONS.md        ← the industry-standard five, mined from the IOC/IDA guide (E30–E37)
 │   └── INDEX.md                   ← change log (v3→v4) and open to-verify list
 ├── architecture/
 │   ├── SYSTEM_ARCHITECTURE.md     ← 3-tier system, data flow, what we build vs buy
@@ -54,7 +65,10 @@ v4/
 ├── test_plan/TEST_PLAN.md         ← bench-free validation: simulation + pilot protocol
 ├── pitch/
 │   ├── EXECUTIVE_SUMMARY.md       ← one-page, for a plant manager or a judge
-│   └── PITCH_DECK.md              ← slide-by-slide deck plan + judge Q&A
+│   ├── PITCH_DECK.md              ← slide-by-slide deck plan + judge Q&A
+│   ├── AI_DECK_PROMPT.md          ← single combined AI prompt (13 slides, both audiences)
+│   ├── PROMPT_INVESTOR.md         ← AI prompt: 11-slide investor deck ("the bet sheet")
+│   └── PROMPT_JUDGES.md           ← AI prompt: 12-slide judge deck ("claim · evidence · falsifier")
 └── competition/MIYAHTHON_PLAN.md  ← track choice, schedule, deliverables, Q&A
 ```
 
@@ -70,19 +84,31 @@ v4/
 | 4 | "UF + in-line coagulation at 0.4–0.8 mg Fe/L (Evides)" | **DOWNGRADED** | Evides Oosterschelde (3 years of UF-as-SWRO-pretreatment during algal blooms) is real; the **verified** figure is that buffer-tank dosing was **unstable at 1–4 mg Fe/L** in 2010 and the fix was **moving coagulation in-line** for the 2011 bloom. The 0.4–0.8 figure was not verified → do not cite it. |
 | 5 | "DAF is the industry standard for algal water" | **CONFIRMED + strengthened** | Ghallilah (RAK, 68 Ml/d, FEWA/Aquatech) DAF for red tide — confirmed. DAF > conventional gravity settling for algal-laden water — confirmed (*Desal. Water Treat.* 245 (2022) 45). |
 | 6 | "Intake depth switching avoids the bloom" | **STRENGTHENED, with a caveat** | Saudi-specific evidence: subsurface (well) intakes at three Jeddah SWRO plants removed ~all algae, up to 99% of bacteria, 84–100% of biopolymer NOM and a high share of TEP. Caveat: that is a **capex intake-design** result, not a moving-tap result — it proves intake choice is a fouling lever, not that our controller works. |
-| 7 | Tier-2 stack (depth-select → gentle coag + DAF → UF + in-line coag) | **KEPT** | No research overturned it; only the Fe/L figure moved. |
+| 7 | Tier-2 stack (depth-select → gentle coag + DAF → UF + in-line coag) | **KEPT in v4, then REPLACED in v4.2** | No research overturned it *in v4*; only the Fe/L figure moved. v4.2 replaced the menu with the industry-standard five (§3b, row 11). |
 | 8 | "No oxidant → no added lysis" | **KEPT, and vindicated narratively** | Israel's emergency response (Sept 2026) was **aerial copper-sulfate spraying** — an algicidal, lytic route — with results never published. That is the paradigm our thesis argues against, in the wild. |
 | 9 | Software/control-only, IP-clean | **KEPT** | Still orchestrating published unit processes; no device patents claimed. |
+
+### 3b. v4.1 → v4.2 change log (product framing)
+
+| # | v4.1 | v4.2 status | Detail |
+|---|---|---|---|
+| 10 | Product described as a "decision layer" (which method by species) | **REFINED** | Now a **forecast-aware adaptive pretreatment controller**: it consumes the forecast and decides *which* response, *when*, and *at what confidence*. Forecasting is explicitly an **input**, not our claim (E25–E27). |
+| 11 | Response menu was depth-selection / DAF / UF / throttle / oxidant | **REPLACED** | With the industry-standard five from the IOC/UNESCO–IDA guide: subsurface intake (*avoid*) → coagulation + DAF (*separate gently*) → coagulation + GMF (*separate conventionally*; the most-used SWRO pretreatment today) → coagulation + UF/MF (*polish*) → containment (throttle/stop + DBNPA + CIP). Oxidative lysis is the rejected counterfactual. Page-cited in `research/RESPONSE_OPTIONS.md` (E30–E37). |
+| 12 | No explicit act/wait rule | **ADDED** | Risk-and-cost decision layer: act when p > p* = C_fa/(C_fa + (C_hit − C_mit)) = 1/(1+R). Default R = 10 → **p* ≈ 9%** (*SIMULATED*); because the payoff is asymmetric, a ~10% bloom risk already justifies pre-dosing. |
+| 13 | No forecast alert | **ADDED** | The controller raises a lead-time + probability alert ("bloom at intake in ~8 h, P = 62%") so the plant can top up chemicals, prepare storage, staff the shift and pre-position DAF/UF. Latency, not membrane destruction, is the dominant verified cost (E20). |
 
 ---
 
 ## 4. The one-line v4 thesis
 
+> **BloomShield is a forecast-aware adaptive pretreatment controller — it consumes the forecast
+> the plant already has and decides which response, when, and at what confidence.**
+>
 > A bloom does not have to kill your membranes to cost you money. It costs you when the
 > response is **wrong for the species** — or arrives after the load. Saudi Arabia already
 > forecasts blooms 24–72 h ahead and already owns the treatment hardware. We sell the
-> **choice**: which method, for *this* species, at the least cost — priced in fouling-$,
-> not in cells removed.
+> **decision**: which method, for *this* species, at what confidence and what cost — priced in
+> fouling-$, not in cells removed.
 
 ---
 
@@ -93,6 +119,10 @@ v4/
 | Problem is real and evidenced | **A/B** — verified news + peer-reviewed chemistry; no plant-level $ breakdown in public |
 | TEP survives conventional pretreatment | **A** — full-scale data |
 | Saudi already monitors + forecasts | **B/C** — 35 smart buoys (NCEC); SWCC/ACWA/TAQA AI forecasts 24–72 h (E25–E27). **Do not pitch prediction.** |
+| The industry-standard five responses | **B** — IOC/UNESCO–IDA Guide No. 78, page-cited per option (E30–E37). Consensus manual → B, not A (regraded v4.2) |
+| No-lysis also protects the toxin barrier | **B** — Guide Ch. 6 §6.2/§6.6, Ch. 8 §8.3; toxins stay intracellular and are removed in pretreatment (E39). Limit at E40 |
+| Forecast alert (lead time + probability) | **D** — our construction on top of the plant's existing forecast (E25–E27); a translation of their signal, not a prediction |
+| Act/wait decision rule (p* ≈ 9%) | **D** — our reasoning; C_hit, C_mit, C_fa stay **SIMULATED** until one plant's records (M1/G1) |
 | **Method-by-species selection** is novel and unsold | **D/X** — no competitor found; apply a skeptical lens, not a victory lap |
 | Our controller improves outcomes | **UNPROVEN** — simulation + one plant pilot required; this is the whole bet |
 | Market | niche B2B, **single-digit-$M ARR** ceiling; wins MiyahThon, not a unicorn |

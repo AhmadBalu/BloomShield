@@ -19,7 +19,9 @@ import { timeAt } from "@/lib/replay";
 import { AlertTimeline } from "./alert-timeline";
 import { ResponsePanel } from "./response-panel";
 import { DemoControls } from "./demo-controls";
+import { DecisionPanel } from "./decision-panel";
 import { EvidencePanel } from "./evidence-panel";
+import { ForecastPanel } from "./forecast-panel";
 import { FusionPanel, SatelliteView, SystemView } from "./intelligence-panels";
 import { IncidentSummary, MitigationPanel } from "./mitigation-panel";
 import { Navigation, type View } from "./navigation";
@@ -247,6 +249,7 @@ export function CommandCenter() {
                   <SourceBadge />
                 </div>
               )}
+              <ForecastPanel />
               <div className="operations-grid">
                 <div className="map-column">
                   <div className="section-title">
@@ -265,6 +268,7 @@ export function CommandCenter() {
                   className={`decision-column ${state.stage >= DEMO.recommendationStage ? "action-first" : ""}`}
                   aria-label="Risk assessment and response"
                 >
+                  <DecisionPanel />
                   <FusionPanel snapshot={snapshot} state={state} />
                   <MitigationPanel
                     state={state}
@@ -337,7 +341,9 @@ export function CommandCenter() {
                 chamber={snapshot.chamber}
                 riskScore={snapshot.risk.data?.score ?? 0}
                 demo={demo}
+                authorized={Boolean(state.authorizedAt)}
               />
+              <DecisionPanel />
               <MitigationPanel
                 state={state}
                 snapshot={snapshot}

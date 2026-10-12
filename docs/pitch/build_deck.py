@@ -4,6 +4,12 @@
 Why: python-pptx's default template renders plain white bullet walls.
 Rendering designed HTML through headless chromium and placing full-bleed
 images gives real typography, colour and layout control.
+
+v4.2 (Oct 12 2026) — rebuilt to match docs/pitch/WINNING_PITCH.md. The previous
+slide set was pre-pivot: it had no forecast alert, no decision rule, and no
+measured evidence, and it still carried the withdrawn "Cost AND risk" claim.
+This set fixes all three, leads with the site's measured bloom window, and
+states the decision rule WITH its validity condition on the slide.
 """
 import subprocess, os, glob, sys
 from pptx import Presentation
@@ -13,6 +19,7 @@ CHROME = "/root/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome"
 W, H = 1920, 1080
 OUT = "/root/.hermes/cache/scratch/deck_build"
 DECK = "/root/bloomshield Latest/docs/pitch/BloomShield_Pitch.pptx"
+TOTAL = 14
 
 # ---------- design system ----------
 CSS = """
@@ -77,6 +84,24 @@ ul.b li.dim:before{width:12px;height:12px;top:18px;background:#5b7f96}
 .col.good h3{color:#7ee0a0}
 .col.bad h3{color:#ff8080}
 
+/* month bars — the measured bloom window */
+.months{display:flex;align-items:flex-end;gap:18px;margin-top:34px;height:320px}
+.mcell{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.mbar{width:100%%;border-radius:6px 6px 0 0;background:#5fd4ff;opacity:.72}
+.mcell.mp .mbar{background:#fbbf24;opacity:1}
+.mcell.mz .mbar{background:#33454f;opacity:1}
+.mlab{font-size:19px;color:#8fb0c6;margin-top:12px}
+.mval{font-size:22px;color:#eaf6ff;font-weight:700;margin-top:4px}
+.mcell.mp .mlab,.mcell.mp .mval{color:#fbbf24}
+.mcell.mz .mval{color:#5b7f96}
+
+/* decision rule strip */
+.rulebox{margin-top:34px;border:1px solid rgba(95,212,255,.35);border-radius:20px;
+  padding:34px 38px;background:rgba(95,212,255,.07)}
+.rulebox .eq{font-family:'DejaVu Sans Mono',monospace;font-size:34px;color:#5fd4ff}
+.rulebox .cond{margin-top:20px;font-size:25px;color:#fbbf24;line-height:1.45}
+.rulebox .ex{margin-top:16px;font-size:22px;color:#a9c8dc;line-height:1.45}
+
 .footer{position:absolute;bottom:42px;left:120px;right:120px;display:flex;
   justify-content:space-between;font-size:20px;color:#5b7f96;letter-spacing:1px}
 .pg{display:none}
@@ -94,7 +119,7 @@ ul.b li.dim:before{width:12px;height:12px;top:18px;background:#5b7f96}
 .small{font-size:23px;color:#6f92a8;letter-spacing:2px;margin-top:52px}
 """
 
-def page(body, num=None, total=13, footer_left="BloomShield", footer_right="MiyahThon 2026"):
+def page(body, num=None, total=TOTAL, footer_left="BloomShield", footer_right="MiyahThon 2026"):
     f = ""
     if num:
         f = (f'<div class="footer"><span>{footer_left} · {footer_right}</span>'
@@ -118,28 +143,62 @@ def w(title, kicker, bullets, num, src=None):
       {s}
     </div>""", num)
 
+# ---------- measured data (the team's own record) ----------
+# Copernicus CMEMS L3 multi-4km daily, Fujairah box (56.8-57.6E, 24.8-25.6N),
+# 1998-01-01 -> 2026-10-03, 6,714 valid days. Reproduce:
+#   python3 data/scripts/bloom_event_stats.py
+BLOOM_MONTHS = [("Jan", 17), ("Feb", 95), ("Mar", 56), ("Apr", 9),
+                ("May", 0), ("Jun", 0), ("Jul", 0), ("Aug", 0),
+                ("Sep", 0), ("Oct", 0), ("Nov", 10), ("Dec", 4)]
+MAX_MONTH = max(v for _, v in BLOOM_MONTHS)
+
+def months_html():
+    cells = []
+    for name, v in BLOOM_MONTHS:
+        h = max(8, int(v / MAX_MONTH * 210)) if v else 8
+        cls = "mz" if v == 0 else ("mp" if v >= 50 else "mo")
+        cells.append(
+            f'<div class="mcell {cls}"><div class="mbar" style="height:{h}px"></div>'
+            f'<div class="mlab">{name}</div><div class="mval">{v}</div></div>'
+        )
+    return "".join(cells)
+
 slides = []
 
 # 1 TITLE
 slides.append(page("""<div class="title-wrap">
   <div class="wordmark">BloomShield</div>
   <div class="bar"></div>
-  <div class="tag">The bloom-cost control layer for SWRO intakes.<br>
-  Forecasts say a bloom is coming. <b>We say which response, for this species.</b></div>
+  <div class="tag">A forecast-aware adaptive pretreatment controller.<br>
+  You already know the bloom is coming. <b>We decide what to do about it — and when.</b></div>
   <div class="small">MIYAHTHON 2026 &nbsp;·&nbsp; EFFAT UNIVERSITY, JEDDAH</div>
-</div>""", None, 13))
+</div>""", None))
 
-# 2 THE SHOCK
+# 2 MEASURED WINDOW — the strongest fact in the project
+slides.append(page(f"""<div class="wrap">
+  <div class="kicker">Measured, not assumed</div>
+  <h1 class="sm">This site's bloom window is known</h1>
+  <div class="rule"></div>
+  <div class="months">{months_html()}</div>
+  <ul class="b" style="margin-top:34px">
+    <li class="hi">Every bloom day in 28.8 years falls in Nov–Apr. May–October: zero.</li>
+    <li>Bloom days above 5 µg/L are <b>2.84%</b> of the record — about <b>3.1 events a year</b>.</li>
+    <li>Events are short: median <b>1 day</b>, longest 13. The decision window is days.</li>
+  </ul>
+  <div class="src">Our analysis of Copernicus CMEMS L3 multi-4 km daily chlorophyll-a, Fujairah box, 1998–2026 (6,714 valid days). Bloom days per month at CHL &gt; 5 µg/L. Reproduction script in the repo.</div>
+</div>""", 2))
+
+# 3 THE SHOCK
 slides.append(w("Five of six plants went down", "September 2026", [
     ("A microalgae carpet <b>100 km × 7 km</b> reached the Israeli coast", ""),
     ("Five of six coastal desalination plants were taken offline", "hi"),
     ("Those six plants supply <b>more than 60%</b> of the country's drinking water", ""),
     ("Weeks later, three were still at reduced capacity", ""),
-], 2, "Source: CNN / BBC, September 2026"))
+], 3, "Source: CNN / BBC, September 2026"))
 
-# 3 WHAT IT COST
+# 4 WHAT IT COST — and the correction we made to our own story
 slides.append(page(f"""<div class="wrap">
-  <div class="kicker">What it actually cost</div>
+  <div class="kicker">What it actually cost — and a correction</div>
   <h1 class="sm">It was not the membranes</h1>
   <div class="rule"></div>
   <div class="stats">
@@ -150,15 +209,17 @@ slides.append(page(f"""<div class="wrap">
     <div class="stat"><div class="n bad">?</div><div class="l">efficacy of the emergency
       copper algicide spray — never published</div></div>
   </div>
-  <ul class="b" style="margin-top:46px">
+  <ul class="b" style="margin-top:40px">
     <li class="hi">The real loss was uptime, chemicals and pretreatment overload</li>
+    <li class="warn">We corrected our own earlier version of this story — which had
+      pitched membrane destruction as the flagship cost</li>
   </ul>
   <div class="src">Source: Calcalist, October 2026</div>
-</div>""", 3))
+</div>""", 4))
 
-# 4 REGIONAL
+# 5 REGIONAL
 slides.append(page(f"""<div class="wrap">
-  <div class="kicker">It happens here too</div>
+  <div class="kicker">This is a Gulf problem, not an imported one</div>
   <h1 class="sm">The Gulf has lived this before</h1>
   <div class="rule"></div>
   <div class="stats">
@@ -169,13 +230,13 @@ slides.append(page(f"""<div class="wrap">
     <div class="stat"><div class="n">−30%</div><div class="l">pumping to the Asir and Jazan
       regions</div></div>
   </div>
-  <ul class="b" style="margin-top:44px">
+  <ul class="b" style="margin-top:40px">
     <li class="hi">Cause: pretreatment clogging and unacceptable feedwater quality — not dead membranes</li>
   </ul>
   <div class="src">Sources: Richlen et al. 2010; Desal. Water Treat. 252 (2022)</div>
-</div>""", 4))
+</div>""", 5))
 
-# 5 MECHANISM
+# 6 MECHANISM
 slides.append(page(f"""<div class="wrap">
   <div class="kicker">Why it happens</div>
   <h1 class="sm">It is not the cells — it is what they leak</h1>
@@ -186,14 +247,34 @@ slides.append(page(f"""<div class="wrap">
     <div class="stat"><div class="n bad">~30%</div><div class="l">of TEP removed — the
       polysaccharide that actually fouls RO</div></div>
   </div>
-  <ul class="b" style="margin-top:44px">
+  <ul class="b" style="margin-top:40px">
     <li class="hi">TEP — transparent exopolymer particles — is a primary RO biofoulant</li>
-    <li class="bad">Lysing cells RELEASES more TEP — so "kill the bloom" can make it worse</li>
+    <li class="bad">Lysing cells RELEASES more of it — so "kill the bloom" can make things worse</li>
   </ul>
-  <div class="src">Sources: Meng et al. 2020; Adom full-scale study (300,000 m³/d)</div>
-</div>""", 5))
+  <div class="src">Sources: Meng et al. 2020 (Water Research 181:115930); Adom full-scale study (300,000 m³/d)</div>
+</div>""", 6))
 
-# 6 WHAT SAUDI HAS (credibility)
+# 7 THE TOXIN STRENGTH — new; this was the hole the review found
+slides.append(page(f"""<div class="wrap">
+  <div class="kicker">And it protects the toxin barrier</div>
+  <h1 class="sm">No-lysis is a health argument too</h1>
+  <div class="rule"></div>
+  <ul class="b">
+    <li>Chlorine lyses cells and releases AOM <b>and intracellular toxins</b></li>
+    <li class="hi">"Retaining toxins inside the algal cells will improve their removal in
+      SWRO pretreatment processes"</li>
+    <li>"This allows <b>intracellular toxin removal upstream of the RO step</b> and thus less
+      dependence on this process as a sole toxin removal mechanism"</li>
+  </ul>
+  <ul class="b" style="margin-top:36px">
+    <li class="warn">The limit, stated with equal force: oxidants DO degrade some toxins.
+      No-lysis is the better default — <b>not</b> a toxin-control strategy, and never a
+      substitute for the plant's toxin barrier.</li>
+  </ul>
+  <div class="src">Source: IOC/UNESCO–IDA Guide No. 78 (2017) — Ch. 6 §6.2 p.200, §6.6 p.199; Ch. 8 §8.3 p.228</div>
+</div>""", 7))
+
+# 8 WHAT SAUDI HAS (the concession)
 slides.append(page(f"""<div class="wrap">
   <div class="kicker">What Saudi Arabia already has</div>
   <h1 class="sm">Prediction is already solved here</h1>
@@ -204,140 +285,126 @@ slides.append(page(f"""<div class="wrap">
     <li class="hi"><b>SWCC, ACWA Power and TAQA</b> already run AI intake models forecasting blooms 24–72 h ahead</li>
     <li>And the hardware: DAF designed for red tides; UF in-line coagulation proven as bloom mode</li>
   </ul>
-  <ul class="b" style="margin-top:40px">
+  <ul class="b" style="margin-top:36px">
     <li class="warn">So we do not pitch prediction. And we do not pitch treatment hardware.</li>
   </ul>
-  <div class="src">Sources: Arab News / NCEC (2026); industry analysis (2026)</div>
-</div>""", 6))
-
-# 7 THE REAL GAP
-slides.append(page(f"""<div class="wrap">
-  <div class="kicker">The real gap</div>
-  <h1 class="sm">Nobody picks the method by species</h1>
-  <div class="rule"></div>
-  <ul class="b">
-    <li>Every incumbent either <b>forecasts</b>, or runs <b>one fixed treatment train</b></li>
-    <li class="dim">But the methods are not interchangeable:</li>
-  </ul>
-  <div class="mrow">
-    <div class="mcard mid"><div class="t">DAF</div><div class="d">Captures buoyant cells and
-      particulate TEP — misses the dissolved fraction</div></div>
-    <div class="mcard mid"><div class="t">Depth draw</div><div class="d">Void in well-mixed
-      water — no clean layer to select</div></div>
-    <div class="mcard mid"><div class="t">UF in-line</div><div class="d">Catches the dissolved
-      TEP residual — needs in-line coagulation</div></div>
-  </div>
-  <ul class="b" style="margin-top:38px">
-    <li class="hi">A Cochlodinium bloom and a diatom bloom are NOT the same problem at the same chlorophyll reading</li>
-  </ul>
-</div>""", 7))
-
-# 8 THE PRODUCT
-slides.append(page(f"""<div class="wrap">
-  <div class="kicker">The product</div>
-  <h1 class="sm">Species-aware method selection</h1>
-  <div class="rule"></div>
-  <ul class="b">
-    <li><b>1.</b> Identify what is blooming — from the signal you already have</li>
-    <li><b>2.</b> Select the method for that species and price every option</li>
-    <li><b>3.</b> Return an <b>FCI</b> — a Fouling-Cost Impact number in riyals, with an error band</li>
-    <li><b>4.</b> Log an auditable record: what happened, what it cost, what was recommended</li>
-  </ul>
-  <div class="mrow" style="margin-top:38px">
-    <div class="mcard ok"><div class="t">depth draw</div></div>
-    <div class="mcard ok"><div class="t">coag + DAF</div></div>
-    <div class="mcard ok"><div class="t">UF in-line</div></div>
-    <div class="mcard no"><div class="t">oxidant — flagged against</div></div>
-  </div>
+  <div class="src">Sources: Arab News / NCEC (2026); industry analysis (2026) — graded B/C, re-verify before quoting</div>
 </div>""", 8))
 
-# 9 COST AND RISK
+# 9 WHAT WE DO NOT CLAIM — the deliberate fence, before the Q&A
 slides.append(page(f"""<div class="wrap">
-  <div class="kicker">Two things improve at once</div>
-  <h1 class="sm">Cost AND risk</h1>
+  <div class="kicker">Read this before you tear it apart</div>
+  <h1 class="sm">What we do not claim</h1>
   <div class="rule"></div>
-  <div class="two">
-    <div class="col good">
-      <h3>COST — stop paying for the wrong lever</h3>
-      <ul class="b">
-        <li>A diatom bloom and a buoyant dinoflagellate bloom do not take the same sequence</li>
-        <li>Matching method to taxon stops the waste</li>
-      </ul>
-    </div>
-    <div class="col bad">
-      <h3>RISK — don't pop the algae</h3>
-      <ul class="b">
-        <li>Lysis releases the organic matter that fouls your membrane</li>
-        <li class="bad">Oxidants rupture cells — highest lysis risk</li>
-      </ul>
-    </div>
-  </div>
+  <ul class="b">
+    <li>We do not forecast. Saudi already does. We consume that forecast.</li>
+    <li>We do not control, reduce or optimise your fouling load — we cannot measure it online,
+      and we will not pretend otherwise</li>
+    <li>There is no TEP sensor. We use surrogates and say so</li>
+    <li class="warn">We hold no forecast-accuracy figure — for any marine HAB, anywhere</li>
+    <li class="warn">We have no plant data, no pilot, no customer, and no endorsement from any
+      Saudi entity</li>
+  </ul>
   <ul class="b" style="margin-top:30px">
-    <li class="hi">Depth-selective intake never touches the cell at all</li>
-    <li class="hi">Gentle coagulation + DAF is low-shear — cells come out intact</li>
+    <li class="hi">What we do sell is narrower, and real: <b>which response, and when</b></li>
   </ul>
 </div>""", 9))
 
-# 10 THE METHOD SET
+# 10 THE DECISION — the rule, WITH its limit on the slide
+slides.append(page(f"""<div class="wrap">
+  <div class="kicker">The decision the forecast leaves out</div>
+  <h1 class="xs">Act now, or wait? Decide by expected value</h1>
+  <div class="rule"></div>
+  <div class="stats">
+    <div class="stat"><div class="n">C_fa</div><div class="l">cost of acting and being wrong —
+      25,000 SAR <i>(modelled)</i></div></div>
+    <div class="stat"><div class="n">C_hit − C_mit</div><div class="l">cost of being caught
+      unprepared — 250,000 SAR <i>(modelled)</i></div></div>
+    <div class="stat"><div class="n warn">R = 10</div><div class="l">so the threshold sits at
+      p* ≈ 9%</div></div>
+  </div>
+  <div class="rulebox">
+    <div class="eq">ACT when p &gt; p* = C_fa / (C_fa + (C_hit − C_mit)) = 1/(1+R)</div>
+    <div class="cond">This is a RATIO of two modelled costs. The "act at ~10%" headline holds
+      ONLY while R ≥ 9. At R = 2.5 the same rule says <b>wait</b> on a 10% signal — p* = 28.6%.</div>
+    <div class="ex">Every figure here is ESTIMATED, not measured. Calibrating R from one plant's
+      false-alarm and hit records is the first thing the money buys.</div>
+  </div>
+</div>""", 10))
+
+# 11 THE FIVE RESPONSES — the industry's own menu
+slides.append(page(f"""<div class="wrap">
+  <div class="kicker">The menu is the industry's, not ours</div>
+  <h1 class="sm">Five responses — read off the practitioners' guide</h1>
+  <div class="rule"></div>
+  <div class="mrow">
+    <div class="mcard ok"><div class="t">1 · Avoid</div>
+      <div class="d">Subsurface / beach-well intake. Engineered pretreatment — nearly all algae
+      removed, SDI −75–90%</div></div>
+    <div class="mcard ok"><div class="t">2 · Separate gently</div>
+      <div class="d">Coagulation + DAF. Best for heavy cell blooms. Seawater removal only 40–50%</div></div>
+    <div class="mcard ok"><div class="t">3 · Separate</div>
+      <div class="d">Coagulation + granular media. The most widely installed SWRO pretreatment today</div></div>
+  </div>
+  <div class="mrow">
+    <div class="mcard ok"><div class="t">4 · Polish</div>
+      <div class="d">Coagulation + UF/MF. &gt;99% cell removal at 0.5–1.5 mg Fe/L</div></div>
+    <div class="mcard mid"><div class="t">5 · Contain</div>
+      <div class="d">Throttle or stop; suspend chlorination; non-oxidizing biocide; CIP after</div></div>
+    <div class="mcard no"><div class="t">— not a response</div>
+      <div class="d">Oxidant lysis. It converts cells into the foulant we are trying to keep out</div></div>
+  </div>
+  <div class="src">Source: IOC/UNESCO–IDA Guide No. 78 (2017), Ch. 9 — page-cited in the repo (grade B: consensus manual)</div>
+</div>""", 11))
+
+# 12 THE METHOD SET / no hardware
 slides.append(page(f"""<div class="wrap">
   <div class="kicker">The method set</div>
   <h1 class="xs">Your own levers — we add no hardware</h1>
   <div class="rule"></div>
   <ul class="b">
-    <li class="hi">Every <b>operational</b> method the selector chooses among <b>already exists in the plant</b></li>
-    <li class="dim">Depth-selective intake · coagulation + DAF · UF in-line · controlled throttle</li>
-    <li>We do not propose physical treatment devices — acoustophoresis is a documented dead end</li>
+    <li class="hi">Every method the controller selects among <b>already exists in the plant</b></li>
+    <li class="dim">Subsurface/depth draw · coagulation + DAF · granular media · UF in-line · controlled throttle</li>
+    <li>We propose no physical treatment device — acoustophoresis is a documented dead end</li>
     <li class="warn">That is why this is software, not a hardware sale</li>
   </ul>
-  <div class="mrow" style="margin-top:40px">
+  <div class="mrow" style="margin-top:36px">
     <div class="mcard ok"><div class="t">depth draw</div><div class="d">no chemical, no lysis</div></div>
     <div class="mcard ok"><div class="t">coag + DAF</div><div class="d">buoyant cells, particulate TEP</div></div>
-    <div class="mcard ok"><div class="t">UF in-line</div><div class="d">dissolved TEP residual</div></div>
-    <div class="mcard mid"><div class="t">throttle</div><div class="d">last resort — direct production loss</div></div>
+    <div class="mcard ok"><div class="t">coag + media</div><div class="d">the installed baseline</div></div>
+    <div class="mcard ok"><div class="t">UF in-line</div><div class="d">the dissolved residual</div></div>
     <div class="mcard no"><div class="t">oxidant</div><div class="d">flagged against — lysis adds foulant</div></div>
   </div>
-  <div class="mrow" style="margin-top:22px">
-    <div class="mcard ok" style="flex:1"><div class="t">+ structural horizon: subsurface intake (wells / seabed galleries)</div><div class="d">Missimer et al. 2013 (KAUST): SDI −75–90%, nearly all algae, biopolymers &amp; polysaccharides that foul membranes virtually eliminated, opex −5–30% — filtered, not lysed. A capital project, so we price it as a retrofit case, not a lever.</div></div>
-  </div>
-</div>""", 10))
+</div>""", 12))
 
-# 11 PROVE OR KILL
+# 13 PROVE OR KILL
 slides.append(w("How we prove it — or kill it", "Validation", [
     ("Pre-registered tests on one plant's own records", "hi"),
     ("We beat the naive baseline, or we report the null", ""),
     ("Kill criteria are written down <b>before</b> we see any data", ""),
     ("K2: if the records show no bloom cost, we report the null and stop selling avoided cost", "dim"),
     ("What is NOT proven: that our selector improves outcomes", "warn"),
-], 11))
+], 13))
 
-# 12 BUSINESS
+# 14 BUSINESS + THE ASK
 slides.append(page(f"""<div class="wrap">
-  <div class="kicker">Business</div>
-  <h1 class="sm">A small, honest, fundable niche</h1>
+  <div class="kicker">The ask</div>
+  <h1 class="xs">One plant. One dataset. Then we know.</h1>
   <div class="rule"></div>
   <div class="mrow">
     <div class="mcard ok"><div class="t">P0 · Retrospective</div>
-      <div class="d">SAR 60–120k per plant<br>What did your last bloom actually cost?
-      Under NDA, free first.</div></div>
+      <div class="d">SAR 60–120k <i>(est.)</i><br>What did your last bloom actually cost?
+      On your own records, under NDA, free first.</div></div>
     <div class="mcard ok"><div class="t">P1 · Copilot</div>
-      <div class="d">SAR 15–35k per plant / month<br>Live method selection and FCI</div></div>
-    <div class="mcard mid"><div class="t">P2 · Control integration</div>
-      <div class="d">Share-of-savings alternative</div></div>
+      <div class="d">SAR 15–35k / plant / month <i>(est.)</i><br>The recurring decision layer</div></div>
+    <div class="mcard mid"><div class="t">Ceiling, honestly</div>
+      <div class="d">10–20 Gulf plants ≈ a single-digit-$M ARR business. Small, real, fundable.</div></div>
   </div>
-  <ul class="b" style="margin-top:40px">
-    <li class="warn">Ceiling, stated honestly: a handful of Gulf plants — a single-digit-$M ARR business</li>
+  <ul class="b" style="margin-top:34px">
+    <li class="hi">Ask now: one plant's 12–24 months of production, dosing, CIP and turbidity records — under NDA</li>
+    <li class="warn">Money asked at this stage: prize/grant funding for ~$150–600 of compute. Not a product sale.</li>
   </ul>
-</div>""", 12))
-
-# 13 THE ASK
-slides.append(page("""<div class="title-wrap">
-  <div class="kicker">The ask</div>
-  <div class="wordmark" style="font-size:104px">One plant.<br>One dataset.</div>
-  <div class="bar"></div>
-  <div class="tag">12–24 months of production, dosing, CIP and turbidity records — under NDA.<br>
-  We return a retrospective on what your last bloom actually cost — <b>free</b>.</div>
-  <div class="small">MONEY ASKED AT THIS STAGE: PRIZE / GRANT FUNDING FOR ~$150–600 OF COMPUTE. NOT A PRODUCT SALE.</div>
-</div>""", 13, 13))
+</div>""", 14))
 
 # ---------- render ----------
 os.makedirs(OUT, exist_ok=True)

@@ -1,4 +1,10 @@
-export type ResponseKey = "conventional" | "intercept" | "capture" | "polish" | "pause";
+export type ResponseKey =
+  | "conventional"
+  | "intercept"
+  | "capture"
+  | "media"
+  | "polish"
+  | "pause";
 
 export type MitigationResponse = {
   key: ResponseKey;
@@ -13,6 +19,8 @@ export type MitigationResponse = {
   uptime: number;
   lysis: string;
   cost: string;
+  /** Basis for the modelled figures. Must name the citation anchor or say UNVERIFIED. */
+  basis: string;
   naive?: boolean;
 };
 
@@ -22,61 +30,91 @@ export const RESPONSES: MitigationResponse[] = [
     n: "00",
     name: "Conventional",
     tagline: "Kill the bloom",
-    useWhen: "What most plants do today: dose an oxidant or cavitate the cells.",
-    does: "Killing the algae bursts the cells and releases their transparent exopolymer particles (TEP) straight into the feed — protecting the intake, poisoning the membrane.",
+    useWhen:
+      "What many plants still default to under a bloom: dose an oxidant (chlorine, copper, ferrate) or cavitate the cells to kill the bloom.",
+    does: "Killing the algae bursts the cells and releases their algal organic matter (AOM) — including the sticky transparent exopolymer particles (TEP) — straight into the feed. The IOC/UNESCO-IDA guide is explicit: chlorination destroys HAB cells, but 'broken cells will release AOM, causing downstream fouling', and 'the AOM is more important in terms of negative impacts than the intact cells, which are more easily removed during pretreatment' (IOC/IDA Guide No. 78, Ch.9 §9.11 p.307). It protects the intake while poisoning the membrane.",
     tepToMembrane: 88,
     uptime: 70,
     lysis: "High — by design",
     cost: "Low chemical · high membrane",
+    basis:
+      "Oxidative lysis converts cells to dissolved AOM; the AOM is the dominant downstream foulant (Guide §9.11). Modelled TEP-to-membrane figure is a projection, not measured.",
     naive: true,
   },
   {
     key: "intercept",
     n: "01",
     name: "Intercept",
-    tagline: "Depth-selective intake",
-    useWhen: "The bloom is stratified — a clean layer exists above or below it.",
-    does: "Draw only from the clean depth. The bloom never enters the plant, so nothing is dosed and nothing is lysed. Void in well-mixed water — say so.",
-    tepToMembrane: 18,
+    tagline: "Subsurface intake + depth-selective draw",
+    useWhen:
+      "A clean withdrawal point exists — a well, beach-well or seabed gallery (strong form), or a clean depth above/below the bloom (weak form).",
+    does: "Lead with the documented strong form: a subsurface intake — well, beach-well or seabed gallery — acts as engineered pretreatment. It removes nearly all algae and >90% of bacteria, lowers SDI by 75–90% and virtually eliminates the sticky biopolymers that cause organic membrane biofouling (Missimer et al. 2013, Desalination 322:37-51); the guide concludes that most subsurface intakes 'would allow a SWRO plant to operate continuously during a bloom without interruption' (Ch.6 §6.6 p.199). Depth-selective draw is the weak form and has a hard limit: in well-mixed water it is void, and motile or diel-migrating species move through the water column, so a fixed deep intake is not a guarantee.",
+    tepToMembrane: 12,
     uptime: 96,
     lysis: "None",
-    cost: "Low · valve + control",
+    cost: "Low opex · well capex",
+    basis:
+      "Subsurface intake removes nearly all algae and SDI −75–90% (Missimer et al. 2013, Desalination 322:37-51). Depth-selective draw is the weak form and is void in mixed water. Modelled TEP-to-membrane figure is a projection.",
   },
   {
     key: "capture",
     n: "02",
     name: "Capture",
     tagline: "Gentle coagulation + DAF",
-    useWhen: "The bloom must be drawn in, and cells + particulate TEP need removing.",
-    does: "Low-dose Fe/Al at the plant's own design range, low shear, no oxidant. Cells float out intact; particulate TEP goes with them. DAF is the proven separation for algal water.",
-    tepToMembrane: 32,
+    useWhen:
+      "The bloom must be drawn in and cells plus particulate TEP need removing — the classic case for a heavy bloom.",
+    does: "Low-dose Fe/Al coagulation with dissolved air flotation. DAF 'is a good choice for cell removal in areas likely to experience heavy algal blooms, as it lifts and removes cells from the seawater in a relatively gentle manner' (Ch.9 §9.11 p.307), and coagulation removes AOM better than the alternatives. Be honest about seawater, though: practical algal removal in seawater DAF is 40–50% and 'can be as low as 40%', versus 90–99% in freshwater; up to 99% is reachable only with optimised coagulation-flocculation, and full-scale seawater experience is 'very limited' (Ch.9 §9.5.4/§9.5.6 pp.277-278).",
+    tepToMembrane: 34,
     uptime: 92,
     lysis: "Low — controlled",
     cost: "Medium · chemicals + DAF",
+    basis:
+      "Seawater DAF 40-50% cell removal typical, up to 99% optimised (IOC/IDA Guide No.78 Ch.9 §9.5.4,§9.5.6). Remaining TEP reaching membrane is a MODELLED projection, not measured.",
+  },
+  {
+    key: "media",
+    n: "03",
+    name: "Media Filter",
+    tagline: "Coagulation + granular media filtration",
+    useWhen:
+      "You want the workhorse: standard coagulation and filtration already fitted at most SWRO plants, tuned for a bloom.",
+    does: "Coagulation plus granular media filtration (GMF) is 'the most commonly used source water pretreatment process for SWRO desalination plants today' (Ch.9 §9.6.1). Algal removal spans 20–90%+ depending on species and size; TOC removal is 20–30% for a single-stage dual-media filter and 40–60% with a deep two-stage system, where the first (coarse) stage removes 60–80% of total solids and the second stage >99%. It is robust but blunter on cells than a membrane barrier: dual media removes ~74% of algae where UF reaches 99%+ (Gustalli et al. 2013) (Ch.9 §9.6.1/§9.6.6).",
+    tepToMembrane: 28,
+    uptime: 91,
+    lysis: "Low — controlled",
+    cost: "Low · coagulant + filters",
+    basis:
+      "GMF algal removal 20-90%+, TOC 20-30% single-stage / 40-60% two-stage (Guide §9.6). Modelled TEP is a projection.",
   },
   {
     key: "polish",
-    n: "03",
+    n: "04",
     name: "Polish",
-    tagline: "UF + in-line coagulation",
-    useWhen: "Dissolved / colloidal TEP is the residual foulant after capture.",
-    does: "UF with in-line coagulation captures the residual fraction DAF misses — conventional pretreatment is measured removing ~90% of chlorophyll/SDI but only ~30% of TEP. Dose ranges come from the plant, not from us.",
-    tepToMembrane: 12,
+    tagline: "Coagulation + UF/MF",
+    useWhen:
+      "A fine dissolved/colloidal residue is left after capture, or ultrafiltration is already the plant's pretreatment.",
+    does: "Coagulation plus ultrafiltration/microfiltration removes >99% of HAB cells and is stabilised by coagulation at 0.5–1.5 mg Fe/L (Ch.9 §9.8.5 p.296). It is not lysis-free by nature: shear and pressure can damage cells and release AOM, and very large cells such as Noctiluca can plug UF fibres. To strip algal biopolymers by more than 80% needs 5–10 mg Fe/L, with the extra cost and sludge complexity that brings. Seawater reference case: a severe bloom made UF non-sustainable even at reduced flux and recovery until in-line coagulation at 0.5 mg/L Fe3+ was switched on, which stabilised permeability (Neumann et al., IDRA World Congress 2024, Abu Dhabi).",
+    tepToMembrane: 14,
     uptime: 88,
-    lysis: "Low",
+    lysis: "Low — but shear-sensitive",
     cost: "Medium · membrane + backwash",
+    basis:
+      "UF >99% cell removal, 0.5-1.5 mg Fe/L (Guide §9.8.5); 70-90% COD removal in the Jamnagar DAF+GMF+UF pilot (IDRA WC2024). Modelled TEP is a projection.",
   },
   {
     key: "pause",
-    n: "04",
+    n: "05",
     name: "Throttle",
     tagline: "Sealed / throttled intake",
-    useWhen: "Extreme bloom — no safe draw depth and no viable separation.",
-    does: "Stop or throttle the intake until the bloom passes. Certain protection, at a production cost — and production is the headline cost, so we model the trade-off explicitly.",
+    useWhen:
+      "Extreme bloom — no safe draw point and no viable separation left.",
+    does: "Containment, not treatment: throttle or stop the intake, and crucially suspend chlorination-dechlorination. Add a non-oxidizing biocide to the RO (e.g. DBNPA) instead of an oxidant, then CIP after the event — alkaline pH 12 for biofilm, ~2% citric acid for iron (Ch.9 §9.10.6/§9.10.7 pp.306-307). Lowering flux and recovery gives only minor benefit; optimising pretreatment is the better lever. The headline cost is production: in the 2021 Shuqaiq (Red Sea) event ~28% of total daily production was lost, and in Sept 2026 five of six Israeli coastal SWRO plants shut down.",
     tepToMembrane: 0,
     uptime: 30,
     lysis: "N/A",
     cost: "High · lost production",
+    basis:
+      "Pause is a modelled production-tradeoff decision, not a removal figure. Shutdown scale anchored to Shuqaiq 2021 (~28% of daily production lost, Desal. Water Treat. 252 (2022)) and the Sept 2026 Israeli coastal shutdowns.",
   },
 ];
 

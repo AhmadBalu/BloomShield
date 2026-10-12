@@ -7,9 +7,11 @@
 
 ## 1. Value proposition (one line)
 
-> We price the bloom before it costs you, and we run the response sequence that stops the
-> train from being swamped — so a plant keeps producing through the event, and finance gets
-> a number instead of an incident report.
+> BloomShield is a **forecast-aware adaptive pretreatment controller**: it consumes the bloom
+> forecast the plant already receives — we do not forecast — and decides **which** pretreatment
+> response to run, **when**, and **at what confidence**. It prices the bloom before it costs you,
+> and sequences a non-lytic response so a plant keeps producing through the event and finance
+> gets a number instead of an incident report.
 
 ---
 
@@ -18,8 +20,8 @@
 | # | Product | What the operator gets | Price (draft) | Type |
 |---|---|---|---|---|
 | **P0** | **Bloom-Cost Retrospective** | One-off audit: what past bloom events cost *this* plant (CIP, chemicals, uptime, membrane amortisation), with assumptions listed | **SAR 60–120k** ($16–32k) | one-time, paid pilot wedge |
-| **P1** | **Fouling-$ Copilot** | Live FCI, response recommendation, event log, post-event savings report | **SAR 15–35k/plant/month**, tiered by capacity | **recurring — the engine** |
-| **P2** | **Response Control** | Closed-loop sequencing of depth / dose / mode, no-oxidant guardrail, audit trail for regulators | **SAR 250–600k** one-time integration + SAR 15k/month | license + SaaS |
+| **P1** | **Fouling-$ Copilot** (forecast-aware decision layer) | **Lead-time + probability alert** (e.g. "bloom at intake in ~8 h, P = 62%"), live FCI, response recommendation governed by the act/wait rule (§2.1), event log, post-event savings report | **SAR 15–35k/plant/month**, tiered by capacity | **recurring — the engine** |
+| **P2** | **Response Control** | Forecast-aware sequencing of response mode / dose / timing across the industry-standard five, no-oxidant guardrail, audit trail for regulators | **SAR 250–600k** one-time integration + SAR 15k/month | license + SaaS |
 | **P3** | **Share-of-savings option** | Same as P1 with fees tied to verified avoided cost | 20–30% of verified avoided cost, year 1 | alternative to P1 |
 
 **Why P0 first:** operators do not buy metrics they cannot check. A retrospective on *their own*
@@ -28,6 +30,22 @@ demo, so the marketing asset and the product asset are one artifact.
 
 **Why P1 is the engine:** pure software, no hardware, 85–90% gross margin, recurring, and it
 compounds in value as the plant's history accumulates inside the model.
+
+### 2.1 The deliverable is the decision layer (software-only IP)
+
+BloomShield's own claim is **not a forecast** — it consumes the plant's existing 24–72 h forecast
+(E27) — and **not a treatment device**. It is the **decision** on top of both: which response,
+when, at what confidence. That decision is priced by the act/wait rule:
+
+> **Act when** p > p* = C_fa / (C_fa + (C_hit − C_mit)), i.e. **p* = 1/(1+R)** with
+> **R = (C_hit − C_mit)/C_fa**. Default: C_hit − C_mit = **250,000 SAR**, C_fa = **25,000 SAR**
+> → R = 10 → **p* ≈ 9%**. *SIMULATED* (see `../problem/PROBLEM_STATEMENT.md` §4.2).
+
+The sale is therefore **timing**: the controller tells the plant that a ~10% bloom risk already
+justifies a cheap coagulant top-up (low C_fa → low p*), while a throttle should wait for a far
+higher confidence (high C_fa → high p*). A raw forecast cannot make that call. The fee is set
+against the **FCI it decides the timing of** — the avoided production and chemical cost — not
+against hypothetical hardware.
 
 ---
 
@@ -69,9 +87,9 @@ out loud is a feature: judges and plant managers both punish inflation.
 
 | Alternative | What they do | Our gap |
 |---|---|---|
-| CMEMS / IEO / ASIMUTH forecast bulletins | Free or subsidised bloom forecasts | No cost translation, no response loop, no plant history |
-| **Gulf operators' own AI intake models** (SWCC, ACWA Power, TAQA) | Predict HABs/high turbidity **24–72 h ahead** (E27) | They predict *that* a bloom comes; they do not select the *method by species* or price the options. **We sit downstream of these, not against them.** |
-| The plant's own pretreatment train | Dial up coagulant/oxidant by instinct | No economics, no sequencing, no species logic; the instinct route (oxidant) adds lysis |
+| CMEMS / IEO / ASIMUTH forecast bulletins | Free or subsidised bloom forecasts | No lead-time + probability alert, no cost translation, no response loop, no plant history |
+| **Gulf operators' own AI intake models** (SWCC, ACWA Power, TAQA) | Predict HABs/high turbidity **24–72 h ahead** (E27) | They predict *that* a bloom comes; they do not convert it to a lead time + probability, select the *method by species*, or price act-vs-wait. **We consume their forecast and sit downstream of it, not against it.** |
+| The plant's own pretreatment train | Dial up coagulant/oxidant by instinct | No economics, no sequencing, no species logic, no act/wait threshold; the instinct route (oxidant) adds lysis |
 | Consultants / lab studies | Ad-hoc bloom studies and jar tests | Not a recurring product; no control loop |
 | Plant historian / SCADA analytics | Trends and alarms | No bloom-exposure model, no cost model, no method selection |
 
@@ -112,3 +130,7 @@ not into a vacuum — a harder sale, and a more defensible one.
 - No "market size" number without a source and a grade (`../research/EVIDENCE_LEDGER.md`).
 - No claim that a plant *will* replace membranes because of a bloom — the Sept 2026 event went
   the other way (see v3→v4 change item 1 in `../README.md`).
+- **No forecast-accuracy claim, and no claim to be a forecasting product** — we consume the
+  plant's existing forecast (E25–E27). We sell the decision on top of it.
+- **No claim that the p* ≈ 9% default is calibrated** — C_hit, C_mit and C_fa stay SIMULATED
+  until one real plant's bloom + CIP + chemical + production records arrive (M1/G1).

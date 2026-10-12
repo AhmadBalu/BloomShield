@@ -1,4 +1,4 @@
-/* ---------- Tier 2 response panel (v3 demo) ---------- */
+/* ---------- Tier 2 · Response menu ---------- */
 .response-panel {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -13,145 +13,437 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  font-size: 15px;
 }
-.response-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin: 16px 0;
+.response-heading p {
+  font-size: 11px;
+  color: #8aa0ad;
+  margin-top: 4px;
 }
-.response-card {
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--panel2);
-  transition:
-    border-color 0.2s,
-    background 0.2s;
+.chamber-mode {
+  color: var(--cyan);
 }
-.response-card:hover {
-  border-color: #3a5a68;
-}
-.response-card.on {
-  border-color: var(--cyan);
-  background: #14302c;
-}
-.response-card-top {
+
+/* ---------- authorized walkthrough ---------- */
+.rp-walk {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #10302c 0%, #0e2429 100%);
+  border: 1px solid #5fd5c644;
 }
-.response-idx {
+.rp-walk-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  color: var(--cyan);
+  letter-spacing: 0.2px;
+}
+.rp-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 0 #4fd08a99;
+  animation: rp-pulse 1.8s ease-out infinite;
+}
+@keyframes rp-pulse {
+  0% {
+    box-shadow: 0 0 0 0 #4fd08a99;
+  }
+  70% {
+    box-shadow: 0 0 0 7px #4fd08a00;
+  }
+  100% {
+    box-shadow: 0 0 0 0 #4fd08a00;
+  }
+}
+.rp-walk-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.rp-step {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: #2b414d;
+  transition: background 0.25s;
+}
+.rp-step.on {
+  background: var(--cyan);
+  width: 26px;
+}
+.rp-walk-count {
   font-family: var(--mono);
   font-size: 9px;
   color: var(--muted);
+  margin-left: auto;
 }
-.response-rec {
+.rp-walk-take {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.3px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: #9db2be;
+  cursor: pointer;
+}
+.rp-walk-take:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.rp-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px dashed #3f6273;
+  background: transparent;
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+}
+.rp-replay:hover {
+  border-style: solid;
+  background: #0f2b28;
+}
+
+/* ---------- option cards ---------- */
+.rp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 16px 0 14px;
+}
+.rp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  padding: 12px 12px 11px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition:
+    border-color 0.18s,
+    background 0.18s,
+    transform 0.18s;
+}
+.rp-card:hover {
+  border-color: #3f6273;
+  transform: translateY(-1px);
+}
+.rp-card.on {
+  border-color: var(--cyan);
+  background: #0f2b28;
+  box-shadow: 0 0 0 1px #5fd5c633;
+}
+.rp-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 16px;
+}
+.rp-num {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+.rp-badge {
   font-family: var(--mono);
   font-size: 7px;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
   color: var(--amber);
   border: 1px solid #e3c76655;
   border-radius: 3px;
   padding: 2px 5px;
 }
-.response-radio {
-  margin-left: auto;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1.5px solid #3c5560;
-  flex-shrink: 0;
-}
-.response-card.on .response-radio {
-  border-color: var(--cyan);
-  background: radial-gradient(circle, var(--cyan) 0 42%, transparent 46%);
-}
-.response-card strong {
+.rp-card strong {
   font-size: 13px;
   color: var(--text);
+  margin-top: 2px;
 }
-.response-card-tag {
-  font-size: 10px;
+.rp-card-tag {
+  font-size: 9.5px;
   color: var(--cyan);
+  line-height: 1.35;
 }
-.response-card p {
-  font-size: 10px;
-  line-height: 1.5;
-  color: #8397a4;
+.rp-card-stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: #9db2be;
 }
-.response-card-specs {
+.rp-card-stat b {
+  color: var(--text);
+  font-size: 11px;
+}
+/* Marks a figure as a modelled target, not a measurement. Every number on these
+   cards is a projection with no measured anchor (see E38 / FCI_MODEL.md §6b). */
+.rp-modelled {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-style: normal;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--amber, #e3c766);
+  border: 1px solid #e3c76644;
+  border-radius: 3px;
+  padding: 1px 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.rp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.rp-card-cost {
   font-family: var(--mono);
   font-size: 8.5px;
-  color: var(--muted);
-  margin-top: 4px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
+  letter-spacing: 0.3px;
 }
-.response-card-specs b {
-  color: var(--ink-2);
-  font-weight: 500;
-}
-.response-detail {
+
+/* ---------- detail pane ---------- */
+.rp-detail {
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 9px;
   background: var(--panel2);
-  padding: 14px;
+  padding: 16px;
 }
-.response-detail-head {
+.rp-detail-head {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
 }
-.response-detail-head strong {
-  font-size: 14px;
+.rp-detail-head h3 {
+  font-size: 15px;
+  color: var(--text);
 }
-.response-detail-tag {
+.rp-detail-tag {
   font-family: var(--mono);
   font-size: 9px;
   color: var(--cyan);
 }
-.response-detail p {
-  font-size: 11px;
-  line-height: 1.6;
-  color: #9bb0bd;
-  margin-top: 8px;
+.rp-match {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 999px;
 }
-.response-detail-specs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
+.rp-match.ok {
+  color: var(--green);
+  background: #14332a;
+  border: 1px solid #4fd08a44;
+}
+.rp-match.warn {
+  color: var(--amber);
+  background: #332c15;
+  border: 1px solid #e3c76644;
+}
+
+.rp-why {
+  font-size: 11.5px;
+  color: var(--text);
   margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-size: 10px;
-  color: var(--muted);
+  line-height: 1.55;
 }
-.response-detail-specs b {
+.rp-why b {
   color: var(--cyan);
-  font-weight: 600;
 }
-.response-rule {
+.rp-does {
+  font-size: 11px;
+  line-height: 1.65;
+  color: #93a9b6;
+  margin-top: 7px;
+}
+
+/* ---------- metric bars ---------- */
+.rp-metrics {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rp-metrics-head {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-top: 12px;
+  justify-content: space-between;
+  gap: 12px;
   font-size: 10px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rp-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.rp-legend-fill {
+  display: inline-block;
+  width: 16px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--cyan);
+}
+.rp-legend-notch {
+  display: inline-block;
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background: #e8eef2;
+}
+.rp-metric-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.rp-metric-label {
+  font-size: 11px;
+  color: #a9bcc7;
+}
+.rp-metric-value {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+.rp-track {
+  position: relative;
+  height: 7px;
+  border-radius: 4px;
+  background: #16232c;
+}
+.rp-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+.rp-notch {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 13px;
+  border-radius: 1px;
+  background: #e8eef2;
+}
+.rp-metric-sub {
+  display: block;
+  font-size: 9px;
+  color: #6f8493;
+  margin-top: 5px;
+}
+
+.rp-use {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #8aa0ad;
+}
+.rp-use b {
+  color: #b9cbd5;
+}
+
+.rp-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 14px;
+  font-size: 10px;
+  line-height: 1.55;
   color: #9bb0bd;
 }
-.response-rule svg {
+.rp-rule svg {
   color: var(--red);
   flex-shrink: 0;
+  margin-top: 2px;
 }
-.response-rule b {
+.rp-rule b {
   color: var(--ink-2);
 }
+
+/* ---------- basis + plain-language gloss ---------- */
+.rp-basis {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-left: 2px solid #38505d;
+  border-radius: 0 6px 6px 0;
+  background: #12202a;
+  font-size: 9.5px;
+  line-height: 1.55;
+  color: #7d93a1;
+}
+.rp-basis b {
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.rp-gloss {
+  margin-top: 12px;
+  font-size: 10px;
+  line-height: 1.55;
+  color: #7d93a1;
+}
+.rp-gloss b {
+  color: #b9cbd5;
+}
+
 @media (max-width: 1080px) {
-  .response-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .rp-cards {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .rp-cards {
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .rp-cards {
+    grid-template-columns: 1fr;
   }
 }

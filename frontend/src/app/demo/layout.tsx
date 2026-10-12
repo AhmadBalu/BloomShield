@@ -1,6 +1,7 @@
 import "leaflet/dist/leaflet.css";
 import "./demo.css";
 import "./response-panel.css";
+import "./forecast.css";
 
 export default function DemoLayout({
   children,

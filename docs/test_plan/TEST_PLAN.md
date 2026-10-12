@@ -20,6 +20,10 @@ layers, none of which needs a lab.
 | L4 Retrospective | The claim is true for a real plant | **Yes (G1)** |
 | L5 Pilot | The recommendation changes outcomes in operations | Yes (post-hackathon) |
 
+The **forecast alert** and the **decision layer** are validated inside L1–L3: the alert's
+completeness and the threshold arithmetic are unit/property tests (§3b), and the act/wait behaviour
+is exercised on the replay series. None of this needs a plant — it is the cheapest evidence we hold.
+
 ---
 
 ## 2. L1 — Unit tests
@@ -44,6 +48,25 @@ layers, none of which needs a lab.
 | P6 | Dosing clamped to design envelope (G-g) | no output outside plant-provided min/max |
 | P7 | No write path to plant control in the shipped build (G-f) | static check + runtime assertion |
 
+## 3b. L2b — decision-layer & forecast-alert acceptance tests
+
+The forecast-aware framing adds two behaviours to validate. These run in simulation, before any
+plant data exists (they are the tests behind kill criteria K6 and K7).
+
+| ID | Test | Acceptance |
+|---|---|---|
+| D1 | **Threshold moves with the costs** — sweep `C_fa` up, then `C_hit` up | Raising `C_fa` raises `p\*`; raising `C_hit` lowers `p\*`; direction is monotone and `p\* = 1/(1+R)` holds to ±0.5% against a hand-calculated value |
+| D2 | **No churn on noisy probability updates** | Under a noisy synthetic p-series, act/wait flips ≤ 1 per 12 h (hysteresis, cf. P4) |
+| D3 | **Reproducibility from stated inputs** | Same p and same costs ⇒ byte-identical decision and rationale; every modelled figure regenerates from its stated inputs |
+| F1 | **Alert completeness** | No alert renders without a lead time, a probability, and a provenance/confidence tag |
+| F2 | **Stale feed ⇒ HOLD** | An alert on data older than `max_age` is suppressed (extends P3/G-c) |
+| F3 | **Surrogate-only inputs** | Static + runtime check: no code path ingests a "TEP sensor" reading; TEP enters only as a **modelled** load driven by chl-a / turbidity / UV254 / fluorescence |
+
+**Worked default used by D1/D3:** `C_hit − C_mit = 250,000 SAR`, `C_fa = 25,000 SAR` ⇒ `R = 10`,
+`p\* ≈ 9%` (labelled ESTIMATED — see `../feasibility/FEASIBILITY.md` §4.3).
+
+---
+
 ## 4. L3 — Replay validation (public events)
 
 Replay the exposure series for: **Sept 2026 eastern Mediterranean** (verified: 5 of 6 plants down,
@@ -60,7 +83,7 @@ one synthetic Gulf series for stress.
 
 ## 5. L4 — Retrospective on one plant (the only evidence that counts)
 
-Full protocol: `../feasibility/RETROSPECTIVE_PROTOCOL.md`. Pre-registered tests T1–T6.
+Full protocol: `../feasibility/RETROSPECTIVE_PROTOCOL.md`. Pre-registered tests T1–T8 (T7/T8 calibrate the decision threshold `p\*`).
 **Acceptance for calling it evidence:** at least one event replayed on real records where FCI beats
 the naive baseline, with the attribution α stated and the error band reported. Anything less is
 reported as a partial result — and a clean null is reported as a null.
@@ -94,6 +117,7 @@ reported as a partial result — and a clean null is reported as a null.
 |---|---|---|
 | Oct 24–30 | L1 | FCI unit fixtures green on literature defaults |
 | Oct 31–Nov 6 | L2 | Guardrail sweep green (P1–P7) |
+| Oct 31–Nov 6 | L2b | Decision & alert tests green (D1–D3, F1–F3) |
 | Nov 7–13 | L3 | Sept-2026 and Gulf-2008 replays produce reports |
 | Nov 14–20 | L3 | Adversarial + determinism suite green |
 | Nov 21–27 | L4 (if G1) | Retrospective on real records |

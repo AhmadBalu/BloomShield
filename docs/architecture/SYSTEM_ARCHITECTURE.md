@@ -9,16 +9,23 @@
 
 ```
  ┌──────────── TIER 0 — INPUTS (buy/consume, free where possible) ─────────────┐
+ │  FORECAST (consumed, NOT ours): HAB/intake-quality forecasts 24-72 h out   │
+ │     - Gulf commodity: 35-buoy network + satellite->drone->buoy->lab (E25/E26);│
+ │       SWCC / ACWA / TAQA already run AI intake models (E27). Consumed as a │
+ │       signal: {lead time, P(bloom reaches intake), confidence}.            │
  │  Copernicus / CMEMS: chlorophyll-a, SST, currents, HAB products            │
  │  Plant records: production, dosing logs, CIP log, SDI/TMP, energy, tariff  │
  │  Optional in-situ: turbidity, fluorescence-EEM, UV254 (TEP surrogates)     │
  └──────────────────────────────────┬─────────────────────────────────────────┘
                                     ▼
  ┌──────────── TIER 1 — INTELLIGENCE (the brain: THIS is BloomShield) ────────┐
- │  1. Exposure engine   : bloom load index L(d) per intake, with confidence  │
- │  2. FCI model         : bloom → money, per candidate response              │
- │  3. Response planner  : which mode, when, at what dose (hysteresis)         │
- │  4. Evidence recorder : what happened, what it cost, what was recommended   │
+ │  0. Forecast ingest    : normalise -> {lead time, P, confidence}           │
+ │  1. Exposure engine    : bloom load index L(d) per intake, with confidence │
+ │  2. FCI model          : bloom -> money, per response (C_hit, C_mit, C_fa) │
+ │  3. Decision layer     : ACT-vs-WAIT   p* = 1/(1+R),                       │
+ │                          R = (C_hit - C_mit)/C_fa, applied per action      │
+ │  4. Response planner   : which mode, when, at what dose (hysteresis)       │
+ │  5. Evidence recorder  : what happened, what it cost, what was recommended │
  └──────────────────────────────────┬─────────────────────────────────────────┘
                                     ▼
  ┌──────────── TIER 2 — ACTUATION (mostly existing plant kit; we sequence it) ┐
@@ -33,6 +40,22 @@
 most plants as kit we sequence; where it does not exist, we recommend and integrate — we do not
 manufacture.
 
+**The build/buy boundary, stated plainly.** **Prediction is an input we consume, not a
+capability we sell.** Bloom and intake-quality forecasting is *already a Gulf commodity*:
+Saudi Arabia runs a 35-buoy monitoring network across ~3,400 km of coast (E25) inside a
+satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and TAQA already run AI
+intake-quality models that predict blooms **24–72 h ahead** (E27). We do not compete with
+that; we take its output — a probability, a lead time and a confidence — as one more Tier 0
+feed alongside satellite chl-a and the plant historian.
+
+**What BloomShield adds is the response decision.** A raw forecast does not tell a plant
+manager what to *do*, when to *start*, at *what* cost, or whether acting is worth it. The
+Tier 1 **decision layer** answers exactly that: given `p = P(bloom reaches the intake within
+the lead time)`, the cost of acting and being wrong (`C_fa`) and the cost of being caught
+(`C_hit` vs `C_mit`), it decides **ACT vs WAIT** per action and drives forecast-aware adaptive
+pretreatment. That decision — and the FCI engine that prices both sides of it — is the
+product. There is **no forecast-accuracy claim anywhere in this system** (see §3, rule 7).
+
 ---
 
 ## 2. Build / buy / integrate line (be explicit with a plant manager)
@@ -40,8 +63,10 @@ manufacture.
 | Component | Build | Buy/free | Integrate |
 |---|---|---|---|
 | Satellite/CMEMS ingestion | pipeline + normalisation | data itself (open) | — |
+| **Forecast ingestion + alert layer** | **us** (normalise, alert) | the forecast itself (E25/E27) | plant's existing forecast feed |
 | Exposure engine (bloom load index) | **us** | — | plant observations as ground truth |
-| FCI model | **us** | — | plant cost inputs |
+| FCI model (prices both sides: hit vs false alarm) | **us** | — | plant cost inputs |
+| **Decision layer (ACT/WAIT, per action)** | **us** | — | plant cost + risk-tolerance inputs |
 | Response planner + guardrails | **us** | — | plant SOPs and interlocks |
 | Dashboard / retrospective report | **us** | charting libs (OSS) | plant historian/OPC-UA if read-only |
 | Surrogate sensors (turbidity, fluorescence) | — | commercial hardware | plant plumbing, if wanted |
@@ -56,20 +81,25 @@ safety case, interlocks and commissioning. Do not demo otherwise.
 ## 3. Data flow in detail
 
 ```
- [Satellite/CMEMS] ─┐
-                    ├─►  INGEST ─►  NORMALISE ─►  EXPOSURE ENGINE ─► L(d) + confidence
- [Plant obs/logs] ──┘                                │
-                                                     ▼
-                                   FCI MODEL ──► FCI per candidate response (SAR, range)
+ [FORECAST feed]  ─┐   {lead time, P(reach intake), confidence}
+ [Satellite/CMEMS] ├─►  INGEST ─►  NORMALISE ─┬─► FORECAST INGEST ─► alert  e.g. "8 h, P=62%"
+ [Plant obs/logs] ─┘                          └─► EXPOSURE ENGINE ─► L(d) + confidence
+ [In-situ surrogates: fluorescence-EEM, UV254, turbidity, chlorophyll-a -> TEP SURROGATES, NEVER "TEP sensor"]
                                                      │
                                                      ▼
-                                   PLANNER  ──► recommended mode + dose + timing (+ why)
+                                   FCI MODEL ──► C_hit, C_mit, C_fa per candidate response
+                                                     │
+                                                     ▼
+                    DECISION LAYER ──► ACT or WAIT  (p vs p* = 1/(1+R), per action)
+                                                     │   + hysteresis / anti-churn (`CONTROLLER_SPEC.md` §3d)
+                                                     ▼
+                    PLANNER ──► LEAD-TIME pre-positioning AND/OR chosen mode + dose + timing
                                                      │
                             ┌────────────────────────┴───────────────────────┐
                             ▼                                                ▼
                     OPERATOR DASHBOARD                            EVIDENCE LOG (immutable)
-                    (advice + rationale)                          → retrospective report (P0)
-                            │
+                    (advice + rationale + P/p*)                   → logged OUTCOME per decision
+                            │                                     → retrospective calibration (P0)
                             ▼
                     PLANT CONTROL (human-in-the-loop in v4;
                     write-back only after the plant's safety case)
@@ -84,6 +114,18 @@ safety case, interlocks and commissioning. Do not demo otherwise.
 4. **Degrades safely:** if inputs are stale or missing, the planner outputs `HOLD` and the
    baseline response continues; nothing is recommended on absent data.
 5. **Data minimisation:** derived aggregates leave the plant; raw historian exports do not.
+6. **Prediction is an input, not a claim.** The forecast layer consumes a third-party signal
+   (lead time + probability + confidence). If that feed is absent, stale or ungraded, the alert
+   layer degrades to the plant's own observations and says so; the decision layer still runs on
+   whatever `p` the surrogates and historian support.
+7. **No forecast-accuracy claim.** BloomShield publishes no HAB-forecast skill number — we hold
+   no verified marine-HAB skill figure. The ledger's forecast entries are graded **B/C** and
+   marked "re-verify before quoting" (E13, E27); the product's claim is on the *response
+   decision*, never on the forecast's hit rate.
+8. **Outcome logging closes the loop.** Every ACT/WAIT decision stores the `p` used, the `p*`
+   applied, the action taken and the observed outcome, so the decision rule can be
+   **retrospectively re-calibrated against real plant records** — the only calibration that
+   counts as evidence (`FCI_MODEL.md` §7).
 
 ---
 

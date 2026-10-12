@@ -35,15 +35,35 @@ technology/evidence, 50% business model and delivery.
 
 | # | Deliverable | Why it wins | Status |
 |---|---|---|---|
-| 1 | **Working FCI + response demo** on a replayed event, offline-capable | Shows a decision, not a slide | to build |
+| 1 | **Working forecast-aware controller demo** — alert + decision layer + response, on a replayed event, offline-capable | Shows a *decision* (act/wait + method), not a slide | to build |
 | 2 | **Retrospective report artefact** (real if G1 passes, SIMULATED if not, always labelled) | The product *is* the report | to build |
 | 3 | **Dashboard (FrontEnd v4)** matching the current story | Existing lineage already looks serious | in progress |
 | 4 | **Verified evidence deck** + 90-second backup video | Survives a hostile domain judge | to build |
 | 5 | **Business model + unit economics** in a spreadsheet | Half the judged criteria | drafted (`../business/`) |
 | 6 | **One operator conversation log** (≥5 conversations) | Proves the pain is real, not assumed | to run |
+| 7 | **Decision-layer acceptance tests** (D1–D3: the threshold moves with the costs, no churn on noisy p, every figure reproducible) | Proves the decision rule is a *rule*, not a mood | to build |
 
 **Explicitly not in scope for Dec:** physical devices, bench data, wet-lab work, plant
 installation. All of those were ruled out for documented reasons (see `../research/INDEX.md`).
+
+---
+
+## 3b. Demo script (the live 90 seconds)
+
+The demo must show the **forecast alert** and the **decision flipping at the threshold** — this is
+what separates us from a forecasting entry:
+
+1. **Alert** — the controller shows a bloom **~8 h** from the intake, **P = 62%**, with the lead
+   time, the confidence/provenance tag, and the surrogates it rode in on (chl-a/turbidity/UV254).
+2. **Decision** — the layer computes the threshold (**p\* ≈ 9%** at `R = 10`) and recommends
+   **pre-dose now**: "the forecast is only 62%, but avoiding the hit is worth ~10× a false alarm."
+3. **Slider** — drag **P down through the threshold** and the recommendation **flips from pre-dose
+   to wait**. The flip point is shown, so the audience sees the decision is a rule, not a mood.
+4. **Menu** — the recommendation names the method from the industry's own five (depth bias →
+   coag + DAF → UF in-line → throttle), oxidant flat, no device.
+5. **Report** — the FCI (one number + range + provenance tag) and the audit log of the decision.
+
+Run it offline on a replayed dataset; no live API on stage.
 
 ---
 
@@ -54,7 +74,7 @@ installation. All of those were ruled out for documented reasons (see `../resear
 | Oct 10–16 | Write the data request; draft the one-pager (AR/EN); FCI v0 with defaults |
 | Oct 17–23 | Rabigh follow-ups (collect names/roles); send data requests; pipeline skeleton |
 | Oct 24–30 | Replay engine on Sept 2026 + 2008–09; first operator calls |
-| Oct 31–Nov 6 | Controller + guardrail tests; more operator calls |
+| Oct 31–Nov 6 | Controller + guardrail tests + decision-layer tests (D1–D3); more operator calls |
 | Nov 7–13 | Retrospective run #1 (public data); FrontEnd v4 content freeze |
 | Nov 14–20 | **G1 read-out (Nov 15)**; unit economics signed off; LOI drafted |
 | Nov 21–27 | Calibration or fallback labelling; 10th operator conversation |
@@ -72,7 +92,8 @@ Use `../pitch/PITCH_DECK.md` §4 verbatim, plus these competition-specific ones:
 | *"This is a water competition — where's the engineering?"* | "The engineering is the decision system: bloom-load indexing, a cost model with error bands, and a deterministic controller with a no-oxidant safety guardrail. The unit processes it sequences are already engineered in the plants — we make them respond on time." |
 | *"What have you measured yourself?"* | "Nothing physical — and we won't pretend otherwise. What we have is verified third-party evidence, a prototype that runs on real historical bloom data, and a measurement protocol ready for the first plant that gives us records." |
 | *"What's the national benefit?"* | "Resilience: Saudi plants are the world's largest desalinated-water producers; a bloom-induced outage is a water-security event, not just an OPEX line. Our layer is a cheap insurance policy that produces a documented record during abnormal events." |
-| *"How is this different from the AI-startup entry?"* | "They predict; we price and act. And we've written down what would prove us wrong." |
+| *"How is this different from the AI-startup entry?"* | "They predict; we decide and act. Our demo takes a raw forecast, adds a lead time and a probability, and thresholds it against the cost of a false alarm versus the cost of being hit — then picks the method. And we've written down what would prove us wrong." |
+| *"The forecast already says a bloom is coming — why do we need you?"* | "Because a forecast isn't a decision. Ours adds a lead time, a probability, and a rule: act when the hit is more likely than the false-alarm/hit ratio. In the demo the bloom is ~8 h out at P = 62% and the layer says pre-dose; drag P below ~9% and it flips to wait. That flip point is auditable." |
 
 ---
 
@@ -81,8 +102,10 @@ Use `../pitch/PITCH_DECK.md` §4 verbatim, plus these competition-specific ones:
 2. Every quantitative claim is in the evidence ledger or tagged SIMULATED.
 3. The team can name the buyer, the price and the pilot path without hesitation.
 4. At least 5 operator conversations are logged, with their own words about bloom cost.
-5. A written null-result story exists for each kill criterion (K1–K5) — judges trust teams that
+5. A written null-result story exists for each kill criterion (K1–K9) — judges trust teams that
    have thought about failing.
+6. The demo shows the **forecast alert** (bloom in ~8 h, P = 62%) and the **probability slider
+   flipping the decision at the threshold** — offline, twice in a row.
 
 ---
 

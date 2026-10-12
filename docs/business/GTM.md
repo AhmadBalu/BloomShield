@@ -7,6 +7,11 @@
 
 ## 1. The GTM problem, stated honestly
 
+**What we are selling:** BloomShield is a **forecast-aware adaptive pretreatment controller** —
+it consumes the forecast the plant already gets and decides **which** response, **when**, and at
+**what confidence**. We are not a forecasting company; the Gulf already forecasts 24–72 h ahead
+(E25–E27), so we sell the decision *downstream* of that forecast, not the forecast itself.
+
 We are four CS students. We have no product reference, no installed base, no sales team, and
 no right to ask for raw operational data. Every realistic path starts with **a human
 introduction** and a **cheap, checkable first deliverable**.
@@ -29,7 +34,7 @@ introduction** and a **cheap, checkable first deliverable**.
 | 2. Discovery | 30 minutes, cost questions only | Nothing — listen | We learn their real currency: uptime, chemicals, or compliance |
 | 3. Data talk | NDA + aggregated, 12–24 months | Data request sheet (`../feasibility/RETROSPECTIVE_PROTOCOL.md` §2) | Records land |
 | 4. Retrospective | Signed off internally | Bloom-cost report with assumptions on page 1 | They dispute a coefficient, not the premise |
-| 5. Pilot | LOI → paid P1 | Copilot on one plant | Verified avoided cost |
+| 5. Pilot | LOI → paid P1 | Forecast-aware decision layer on one plant | Verified avoided cost |
 
 **Rule:** never pitch the product before stage 2. Operators are asked about benefit claims
 constantly; the way in is asking what a bloom *cost them last time* and writing down their words.
@@ -53,6 +58,11 @@ collect names and roles, not brochures.
 
 ## 4. Pricing presentation (how to say it out loud)
 
+- **Show the decision, not the forecast:** the demo alert reads *"bloom expected to reach the
+  intake in ~8 hours, P = 62%"*. The point to land is the next line: with our default
+  cost asymmetry (hit costs ten times a false alarm), a probability as low as **~10% already
+  justifies pre-dosing** — a call a raw forecast never makes. *SIMULATED until a plant gives
+  records (M1/G1); say so.*
 - **Anchor on their number, not ours:** "You lost X hours of production; our P0 tells you what
   that cost and what the next one will." Then price against a sliver of that, not against
   software benchmarks.

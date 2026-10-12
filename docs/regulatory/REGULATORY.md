@@ -16,8 +16,10 @@ exposure — and it also means the compliance question is not "may we discharge 
 2. **Advice:** what liability attaches to a recommendation about dosing/intake?
 3. **Chemistry:** if a plant acts on our sequencing, does that change its own discharge or
    chemical-handling obligations?
+4. **Pre-emption:** can a plant justify acting on a *forecast probability* — dosing or throttling
+   before the bloom arrives — rather than on a confirmed event? (new in v4.1, §4b)
 
-Those three questions are the entire regulatory surface of v4.
+Those four questions are the entire regulatory surface of v4.
 
 ---
 
@@ -38,7 +40,7 @@ Those three questions are the entire regulatory surface of v4.
 
 | Principle | Implementation in v4 |
 |---|---|
-| Data minimisation | Ask for the 10 fields in `../feasibility/RETROSPECTIVE_PROTOCOL.md` §2 only; no raw historian dumps |
+| Data minimisation | Ask for the 10 core fields in `../feasibility/RETROSPECTIVE_PROTOCOL.md` §2, plus the 3 decision-layer fields in §2b; no raw historian dumps |
 | On-site preference | Offer an in-plant/on-premise deployment so records never leave the site |
 | Aggregation | Only derived series (indices, costs) leave the plant for model improvement |
 | Attribution & consent | No plant named in published work without written consent |
@@ -63,6 +65,31 @@ access that a team asking for everything does not.
 
 ---
 
+## 4b. Acting on forecast probability — defending a pre-emptive decision
+
+A forecast-aware controller asks a plant to act **before** the bloom arrives: to pre-dose, to prepare
+storage, or to throttle. That is a decision taken on a probability, and it leaves a trail a regulator
+or an auditor can question — *"why did you dose on a 15% chance?"*. The defence is not confidence;
+it is **method**:
+
+| Principle | Implementation |
+|---|---|
+| The action follows a **documented rule**, not a gut call | The expected-value threshold `p\* = 1/(1+R)`, `R = (C_hit − C_mit)/C_fa` (`../feasibility/FEASIBILITY.md` §4.3), stated before the event |
+| The **assumptions are logged with the action** | Every decision record carries p, the lead time, the costs used, the rule, and the provenance/freshness of the forecast |
+| The **cost bases are the plant's own**, editable by its staff | A threshold the plant can defend as *its* numbers is a threshold it owns |
+| A **false alarm is itself documented** | If the bloom did not arrive, the record says so — the false-alarm cost is visible, not hidden (the `C_fa` side of `../feasibility/RETROSPECTIVE_PROTOCOL.md` §4b) |
+
+**The argument in one line:** a pre-emptive action justified by a written, repeatable expected-value
+rule with logged inputs is far easier to defend than an operator's judgement call, because it turns
+*"why did you dose?"* into *"here is the rule, the inputs, and the calculated threshold."*
+**We are not aware of any regulation that requires this** — it is our reading that documented
+justification is the exposure-reducing posture. ⚠ Confirm with the plant's compliance officer.
+
+**Boundary (unchanged):** this is advisory output (§4). The plant's SOP remains authoritative; our
+rule and its log are evidence, not authorisation.
+
+---
+
 ## 5. Chemistry & discharge touchpoints (we do not dose; but our advice can move their numbers)
 
 | Touchpoint | Rule we follow |
@@ -72,6 +99,50 @@ access that a team asking for everything does not.
 | DAF/flotation additives | Plant-specific; not our chemistry to change |
 | UF in-line coagulation | Recommend switching modes; dose ranges come from the plant/manufacturer |
 | Algicide use | **Not part of our design.** We do not recommend marine algicide application; our argument is that it adds the foulant and that its efficacy is unpublished |
+
+---
+
+## 5b. The toxin barrier — the limit on our own design rule (added v4.2)
+
+Our central rule is **do not lyse**. A hostile risk-desk review pointed out the hole in how we had
+argued it: at a **toxin-forming** bloom, the oxidant we advise against is *also a barrier-control
+lever*, and that side of the trade-off was absent from our documents. If we tell a plant to withhold
+oxidant to protect its membranes without addressing toxin control, we have traded a visible hazard
+for an invisible one. That is a legitimate objection and it needed an answer, not a caveat.
+
+**The answer was already in our own source.** Lysis-avoidance is not only a fouling argument — the
+guide gives it a **public-health** justification in three independent places:
+
+| Source | Statement |
+|---|---|
+| Guide Ch. 6 §6.2, p. 200 | Chlorine "may result in the lysis of algal cells and release of AOM … that can promote biofouling **or release of intracellular toxins. Retaining toxins inside the algal cells will improve their removal in SWRO pretreatment processes.**" |
+| Guide Ch. 6 §6.6, p. 199 | Suspending intake chlorination during a bloom limits AOC, lysis and AOM release "**and retain[s] toxins intracellularly**" |
+| Guide Ch. 8 §8.3, p. 228 | Pretreatment "allows **intracellular toxin removal upstream of the RO step** and thus less dependence on this process as a sole toxin removal mechanism" |
+
+Keeping cells intact keeps toxins **inside** them, so pretreatment removes them as particles rather
+than releasing them dissolved into the feed. That converts the no-lysis rule from a fouling
+convenience into an **integrated fouling-and-toxin** position — which is what a regulator or a risk
+function actually needs to see.
+
+**The limit, enforced as a rule (not a footnote).** Oxidants *do* degrade some toxins: ozonation
+significantly reduced — but did not eliminate — brevetoxin, and distribution-system chlorination
+adds a barrier for some toxins such as saxitoxin (Guide Ch. 7 §7.3.3 p. 210; Ch. 8 §8.3 p. 228).
+
+Therefore, per forbidden claim **#11** and guardrail **G-n**:
+
+1. **No-lysis never removes the plant's toxin-control obligation.** Our output may not imply that
+   avoiding lysis substitutes for toxin monitoring, toxin analysis, or a toxin treatment barrier.
+2. **Any recommendation to withhold or suspend oxidant must carry the toxin-barrier requirement and
+   the monitoring obligation alongside it**, in the same output — never in a footnote.
+3. **Where a toxin-forming taxon is present or cell counts cross the plant's toxin-trigger**, the
+   controller must state that requirement explicitly; it may not suppress a plant's oxidant barrier
+   silently.
+4. **The plant's regulatory toxin obligations outrank our fouling objective.** Where the two
+   conflict, the controller defers and says so.
+
+This is the honest shape of the rule: **no-lysis is the better default, not a toxin-control
+strategy.** A team that says this out loud is more credible in front of a regulator than one that
+quietly recommends a chemistry change and leaves the public-health question to the operator.
 
 ---
 
@@ -93,3 +164,5 @@ access that a team asking for everything does not.
    "a documented timeline", our evidence log is the product.)
 4. Who owns the model's output contractually during a pilot — us or the plant? (Pilot agreement
    must say, in one sentence, and it should be the plant.) ⚠
+5. Does a pre-emptive dose or throttle taken on a **forecast** (rather than a confirmed bloom) need
+   any notification, or add any liability, that an in-event action would not? ⚠

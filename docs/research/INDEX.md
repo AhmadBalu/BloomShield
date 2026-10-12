@@ -1,6 +1,6 @@
 # BloomShield v4 — Research Index & Change Log
 
-**Date:** Oct 10, 2026 · **Purpose:** navigate v4, record every place research forced a change,
+**Date:** Oct 11, 2026 · **Purpose:** navigate v4.1, record every place research forced a change,
 and keep the open-questions list honest.
 
 ---
@@ -14,10 +14,11 @@ v4/
 ├── problem/PROBLEM_STATEMENT.md         ← latency framing, Sept 2026 evidence, FCI metric
 ├── business/BUSINESS_MODEL.md           ← P0–P3 ladder, pricing, unit economics, ceiling
 ├── business/GTM.md                      ← funnel, target segments, collateral, channel
-├── feasibility/FEASIBILITY.md           ← dimension verdicts, K1–K5 kill criteria
-├── feasibility/RETROSPECTIVE_PROTOCOL.md← the M2/P0 measurement protocol + pre-registered tests
-├── lit/LITERATURE_REVIEW.md             ← re-verified evidence base (2 corrections applied)
-├── research/EVIDENCE_LEDGER.md          ← E1–E29 grades + forbidden-claims list
+├── feasibility/FEASIBILITY.md           ← dimension verdicts, K1–K9 kill criteria, decision rule
+├── feasibility/RETROSPECTIVE_PROTOCOL.md← the M2/P0 measurement protocol + pre-registered tests (T1–T8)
+├── lit/LITERATURE_REVIEW.md             ← re-verified evidence base (+ IOC/IDA Guide No. 78 & IDRA 2024)
+├── research/EVIDENCE_LEDGER.md          ← E1–E38 grades + forbidden-claims list
+├── research/RESPONSE_OPTIONS.md         ← the industry-standard five, mined from the IOC/IDA guide
 ├── research/INDEX.md                    ← (this file)
 ├── architecture/SYSTEM_ARCHITECTURE.md  ← three-tier system, data flow, build/buy boundary
 ├── architecture/FCI_MODEL.md            ← FCI equations, defaults, calibration, error bands
@@ -29,6 +30,8 @@ v4/
 ├── test_plan/TEST_PLAN.md               ← bench-free validation plan and acceptance criteria
 ├── pitch/EXECUTIVE_SUMMARY.md           ← one page for a plant manager or a judge
 ├── pitch/PITCH_DECK.md                  ← slide-by-slide plan + hostile Q&A
+├── pitch/PROMPT_INVESTOR.md             ← AI prompt: investor deck ("the bet sheet")
+├── pitch/PROMPT_JUDGES.md               ← AI prompt: judge deck ("claim · evidence · falsifier")
 └── competition/MIYAHTHON_PLAN.md        ← track, schedule, deliverables, judge framing
 ```
 
@@ -49,10 +52,24 @@ v4/
 
 ---
 
+## 2b. What v4.1 changed (Oct 11) — the forecast-aware reframe
+
+A second research session forced the product framing to sharpen.
+
+| # | Trigger | Change | Evidence |
+|---|---|---|---|
+| C9 | A raw forecast gives no act/wait decision, and Saudi prediction is already commodity | Reframed the product as a **forecast-aware adaptive pretreatment controller**: a **forecast alert** (lead time + probability + confidence) plus a **risk-and-cost decision layer** (act or wait) | E25–E27; `../research/RESPONSE_OPTIONS.md` |
+| C10 | Mined the industry's own reference text directly | Added the **industry-standard five response options** and the guide's own no-lysis statement as first-party evidence — the guide states that broken cells release AOM and **AOM matters more than intact cells** | IOC/UNESCO–IDA Guide No. 78 Ch. 9 (E30–E35); Neumann et al. IDRA WC 2024 (E34, E37); `../research/RESPONSE_OPTIONS.md` |
+| C11 | Acting on a probability needs a rule, not a mood | Added the expected-value decision rule **`p\* = 1/(1+R)`, `R = (C_hit − C_mit)/C_fa`**; default `R = 10`, `p\* ≈ 9%` — modelled (ESTIMATED) | our model (D); `../feasibility/FEASIBILITY.md` §4.3 |
+| C12 | A pre-emptive recommendation must survive scrutiny | Added decision-layer acceptance tests (D1–D3), forecast/decision risks (R18–R22), the retrospective's false-alarm side (T7–T8), and the regulatory "justify a pre-emptive action" angle | `../feasibility/`, `../test_plan/`, `../risk/`, `../regulatory/` |
+
+---
+
 ## 3. What did NOT change from v3
 - Tier-2 layered mitigation: depth selection → gentle coagulation + DAF → UF in-line backup.
 - The design rule: **no oxidant, no added lysis**; low-shear.
 - Software/control-only positioning; IP-clean orchestration of published unit processes.
+- The forecast-aware framing does not touch this: prediction stays an **input**, and the no-lysis rule is now double-anchored (our thesis **and** the industry guide's own words, E30).
 - The one hard dependency: **one real plant's records** (M1/G1).
 - Honest market ceiling: niche B2B, single-digit-$M ARR.
 
@@ -68,6 +85,7 @@ v4/
 | Q4 | A citable in-line coagulation dose for bloom mode | locate the Evides 2011 detail | No |
 | Q5 | Published effect data for copper-algicide spraying (Sept 2026) | watchdog/regulatory sources | No — narrative value only |
 | Q6 | Plant-level cost per bloom event in a Gulf plant | Q1 | No (Q1 subsumes it) |
+| Q7 | Does a plant's record contain the **false-alarm side** (`C_fa`) at all — the input needed to calibrate `p\*`? | Q1 (extended retrospective §4b, test T7) | No (Q1 subsumes it; K8 if absent) |
 
 ---
 
@@ -75,5 +93,7 @@ v4/
 1. **Get the data** (W1/G1) — no more documents until a contact is in motion.
 2. **FCI v0 with literature defaults** (W2.1) so the demo exists even if G1 fails.
 3. **Retrospective on a public event** (2008–09 or Sept 2026) to prove the pipeline and the report.
-4. **Controller + guardrails with tests** (W2.3).
-5. **Operator conversations** (W3.2) — the falsification test for the entire premise (K4).
+4. **Controller + guardrails with tests** (W2.3), **including the decision layer and its acceptance
+   tests D1–D3** (threshold monotonicity, no churn, reproducibility).
+5. **Operator conversations** (W3.2) — the falsification test for the entire premise (K4), which is
+   also where the probability-framing trust risk (R19/K9) is measured.

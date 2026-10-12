@@ -27,8 +27,10 @@ semester thereafter, build software that:
 | Data availability (bloom side) | ✅ | Copernicus/CMEMS chlorophyll, SST and operational HAB products are open and free; no gatekeeper |
 | Data availability (plant side) | ❌→🟡 | Everything hinges on **one plant's records**. Not obtainable online. This is the single hard dependency (G1) |
 | Modelling — FCI | 🟡 | The equation is ordinary engineering; the **coefficients** need plant data. Shippable with literature defaults, clearly labelled SIMULATED |
-| Modelling — forecasting | ✅ but not the product | Data-driven bloom forecasting is feasible and already commercial (see §4). We consume forecasts; we do not sell them |
+| Modelling — forecasting | ✅ but not the product | Data-driven bloom forecasting is feasible and already commercial (see §5). We consume forecasts; we do not sell them |
 | Control logic | 🟡 | State machine, setpoints, hysteresis and guardrails are pure CS and testable in simulation. Whether a plant *lets* us write to its setpoints is a commercial question, not a technical one |
+| Forecast alert (lead time + probability + confidence) | ✅ | Consumes an existing forecast feed; the alert is a mapping plus a provenance tag — pure software. We hold **no verified marine-HAB skill figure** and never claim one (§4.1) |
+| Decision layer (expected-value rule) | 🟡 | The arithmetic is ordinary; the **costs** `C_fa`, `C_hit`, `C_mit` need one plant's records to calibrate. Shippable with literature defaults, labelled ESTIMATED (§4.3) |
 | Domain knowledge (RO/TEP chemistry) | 🟡→🟢 | We do not invent chemistry: TEP-fouling, coagulation and DAF are published, verified unit processes. We translate them into cost and sequence |
 | Wet lab / hardware | 🟢 avoided | v4 requires **no bench**. There is no physical claim to validate — which is the main reason a CS team can complete this |
 | Regulatory | 🟢 for P0/P1; 🟡 for P2 | A model and a dashboard need no permit; controlling plant dosing/intake needs the plant's own engineering sign-off (`../regulatory/REGULATORY.md`) |
@@ -53,12 +55,84 @@ If **any** of these triggers, the thesis as stated is falsified and we say so:
 | K3 | FCI cannot beat a naive baseline ("average bloom month cost") on held-out events | Backtest, ≥2 events | The model is decoration → do not ship it as proof; publish the failure |
 | K4 | 5+ operator conversations reject the premise that a bloom season is a cost they own | GTM stage 2, 10 conversations | No buyer → no business, regardless of model quality |
 | K5 | The lysis-avoiding sequence is shown to leave a *higher* TEP load than the oxidant route | Partner plant or published counter-evidence | The design rule flips → v4's Tier-2 sequencing must be rewritten, not defended |
+| K6 | **The decision threshold does not move with the costs** — the layer is not responsive | Monotonicity test D1 on `C_fa`/`C_hit` (§4.3) | The decision layer is broken → do not ship it as an aid; fall back to the plain method selector |
+| K7 | **The controller churns** — it flips act/wait repeatedly under a noisy probability series | Hysteresis test D2 (§4.3) | Add damping; if no setting stabilises it, narrow the alert to confirmed events only |
+| K8 | **`R` cannot be estimated even with plant records** — false-alarm cost is invisible in the data | Extended retrospective §4b (`RETROSPECTIVE_PROTOCOL.md`) | Fall back to a conservative fixed threshold, explicitly labelled as uncalibrated |
+| K9 | **Operators will not act on a probabilistic alert** (trust failure) | 5+ operator conversations (companion to K4) | Redesign the output as a deterministic rule, or drop the alert layer |
 
-**K2 and K3 are the ones we can test soonest and cheapest.** Run them first.
+**K2 and K3 are the ones we can test soonest and cheapest.** Run them first. **K6 and K7 are the
+cheapest decision-layer tests** — they run in simulation, before any plant data exists.
 
 ---
 
-## 4. What is already proven versus what we must build
+## 4. The forecast-aware adaptive controller — what must be true
+
+The product is now framed precisely: a **forecast-aware adaptive pretreatment controller**. It has
+two capabilities beyond a raw forecast, each with a falsifiable buildability condition and an
+acceptance test.
+
+### 4.1 The forecast alert (lead time + probability + confidence)
+
+A raw forecast says "a bloom is coming." The alert must convert it into three things an operator
+can act on:
+
+| Must be true | Why | How we satisfy it with no wet lab |
+|---|---|---|
+| Every alert carries a **lead time** (hours to expected intake arrival) | The plant needs time to top up chemicals and prepare storage; a probability with no clock is unusable | Lead time from the forecast product's own horizon (24–72 h) plus a drift estimate; stated as a range, never a single number |
+| Every alert carries a **probability** p (bloom reaches *this* intake within the lead time) | The decision layer needs a number to threshold, not a colour | p is a *calibrated* mapping of the incoming forecast/anomaly to site relevance; producing p is a modelling choice, shown as such |
+| Every alert carries a **confidence / provenance** tag | The operator must know how much to trust it | Tag source and freshness (satellite / buoy / plant observation); refuse to alert on stale data (guardrail G-c) |
+| The alert is **advisory** | No write path to control exists in v4 | Same guardrail set as the controller (G-f) |
+
+**Honesty constraint:** we hold **no verified marine-HAB skill figure** and never quote one (E23
+retracted; E13 is a freshwater-lake study). The alert's probability is therefore presented as a
+**modelled** quantity whose calibration is a deliverable of the retrospective
+(`RETROSPECTIVE_PROTOCOL.md`), not a claim.
+
+### 4.2 The surrogate inputs (never a TEP sensor)
+
+In-event evidence is built from **surrogates only**: chlorophyll-a (with the IDRA I–IV banding,
+E37), turbidity, UV254, and fluorescence/EEM. **There is no online TEP sensor** — direct TEP
+measurement is unreliable in seawater (salinity corrupts staining), and we say so in every artefact
+(`../research/EVIDENCE_LEDGER.md` §2, forbidden-claims list). TEP enters the model only as a
+*modelled* fouling load driven by these surrogates — never as a measured input.
+
+### 4.3 The risk-and-cost decision layer (the expected-value rule)
+
+This is the piece a raw forecast does not provide. Given the alert (p, lead time), decide **act now
+or wait**, weighing the cost of a false alarm against the cost of being hit. Use this exact math:
+
+> **p\* = C_fa / (C_fa + (C_hit − C_mit))**  ·  equivalently **p\* = 1 / (1 + R)** with
+> **R = (C_hit − C_mit) / C_fa**.  **ACT when p > p\*.**
+
+where `C_fa` = cost of acting and being wrong (wasted pre-dosing or unnecessary throttle);
+`C_hit` = cost if the bloom hits while you waited (production loss + extra chemicals + CIP +
+membrane amortisation); `C_mit` = residual cost if it hits but you had prepared.
+
+**Worked default (ESTIMATED):** `C_hit − C_mit = 250,000 SAR`, `C_fa = 25,000 SAR` ⇒ **R = 10**,
+**p\* ≈ 9%**. Because avoiding the hit saves far more than a false alarm costs, even a fairly
+unlikely forecast justifies pre-dosing — the threshold is low *because the asymmetry is large*, not
+because the forecast is trusted.
+
+**What must be true for this to be defensible:**
+
+| Requirement | Test / condition |
+|---|---|
+| The costs are **stated, sourced and adjustable** by the operator | Every threshold traceable to its inputs; the operator can edit `C_fa`/`C_hit`/`C_mit` |
+| The threshold **moves correctly with the inputs** | Monotonicity: raising `C_fa` raises `p\*`; raising `C_hit` lowers `p\*` — acceptance test **D1** |
+| The rule **does not churn on noisy probability updates** | Hysteresis: state changes ≤ 1 per 12 h under a noisy synthetic p-series — acceptance test **D2** |
+| Every modelled figure is **reproducible from stated inputs** | Same inputs ⇒ byte-identical decision — acceptance test **D3** (cf. controller P5 and replay R5) |
+| The recommendation is **auditable** | Each decision logged with p, the costs used, the rule, and the outcome, so the threshold can be recalibrated after the event |
+
+### 4.4 The calibrated-threshold dependency (the one thing software cannot supply)
+
+`p\*` is only as good as `R`, and `R` comes from **one real plant's records**: the cost of its false
+alarms versus the cost of its hits. Until that data exists, **R = 10 and p\* ≈ 9% are
+literature-default and modelled (ESTIMATED)** — not calibrated. This is the same gate as G1/K1, and
+it is measured by the extended retrospective (`RETROSPECTIVE_PROTOCOL.md` §4b).
+
+---
+
+## 5. What is already proven versus what we must build
 
 **Already exists in the world (verified):**
 - TEP is a primary RO biofoulant, and lysis releases more of it (Meng et al. 2020 *Water Research* 181:115930).
@@ -81,10 +155,14 @@ If **any** of these triggers, the thesis as stated is falsified and we say so:
 3. The response controller and its guardrails (`../architecture/CONTROLLER_SPEC.md`).
 4. The retrospective report generator (the P0 product).
 5. The dashboard/demo that a judge or plant manager can watch on a real event.
+6. The **forecast alert** — lead time + probability + provenance/confidence, on surrogates only, no
+   TEP sensor (§4.1–4.2).
+7. The **risk-and-cost decision layer** — the expected-value rule, its threshold, its hysteresis,
+   and an auditable decision log (§4.3–4.4).
 
 ---
 
-## 5. Cost to build
+## 6. Cost to build
 
 | Item | Cost |
 |---|---|
@@ -100,7 +178,7 @@ that **nothing physical has to be true**.
 
 ---
 
-## 6. Residual unknowns that a judge will attack
+## 7. Residual unknowns that a judge will attack
 1. *"Forecasters already exist."* → True. We are not a forecaster; we price the bloom and
    sequence the response. The forecast is an input we buy for free.
 2. *"Do you have any plant validation?"* → Not yet; that is gate G1, and it is why we ask for
@@ -110,10 +188,14 @@ that **nothing physical has to be true**.
 4. *"Why hasn't someone done this?"* → We have found no one selling it, which we grade D/X:
    unproven novelty. Possible explanations include "not worth it" — we treat that as a live risk,
    not a compliment.
+5. *"A raw forecast already tells me a bloom is coming — what do you add?"* → A lead time, a
+   probability, and a **rule** for acting on it: the expected-value threshold (§4.3). The forecast
+   gives the operator a colour; we give them a number to threshold against their own costs, and we
+   say honestly that the default threshold (p\* ≈ 9%) is modelled until a plant calibrates it.
 
 ---
 
-## 7. Verdict
+## 8. Verdict
 
 > **CONDITIONALLY FEASIBLE — with a cheaper failure mode than v3.**
 > The build is trivial to fund and fully within a CS team's capability. The proof is not:
