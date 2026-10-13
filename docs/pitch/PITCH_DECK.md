@@ -99,7 +99,8 @@ claim" list.
 2. No "zero TEP" / "removes all TEP" / "TEP sensor".
 3. No membrane-replacement claim as a certainty.
 4. No physical treatment device claims of any kind — the product is a decision layer over the
-   plant's own levers, and we add no hardware.
+   plant's own levers, and we add nothing to the treatment path. (Sensing hardware is a separate
+   offering — P3 — for plants with no monitoring coverage.)
 5. No savings figure from a plant that hasn't given us data.
 6. No market size without a graded source.
 7. No implied endorsement by SWCC, SWA, or any university.

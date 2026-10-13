@@ -332,7 +332,7 @@ slides.append(page(f"""<div class="wrap">
   </div>
   <ul class="b small-ul" style="margin-top:30px">
     <li class="hi">Engage or bypass is a human judgement call, made today, with no decision support</li>
-    <li>That call <b>is the product</b> — no hardware, no capex. The same installed asset, timed better.</li>
+    <li>That call <b>is the product</b> — no capex on the treatment side. The same installed asset, timed better.</li>
     <li class="dim">Desalination 2022 review: DAF/UF adoption rose after the 2008–09 Gulf HABs;
       it names the future direction as "intelligent monitoring and prediction of HABs"</li>
   </ul>
@@ -418,8 +418,8 @@ slides.append(page(f"""<div class="wrap">
   <ul class="b">
     <li class="hi">Every method the controller selects among <b>already exists in the plant</b></li>
     <li class="dim">Subsurface/depth draw · coagulation + DAF · granular media · UF in-line · controlled throttle</li>
-    <li>We propose no physical treatment device — nothing to buy, nothing to build</li>
-    <li class="warn">That is why this is software, not a hardware sale</li>
+    <li>Nothing is added to the treatment path — no treatment device, nothing to build there</li>
+    <li class="warn">Software is the core. <b>P3:</b> where a plant has <b>no monitoring network</b>, we supply the sensing — sensors for <b>your own buoy</b>, or <b>the buoy itself</b></li>
   </ul>
   <div class="mrow" style="margin-top:36px">
     <div class="mcard ok"><div class="t">depth draw</div><div class="d">no chemical, no lysis</div></div>

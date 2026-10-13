@@ -447,7 +447,7 @@ def fig08_architecture() -> None:
          "Advisory · human authorises"),
         ("OUT — the plant's own levers", GREEN,
          ["Depth-selectable intake draw", "Coagulation + DAF / GMF / UF", "Controlled throttle + containment"],
-         "No hardware added"),
+         "Nothing added to the treatment path"),
         ("VALIDATION — the plant's records", AMBER,
          ["Pre-registered retrospective", "False-alarm & hit outcomes",
           "Calibrates R — or falsifies the rule"],
@@ -467,7 +467,7 @@ def fig08_architecture() -> None:
             p.append(f'<path d="M{(W)/2 - 7} {y-14} l7 11 l7 -11 z" fill="{MUTED}"/>')
 
     p.append(footer(W, H,
-                    "Fences: we do not claim day-level event-forecast skill · no physical device · no TEP sensor "
+                    "Fences: no day-level event-forecast skill · no treatment device · no TEP sensor "
                     "· we do not claim to control fouling · no forecast-accuracy figure. "
                     "Software-only; the moat is thin and we say so."))
     write("fig08_system_architecture.svg", p)

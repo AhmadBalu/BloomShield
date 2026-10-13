@@ -15,23 +15,34 @@
 
 ---
 
-## 2. What we sell (three products, one ladder)
+## 2. What we sell (five offerings, one ladder)
 
 | # | Product | What the operator gets | Price (draft) | Type |
 |---|---|---|---|---|
 | **P0** | **Bloom-Cost Retrospective** | One-off audit: what past bloom events cost *this* plant (CIP, chemicals, uptime, membrane amortisation), with assumptions listed | **SAR 60–120k** ($16–32k) | one-time, paid pilot wedge |
 | **P1** | **Fouling-$ Copilot** (forecast-aware decision layer) | **Lead-time + probability alert** (e.g. "bloom at intake in ~8 h, P = 62%"), live FCI, response recommendation governed by the act/wait rule (§2.1), event log, post-event savings report | **SAR 15–35k/plant/month**, tiered by capacity | **recurring — the engine** |
 | **P2** | **Response Control** | Forecast-aware sequencing of response mode / dose / timing across the industry-standard five, no-oxidant guardrail, audit trail for regulators | **SAR 250–600k** one-time integration + SAR 15k/month | license + SaaS |
-| **P3** | **Share-of-savings option** | Same as P1 with fees tied to verified avoided cost | 20–30% of verified avoided cost, year 1 | alternative to P1 |
+| **P3** | **Monitoring hardware — sensors or a complete buoy** | Water-quality sensing (chlorophyll-a, phycocyanin, turbidity, TOC) supplied as a **sensor package the customer fits to their own buoy**, or as a **complete monitored buoy**. Feeds the prediction model with local data **where no monitoring network exists** | **ESTIMATED** — sensor package and full-buoy tiers; priced per site. See §2.2 | hardware + installation + service |
+| **P4** | **Share-of-savings option** | Same as P1 with fees tied to verified avoided cost | 20–30% of verified avoided cost, year 1 | alternative to P1 |
 
 **Why P0 first:** operators do not buy metrics they cannot check. A retrospective on *their own*
 records is the cheapest way to make the number credible — and it is the same work as the M2
 demo, so the marketing asset and the product asset are one artifact.
 
-**Why P1 is the engine:** pure software, no hardware, 85–90% gross margin, recurring, and it
+**Why P1 is the engine:** pure software, 85–90% gross margin, recurring, and it
 compounds in value as the plant's history accumulates inside the model.
 
-### 2.1 The deliverable is the decision layer (software-only IP)
+**Why P3 exists, and who it is for.** A plant cannot run a prediction layer on data it does not
+have. **Saudi Arabia already has coverage** — a 35-buoy network across ~3,500 km (E25) inside a
+satellite→drone→buoy→lab stack (E26) — so Saudi buyers generally need **P1 alone**. The P3 market is
+**everywhere that coverage does not exist**: plants and countries with no monitoring network, and
+plants whose intake is far from any national buoy. For those buyers the sensor *is* the enabling
+step — without it there is no local signal, and without a local signal the prediction has nothing to
+sharpen. We sell the sensing two ways because buyers differ: **bring your own buoy** (sensor package,
+cheapest, uses the customer's existing mooring) or **we supply the buoy** (turnkey, for sites with no
+asset at all).
+
+### 2.1 The deliverable is the decision layer (software IP + optional sensing hardware)
 
 BloomShield predicts the site's bloom **risk** from its own measured record and also consumes the plant's existing 24–72 h event forecast
 (E27) — and **not a treatment device**. It is the **decision** on top of both: which response,
@@ -78,7 +89,7 @@ this a resilience story for Saudi regulators, not just an efficiency story for a
 |---|---|---|
 | ACV per plant (P1, mid-capacity) | SAR 300k (~$80k) | SAR 25k/month |
 | Incremental COGS | ~10–15% | cloud + Copernicus access + model maintenance |
-| **Gross margin** | **~85–88%** | software only |
+| **Gross margin** | **~85–88% on software (P0–P2)** | hardware (P3) carries materially lower margin and is quoted per site |
 | CAC (P0-led, high-touch B2B) | SAR 150–400k | 3–6 months of selling, one plant per quarter realistically |
 | Payback | 6–16 months | improving as the reference plant shortens the cycle |
 | Renewal logic | Switching cost rises with history depth (their hydrography + fouling history lives in our model) | target >90% gross retention |

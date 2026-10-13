@@ -40,7 +40,7 @@ forecasting the plant already has, and answers the two questions the forecast do
 
 - **Not** a forecasting product — prediction already exists and is free in this market.
 - **Not** hardware — the plant already owns every piece of equipment.
-- **Software only.** No devices, no chemicals, no proprietary sensors. **We propose no physical
+- **Software is the core; sensing hardware is optional (P3).** No chemicals, no proprietary treatment equipment. **We propose no physical
   treatment device — nothing to buy, nothing to build.**
 - **Never name or compare any physical treatment device or add-on technology** — if asked about a
   device, give the fence above and nothing more.

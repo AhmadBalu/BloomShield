@@ -43,8 +43,10 @@ adequate the selector **avoids making the load worse** — a design rule (don't 
 **not a claim that we control, reduce or optimise the fouling load.** The product's measured claim
 is response timing and avoided production loss, nothing more.
 
-**What BloomShield is.** A **forecast-aware adaptive pretreatment controller** — software only, no
-hardware, no chemicals. It does **not** forecast; it consumes the forecast your plant already gets
+**What BloomShield is.** A **predict-then-decide system** — a bloom-risk prediction layer plus the
+pretreatment decision layer on top. No chemicals and nothing added to the treatment path. It
+**predicts this site's risk from its own measured record**, and also consumes the event forecast
+your plant already gets
 (24–72 h ahead in the Gulf) and turns it into a decision:
 
 1. **A forecast alert with lead time and probability** — e.g. *"bloom expected to reach the intake

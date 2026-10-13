@@ -24,7 +24,7 @@ forecasting the plant already has, and answers the two questions the forecast do
 
 - It is **not** a forecasting product. Forecasting already exists and is free in this market.
 - It is **not** a treatment hardware product. The plant already owns the hardware.
-- It is **software only** — no devices, no chemicals, no sensors of its own.
+- It adds **no chemicals and nothing to the treatment path**. Software is the core (P0–P2); **water-quality sensing (P3) is offered for sites with no monitoring network**.
 - **We propose no physical treatment device — nothing to buy, nothing to build.** (This is the only
   hardware statement the deck makes.)
 

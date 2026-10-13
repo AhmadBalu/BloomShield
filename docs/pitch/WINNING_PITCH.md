@@ -46,7 +46,7 @@ We tell you what to do about it — and when.")*
 Khair runs Enflo-DAF plus dual media filtration; Al-Zawrah's DAF sits on a bypass line and is
 "out of service during normal operation," engaged only in red-tide periods. **Somebody decides
 when to switch it on — today, by judgement, with no decision support. That decision is the
-product.** No hardware, no capex: the same installed asset, timed better.
+product.** No capex on the treatment side: the same installed asset, timed better. (Sensing hardware is available separately, for sites with no monitoring network.)
 
 Why this wins the room: it concedes prediction on its face, it claims no device, it claims no
 fouling control, and it names the product as a *decision*. It is the narrowest true claim we
@@ -67,7 +67,7 @@ hold, and it is the one the hostile process engineer would let stand.
 **Headline:** **BloomShield — the response-timing decision layer for SWRO intakes**
 
 **Support lines**
-- A forecast-aware adaptive pretreatment controller. **Software only** — no hardware, no chemicals, no physical device.
+- A forecast-aware adaptive pretreatment controller. **No chemicals, no treatment device** — software, plus **water-quality sensing (P3) for sites that have no monitoring coverage**. We add nothing to the treatment path.
 - **We predict, then we decide — two layers, both ours.** We predict the site's bloom risk from 28.8 years of our own measured satellite record, then the cost-loss rule turns that risk into act-or-wait. Where a plant already receives an event forecast, we **consume** it to sharpen the prediction. **We do not claim day-level event-forecast skill.**
 - We sell **response timing and avoided production loss.** We do **not** claim to control, reduce or optimise the fouling load.
 - Pillar 2 — desalination / sustainable production. Team of four students, Effat University, Jeddah.
@@ -254,7 +254,7 @@ hold, and it is the one the hostile process engineer would let stand.
 **Support lines**
 - Subsurface/depth draw · coagulation + DAF · granular media · UF in-line · controlled throttle.
 - **We propose no physical treatment device.** Every lever already belongs to the plant.
-- That is why this is **software, not a hardware sale** — and why there is **no capex** for the operator.
+- That is why **the treatment answer needs no capex** — the levers are already installed. Where a plant has **no monitoring network at all**, we can supply the sensing (P3) as an add-on.
 
 **VISUAL:** the five method chips with one-line descriptors; the oxidant chip greyed and flagged against (lysis adds foulant). No device renders.
 

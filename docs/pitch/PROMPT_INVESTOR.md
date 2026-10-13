@@ -39,7 +39,7 @@ forecasting the plant already has, and answers the two questions the forecast do
 - **Not** a forecasting product — prediction already exists and is free in this market.
 - **Not** hardware — the plant already owns every piece of equipment. **We propose no physical
   treatment device — nothing to buy, nothing to build.**
-- **Software only.** No devices, no chemicals, no proprietary sensors. 85–90% gross margin.
+- **Core is software** (P0–P2; 85–90% gross margin), **plus an optional sensing line (P3)** — sensors for the customer's own buoy, or a complete buoy, for plants with no monitoring coverage. No chemicals, nothing in the treatment path.
 - **Never name or compare any physical treatment device or add-on technology.**
 
 **Prior art exists — name it, never deny it.** **SEAWATCH® (Fugro)** sells 7-day desalination
