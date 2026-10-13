@@ -1,6 +1,6 @@
 # Prompt: generate the BloomShield pitch deck with an AI
 
-**Doc-set revision:** v4.5 (Oct 12, 2026) · **Generates:** the 15-slide competition deck (`build_deck.py`).
+**Doc-set revision:** v4.6.1 (Oct 12, 2026) · **Generates:** the 15-slide competition deck (`build_deck.py`).
 
 Copy everything below the line into Gamma / Copilot / ChatGPT / any deck generator.
 
@@ -13,20 +13,23 @@ mirrors the deck the team actually presents (`docs/pitch/build_deck.py` → `Blo
 
 ## What BloomShield is (get this exactly right)
 
-BloomShield is a **forecast-aware adaptive pretreatment controller** — a **software decision
-layer** for seawater reverse-osmosis (SWRO) desalination plants. It sits **on top of** bloom
-forecasting the plant already has, and answers the two questions the forecast does not:
+BloomShield is a **predict-then-decide** system for seawater reverse-osmosis (SWRO) desalination
+plants. **Two layers, both ours:**
 
-1. **Act or wait?** — a **risk-and-cost decision layer** that weighs the cost of a false alarm
-   against the cost of being hit, and thresholds the forecast probability against them.
-2. **Which method, for which species?** — a **no-lysis response menu** drawn from the industry's
-   own standard practice, priced for the taxon that is actually blooming.
+1. **PREDICT** — a **seasonal bloom-risk model** measured from 28.8 years of satellite
+   chlorophyll-a at the intake box. This is our own prediction, and it is reproducible.
+2. **DECIDE** — a **risk-and-cost decision layer** that thresholds that risk against the cost of a
+   false alarm versus the cost of being hit: **act or wait?** Then it selects **which method, for
+   which species**, from a **no-lysis response menu** drawn from the industry's own practice.
 
-- It is **not** a forecasting product. Forecasting already exists and is free in this market.
-- It is **not** a treatment hardware product. The plant already owns the hardware.
-- It adds **no chemicals and nothing to the treatment path**. Software is the core (P0–P2); **water-quality sensing (P3) is offered for sites with no monitoring network**.
-- **We propose no physical treatment device — nothing to buy, nothing to build.** (This is the only
-  hardware statement the deck makes.)
+- **An event forecast is a CONSUMED input, not our product** — 7-day intake forecasts already exist
+  commercially and are free in this market. We do **not** claim day-level event-forecast skill.
+- It is **not** a treatment device and adds **no chemicals and nothing to the treatment path**.
+- **Software is the core (P0–P2).** The plant already owns every piece of treatment equipment.
+- **P3 — water-quality sensing — is offered** (sensors for the customer's own buoy, or a complete
+  buoy) for sites with **no monitoring network**, where the sensor is the enabling step for the
+  prediction layer. The one hardware fence that still stands is: **we propose no physical
+  TREATMENT device** — nothing added to the process train, nothing to buy there.
 
 **The core idea:** a raw forecast says *a bloom is coming* — that is not a decision. Every operator
 today either forecasts, or runs one fixed treatment train regardless of what is blooming. The
@@ -43,8 +46,9 @@ and it is **not a moat**. And because a bloom's damage is done by the organic ma
 cells are **lysed** — the industry's own guide states this in its own words — the response menu
 avoids lysis ("don't pop the algae").
 
-**Never name or compare any physical treatment device or add-on treatment technology** — the
-only device statement the deck makes is the fence above.
+**Never name or compare any physical TREATMENT device or add-on treatment technology.** Sensing
+hardware is a different category and IS permitted (P3) — it measures water, it does not treat it.
+If asked about a treatment device, give the fence above and nothing more.
 
 ## Audience
 
@@ -133,16 +137,16 @@ ceiling must be as precise as the engineering.
    regional **forecast layer is academically occupied** — the 2026 EO/ML paper forecasts HABs in the
    Arabian Gulf and Sea of Oman. The **35 smart buoys** (~3,500 km, July 2026) belong to the
    **National Center for Environmental Compliance** — **environmental** monitoring, not plant
-   operations; whether that data reaches intake teams is not established. **Conclusion: we pitch
-   neither prediction, nor plant-wide AI, nor fouling control — we sit in the one decision between
-   the forecast and the intake.**
+   operations; whether that data reaches intake teams is not established. **Conclusion: day-level event prediction is solved commercially — we do not pitch that.** We
+   predict the site's own seasonal **risk** from measured record, consume any event forecast, and
+   sit in the one decision between the forecast and the intake.
 
 9. **The DAF is installed. Someone decides when to switch it on.** — the strongest new argument.
    **Ras Al Khair** (SWCC flagship, the world's largest SWRO) runs **Enflo-DAF plus dual media
    filtration**, installed and available. **Al-Zawrah (FEWA, UAE)** has a DAF "equipped with a
    bypass line … out of service during normal operation," engaged only in red-tide periods. Engage
    or bypass is a **human judgement call, made today, with no decision support** — and that call
-   **is the product**: no hardware, no capex, the same installed asset timed better. State the
+   **is the product**: no capex on the treatment side, the same installed asset timed better. State the
    falsifier: *if a plant's logs show its operators already engage the DAF at the right moment —
    catching every costly bloom with few wasted engagements — the decision is already made well, and
    we add nothing.*
@@ -171,10 +175,13 @@ ceiling must be as precise as the engineering.
     plant's toxin barrier and monitoring, **never a substitute**). The rejected counterfactual:
     **oxidative lysis** (chlorination, copper, ferrate). No device; oxidant flagged against.
 
-13. **Your own levers — we add no hardware** — every method the controller selects among
-    **already exists in the plant**: subsurface/depth draw · coagulation + DAF · granular media · UF
-    in-line · controlled throttle. **We propose no physical treatment device — nothing to buy,
-    nothing to build** — which is why this is software, not a hardware sale.
+13. **Your own levers — nothing added to the treatment path** — every method the controller
+    selects among **already exists in the plant**: subsurface/depth draw · coagulation + DAF ·
+    granular media · UF in-line · controlled throttle. **We propose no physical treatment device —
+    nothing to buy, nothing to build there.** Then state the **P3** line plainly: *software is the
+    core, and where a plant has **no monitoring network at all**, we supply the sensing — sensors
+    for **their own buoy**, or **the buoy itself**.* Do not let "no hardware" language contradict P3:
+    the fence is on TREATMENT, not on sensing.
 
 14. **How we prove it — or kill it** — pre-registered tests on one plant's own records; we beat the
     naive baseline, or we report the null. Kill criteria are written down **before** we see any data
@@ -208,14 +215,18 @@ ceiling must be as precise as the engineering.
 
 ## Hard rules — do not violate
 
-1. **Never claim we forecast, or that prediction is the missing piece.** Saudi Arabia already does
-   it. Slide 8 exists to concede this.
+1. **Never claim DAY-LEVEL EVENT-forecast skill or accuracy, and never claim event forecasting is
+   the missing piece** — Saudi Arabia and commercial vendors already do it, and slide 8 concedes
+   this. **But do state our own prediction plainly:** the measured **seasonal risk model** is ours
+   and is reproducible. The forbidden claim is the event-forecast accuracy figure, not prediction
+   itself.
 2. **Never claim novelty or exclusivity.** Name the prior art: **SEAWATCH (Fugro)**,
    **Spectromarine**, **Luhede et al. 2025**. The only surviving claim is a **domain transfer
    (grade D)** — and it is **not a moat**.
-3. **Never propose, name or compare any physical treatment device or add-on technology.** The
-   method set is the plant's own levers; the only hardware statement is "nothing to buy, nothing
-   to build."
+3. **Never propose, name or compare any physical TREATMENT device or add-on treatment technology.**
+   The method set is the plant's own levers — nothing added to the treatment path. **Sensing
+   hardware (P3) is allowed and distinct**: it measures water rather than treating it, and it is
+   offered for sites with no monitoring coverage. Never present P3 as treatment equipment.
 4. **Never claim "zero TEP" or "removes all TEP,"** and never claim a TEP sensor. TEP is measured by
    surrogates (chlorophyll-a, turbidity, UV254, fluorescence) — say so if asked.
 5. **Never claim membrane replacement happens because of a bloom.** The documented cause at Shuqaiq
@@ -267,6 +278,15 @@ unproven".
   offtaker and writes the project specs — a gate, not a buyer. **SWCC** is reachable via its
   Institute for Innovation in Water Technologies and Advanced Research. Our realistic entry point
   is **SWIC's Desalination Technology Incubation and Acceleration Program**.
+- **"So do you forecast, or not?"** Both, at different layers. We **predict the site's seasonal
+  bloom risk ourselves** — measured, 28.8 years, reproducible with `data/scripts/bloom_event_stats.py`.
+  We do **not** claim day-level event-forecast skill: a persistence forecast from this record does
+  **not** beat a seasonal baseline (Brier skill score negative at every lead time), which is exactly
+  why we keep our claim at the risk layer. The day-level event forecast is a commodity we consume.
+- **"Are you selling hardware now?"** Software is the core (P0–P2). **P3** is water-quality sensing —
+  sensors for the customer's own buoy, or a complete buoy — for plants and countries with **no
+  monitoring network**. In Saudi you already have coverage (35 buoys), so a Saudi buyer would take
+  the software alone. And to be clear: sensing measures; it never treats.
 - **"Fugro already sells this — what is left?"** SEAWATCH by Fugro sells 7-day desalination intake
   forecasts with pre-event pretreatment activation (vendor material, grade C). What it does not
   publish is the **act/wait economic decision** — turning your bloom probability into a threshold

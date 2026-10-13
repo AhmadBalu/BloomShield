@@ -192,7 +192,11 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 
 ## Hard rules — do not violate
 
-1. **Never claim we forecast, or that prediction is the missing piece.** Saudi Arabia already runs
+1. **Never claim DAY-LEVEL EVENT-forecast skill or accuracy, and never claim event forecasting is the
+   missing piece** — it already exists and vendors sell it. **But do state our own prediction
+   plainly**: the measured **seasonal risk model** is ours, reproducible via
+   `data/scripts/bloom_event_stats.py`. The forbidden thing is the event-forecast accuracy figure,
+   not prediction. Saudi Arabia already runs
    it (35 smart buoys over ~3,500 km — **NCEC environmental monitoring, not plant-intake ops**, and
    whether that data reaches intake teams is not established; and SWCC, ACWA Power and TAQA are
    reported to run their **own** intake models 24–72 h ahead — grade C, re-verify before quoting).
@@ -201,7 +205,9 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 2. **Never claim novelty or exclusivity.** Name **SEAWATCH (Fugro)**, **Spectromarine**,
    **Luhede et al. 2025**. The surviving claim is a domain transfer (grade D) — not a moat.
 3. **Never propose, name or compare any physical treatment device or add-on technology.** The
-   method set is the plant's own levers — we add no hardware. We sell a decision, not a device.
+   method set is the plant's own levers — nothing added to the treatment path. Software is the core
+   (P0–P2), with **water-quality sensing (P3)** offered separately for sites with no monitoring
+   network. Sensing measures; it never treats.
 4. **Never claim "zero TEP", "removes all TEP", or a TEP sensor.** TEP is tracked by surrogates
    (chlorophyll-a, turbidity, UV254, fluorescence) — say so if asked.
 5. **Never claim membrane replacement will happen because of a bloom** — the documented cause at

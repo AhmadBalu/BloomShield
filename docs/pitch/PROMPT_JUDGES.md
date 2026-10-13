@@ -1,14 +1,14 @@
 # Prompt: the BloomShield **competition / judges** deck
 
-**Doc-set revision:** v4.5 (Oct 12, 2026)
+**Doc-set revision:** v4.6.1 (Oct 12, 2026)
 
 Self-contained. Copy everything below the line into Claude / ChatGPT / Gamma / any deck
-generator. Produces a 12-slide defence for a technical hackathon panel — deliberately a
+generator. Produces a 13-slide defence for a technical hackathon panel — deliberately a
 *different deck* from the investor version (`PROMPT_INVESTOR.md`), not a reskin.
 
 ---
 
-You are writing a **12-slide competition deck** for **BloomShield**, entered in a national
+You are writing a **13-slide competition deck** for **BloomShield**, entered in a national
 water-technology hackathon in Saudi Arabia (MiyahThon, Jeddah, December 2026). Write slides —
 headline plus 3–5 short bullets each. Not an essay.
 
@@ -29,21 +29,23 @@ So this deck is not a sales pitch. It is an **engineering defence**.
 
 ## What BloomShield is (get this exactly right)
 
-BloomShield is a **forecast-aware adaptive pretreatment controller** — a **software decision
-layer** for seawater reverse-osmosis (SWRO) desalination plants. It sits **on top of** bloom
-forecasting the plant already has, and answers the two questions the forecast does not:
+BloomShield is a **predict-then-decide** system for seawater reverse-osmosis (SWRO) desalination
+plants. **Two layers, both ours:**
 
-1. **Act or wait?** A risk-and-cost decision layer that weighs the cost of a false alarm against
-   the cost of being hit, and thresholds the forecast probability against them.
-2. **Which method, for which species?** A no-lysis response menu drawn from the industry's own
-   standard practice, priced for the taxon actually blooming.
+1. **PREDICT** — a **seasonal bloom-risk model** measured from 28.8 years of satellite
+   chlorophyll-a at the intake box. Our own prediction; reproducible.
+2. **DECIDE** — a risk-and-cost decision layer that thresholds that risk against the cost of a false
+   alarm versus the cost of being hit (**act or wait?**), then selects **which method, for which
+   species** from a no-lysis response menu drawn from industry practice.
 
-- **Not** a forecasting product — prediction already exists and is free in this market.
-- **Not** hardware — the plant already owns every piece of equipment.
-- **Software is the core; sensing hardware is optional (P3).** No chemicals, no proprietary treatment equipment. **We propose no physical
-  treatment device — nothing to buy, nothing to build.**
-- **Never name or compare any physical treatment device or add-on technology** — if asked about a
-  device, give the fence above and nothing more.
+- **An event forecast is a CONSUMED input.** Day-level intake forecasts already exist commercially
+  and are free in this market. We do **not** claim day-level event-forecast skill — our own
+  prediction is the seasonal risk layer.
+- **We add no chemicals and nothing to the treatment path** — the plant already owns every piece of
+  treatment equipment. **We propose no physical TREATMENT device.**
+- **P3 — water-quality sensing — is offered** (sensors for the customer's own buoy, or a complete
+  buoy) for sites with **no monitoring network**, where the sensor enables the prediction layer.
+  Sensing **measures**; it never treats. Never conflate the two.
 
 **The technical core:** a bloom's damage is done by the organic matter (AOM/TEP) released when
 cells are **lysed**, not by the intact cells, which pretreat easily. The industry's own reference
@@ -90,11 +92,11 @@ This is the mechanism that wins the room. A team that pre-states its kill criter
 ambushed, and a domain judge can immediately see the difference between a claim and a hope.
 Carry a small grade chip on every number in the deck.
 
-## The 12 slides
+## The 13 slides
 
-1. **Title / the claim.** BloomShield — a forecast-aware adaptive pretreatment controller.
-   Subtitle: *Forecasts already say a bloom is coming. We decide whether to act, and which of
-   the industry's five responses, for this species.* One line under it: *every figure is sourced
+1. **Title / the claim.** BloomShield — predict the risk, then decide.
+   Subtitle: *Forecasts already say a bloom is coming. We predict this site's own risk, then decide
+   whether to act, and which of the industry's five responses, for this species.* One line under it: *every figure is sourced
    or explicitly labelled ours.*
 
 2. **Our strongest measured fact — the site's bloom window (CLAIM + EVIDENCE).** Our own analysis
@@ -181,14 +183,21 @@ Carry a small grade chip on every number in the deck.
     slide:** DAF practical seawater removal only 40–50%; UF needs in-line coagulation; shear can
     *release* AOM.
 
-11. **How we prove it — or kill it.** Pre-registered tests **T1–T8** on one plant's own records,
+11. **What we sell, and where the sensing fits (P3).** State plainly: software is the core
+    (P0–P2), **plus water-quality sensing (P3)** — sensors the customer fits to **their own buoy**,
+    or a **complete monitored buoy** we supply — for plants and countries with **no monitoring
+    coverage**. Saudi is **not** the P3 market: it already runs a 35-buoy network (E25). **Honest
+    limit:** Spectromarine already sells SWRO water-quality sensing with SCADA integration (E52), so
+    we claim **no novel sensor**, and P3 pricing is **ESTIMATED**, per site.
+
+12. **How we prove it — or kill it.** Pre-registered tests **T1–T8** on one plant's own records,
     plus decision-layer acceptance tests **D1–D3**: the threshold must move correctly with the cost
     pair, the controller must not churn on noisy probability updates (hysteresis), and **every
     modelled figure must be reproducible from stated inputs.** Kill criteria **K1–K9** written down
     *before* seeing any data. What is **NOT** proven: that our selector improves outcomes — that
     needs a pilot, and we say so on the slide.
 
-12. **The live demo, then the impact and the ask.** The demo is the close: the forecast alert firing
+13. **The live demo, then the impact and the ask.** The demo is the close: the forecast alert firing
     at **~8 h / P = 62%** (provenance tag = **"Surrogate agreement," self-reported, not an accuracy
     figure**), then dragging the **probability slider** and watching the recommendation flip from
     **WAIT to PRE-DOSE at the threshold** — live, not a screenshot. Then the framing: water security
@@ -209,18 +218,22 @@ Carry a small grade chip on every number in the deck.
 - **The falsifier line is typographically distinct** — set it apart and smaller, in amber, with
   a leading arrow. It must never look like a normal bullet.
 - **Slide 9 is the hero.** The threshold axis should be the most striking graphic in the deck.
-- **Slide 12 must be legible as a demo, not described as one** — show the alert and the slider.
+- **Slide 13 must be legible as a demo, not described as one** — show the alert and the slider.
 - No stock photos of water, no clip art, no 3D bevels, no emoji. Sans-serif. Generous whitespace.
 
 ## Hard rules — do not violate
 
-1. **Never claim we forecast, or that prediction is the missing piece.** Saudi Arabia already
-   does it. Slide 6 exists to concede this.
+1. **Never claim DAY-LEVEL EVENT-forecast skill or accuracy, and never claim event forecasting is
+   the missing piece** — it already exists and slide 6 concedes it. **But do state our own
+   prediction plainly:** the measured **seasonal risk model** is ours and is reproducible
+   (`data/scripts/bloom_event_stats.py`). The forbidden thing is the event-forecast accuracy
+   figure, not prediction.
 2. **Never claim novelty or exclusivity.** Name **SEAWATCH (Fugro)**, **Spectromarine**,
    **Luhede et al. 2025**. The surviving claim is a domain transfer (grade D) — not a moat.
-3. **Never propose, name or compare any physical treatment device or add-on technology.** The
-   method set is the plant's own levers — nothing to buy, nothing to build, no capex. If asked why,
-   that is the answer: the controller moves a tap and a dose.
+3. **Never propose, name or compare any physical TREATMENT device or add-on treatment technology.**
+   The method set is the plant's own levers — nothing added to the treatment path. **Sensing
+   hardware (P3) is a distinct category and IS permitted**: it measures water rather than treating
+   it, and it is sold only where monitoring coverage is absent. Never present sensing as treatment.
 4. **Never claim "zero TEP", "removes all TEP", or a TEP sensor.** TEP is tracked by surrogates
    (chlorophyll-a, turbidity, UV254, fluorescence) — say so if asked.
 5. **Never claim membrane replacement happens because of a bloom.** The documented cause at Shuqaiq
@@ -288,6 +301,13 @@ use it deliberately on slides 4, 6, 7 and 11.
   offtaker and writes the project specs — a gate, not a buyer. **SWCC** is reachable via its
   Institute for Innovation in Water Technologies and Advanced Research. Our realistic entry point
   is **SWIC's Desalination Technology Incubation and Acceleration Program**.
+- **"So do you forecast, or not?"** Both, at different layers. We **predict the site's seasonal bloom
+  risk ourselves** — measured over 28.8 years, reproducible with `data/scripts/bloom_event_stats.py`.
+  We do **not** claim day-level event-forecast skill; the event forecast is a commodity we consume.
+- **"Are you selling hardware now?"** Software is the core (P0–P2). **P3** is water-quality sensing —
+  sensors for the customer's own buoy, or a complete buoy — for plants and countries with **no
+  monitoring network**. Saudi already has coverage, so a Saudi buyer takes the software alone.
+  Sensing measures; it never treats.
 - **"Fugro already sells this — what is left?"** SEAWATCH by Fugro sells 7-day desalination intake
   forecasts with pre-event pretreatment activation (vendor material, grade C). What it does not
   publish is the **act/wait economic decision** — turning your bloom probability into a threshold
@@ -295,4 +315,4 @@ use it deliberately on slides 4, 6, 7 and 11.
   **domain transfer (grade D)** of cost-loss decision theory to an SWRO intake with a
   no-lysis-constrained response menu, and we say plainly it is **not a moat**.
 
-Deliver all 12 slides.
+Deliver all 13 slides.
