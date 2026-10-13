@@ -2,7 +2,7 @@
 ## One page. Everything else in this directory is the evidence behind it.
 
 **For:** a desalination plant manager, an operator's innovation team, or a MiyahThon judge.
-**Date:** Oct 10, 2026 · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Team:** 4 CS students, Effat University, Jeddah.
+**Date:** Oct 10, 2026 · **Doc-set revision:** v4.7 (Oct 13, 2026) · **Team:** 4 CS students, Effat University, Jeddah.
 
 ---
 
@@ -67,6 +67,18 @@ your plant already gets
    cost structure into a **Fouling-Cost Impact (FCI)** number in riyals with an error band.
 4. An auditable **record** of what happened, what it cost, and what was recommended — the
    artefact finance and regulators ask for after an event.
+
+We also propose a **detection layer — photo-based bloom identification**. A fisher, boat crew,
+intake operator or coastal resident photographs discoloured water on a phone, and an image
+classifier returns a **taxon call** — bloom vs none; among blooms, a buoyant dinoflagellate such as
+*Cochlodinium* or *Noctiluca*, a diatom, or cyanobacteria — which feeds the species-aware
+selection. It exists because a satellite gives chlorophyll concentration but **not the species**, a
+buoy gives point chemistry but no spatial extent, and the **species** is what decides which of the
+five responses is right. **Status, stated plainly: a design proposal, not built.** We hold **no
+accuracy figure of our own**; the integration reasoning is ours and is grade **D**, and any
+classifier performance figure belongs to whoever published it, at their grade. It is **not** a
+laboratory confirmation and does **not** replace the plant's toxin monitoring. Prior art is graded
+in `research/IMAGE_DETECTION_PRIOR_ART.md`.
 
 **The five responses are the industry's own, not ours** (IOC/UNESCO–IDA Guide No. 78, Ch. 9;
 cited page-by-page in `research/RESPONSE_OPTIONS.md`), and they are the plant's own treatment

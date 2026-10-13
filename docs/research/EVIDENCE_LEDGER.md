@@ -1,11 +1,18 @@
 # BloomShield v4 — Evidence Ledger
 ## Every claim → source → grade → what we are forbidden to say
 
-**Date:** Oct 10, 2026 · **rev. v4.5, Oct 12, 2026** · **Grading:** **A** peer-reviewed/primary and verified this round ·
+**Date:** Oct 10, 2026 · **rev. v4.7, Oct 13, 2026** · **Grading:** **A** peer-reviewed/primary and verified this round ·
 **B** credible institutional/news, verified this round · **C** secondary/industry, plausible but
 unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown — never quote as fact
 
-> **Revision note.** This ledger's own revision is **v4.4 (Oct 12, 2026)** — the doc-set revision. The `v4.1`/`v4.2`/`v4.3` references below are historical correction-ledger markers, kept as a record.
+> **Revision note.** This ledger's own revision is **v4.7 (Oct 13, 2026)** — the doc-set revision. The `v4.1`/`v4.2`/`v4.3` references below are historical correction-ledger markers, kept as a record.
+
+> **v4.7 note (photo-based bloom identification).** **E53** added for the P5 component —
+> **photo-based bloom identification (community / fisher reporting + image classification)** — a
+> **design proposal, NOT built**, graded **D** for the design and cross-referencing
+> `../research/IMAGE_DETECTION_PRIOR_ART.md` for any external classifier claim. Forbidden claim
+> **#16** added so no accuracy figure of ours can be quoted and no photo taxon call can be
+> presented as a laboratory confirmation. Consistency checker ceiling raised to **E53**.
 
 > **v4.2 note.** A hostile-review round (see `../critique/`) found four defects, all fixed here:
 > **(1)** guide-sourced entries were over-graded — a consensus manual is **B**, not A (E30–E36
@@ -94,6 +101,7 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
 | E50 | **The oxidant/ferrate route operates by lysis — supporting E39/E40, not contradicting them.** Alshahri et al. studied DAF + **liquid ferrate** (an oxidant) on algal organic matter (AOM) during bloom events in RO desalination — i.e. the oxidant path is a *lytic* AOM-mitigation strategy, consistent with the no-lysis default (E39) and its counter-limit (E40) | Alshahri et al. 2021, *Separation and Purification Technology* 256:117795 | **A** | verified this round — peer-reviewed journal; cited as **mechanism context**, not as a treatment we sell |
 | E51 | **Our own measured asset (reproducible).** Copernicus CMEMS L3 multi-4 km daily chlorophyll-a for the Fujairah box (56.8–57.6°E, 24.8–25.6°N), 1998-01-01 → 2026-10-03: **6,714 valid days of 10,503 (63.9% coverage)**; bloom days >5 µg/L = **2.84% of observed days**, ~**3.13 events/year**, median event **1 day**; **every bloom day falls in Nov–Apr**, May–Oct records zero; record single-pixel max **63.1 µg/L (2003-03-06)**. Reproduce with `python3 data/scripts/bloom_event_stats.py` | Copernicus CMEMS L3 CHL (dataset); our extraction/computation | **A** (source dataset) **/ D** (our derived statistics) | verified this round — the dataset is authoritative; the statistics are **our own computation**, reproducible by the named script. A **measurable asset**, not a forecast |
 | E52 | **Sensing hardware for SWRO monitoring is commercially occupied — we are not first.** **Spectromarine** sells optical water-quality sensing (chlorophyll α/β, phycocyanin, DOM, TOC, turbidity) with SCADA/PLC-historian integration and the positioning "decision enablement, not reporting", piloted 2023. Saudi Arabia runs its **own 35-buoy network across ~3,500 km** (E25) inside a satellite→drone→buoy→lab stack (E26). **What that means for P3:** we do not claim a novel sensor. The defensible P3 target is the **coverage gap** — plants and countries with no monitoring network — and P3 is sold as an *enabler for the prediction layer*, not as a standalone instrument. | Spectromarine (vendor, **C**); E25/E26 (state network, **B**) | **C** | added v4.6 with the P3 product line — states the limit before a judge does. **No sensor cost, margin or performance figure is held; P3 pricing is ESTIMATED and per-site.** |
+| E53 | **Photo-based bloom identification (community / fisher reporting + image classification) — a design proposal, NOT built.** A fisher / boat crew / intake operator / coastal resident photographs discoloured water on a phone; an image classifier returns a **taxon call** — `bloom / no-bloom`, and among blooms `buoyant dinoflagellate` (*Cochlodinium*, *Noctiluca*) / `diatom` / `cyanobacteria` — with a confidence and a `provenance = UNVALIDATED` tag. It supplies the **species axis** the concentration signals lack (satellite chl-a gives a pigment number, not a taxon; a buoy gives one point, not extent), biases **which** of the five responses the planner proposes, and labels bloom events for the risk layer. It needs no capital equipment and covers area no buoy reaches. **We have built no classifier and measured no accuracy.** | our design/integration reasoning; any classifier performance figure belongs to its publisher and is catalogued at `../research/IMAGE_DETECTION_PRIOR_ART.md` | **D** | added v4.7 with the **P5** product line. Limits that travel with it: uncontrolled field photos (lighting, turbidity, colour cast, angle); a **labelled training/validation set does not exist yet**; cyanobacteria-vs-eukaryote discrimination from a field photo may be **flatly unreliable**; species identity often needs microscopy / lab confirmation; and it is **not** a substitute for the plant's toxin monitoring or its lab confirmation. **No accuracy figure of ours is quoted; below its pre-registered accuracy floor the call is discarded for response selection (see `../architecture/DETECTION_LAYER.md` §10).** |
 
 ---
 
@@ -144,6 +152,14 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
     desalination-intake prediction (grade C/X). The only surviving claim is a **DOMAIN TRANSFER
     (grade D)** — applying cost-loss decision theory at an SWRO intake with a no-lysis-constrained
     response menu — and it is **not a moat**, because an incumbent can add it in a sprint (E21, C18).
+16. ❌ **Never claim we have a working bloom classifier.** No image model exists — the
+    **photo-based bloom identification** component is a **design proposal, NOT built** (E53).
+    **Never quote an accuracy figure we have not measured**, and **never present a photo taxon
+    call as a laboratory confirmation.** Any classifier performance figure belongs to whoever
+    published it, with their grade, and is cited and graded in
+    `../research/IMAGE_DETECTION_PRIOR_ART.md`; a photo taxon call is an **unvalidated
+    observation**. It is also never a substitute for the plant's toxin monitoring or its lab
+    confirmation (E53).
 
 ---
 

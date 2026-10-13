@@ -24,6 +24,7 @@ import { EvidencePanel } from "./evidence-panel";
 import { ForecastPanel } from "./forecast-panel";
 import { FusionPanel, SatelliteView, SystemView } from "./intelligence-panels";
 import { IncidentSummary, MitigationPanel } from "./mitigation-panel";
+import { PhotoDetectionPanel } from "./photo-detection-panel";
 import { Navigation, type View } from "./navigation";
 import { BuoyView, TelemetryPanel } from "./telemetry-panel";
 import { TierStrip } from "./tier-strip";
@@ -250,6 +251,7 @@ export function CommandCenter() {
                 </div>
               )}
               <ForecastPanel />
+              <PhotoDetectionPanel />
               <div className="operations-grid">
                 <div className="map-column">
                   <div className="section-title">
@@ -343,6 +345,7 @@ export function CommandCenter() {
                 demo={demo}
                 authorized={Boolean(state.authorizedAt)}
               />
+              <PhotoDetectionPanel />
               <DecisionPanel />
               <MitigationPanel
                 state={state}

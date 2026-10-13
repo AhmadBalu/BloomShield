@@ -5,11 +5,17 @@ Why: python-pptx's default template renders plain white bullet walls.
 Rendering designed HTML through headless chromium and placing full-bleed
 images gives real typography, colour and layout control.
 
+Doc-set revision: v4.7 (Oct 13, 2026) — 16 slides. Adds the photo-based bloom identification
+  slide (14), the detection layer: a phone photo plus an image classifier returns a taxon call
+  (bloom vs none; among blooms a buoyant dinoflagellate, diatom or cyanobacteria) that feeds the
+  species-aware response selection and supplies labelled events to the risk layer. Status:
+  design proposal, NOT built; we hold no accuracy figure of our own; our integration reasoning
+  is grade D. Prior art graded in ../research/IMAGE_DETECTION_PRIOR_ART.md.
 Doc-set revision: v4.5 (de-foreignisation) — the opening shock is now Saudi Arabia's own event
   (Shuqaiq, Red Sea, Aug 2021) supported by the 2008-09 Arabian Gulf; the full-scale TEP study is
-  cited generically. Doc-set revision: v4.4 (Oct 12 2026) — this deck build is the v4.3 15-slide build; v4.4 changed documentation alignment only.
+  cited generically. Doc-set revision: v4.4 (Oct 12 2026) — that build was the v4.3 15-slide build; v4.4 changed documentation alignment only (v4.7 now supersedes it at 16 slides).
 
-v4.3 (Oct 12 2026) — 15 slides. Adds the two new strongest arguments:
+v4.3 (Oct 12 2026) — 15 slides (superseded by v4.7, which is 16 slides). Adds the two new strongest arguments:
   * THE DAF-BYPASS DECISION (slide 9) — SWCC's Ras Al Khair (Enflo-DAF +
     dual media) and Al-Zawrah (DAF on a bypass line, out of service during
     normal operation) already own the hardware; a human decides when to
@@ -30,7 +36,7 @@ CHROME = "/root/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome"
 W, H = 1920, 1080
 OUT = "/root/.hermes/cache/scratch/deck_build"
 DECK = "/root/bloomshield Latest/docs/pitch/BloomShield_Pitch.pptx"
-TOTAL = 15
+TOTAL = 16
 
 # ---------- design system ----------
 CSS = """
@@ -430,16 +436,30 @@ slides.append(page(f"""<div class="wrap">
   </div>
 </div>""", 13))
 
-# 14 PROVE OR KILL
+# 14 THE DETECTION LAYER — photo-based species identification (design proposal, not built)
+slides.append(page(f"""<div class="wrap">
+  <div class="kicker">The species is what the instruments leave out</div>
+  <h1 class="sm">A photo names the species</h1>
+  <div class="rule"></div>
+  <ul class="b small-ul">
+    <li class="hi">A satellite gives bloom <b>concentration</b>, a buoy gives <b>point chemistry</b> — neither gives the <b>species</b>, and the species decides which of the five responses is right</li>
+    <li>A phone photo plus an image classifier returns a taxon call: <b>bloom vs none</b>; among blooms, a buoyant dinoflagellate (<i>Cochlodinium</i>, <i>Noctiluca</i>), diatom, or cyanobacteria</li>
+    <li class="dim">The call feeds species-aware selection and supplies <b>labelled events</b> to the risk layer — cheap, area-wide, taxon-level</li>
+    <li class="warn">Status: <b>design proposal, NOT built.</b> We hold <b>no accuracy figure of our own</b>; the integration reasoning is grade <b>D</b>. Not a laboratory confirmation — it does <b>not</b> replace the plant's toxin monitoring</li>
+  </ul>
+  <div class="src">Prior art graded in ../research/IMAGE_DETECTION_PRIOR_ART.md — published classifiers are cited at their own grade; we claim no accuracy of our own.</div>
+</div>""", 14))
+
+# 15 PROVE OR KILL
 slides.append(w("How we prove it — or kill it", "Validation", [
     ("Pre-registered tests on one plant's own records", "hi"),
     ("We beat the naive baseline, or we report the null", ""),
     ("Kill criteria are written down <b>before</b> we see any data", ""),
     ("K2: if the records show no bloom cost, we report the null and stop selling avoided cost", "dim"),
     ("What is NOT proven: that our selector improves outcomes", "warn"),
-], 14))
+], 15))
 
-# 15 BUSINESS + THE ASK
+# 16 BUSINESS + THE ASK
 slides.append(page(f"""<div class="wrap">
   <div class="kicker">The ask</div>
   <h1 class="xs">One plant. One dataset. Then we know.</h1>
@@ -457,7 +477,7 @@ slides.append(page(f"""<div class="wrap">
     <li class="hi">Ask now: one plant's 12–24 months of production, dosing, CIP and turbidity records — under NDA</li>
     <li class="warn">Money asked at this stage: prize/grant funding for ~$150–600 of compute. Not a product sale.</li>
   </ul>
-</div>""", 15))
+</div>""", 16))
 
 # ---------- render ----------
 os.makedirs(OUT, exist_ok=True)

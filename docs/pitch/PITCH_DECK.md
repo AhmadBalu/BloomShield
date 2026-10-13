@@ -1,13 +1,20 @@
 # BloomShield v4 — Pitch Deck Plan & Hostile Q&A
 ## Slide-by-slide, with the source of every number
 
-**Date:** Oct 10, 2026 · **Status:** v4.1 (own content) · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Format:** 3-minute pitch + live demo + Q&A
+**Date:** Oct 10, 2026 · **Status:** v4.1 (own content) · **Doc-set revision:** v4.7 (Oct 13, 2026) · **Format:** 3-minute pitch + live demo + Q&A
 **Hard rule:** any slide number that is not in `../research/EVIDENCE_LEDGER.md` is deleted or
 tagged **SIMULATED** before rehearsal.
 
 ---
 
-## 1. Deck structure (13 slides / 3 minutes)
+## 1. Deck structure (16 slides / 3 minutes)
+
+> **v4.7 note:** the deck rendered by `build_deck.py` (`BloomShield_Pitch.pptx`) is now **16
+> slides**. This index adds the **detection layer** — photo-based bloom identification — as
+> row 11, in its argument position: after the product/menu slides and before validation. It is a
+> **design proposal, not built**; we hold **no accuracy figure of our own**, the integration
+> reasoning is grade **D**, and it does not replace the plant's toxin monitoring. Prior art is
+> graded in `../research/IMAGE_DETECTION_PRIOR_ART.md`.
 
 > **v4.1 reframe:** the deck is built around a **forecast-aware adaptive pretreatment controller**.
 > The arc: *prediction is already a commodity in the Gulf* → *but a raw forecast gives an operator no
@@ -27,9 +34,10 @@ tagged **SIMULATED** before rehearsal.
 | 8 | **The product — a forecast-aware adaptive controller** | (1) a **forecast alert**: lead time + probability + confidence; (2) a **risk-and-cost decision layer**: act or wait; (3) a **no-lysis response menu**. Advisory; the plant's own levers, no hardware | this repo |
 | 9 | **The decision rule (the money slide)** | Act when the hit is more likely than the false-alarm/hit ratio: **p\* = 1/(1+R)**, **R = (C_hit − C_mit)/C_fa**. Worked default: 250,000 / 25,000 SAR ⇒ **R = 10, p\* ≈ 9%** (holds while R ≥ 9) — avoiding the hit saves far more than a false alarm costs, so even a fairly unlikely forecast justifies pre-dosing | our model (**ESTIMATED**); `../feasibility/FEASIBILITY.md` §4.3 |
 | 10 | **The menu is the industry's own five** | avoid (subsurface intake) · separate gently (coag + DAF) · separate conventionally (coag + GMF) · polish (coag + UF) · contain (throttle + suspend chlorination + DBNPA + CIP). The guide's no-lysis rule rules out oxidant; we add no device. *Suspending chlorination is paired with the plant's toxin barrier and monitoring — never a substitute for them (ledger #11)* | IOC/UNESCO–IDA Guide No. 78 Ch. 9 (B, E30–E35); `../research/RESPONSE_OPTIONS.md` |
-| 11 | **How we prove it** | Pre-registered tests (T1–T8) on one plant's records; we beat the naive baseline or report the null; the decision threshold is calibrated from the plant's own false-alarm vs hit costs | `../feasibility/FEASIBILITY.md` §3; `../feasibility/RETROSPECTIVE_PROTOCOL.md` §4b |
-| 12 | **Business** | P0 retrospective (SAR 60–120k) → P1 Copilot (SAR 15–35k/plant/month) → P2 control integration; share-of-savings alternative; honest niche ceiling | `../business/BUSINESS_MODEL.md` |
-| 13 | **The ask** | One plant's records under NDA + a mentor introduction. That is the whole ask. | — |
+| 11 | **Detection layer — photo-based bloom identification** | A fisher, boat crew or intake operator photographs discoloured water on a phone; an image classifier returns a **taxon call** (bloom vs none; among blooms a buoyant dinoflagellate, diatom or cyanobacteria) that feeds **species-aware response selection** and supplies labelled events to the risk layer. **Design proposal, NOT built; no accuracy figure of our own; integration reasoning grade D** — not a lab confirmation, and it does not replace the plant's toxin monitoring | `../research/IMAGE_DETECTION_PRIOR_ART.md` (prior art, graded) |
+| 12 | **How we prove it** | Pre-registered tests (T1–T8) on one plant's records; we beat the naive baseline or report the null; the decision threshold is calibrated from the plant's own false-alarm vs hit costs | `../feasibility/FEASIBILITY.md` §3; `../feasibility/RETROSPECTIVE_PROTOCOL.md` §4b |
+| 13 | **Business** | P0 retrospective (SAR 60–120k) → P1 Copilot (SAR 15–35k/plant/month) → P2 control integration; share-of-savings alternative; honest niche ceiling | `../business/BUSINESS_MODEL.md` |
+| 14 | **The ask** | One plant's records under NDA + a mentor introduction. That is the whole ask. | — |
 
 **Backup slides:** FCI equations; controller state machine + species→method table; the decision rule's
 sensitivity to `C_fa` and `C_hit`; evidence ledger excerpt; risk register top-5; "what we will not

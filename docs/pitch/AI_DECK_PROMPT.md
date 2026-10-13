@@ -1,12 +1,12 @@
 # Prompt: generate the BloomShield pitch deck with an AI
 
-**Doc-set revision:** v4.6.1 (Oct 12, 2026) · **Generates:** the 15-slide competition deck (`build_deck.py`).
+**Doc-set revision:** v4.7 (Oct 13, 2026) · **Generates:** the 16-slide competition deck (`build_deck.py`).
 
 Copy everything below the line into Gamma / Copilot / ChatGPT / any deck generator.
 
 ---
 
-You are generating a **15-slide competition pitch deck** for a project called
+You are generating a **16-slide competition pitch deck** for a project called
 **BloomShield**. Output a complete deck, one slide at a time, with a headline and 3–6 short
 bullets per slide. Write it as slides — not as an essay. The slide order below is fixed: it
 mirrors the deck the team actually presents (`docs/pitch/build_deck.py` → `BloomShield_Pitch.pptx`).
@@ -30,6 +30,18 @@ plants. **Two layers, both ours:**
   buoy) for sites with **no monitoring network**, where the sensor is the enabling step for the
   prediction layer. The one hardware fence that still stands is: **we propose no physical
   TREATMENT device** — nothing added to the process train, nothing to buy there.
+- **A detection layer — photo-based bloom identification — is proposed (a design proposal, NOT
+  built).** A fisher, boat crew, intake operator or coastal resident photographs discoloured water
+  on a phone; an image classifier returns a **taxon call** (bloom vs none; among blooms a buoyant
+  dinoflagellate such as *Cochlodinium* or *Noctiluca*, a diatom, or cyanobacteria) that feeds the
+  species-aware response selection and supplies labelled events to the risk layer. The reasoning:
+  a satellite gives chlorophyll concentration but **not the species**, a buoy gives point chemistry
+  but no spatial extent, and the **species** is what decides which of the five responses is
+  correct. **Status, never softened: a design proposal, NOT built.** We hold **no accuracy figure
+  of our own**; the integration reasoning is ours and is grade **D**. Any classifier performance
+  figure belongs to whoever published it, at their grade, and must be attributed and graded
+  wherever it appears (`../research/IMAGE_DETECTION_PRIOR_ART.md`). It is **not** a laboratory
+  confirmation and does **not** replace the plant's toxin monitoring.
 
 **The core idea:** a raw forecast says *a bloom is coming* — that is not a decision. Every operator
 today either forecasts, or runs one fixed treatment train regardless of what is blooming. The
@@ -76,7 +88,7 @@ ceiling must be as precise as the engineering.
 - **Never imply endorsement or approval** by SWCC, SWA, MEWA, Monsha'at, KAUST or any university.
   Alignment with stated priorities only.
 
-## The 15 slides
+## The 16 slides
 
 1. **Title** — BloomShield. Subtitle: *A forecast-aware adaptive pretreatment controller. You
    already know the bloom is coming — we decide what to do about it, and when.* Footer:
@@ -183,12 +195,23 @@ ceiling must be as precise as the engineering.
     for **their own buoy**, or **the buoy itself**.* Do not let "no hardware" language contradict P3:
     the fence is on TREATMENT, not on sensing.
 
-14. **How we prove it — or kill it** — pre-registered tests on one plant's own records; we beat the
+14. **A photo names the species — the detection layer** *(a design proposal, not built)*. A
+    satellite gives bloom **concentration**, a buoy gives **point chemistry** — neither gives the
+    **species**, and the species decides which of the five responses is right. A phone photo plus an
+    image classifier returns a **taxon call**: bloom vs none; among blooms, a buoyant dinoflagellate
+    (*Cochlodinium*, *Noctiluca*), diatom, or cyanobacteria. That call feeds **species-aware
+    selection** and supplies **labelled events** to the risk layer — cheap, area-wide, taxon-level.
+    **State its status on the slide: design proposal, NOT built.** We hold **no accuracy figure of
+    our own**; the integration reasoning is grade **D**; it is **not** a laboratory confirmation and
+    does **not** replace the plant's toxin monitoring. Prior art is graded in
+    `../research/IMAGE_DETECTION_PRIOR_ART.md` — cite it, never an invented figure.
+
+15. **How we prove it — or kill it** — pre-registered tests on one plant's own records; we beat the
     naive baseline, or we report the null. Kill criteria are written down **before** we see any data
     (K2: if the records show no bloom cost, we report the null and stop selling avoided cost). What
     is **NOT** proven: that our selector improves outcomes — that needs a pilot, and we say so.
 
-15. **One plant. One dataset. Then we know.** — the ask. P0 Retrospective: **SAR 60–120k (est.)** —
+16. **One plant. One dataset. Then we know.** — the ask. P0 Retrospective: **SAR 60–120k (est.)** —
     what did your last bloom actually cost, on your own records, under NDA, free first. P1 Copilot:
     **SAR 15–35k / plant / month (est.)** — the recurring decision layer. Ceiling, honestly:
     **10–20 Gulf plants ≈ a single-digit-$M ARR business.** The ask now: one plant's **12–24 months
@@ -294,4 +317,15 @@ unproven".
   **domain transfer (grade D)** of cost-loss decision theory to an SWRO intake with a
   no-lysis-constrained response menu, and we say plainly it is **not a moat**.
 
-Deliver all 15 slides.
+- **"Does the classifier actually work?"** We have **not built or validated one, and we hold no
+  accuracy figure**. Published work classifies bloom imagery in controlled conditions; moving to an
+  uncontrolled phone photo is exactly where accuracy is known to degrade. It is a **design
+  proposal**, and we say so.
+- **"Can a phone photo really tell cyanobacteria from algae?"** Possibly not, and **we do not claim
+  it can**. Species identity often needs microscopy or lab confirmation; we treat a photo call as
+  an **unvalidated signal that must be corroborated — never as a confirmation**.
+- **"Why would fishers report for you?"** It has to give them something back — a shared bloom map,
+  or a faster warning for their own boats, or a small incentive. Say plainly that the **incentive
+  design is unsolved** and is a real risk to this feature.
+
+Deliver all 16 slides.

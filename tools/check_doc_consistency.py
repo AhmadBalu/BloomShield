@@ -67,7 +67,7 @@ THRESHOLD_MARKERS = ("R ≥ 9", "R >= 9", "R ≳ 9", "R ≥ ~9", "R >= ~9")
 # agents time. The negative lookbehind requires a real identifier boundary.
 P_STAR = re.compile(r"(?<![A-Za-z])p\*")
 E_REF = re.compile(r"\bE(\d{1,3})\b")
-MAX_E = 52
+MAX_E = 53  # raised v4.7 with E53 (photo-based bloom identification, grade D)
 
 # A line that RECORDS a defect is not itself a defect. Struck-through text and the
 # audit-trail vocabulary used to describe corrections would otherwise trip every rule

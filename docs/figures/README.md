@@ -2,7 +2,7 @@
 
 **Doc-set revision:** v4.5 (Oct 12, 2026)
 
-Eight figures for the deck, the docs and the README. Dark palette copied from
+Nine figures for the deck, the docs and the README. Dark palette copied from
 `docs/pitch/build_deck.py`, so they sit in the same visual family as the deck and the
 demo cockpit.
 
@@ -35,6 +35,7 @@ $CHROME --headless --screenshot=fig01.png --window-size=1470,870 \
 | 06 | `fig06_evidence_grades.svg` | Grade distribution across the evidence ledger — the honesty scoreboard | Counted from `docs/research/EVIDENCE_LEDGER.md` at build time |
 | 07 | `fig07_events_timeline.svg` | Regional events and prior art: 2008–09 Gulf, **Shuqaiq 2021 (Saudi)**, SEAWATCH live 2025, this project | Ledger E5, E28; prior-art report |
 | 08 | `fig08_system_architecture.svg` | Where we sit, and the four fences we do not cross | Fences from the ledger's forbidden-claims list |
+| 09 | `fig09_detection_layer.svg` | The detection layer in the pipeline: phone photo → classifier → taxon call → species-aware response selection, with the corroboration gate | Design proposal, grade **D** (ledger E53); prior art in `../research/IMAGE_DETECTION_PRIOR_ART.md` |
 
 ## Honesty rules these figures obey
 

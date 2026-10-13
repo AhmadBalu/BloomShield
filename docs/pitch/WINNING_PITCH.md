@@ -5,12 +5,27 @@
 **Authority:** every deck, prompt, demo caption and Q&A note in this repo defers to THIS file.
 If a document contradicts this file, this file wins and the other document is corrected.
 
-**Doc-set revision:** v4.5 (Oct 12, 2026) — this pitch's own content is at v4.3 (its last-revised marker); the v4.4 sweep applied documentation-alignment edits only, not pitch content.
+**Doc-set revision:** v4.7 (Oct 13, 2026) — this pitch's own content is at v4.3 (its last-revised marker); the v4.4–v4.6 sweeps applied documentation-alignment edits only, not pitch content; v4.7 adds the detection layer (slide 14).
 
-**v4.3 changes:** the deck is now **15 slides**, rebuilt to carry two new arguments — the
+**v4.7 change (detection layer).** The deck is now **16 slides**. Slide 14 adds the **detection
+layer** — **photo-based bloom identification**: a fisher, boat crew, intake operator or coastal
+resident photographs discoloured water on a phone, and an image classifier returns a **taxon
+call** (bloom vs none; among blooms a buoyant dinoflagellate such as *Cochlodinium* or
+*Noctiluca*, a diatom, or cyanobacteria) that feeds the **species-aware response selection** and
+supplies labelled events to the risk layer. The reasoning: a satellite gives chlorophyll
+concentration but not the species, a buoy gives point chemistry but no spatial extent, and the
+species is what decides which of the five responses is correct. **Status, never softened: this
+is a design proposal, NOT built.** We hold **no accuracy figure of our own**; the integration
+reasoning is ours and is grade **D**. Any classifier performance figure belongs to whoever
+published it, at their grade, and must be attributed and graded wherever it appears
+(`../research/IMAGE_DETECTION_PRIOR_ART.md`). It is **not** a laboratory confirmation and does
+**not** replace the plant's toxin monitoring.
+
+**v4.3 changes:** the deck grew to **15 slides** in v4.3 (now **16** — see the v4.7 change
+above), rebuilt to carry two new arguments — the
 **DAF-bypass decision** (slide 9, the strongest new argument) and **market reality** (slide 8,
 the four concessions). The measured-window slide (slide 2) is retained unchanged: it is the
-strongest measured fact we hold. The spoken script below is cut to the 15-slide deck.
+strongest measured fact we hold. The spoken script below is cut to the 16-slide deck.
 
 **v4.5 change (de-foreignisation).** The opening event was a **foreign, single-country**
 shutdown series carried by a foreign business publication, and the strongest A-grade TEP row
@@ -54,7 +69,7 @@ hold, and it is the one the hostile process engineer would let stand.
 
 ---
 
-## 2. THE 15-SLIDE DECK
+## 2. THE 16-SLIDE DECK
 
 > Convention for this section: **[grade]** = evidence-ledger grade (A/B/C/D/X). **SIMULATED** =
 > modelled from literature defaults, not from any plant's data. **VISUAL** = instruction to the
@@ -260,7 +275,21 @@ hold, and it is the one the hostile process engineer would let stand.
 
 ---
 
-### SLIDE 14 — HOW WE PROVE IT, OR KILL IT
+### SLIDE 14 — THE DETECTION LAYER: A PHOTO NAMES THE SPECIES *(design proposal — not built)*
+
+**Headline:** **A satellite gives the bloom. It does not give the species — and the species decides the response.**
+
+**Support lines**
+- A satellite returns chlorophyll **concentration**; a buoy returns **point chemistry**. Neither returns the **species**, and the species is what decides which of the industry's five responses is correct.
+- **The layer:** a fisher, boat crew, intake operator or coastal resident **photographs discoloured water on a phone**, and an **image classifier** returns a **taxon call** — *bloom vs none*; among blooms, a buoyant dinoflagellate (*Cochlodinium*, *Noctiluca*), a diatom, or cyanobacteria.
+- That call **feeds species-aware response selection** and supplies **labelled events** to the risk layer. A photograph is cheap, area-wide and taxon-level.
+- **Status, stated plainly — and never softened: a design proposal, NOT built.** We hold **no accuracy figure of our own**; the integration reasoning is ours and is grade **D**. Any classifier performance figure belongs to whoever published it, at their grade, and is attributed and graded wherever it appears (`../research/IMAGE_DETECTION_PRIOR_ART.md`). It is **not** a laboratory confirmation and does **not** replace the plant's toxin monitoring.
+
+**VISUAL:** a phone-frame motif with a discoloured-water photo and a taxon chip beneath it, wired by an arrow into the five response cards from the menu slide. A greyed **"not built"** tag on the classifier block. No stock ocean imagery.
+
+---
+
+### SLIDE 15 — HOW WE PROVE IT, OR KILL IT
 
 **Headline:** **Pre-registered tests on one plant's own records. We beat the naive baseline, or we report the null.**
 
@@ -273,7 +302,7 @@ hold, and it is the one the hostile process engineer would let stand.
 
 ---
 
-### SLIDE 15 — BUSINESS AND THE ASK
+### SLIDE 16 — BUSINESS AND THE ASK
 
 **Headline:** **One plant. One dataset. Then we know.**
 
@@ -290,9 +319,10 @@ hold, and it is the one the hostile process engineer would let stand.
 
 ## 3. THE SPOKEN SCRIPT (~9 minutes, written to be said out loud)
 
-> Total ≈ **9 min 15 s**. Timings are targets, not rails. Say the bolded lines close to verbatim;
+> Total ≈ **9 min 40 s**. Timings are targets, not rails. Say the bolded lines close to verbatim;
 > the rest is scaffolding. Slow down on Slides 2, 4, 9 and 11 — those are the four the judges will
-> remember. Slide 9 (the DAF bypass) is the new load-bearing argument: do not rush it.
+> remember. Slide 9 (the DAF bypass) is the new load-bearing argument: do not rush it. Slide 14
+> (the detection layer) is a design proposal — state its status before anyone asks.
 
 **SLIDE 1 — TITLE · 0:00–0:15 (15 s)**
 "We're BloomShield. One sentence: *a bloom does not have to break your membranes to cost you money — we take the bloom forecast your plant already receives, and turn it into the one decision the forecast leaves out: which of the five industry-standard responses to run, and when.* Software only. No hardware. Every number in this deck is either graded to a source or labelled SIMULATED."
@@ -333,10 +363,13 @@ hold, and it is the one the hostile process engineer would let stand.
 **SLIDE 13 — YOUR OWN LEVERS · 7:55–8:20 (25 s)**
 "Every lever the controller selects among already exists in the plant — depth draw, DAF, granular media, UF, controlled throttle. **We propose no physical treatment device** — nothing to buy, nothing to build, no capital cost. That is why this is software, not a hardware sale."
 
-**SLIDE 14 — PROVE OR KILL · 8:20–8:45 (25 s)**
+**SLIDE 14 — THE DETECTION LAYER · 8:20–8:45 (25 s)**
+"One more input — and I'll be honest about its status. A satellite gives us the bloom's concentration; a buoy gives us point chemistry; neither gives us the species, and the species is what decides which of the five responses is right. So the layer we propose: a fisher or an intake operator photographs discoloured water on a phone, and an image classifier returns a taxon call — bloom or not, and if a bloom, a buoyant dinoflagellate, a diatom, or cyanobacteria. That feeds the species-aware menu and labels events for the risk layer. A photograph is cheap and area-wide — but a phone photo is also exactly where accuracy is known to degrade. **Our status, plainly: this is a design proposal, not built, and we hold no accuracy figure of our own.** So we treat a call as an unvalidated signal that must be corroborated — never a laboratory confirmation, and never a replacement for the plant's toxin monitoring."
+
+**SLIDE 15 — PROVE OR KILL · 8:45–9:10 (25 s)**
 "We prove it or we kill it. Pre-registered tests on one plant's own records, with the kill criteria written down **before** we see any data. If the records show no bloom cost, we report the null and stop selling avoided cost. What is not proven is that our selector improves outcomes — we say so before anyone asks."
 
-**SLIDE 15 — THE ASK · 8:45–9:15 (30 s)**
+**SLIDE 16 — THE ASK · 9:10–9:40 (30 s)**
 "And the ask. Not money. **One plant's records — twelve to twenty-four months of production, dosing, CIP and turbidity, under NDA.** That is the whole dependency. Our compute is a few hundred dollars, covered by prize or grant funding. And our honest ceiling: ten to twenty Gulf plants is a single-digit-million-dollar business. We'd rather be precise than impressive."
 
 ---
