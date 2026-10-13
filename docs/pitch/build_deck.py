@@ -413,7 +413,7 @@ slides.append(page(f"""<div class="wrap">
 # 13 THE METHOD SET / no hardware
 slides.append(page(f"""<div class="wrap">
   <div class="kicker">The method set</div>
-  <h1 class="xs">Your own levers — we add no hardware</h1>
+  <h1 class="xs">Your own levers — nothing added to the treatment path</h1>
   <div class="rule"></div>
   <ul class="b">
     <li class="hi">Every method the controller selects among <b>already exists in the plant</b></li>
