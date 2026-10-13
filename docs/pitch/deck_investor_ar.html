@@ -99,13 +99,38 @@
   .axis-legend .a::before{content:"";display:inline-block;width:22px;height:10px;
     background:var(--cyan);margin-left:10px;vertical-align:middle}
   .formula{font-family:"Cascadia Code",Consolas,monospace;direction:ltr;unicode-bidi:isolate;
-    font-size:34px;color:var(--cyan);margin:18px 0}
+    font-size:28px;color:var(--cyan);margin:12px 0}
   .two{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
   .compact .card{padding:14px 22px;min-width:225px}
   .compact .card .n{font-size:44px}
   .tight table.cmp th{font-size:22px;padding:7px 14px}
   .tight table.cmp td{font-size:23px;padding:7px 14px}
   .tight .note{font-size:21px;margin-top:10px}
+  /* month bars (slide 3) */
+  .months{display:flex;align-items:flex-end;gap:14px;height:230px;margin-top:8px;direction:ltr}
+  .mcell{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .mbar{width:100%;border-radius:5px 5px 0 0;background:var(--cyan);opacity:.75}
+  .mcell.mp .mbar{background:var(--amber);opacity:1}
+  .mcell.mz .mbar{background:#22333f;opacity:1}
+  .mlab{font-size:18px;color:var(--muted);margin-top:8px}
+  .mval{font-family:"Cascadia Code",Consolas,monospace;font-size:19px;font-weight:700;margin-top:3px;color:var(--text)}
+  .mcell.mz .mval{color:var(--dim)}
+  .mlabhead{font-size:20px;color:var(--muted);margin-bottom:4px}
+  /* threshold sensitivity strip (slide 8) */
+  .strip{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:10px}
+  .strip .sseg{flex:1;border:1px solid var(--hair);border-radius:12px;padding:7px 12px;background:var(--panel);text-align:center}
+  .strip .sseg .rl{font-family:"Cascadia Code",Consolas,monospace;font-size:17px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+  .strip .sseg .pv{font-family:"Cascadia Code",Consolas,monospace;font-size:24px;font-weight:700;color:var(--cyan);margin-top:2px;direction:ltr;unicode-bidi:isolate}
+  .strip .sseg.hl{border-color:var(--cyan);background:var(--panel2)}
+  .strip .sseg.danger{border-color:#7a3a3a}
+  .strip .sseg.danger .pv{color:var(--red)}
+  .strip .snote{font-size:17px;color:var(--dim);margin-top:8px;flex-basis:100%}
+  /* unit-econ mini table */
+  table.etable{border-collapse:collapse;width:100%;max-width:720px;margin-top:6px}
+  table.etable td{font-size:23px;padding:9px 14px;border-bottom:1px solid var(--hair);color:var(--text);vertical-align:middle}
+  table.etable td.v{font-family:"Cascadia Code",Consolas,monospace;direction:ltr;unicode-bidi:isolate;text-align:left;color:var(--cyan);font-weight:700;white-space:nowrap}
+  table.etable td.v small{display:block;font-size:17px;color:var(--amber);font-family:inherit;direction:rtl;unicode-bidi:plaintext;text-align:right}
+  table.etable tr:last-child td{border-bottom:none}
   /* nav chrome */
   .dots{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:9}
   .dots i{width:11px;height:11px;border-radius:50%;background:#22384a;cursor:pointer;display:block}
@@ -206,10 +231,22 @@
       ازدهار صيفي.</p>
     </div>
     <div>
-      <figure class="fig">
-        <img src="../figures/fig01_bloom_calendar.svg" alt="تقويم الازدهار المقيس عند المأخذ" width="760">
-        <figcaption>تقويم الازدهار المقيس — يُعاد إنتاجه بـ <span class="tok">data/scripts/bloom_event_stats.py</span></figcaption>
-      </figure>
+      <div class="mlabhead">أيام الازدهار شهريًا، <span class="tok">CHL &gt; 5 µg/L</span> · <bdi>28.8</bdi> سنة</div>
+      <div class="months">
+        <div class="mcell"><div class="mbar" style="height:38px"></div><div class="mlab">Jan</div><div class="mval">17</div></div>
+        <div class="mcell mp"><div class="mbar" style="height:180px"></div><div class="mlab">Feb</div><div class="mval">95</div></div>
+        <div class="mcell mp"><div class="mbar" style="height:106px"></div><div class="mlab">Mar</div><div class="mval">56</div></div>
+        <div class="mcell"><div class="mbar" style="height:20px"></div><div class="mlab">Apr</div><div class="mval">9</div></div>
+        <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">May</div><div class="mval">0</div></div>
+        <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Jun</div><div class="mval">0</div></div>
+        <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Jul</div><div class="mval">0</div></div>
+        <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Aug</div><div class="mval">0</div></div>
+        <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Sep</div><div class="mval">0</div></div>
+        <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Oct</div><div class="mval">0</div></div>
+        <div class="mcell"><div class="mbar" style="height:22px"></div><div class="mlab">Nov</div><div class="mval">10</div></div>
+        <div class="mcell"><div class="mbar" style="height:9px"></div><div class="mlab">Dec</div><div class="mval">4</div></div>
+      </div>
+      <div style="font-size:19px;color:var(--dim);margin-top:10px">الأعمدة الكهرمانية: أشهر الذروة — يُعاد إنتاج الرسم بـ <span class="tok">data/scripts/bloom_event_stats.py</span></div>
     </div>
   </div>
   <div class="rail"><span class="rl">الرهان</span>
@@ -386,7 +423,7 @@
   <div class="kicker">قاعدة القرار — صورة، لا فقرة</div>
   <h1>تحرك عندما <span class="tok">p &gt; p*</span>؛ العتبة <b>لكل إجراء</b></h1>
   <div class="hero-fig">
-    <svg width="1500" height="330" viewBox="0 0 1500 330" role="img" aria-label="محور عتبة القرار">
+    <svg width="1200" height="264" viewBox="0 0 1500 330" role="img" aria-label="محور عتبة القرار">
       <defs>
         <linearGradient id="axg" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stop-color="#fbbf24" stop-opacity="0"/>
@@ -420,20 +457,27 @@
       <text x="480" y="88" fill="#e07a6a" font-size="23" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override">R = 2.5 &#8594; p* = 28.6%</text>
       <text x="480" y="252" fill="#e07a6a" font-size="24" text-anchor="middle">القاعدة نفسها تقول: انتظر</text>
     </svg>
-    <div class="axis-legend">
+    <div class="axis-legend" style="margin-top:8px">
       <span class="w">الجانب المنخفض: انتظر</span>
       <span class="a">الجانب المرتفع: جرعة تمهيدية</span>
       <span>الافتراضات <b style="color:var(--amber)">مقدَّرة</b> — تُعايَر من سجلات المحطة نفسها</span>
     </div>
   </div>
   <div class="formula">ACT when p &gt; p*;&nbsp; p* = 1/(1+R);&nbsp; R = (C_hit − C_mit) / C_fa</div>
+  <div class="strip">
+    <div class="sseg"><div class="rl">R = 40</div><div class="pv">p* ≈ 2.4%</div></div>
+    <div class="sseg"><div class="rl">R = 20</div><div class="pv">p* ≈ 4.8%</div></div>
+    <div class="sseg hl"><div class="rl">R = 10 · default</div><div class="pv">p* ≈ 9.1%</div></div>
+    <div class="sseg"><div class="rl">R = 5</div><div class="pv">p* ≈ 16.7%</div></div>
+    <div class="sseg danger"><div class="rl">R = 2.5</div><div class="pv">p* ≈ 28.6%</div></div>
+    <div class="snote"><span class="tok">p* = 1/(1+R)</span> عبر الشريط — كل الأرقام نموذجية
+      (<span class="tok">MODELLED</span>)؛ حالة «تحرك» تصمد <b>فقط طالما <span class="tok">R ≥ 9</span></b> —
+      عند <span class="tok">R = 2.5</span> تقول القاعدة نفسها «انتظر» أمام إشارة 10%.</div>
+  </div>
   <ul class="b" style="font-size:26px">
     <li>بكلفة تجنّب إصابة <bdi>250,000</bdi> ريال وكلفة إنذار كاذب <bdi>25,000</bdi> ريال:
       <span class="tok">R = 10</span> و<span class="tok">p* ≈ 9.1%</span> — تنبؤ بإحتمال 1 من 11 يبرر
       التحرك. <b>كل رقم تكلفة نموذجي (<span class="tok">MODELLED</span>)</b>.</li>
-    <li><b>الشرط يُذكر بوضوح:</b> «التحرك عند ~10%» يصمد <b>فقط طالما <span class="tok">R ≥ 9</span></b>؛
-      عند <span class="tok">R = 2.5</span> تقول القاعدة نفسها «انتظر» أمام إشارة 10%
-      (<span class="tok">p* = 28.6%</span>). لأن R نسبة، خطأ متساوٍ في الكلفة يلغى نفسه.</li>
     <li>العتبة <b>لكل إجراء</b>: تزويد كواغلانت رخيص قابل للعكس، وخنق صعب العكس مكلف — عتبتا ثقة
       مختلفتان. هذه هي السبب في أن نموذج Excel أعمى لا يستطيع تقليدنا.</li>
   </ul>
@@ -482,16 +526,23 @@
   <div class="two">
     <div>
       <div class="cards" style="margin-top:4px">
-        <div class="card"><div class="n">SAR 300k</div><div class="l">إيراد سنوي لكل محطة
+        <div class="card" style="padding:14px 22px"><div class="n" style="font-size:42px">SAR 300k</div><div class="l" style="font-size:20px;margin-top:4px">إيراد سنوي لكل محطة
           (<span class="tok">P1</span>، ~<bdi>$80k</bdi>)</div></div>
-        <div class="card"><div class="n gr">85–90%</div><div class="l">هامش إجمالي — برمجيات فقط</div></div>
-        <div class="card"><div class="n am">SAR 150–400k</div><div class="l">كلفة اكتساب العميل
+        <div class="card" style="padding:14px 22px"><div class="n gr" style="font-size:42px">85–90%</div><div class="l" style="font-size:20px;margin-top:4px">هامش إجمالي — برمجيات فقط</div></div>
+        <div class="card" style="padding:14px 22px"><div class="n am" style="font-size:42px">SAR 150–400k</div><div class="l" style="font-size:20px;margin-top:4px">كلفة اكتساب العميل
           — يقودها <span class="tok">P0</span>، محطة كل ربع سنة</div></div>
       </div>
-      <ul class="b" style="font-size:26px">
-        <li>استرداد التكلفة داخل السنة الأولى على <span class="tok">P0+P1</span>.</li>
-        <li>تحول <span class="tok">P0 → P1</span> هو مؤشر التشغيل الجوهري للشركة.</li>
-      </ul>
+      <table class="etable">
+        <tr><td style="font-size:21px;padding:7px 12px">الإيراد السنوي لكل محطة (<span class="tok">P1</span>، متوسط القدرة)</td>
+          <td class="v" style="font-size:21px;padding:7px 12px">SAR 300k<small>≈ $80k · SAR 25k/mo</small></td></tr>
+        <tr><td style="font-size:21px;padding:7px 12px">الكلفة المباشرة الإضافية</td><td class="v" style="font-size:21px;padding:7px 12px">~10–15%</td></tr>
+        <tr><td style="font-size:21px;padding:7px 12px">الهامش الإجمالي — البرمجيات (<span class="tok">P0–P2</span>)</td><td class="v" style="font-size:21px;padding:7px 12px">85–90%</td></tr>
+        <tr><td style="font-size:21px;padding:7px 12px">كلفة اكتساب العميل — بقيادة <span class="tok">P0</span></td>
+          <td class="v" style="font-size:21px;padding:7px 12px">SAR 150–400k<small>محطة كل ربع سنة</small></td></tr>
+        <tr><td style="font-size:21px;padding:7px 12px">استرداد التكلفة على <span class="tok">P0+P1</span></td>
+          <td class="v" style="font-size:21px;padding:7px 12px">6–16 months<small>داخل السنة الأولى</small></td></tr>
+        <tr><td style="font-size:21px;padding:7px 12px">منطق التجديد — هدف الاحتفاظ الإجمالي</td><td class="v" style="font-size:21px;padding:7px 12px">&gt;90%</td></tr>
+      </table>
     </div>
     <div>
       <table class="cmp">
@@ -536,20 +587,24 @@
 <section class="slide" id="s11">
   <div class="kicker">السقف — قوله قبل أن يسألوا</div>
   <h1>كون صغير ومحدد بدقة — وسقف صادق</h1>
-  <div class="cards">
-    <div class="card"><div class="n">9</div><div class="l">مشاريع <span class="tok">IWP</span> قائمة في الخليج
+  <div class="cards" style="gap:20px">
+    <div class="card" style="min-width:0;flex:1"><div class="n">9</div><div class="l" style="font-size:20px">مشاريع <span class="tok">IWP</span> قائمة في الخليج
       (<bdi>4.16M m³/d</bdi>)</div></div>
-    <div class="card"><div class="n">+7</div><div class="l">مخططة — نمو الكون</div></div>
-    <div class="card"><div class="n am">10–20</div><div class="l">محطة على مدى 5 سنوات — سيناريو التوسع</div></div>
-    <div class="card"><div class="n am">~$M</div><div class="l">إيراد متكرر سنوي بأرقام فردية بالدولار
+    <div class="card" style="min-width:0;flex:1"><div class="n">+7</div><div class="l" style="font-size:20px">مخططة — نمو الكون</div></div>
+    <div class="card" style="min-width:0;flex:1"><div class="n am">10–20</div><div class="l" style="font-size:20px">محطة على مدى 5 سنوات — سيناريو التوسع</div></div>
+    <div class="card" style="min-width:0;flex:1"><div class="n am" style="font-size:40px">~$M</div><div class="l" style="font-size:20px">إيراد متكرر سنوي بأرقام فردية بالدولار
       (<span class="tok">single-digit-$M ARR</span>)</div></div>
   </div>
-  <ul class="b">
+  <table class="cmp" style="max-width:1100px;margin-top:8px">
+    <tr><th style="font-size:20px;padding:7px 14px">السيناريو</th><th style="font-size:20px;padding:7px 14px;text-align:left">محطات على <span class="tok">P1</span> (السنة 5)</th><th style="font-size:20px;padding:7px 14px;text-align:left"><span class="tok">ARR</span> (ريال)</th><th style="font-size:20px;padding:7px 14px;text-align:left"><span class="tok">ARR</span> (دولار ≈ <bdi>SAR 3.75</bdi>)</th></tr>
+    <tr><td style="font-size:23px;padding:8px 14px">متحفّظ</td><td class="pr" style="font-size:23px;padding:8px 14px">10</td><td class="pr" style="font-size:23px;padding:8px 14px">SAR 3.0M</td><td class="pr" style="font-size:23px;padding:8px 14px">≈ $0.8M</td></tr>
+    <tr><td style="font-size:23px;padding:8px 14px">متفائل</td><td class="pr" style="font-size:23px;padding:8px 14px">20</td><td class="pr" style="font-size:23px;padding:8px 14px">SAR 6.0M</td><td class="pr" style="font-size:23px;padding:8px 14px">≈ $1.6M</td></tr>
+  </table>
+  <p class="note" style="font-size:19px;margin-top:8px">سقف بأرقام فردية بالدولار؛ أعلى المدى أقل من <bdi>$2M</bdi>.
+  <bdi>ESTIMATED</bdi> — مشتق كليًا من سعرنا المعلن وافتراض «محطة كل ربع سنة»، لا من أي تقرير سوق.</p>
+  <ul class="b" style="margin-top:6px">
     <li>المشترون: مشغّلو المحطات والمطوّرون بعقود بناء–امتلاك–تشغيل لمدة 25 عامًا —
       <bdi>ACWA Power, TAQA, Marafiq, Engie, Acciona, GS Inima, Marubeni, Aljomaih Energy &amp; Water, Metito</bdi>.</li>
-    <li><span class="tok">SWA</span> تنظّم — لا تشتري برمجيات تشغيلية؛ <span class="tok">SWPC</span>
-      المشتري النهائي ويكتب المواصفات — <b>بوابة، لا مشترٍ</b>.</li>
-    <li>حقيقي، قابل للتمويل، و<b>صغير</b> — وذكره يبني ثقة أكثر من إخفائه.</li>
     <li><b>محور التوسع الصادق:</b> لا تتوسع إلى «كل المياه» — أضف المخاطر المجاورة على السكك نفسها
       (أحداث عكارة، نفط، تخلل ملحي، حمل عضوي موسمي). المحطة نفسها، طبقة القرار نفسها، قرارات أكثر.</li>
   </ul>
@@ -611,12 +666,24 @@
     <div class="card"><div class="n gr">1 → 1</div><div class="l">مسح رجعي واحد ← اشتراك «كوبيلوت» مدفوع واحد
       ومحطة مرجعية واحدة</div></div>
   </div>
+  <table class="cmp" style="max-width:1400px;margin-top:14px">
+    <tr><th>المرحلة</th><th>متى</th><th style="text-align:left">المبلغ</th><th>البوابة</th></tr>
+    <tr><td>مشروع تخرّج</td><td>فصل 2027</td>
+      <td class="pr">SAR 0–120k</td>
+      <td>إن تحول المسح إلى <span class="tok">P0</span> مدفوع — دعم جامعي/شريك</td></tr>
+    <tr class="hot"><td>ماقبل التأسيس (<span class="tok">SAFE</span>) — الطلب الحالي</td><td>2027</td>
+      <td class="pr">SAR 600k–1.5M</td>
+      <td>لتمويل تكامل محطة واحدة + تعيينين (~<bdi>$160–400k</bdi>)</td></tr>
+    <tr><td>جاهز للجولة التالية</td><td>بعد التجربة</td>
+      <td class="pr">2–4 plants</td>
+      <td>فقط إذا أظهرت التجربة وفرًا مُتحققًا منه</td></tr>
+  </table>
   <ul class="b">
     <li><b>ما يشتريه المال:</b> تحويل مسح رجعي واحد إلى اشتراك «كوبيلوت» مدفوع واحد ومحطة مرجعية
       واحدة.</li>
     <li><b>ما نعد بالإبلاغ عنه:</b> إن أظهرت سجلات المحطة لا كلفة للازدهار، سنبلّغ النتيجة الصفرية
-      ونعيد محادثة رأس المال بصدق.</li>
-    <li><b>معالم الجولة التالية</b> تُذكر بوصفها أحداثًا قابلة للتفنيد، لا طموحات.</li>
+      ونعيد محادثة رأس المال بصدق. <b>معالم الجولة التالية أحداث قابلة للتفنيد، لا طموحات</b> —
+      كل درجة في السُلَّم تُفتح على معلم قابل للتفنيد.</li>
   </ul>
   <div class="spine">
     <div class="seg"><span class="pn">P0</span>المسح الرجعي</div>
