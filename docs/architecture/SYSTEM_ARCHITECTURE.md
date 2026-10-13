@@ -42,7 +42,7 @@ manufacture.
 
 **The build/buy boundary, stated plainly.** **Prediction is an input we consume, not a
 capability we sell.** Bloom and intake-quality forecasting is *already a Gulf commodity*:
-Saudi Arabia runs a 35-buoy monitoring network across ~3,400 km of coast (E25) inside a
+Saudi Arabia runs a 35-buoy monitoring network across ~3,500 km of coast (E25) inside a
 satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and TAQA already run AI
 intake-quality models that predict blooms **24–72 h ahead** (E27). We do not compete with
 that; we take its output — a probability, a lead time and a confidence — as one more Tier 0
@@ -126,6 +126,12 @@ safety case, interlocks and commissioning. Do not demo otherwise.
    applied, the action taken and the observed outcome, so the decision rule can be
    **retrospectively re-calibrated against real plant records** — the only calibration that
    counts as evidence (`FCI_MODEL.md` §7).
+9. **The threshold is conditional and modelled.** The decision layer applies `p > p* = 1/(1+R)`
+   with `R = (C_hit − C_mit)/C_fa`; because `R` is a *ratio*, an equal error in both costs cancels,
+   so the 'act at ~10%' headline holds **only while R ≥ 9** (at R = 2.5 the same rule says **WAIT**
+   on a 10% signal, p* = 28.6%). `R = 10`, `p* ≈ 9%` are **MODELLED** (SIMULATED) defaults, never
+   measured — no plant data exists to calibrate them. The layer is **advisory** (human-in-the-loop)
+   and does not control the fouling load.
 
 ---
 

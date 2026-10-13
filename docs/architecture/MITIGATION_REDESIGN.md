@@ -1,7 +1,7 @@
 # BloomShield v3 — Mitigation Redesign (v3.1)
 ## "Don't kill the bloom. Divert, capture, polish."
 
-**Date:** Oct 9, 2026 · **Status:** v3.1 redesign · **Supersedes the framing in:** TIER2_LAYERED_DESIGN.md
+**Date:** Oct 9, 2026 · **Doc revision:** v3.1 — this document's own last-revised marker · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Supersedes the framing in:** TIER2_LAYERED_DESIGN.md
 
 ---
 
@@ -43,7 +43,15 @@ ledger E30–E37). We orchestrate these five; we build only the control layer ab
            cheap reversible pre-dose fires early (~2-9%); throttle demands strong evidence (~29-50%)
    act   : intake tap · coagulant pump · DAF/GMF/UF mode · throttle
    report: surrogate TEP in->out + fouling-$ avoided + which decision, why, and its outcome
+```
 
+**Threshold validity.** `R = (C_hit − C_mit)/C_fa` is a *ratio*, so an equal error in both costs
+cancels — the ~2–9% early-fire figure holds **only while R ≥ 9** (at R = 2.5 the same rule says
+**WAIT** on a 10% signal, p* = 28.6%). Thresholds are **MODELLED** (SIMULATED), not measured — no
+plant data exists to calibrate `R`. The layer is **advisory** (human-in-the-loop) and does not
+control the fouling load.
+
+```
 1. AVOID      ── subsurface / beach-well intake  (STRONG FORM)          [grade A]
    draw seawater THROUGH sand/alluvium: intake AND first pretreatment.
    nearly all algae removed, >90% bacteria, biopolymers that cause organic membrane
@@ -77,6 +85,8 @@ ledger E30–E37). We orchestrate these five; we build only the control layer ab
    non-oxidizing biocide (e.g. DBNPA) to the RO; CIP afterwards — pH 12 alkaline for
    biofilm, ~2% citric acid for iron (E35). Lowering flux/recovery gives only minor benefit;
    optimising pretreatment is the better lever (E35).
+   NOTE: suspending chlorination is paired with the plant's toxin barrier and toxin monitoring
+   — never a substitute for them (ledger #11 / G-n).
 
 REJECTED COUNTERFACTUAL ── oxidative lysis (chlorination, copper, ferrate)
    "broken cells will release AOM, causing downstream fouling. The AOM is more important in
@@ -132,10 +142,10 @@ bloom-green in → gentler coag → cells float intact → clear out, sensor-log
 | Whole thing still needs one plant's data (M1 gate) | High | the intro / data request |
 | Forecast feed absent / stale / ungraded | Medium | degrade to plant observations; the decision layer still runs on surrogate-supported `p`; no forecast-accuracy claim (G-k) |
 
-**Not in the menu, and staying out:** ultrasound / acoustophoresis (a documented dead end at
-plant scale, ~400–700 mL/min per channel, E15); velocity caps (cannot stop algal entrainment,
-E36); microstrainers and cartridge filters (foul during blooms, E36); and every oxidant route
-(chlorine, copper, ferrate — the rejected counterfactual above).
+**Not in the menu, and staying out:** any physical treatment device (E15 — a scope rule, not an
+evidence claim); velocity caps (cannot stop algal entrainment, E36); microstrainers and cartridge
+filters (foul during blooms, E36); and every oxidant route (chlorine, copper, ferrate — the
+rejected counterfactual above).
 
 ---
 

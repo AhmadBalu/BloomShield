@@ -14,10 +14,11 @@ export function Hero() {
           </h1>
           <p className="hero-lede">
             A bloom does not have to destroy a membrane to cost an operator money. In
-            September 2026 it cost <strong>five of six</strong> Israeli coastal desalination
-            plants their uptime — the feared membrane damage never materialised. BloomShield
-            turns a bloom into a <strong>cost number</strong> and sequences a response that
-            keeps the pretreatment train ahead of it — <strong>without ever adding lysis</strong>.
+            August 2021 it cost Shuqaiq&rsquo;s RO system its uptime on Saudi Arabia&rsquo;s
+            own Red Sea coast — <strong>~28% of daily production</strong>, with pretreatment
+            clogging the recorded cause. BloomShield turns a bloom into a{" "}
+            <strong>cost number</strong> and sequences a response that keeps the
+            pretreatment train ahead of it — <strong>without ever adding lysis</strong>.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="/demo">
@@ -29,8 +30,8 @@ export function Hero() {
           </div>
           <ul className="hero-facts">
             <li>
-              <strong>5 of 6</strong>
-              <span>coastal SWRO plants offline, Sept 2026</span>
+              <strong>~28%</strong>
+              <span>of Shuqaiq&rsquo;s daily production lost, Aug 2021</span>
             </li>
             <li>
               <strong>~30%</strong>

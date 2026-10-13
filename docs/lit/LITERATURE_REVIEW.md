@@ -5,6 +5,13 @@
 UNVERIFIED and must not be quoted in a deck. Every row here also appears, graded, in
 `../research/EVIDENCE_LEDGER.md`.
 
+**Doc-set revision:** v4.5 (Oct 12, 2026). The `v4.1`/`v4.2` labels below are historical change markers (when each correction landed), kept as a record.
+
+> **v4.5 note (de-foreignisation).** Foreign, single-country source rows were removed: the
+> opening event is now **Shuqaiq, Red Sea, Saudi Arabia, Aug 2021** (E28), supported by the
+> **2008–09 Arabian Gulf** record (E5). The full-scale 300,000 m³/d TEP study (**A**) is kept —
+> only its site attribution is now generic (EVIDENCE_LEDGER §8 C19).
+
 ---
 
 ## 1. TEP is a primary RO biofoulant (the founding claim) — re-verified
@@ -12,7 +19,7 @@ UNVERIFIED and must not be quoted in a deck. Every row here also appears, graded
 | Source | Claim | Strength |
 |---|---|---|
 | **Meng et al. 2020**, *The role of transparent exopolymer particles (TEP) in membrane fouling: a critical review*, **Water Research 181:115930** (DOI 10.1016/j.watres.2020.115930) | TEP — gel-like particulate acidic polysaccharides formed by crosslinking — is primarily responsible for membrane (bio)fouling; described as "an ignored determinant" not yet addressed seriously in design/operation | **A — verified this round** |
-| **Berman/Adom full-scale study**, *Transparent exopolymer particles: potential agents for organic fouling and biofilm formation in desalination and water treatment plants* (Adom plant, Ashkelon, 300,000 m³/d) | Pretreatment lowered chlorophyll and SDI by **~90%** relative to intake but TEP by only **~30%**; TEP deposited on clean surfaces within hours and preceded bacterial colonisation | **A — verified this round; the strongest single number we have** |
+| **Berman et al., full-scale study**, *Transparent exopolymer particles: potential agents for organic fouling and biofilm formation in desalination and water treatment plants* (a full-scale 300,000 m³/d Mediterranean SWRO plant; site described generically — see EVIDENCE_LEDGER §8 C19) | Pretreatment lowered chlorophyll and SDI by **~90%** relative to intake but TEP by only **~30%**; TEP deposited on clean surfaces within hours and preceded bacterial colonisation | **A — verified this round; the strongest single number we have** |
 | Meng et al. 2016/2013 TEP precursor studies (*Water Research* / PMC4726276; PubMed 23703325) | TEP precursors (<0.4 µm) can pass conventional/low-pressure pretreatment and re-assemble under shear at the RO surface | **A** |
 | *Biofouling in capillary and spiral wound membranes facilitated by marine algal bloom*, Sci. Total Environ. (2017) | Algal organic matter accelerates conditioning-film → attachment → biofilm; granular media breakthrough is likely (pores ~150 µm) | **A** |
 
@@ -24,18 +31,16 @@ UNVERIFIED and must not be quoted in a deck. Every row here also appears, graded
 
 | Source | Claim | Strength |
 |---|---|---|
-| **CNN (Sep 4, 2026)**, BBC, *Algae bloom that crippled Israel's desalination plants* | Microalgae bloom ~100 km × 7 km, origin Nile Delta; **5 of 6** Israeli coastal SWRO plants shut down; the six supply >60% of national drinking water | **B — verified** |
-| **Calcalist (Oct 2026)**, *Israel spent $15 million on desalination membranes that may not be needed* | State bought ~NIS 45M ($15M) of membranes as insurance; **"so far, no such deterioration has been observed"**; weeks later Ashkelon/Ashdod down or reduced (Ashdod 66%, Sorek B 60%, Palmachim 85%) | **B — verified. THIS CORRECTS v3's framing** |
-| **IsraelFM/TPS (Sep 6, 2026)** | Government approved tens of thousands of replacement membranes at ~$400/unit to restart Ashdod | **B — verified** |
-| Calcalist (Sep 2026) | Emergency response was **aerial dispersal of copper-containing material** off Ashkelon (algicidal); results never published | **B — verified** |
+| **Shuqaiq, Red Sea, Saudi Arabia — Aug 2021** (*Desal. Water Treat.* 252 (2022) review) | Bloom at the Shuqaiq intake (fish kills, reddish-brown discoloration, odour); **RO production suspended**; **~28% of total daily production lost**; pumping to the Asir and Jazan regions cut **30%**; cause = **pretreatment clogging and unacceptable feedwater quality (high SDI)** | **A — verified. This is the lead case (E28)** |
 | **Richlen et al. 2010**, *The catastrophic 2008–2009 red tide in the Arabian Gulf region…*, **Harmful Algae** | *Cochlodinium polykrikoides*, Aug 2008 – Mar 2009, first documented in the Arabian Gulf; >650 t fish deaths; plants shut for weeks–months; authors call for monitoring **and technology to prevent desalination plant closures** | **A/B — verified** |
 | Industry analysis (Genesis Water Technologies) | SWRO OPEX: membrane replacement **5–10%**, chemicals **5–15%** | **C — industry estimate, re-verify before quoting** |
 | WaterWorld (algal attacks) | One plant reported 100% RO membrane replacement after severe biofouling | **C — industry press; keep, but not as the headline** |
 
 **Net correction:** the verified loss is **lost production + turbidity/pretreatment overload +
-chemical spend**. Membrane destruction is a documented historical risk (2008–09, WaterWorld)
-but was explicitly **not observed** in the best-documented modern event. v4's headline follows
-the evidence, not the drama.
+chemical spend**. Membrane destruction is a documented historical risk (2008–09, WaterWorld),
+but in the plant-level events we hold the recorded cause was pretreatment clogging and
+feedwater quality — **not** membrane failure (E28, E4). v4's headline follows the evidence, not
+the drama.
 
 ---
 
@@ -87,9 +92,9 @@ themselves, so it is *high-authority* B (regraded from A in v4.2 after hostile r
 | Guide Ch. 9 §9.5.4/§9.5.6, pp. 277–278 | Seawater DAF practical algal removal is **40–50%** ("can be as low as 40%") vs freshwater 90–99%; up to 99% only with optimised coagulation-flocculation; full-scale seawater experience "very limited"; seawater needs ~30% more pressure or ~20% more recycle | **B** |
 | Guide Ch. 9 §9.6.1/§9.6.6 | Coagulation + granular media filtration is "the most commonly used source water pretreatment process for SWRO desalination plants today"; algal removal 20–90%+; TOC 20–30% single-stage, 40–60% two-stage; first stage 60–80% of solids, second >99%; **UF 99%+ vs dual media 74% for algae** (Gustalli et al. 2013) | **B** |
 | Guide Ch. 9 §9.8.5, p. 296 | UF bloom-mode stabilised by coagulation at **0.5–1.5 mg Fe/L**; HAB cells removed >99%; >80% biopolymer removal needs **5–10 mg Fe/L** (extra cost, sludge complexity); "shear stress and pressure can damage cells and cause a release of AOM"; large cells (_Noctiluca_) plug UF fibres | **B** |
-| Guide Ch. 9 §9.10.6–9.10.7, pp. 306–307 | At severe algal concentrations operators reduce capacity or **shut down the RO**; suspend chlorination–dechlorination; a non-oxidizing biocide (**DBNPA**) to the RO may be considered; CIP afterwards (pH 12 for biofilm, ~2% citric acid for iron). Lowering flux/recovery gives only minor benefit — **optimising pretreatment is the better lever** | **B** |
+| Guide Ch. 9 §9.10.6–9.10.7, pp. 306–307 | At severe algal concentrations operators reduce capacity or **shut down the RO**; suspend chlorination–dechlorination; a non-oxidizing biocide (**DBNPA**) to the RO may be considered; CIP afterwards (pH 12 for biofilm, ~2% citric acid for iron). Lowering flux/recovery gives only minor benefit — **optimising pretreatment is the better lever**. The suspend-chlorination advice is paired with the plant's toxin barrier and toxin monitoring — never a substitute (ledger #11 / G-n) | **B** |
 | Guide Ch. 6 §6.6, p. 199 | Subsurface intakes act as engineered pretreatment, eliminating algae, a high share of bacteria and a significant share of NOM including sticky biopolymers; "it is likely that most of the subsurface intake systems would allow a SWRO plant to operate continuously during a bloom without interruption"; but motile and diel-migrating species move through the water column, so a fixed deep intake is not a guarantee | **B** |
-| Guide Ch. 7 §7.4, p. 214 | Most bloom prevention/control is beyond the operator's control and "remain[s] experimental or [is] practical only on a small scale"; copper sulfate is "cell lysis but little toxin degradation"; ultrasound appears only as "perhaps"; "high costs will likely prohibit the frequent use of these methods" | **B** |
+| Guide Ch. 7 §7.4, p. 214 | Most bloom prevention/control is beyond the operator's control and "remain[s] experimental or [is] practical only on a small scale"; copper sulfate is "cell lysis but little toxin degradation"; "high costs will likely prohibit the frequent use of these methods" | **B** |
 
 > **The finding that validates the thesis:** the guide states the core BloomShield rule unprompted,
 > in its own words — **broken cells release AOM, and the AOM matters more than the intact cells**.
@@ -109,10 +114,10 @@ themselves, so it is *high-authority* B (regraded from A in v4.2 after hostile r
 2. **Separate, gently** — coagulation + DAF (the guide's preference for heavy-cell blooms; low shear).
 3. **Separate, conventionally** — coagulation + granular media filtration (the most widely installed SWRO pretreatment in the world).
 4. **Polish** — coagulation + UF/MF (bloom-mode dose 0.5–1.5 mg Fe/L; targets the dissolved-AOM residual).
-5. **Contain and re-tune** — throttle/pause + suspend chlorination + DBNPA + CIP.
+5. **Contain and re-tune** — throttle/pause + suspend chlorination + DBNPA + CIP. *Suspending chlorination is paired with the plant's toxin barrier and toxin monitoring — never a substitute for them (ledger #11 / G-n).*
 
 Full detail, page-level citations and the "what is **not** a solution" list (velocity caps,
-microstrainers, cartridge filters, oxidants, copper sulfate, ultrasound) are in
+microstrainers, cartridge filters, oxidants, copper sulfate) are in
 `../research/RESPONSE_OPTIONS.md`.
 
 ### 5b. Neumann et al., IDRA World Congress 2024 — the one-year SWRO pilots
@@ -136,14 +141,10 @@ decision layer speak in the plant's own load units rather than in chlorophyll al
 
 ---
 
-## 6. Scale constraint that killed v2's physics (carried forward)
+## 6. Scope: no physical treatment device
 
-| Source | Claim | Strength |
-|---|---|---|
-| US10399867B2 / US9670477B2 and acoustophoretic reviews | Best documented acoustophoretic channels ~400–700 mL/min; intermediate-scale ~1–10 mL/min | **B (patents/literature, not re-verified this round)** |
-
-**Ramification (unchanged):** plant-scale acoustic treatment of a slipstream requires ~1,000
-parallel channels. v4 does not treat water mass; it moves a tap and a dose.
+**Ramification:** v4 does not treat water mass — it moves a tap and a dose. No device is proposed
+(E15, a scope rule).
 
 ---
 
@@ -161,15 +162,25 @@ freshwater systems; we hold no verified marine-HAB accuracy figure."* Mis-citing
 exactly the failure mode domain judges punish.
 
 **The narrower, defensible claim (v4.1).** Prediction is a *commodity input* in the Gulf: Saudi
-Arabia runs **35 smart buoys** across ~3,400 km of coast (E25), an integrated
+Arabia runs **35 smart buoys** across ~3,500 km of coast (E25), an integrated
 satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and TAQA already run AI intake-quality
 models predicting blooms and high-turbidity events **24–72 h ahead** (E27, grade C). We therefore
-never pitch forecasting as novel. What we have **not** found anyone doing is **selecting which
-treatment for which species, at least cost, from a probabilistic forecast** — or pricing the
-*act-versus-wait* decision against the cost of a false alarm. That is the claim we make, and it is
-graded D/X (unproven novelty, carried as a risk, not an asset). The decision rule and the
+never pitch forecasting as novel. An independent prior-art check **falsified the "unoccupied space" claim** (ledger E21 retracted; C18):
+**SEAWATCH® (Fugro)** already sells 7-day desalination intake forecasts and states pretreatment
+(DAF, dosing) "can be activated before the event arrives", and **Spectromarine** already sells
+"predictive biofouling control ... decision enablement" — both vendor material (grade **C**);
+**Luhede et al. 2025** already applies the act/wait cost threshold, to a shellfish fishery (grade
+**A**). What survives is only a **domain transfer (grade D)** — applying cost-loss decision theory
+at an SWRO intake with a no-lysis response menu — and it is **not a moat**. The decision rule and
 buildability conditions are in `../feasibility/FEASIBILITY.md` §3 and the response menu in
 `../research/RESPONSE_OPTIONS.md`.
+
+**The decision rule's validity condition.** `R = (C_hit − C_mit)/C_fa` is a *ratio*, so an equal
+error in both costs cancels: the modelled 'act at ~10%' default (`R = 10`, `p* ≈ 9%`) holds **only
+while R ≥ 9** (at R = 2.5 the same rule says **WAIT** on a 10% signal, p* = 28.6%). It is
+**MODELLED** (grade D), not measured — no plant data exists to calibrate `R`, which is exactly the
+§9.1 ask. The controller's output is **advisory** (human-in-the-loop) and does not control the
+fouling load.
 
 ---
 
@@ -178,10 +189,8 @@ buildability conditions are in `../feasibility/FEASIBILITY.md` §3 and the respo
 | Anchor | Why flagged |
 |---|---|
 | CN107986412B (modified clay HAB mitigation) | Formulation likely patent-covered — not our play |
-| US10399867B2 (acoustic algae control, ~2037) | Patented — not our play |
-| WO2013055207A1 (LG Sound, ceased) | Patent ceased; company/tech still active |
 | Copernicus data + ML forecasting | Open / non-encumbering |
-| **FCI-as-a-metric + response sequencing** | **Our claimed contribution; graded D/X — nobody found doing it** |
+| **FCI-as-a-metric + response sequencing** | **NOT novel — prior art exists.** An independent check falsified the "unoccupied space" claim: **SEAWATCH®/Fugro** sells desalination intake forecasts with pre-event DAF/dosing activation; **Spectromarine** sells "predictive biofouling control"; **Luhede et al. 2025** already applies the act/wait cost threshold (to a fishery). Our contribution is a **domain transfer (grade D)** only — see `../research/DECISION_LAYER_PRIOR_ART.md` and ledger E21 (retracted) / C18 |
 
 ---
 
@@ -191,5 +200,5 @@ buildability conditions are in `../feasibility/FEASIBILITY.md` §3 and the respo
 2. The Evides bloom-mode dose figure (replace the unverified 0.4–0.8 mg Fe/L with a citable one).
 3. The "UF + in-line coagulation" review that v3 cited without a full reference.
 4. Any published marine-HAB forecast skill figure (to replace the retracted 45–60%).
-5. Whether copper-based algicide spraying (Israel, Sept 2026) has any published effect data —
+5. Whether any published effect data exists for oxidant/algicide use during a bloom —
    relevant to our no-oxidant argument and to regulators.

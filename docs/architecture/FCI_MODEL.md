@@ -1,7 +1,7 @@
 # BloomShield v4 — FCI Model Specification
 ## The Fouling-Cost Impact model: equations, defaults, calibration, error bands
 
-**Date:** Oct 10, 2026 · **Status:** v4 · **Companion:** `../feasibility/RETROSPECTIVE_PROTOCOL.md`
+**Date:** Oct 10, 2026 · **Status:** v4 (own content) · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Companion:** `../feasibility/RETROSPECTIVE_PROTOCOL.md`
 
 ---
 
@@ -173,6 +173,14 @@ plant manager actually sets:
 probability than an expensive throttle.** The threshold is therefore computed **per action** from
 that action's own `C_fa` (`CONTROLLER_SPEC.md` §3g), and the guardrail G-m enforces the ordering.
 
+**Validity condition.** Because `R = (C_hit − C_mit)/C_fa` is a *ratio*, an equal error in both costs
+cancels — what decides the threshold is whether the ratio holds, not the absolute magnitudes. The
+'act at ~10%' headline is therefore conditional: it holds **only while R ≥ 9**, and the R = 2.5 row
+above shows the same rule returning **WAIT** on a 10% signal (p* = 28.6%). Every threshold here is
+**MODELLED** (the default row SIMULATED, a plant's own ESTIMATED), never measured — the project has
+no plant data to calibrate `R`. The decision layer is **advisory** (human-in-the-loop) and does not
+control the fouling load.
+
 **Calibration dependencies (stated plainly).** Every cell above is **SIMULATED** until one
 plant's records set the three costs. `C_fa` is the most tractable to observe (a dosing-log line);
 `C_mit` inherits the uncertainty of the terms it is built from (CIP = Medium, MEM = Low per §3);
@@ -214,7 +222,7 @@ FCI = SAR 897k   [P10 640k · P50 897k · P90 1.28M]   α = 0.8   data: SIMULATE
 
 ## 9. Validation plan
 - **Unit-level:** each term reproduced by hand from a synthetic record set (property tests).
-- **Pipeline-level:** replay of a public event (Sept 2026 Israel, or 2008–09 Gulf) — sanity,
+- **Pipeline-level:** replay of a public event (Shuqaiq 2021, or 2008–09 Gulf) — sanity,
   not proof, because we lack plant cost data for those.
 - **Real-level:** the retrospective protocol on one plant's records (G1) — the only test that
   counts as evidence.

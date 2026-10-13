@@ -1,7 +1,7 @@
 # BloomShield v4 — Feasibility Study
 ## Can four CS students build and prove a bloom-response control layer?
 
-**Date:** Oct 10, 2026 · **Status:** v4 · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v4.5 (Oct 12, 2026) · **Author:** Ahmd + Hermes
 **Purpose:** answer honestly, with kill criteria, whether this is buildable — and what
 would prove us wrong.
 
@@ -113,6 +113,13 @@ membrane amortisation); `C_mit` = residual cost if it hits but you had prepared.
 unlikely forecast justifies pre-dosing — the threshold is low *because the asymmetry is large*, not
 because the forecast is trusted.
 
+**Validity condition.** `R = (C_hit − C_mit)/C_fa` is a *ratio*, so an equal error in both costs
+cancels — the threshold follows whether the ratio holds, not the absolute magnitudes. The 'act at
+~10%' headline therefore holds **only while R ≥ 9**; at R = 2.5 the same rule says **WAIT** on a 10%
+signal (p\* = 28.6%). Every figure here is **MODELLED** (ESTIMATED), never measured — no plant data
+exists to calibrate `R` (§4.4). The layer is **advisory** (human-in-the-loop) and does not control
+the fouling load.
+
 **What must be true for this to be defensible:**
 
 | Requirement | Test / condition |
@@ -137,7 +144,7 @@ it is measured by the extended retrospective (`RETROSPECTIVE_PROTOCOL.md` §4b).
 **Already exists in the world (verified):**
 - TEP is a primary RO biofoulant, and lysis releases more of it (Meng et al. 2020 *Water Research* 181:115930).
 - Conventional pretreatment removes ~90% of chlorophyll/SDI but only ~30% of TEP at full scale
-  (Adom plant, 300,000 m³/d).
+  (a 300,000 m³/d SWRO plant — Berman et al., *Desal. Water Treat.*, peer-reviewed).
 - DAF is the standard algal-water pretreatment; Ghallilah (RAK, 68 Ml/d) was designed with DAF
   for red tides; DAF beats conventional gravity settling on algal-laden water (*Desal. Water
   Treat.* 245 (2022) 45).

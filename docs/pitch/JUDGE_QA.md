@@ -42,11 +42,12 @@ Format per question: **Q** (as a judge phrases it) · **A** (three sentences) ·
 **times** a response and **selects** one, to reduce **avoided production loss** — a response-timing
 and production-loss decision layer. The verified cost driver is response latency, not membrane
 destruction: Shuqaiq (Red Sea, Aug 2021) lost ~28% of daily production with RO suspended, and the
-Sept 2026 Israeli event was a production event, not a membrane event.
+recorded cause was pretreatment clogging — a production event, not a membrane event.
 
-**Backing.** PROBLEM_STATEMENT §0 (capability scope narrowed, tracked as C14); E7 (feared membrane
-deterioration did not materialise — B); E20 (latency is the dominant verified cost — D, strongly
-suggested); E28 (Shuqaiq ~28% daily production lost — A). The engineer's objection is quoted and
+**Backing.** PROBLEM_STATEMENT §0 (capability scope narrowed, tracked as C14); E5 (2008–09 Gulf:
+weeks–months of shutdowns, attributed to TEP/pretreatment clogging — A/B); E20 (latency is the
+dominant verified cost — D, strongly suggested); E28 (Shuqaiq ~28% daily production lost, cause
+recorded as pretreatment clogging — A). The engineer's objection is quoted and
 **accepted** in our own problem statement.
 
 **Mistake to avoid.** Do not re-defend "we optimise the fouling load" — that is the exact claim we
@@ -119,12 +120,16 @@ leave a lower measured load — E19 is grade D and the pilot that would test it 
 capex horizon** (guardrail G-j forces us to state capacity limits, site-specific feasibility and a
 payback horizon), not in the operational menu; the operational set is depth bias (stratified sites
 only) → coag + DAF → coag + GMF → coag + UF → throttle, which **is** the plant's own kit by design —
-the product is the **choice**, not the kit. We do not claim the five are novel; we claim that
-selecting **which** one for **which** species at least cost is the decision nobody was found selling
-— and that narrower claim is graded D/X.
+the product is the **choice**, not the kit. We do not claim the five are novel, and we no longer
+claim that no one else sells the choice: the adjacent space is **occupied** — **SEAWATCH® (Fugro)**
+sells desalination intake forecasts with pre-event DAF/dosing activation, and **Spectromarine** sells
+"predictive biofouling control ... decision enablement" (vendor material, grade C; Luhede et al. 2025
+applies the same cost threshold to a fishery, grade A). What survives is a **domain transfer (grade
+D)** — applying cost-loss decision theory at an SWRO intake with a no-lysis menu — and it is **not a
+moat**.
 
 **Backing.** CONTROLLER_SPEC §3c (two horizons, G-j); E31/E32 (seawater DAF 40–50%; GMF "most
-commonly used" — B); E21 (novelty claim — **X**, held as risk, not asset).
+commonly used" — B); E21 (**RETRACTED v4.4** — novelty claim falsified; prior art named), C18.
 
 **Mistake to avoid.** Never present subsurface intake as an overnight operational lever, and never
 call the taxonomy proprietary — it is published in Guide No. 78 Ch.9.
@@ -273,21 +278,28 @@ is that it is the same artefact as the retrospective that calibrates the model.
 
 ---
 
-### Q14. "Your moat is a calibrated cost pair — one plant's numbers — and a species→method taxonomy that is published in Guide No. 78. An incumbent with the historian copies it in one pilot. And 'nobody was found doing this' is an argument from absence, not a moat."
+### Q14. "Your moat is a calibrated cost pair — one plant's numbers — and a species→method taxonomy that is published in Guide No. 78. An incumbent with the historian copies it in one pilot. And 'we searched and found nothing' is an argument from absence, not a moat."
 *Source: Critic 2, objection 4; Critic 4, objections 1 and 3.*
 
-**A.** Largely true: the physics and the taxonomy are public consensus (grade B), so we call the
-novelty claim exactly what it is — **X, unproven novelty, held as risk, not asset**. The only durable
-asset would be multi-plant longitudinal records under exclusive terms, which we do not have, so the
-"calibrated cost pair" is a moat only against someone with no plant relationship. The one piece we
-still think is genuinely unproductised is applying an explicit expected-value threshold **per
-response action** with the false-alarm cost as a first-class term — a thin wedge.
+**A.** True on all counts — and **the argument-from-absence clause is now retracted**: an
+independent prior-art check falsified it. We concede the incumbents by name. **SEAWATCH® (Fugro)**
+sells 7-day desalination intake forecasts and states pretreatment (DAF, chemical dosing) "can be
+activated before the event arrives", with a live Middle East desalination case study; **Spectromarine**
+sells "predictive biofouling control" with SCADA integration and "decision enablement, not reporting"
+(both vendor material, grade C); **Luhede et al. 2025** already applies the identical act/wait cost
+threshold — to a shellfish fishery (grade A). So the physics and the taxonomy are public consensus
+(grade B), the cost-loss threshold is textbook, and the **only surviving claim is a domain transfer
+(grade D)**: applying that threshold at an SWRO intake with a no-lysis-constrained response menu. It
+is **not a moat** — an incumbent can add it in a sprint. The only durable asset would be multi-plant
+longitudinal records under exclusive terms, which we do not have, so the "calibrated cost pair" is a
+moat only against someone with no plant relationship.
 
-**Backing.** E21 (novelty — **X**); E30–E35 (taxonomy — B); EVIDENCE_LEDGER §4 (novelty narrowed to
-"which method for which species"); Critic 4 "what is genuinely new."
+**Backing.** E21 (**RETRACTED v4.4** — prior art named: SEAWATCH®/Fugro, Spectromarine, Luhede et al.
+2025), C18; E30–E35 (taxonomy — B); Critic 4 "what is genuinely new."
 
 **Mistake to avoid.** Never call published consensus a moat, and never treat a failed search as
-proof of novelty — our own ledger grades it X for a reason.
+proof of novelty — our own ledger now records that search as **failed and retracted** (E21/C18) and
+grades what survives **D, a domain transfer**.
 
 ---
 
@@ -317,8 +329,8 @@ incumbent holds the historian, the forecast integration and the support contract
 they serve our per-plant calibration becomes their by-product. Our only counter is speed to a
 reference plant and the plant-history moat — and neither exists yet.
 
-**Backing.** Critic 4 kill shot and build-vs-buy estimate ($60–150k, one quarter); E21 (novelty —
-X); Critic 4 "what is genuinely new" (the per-action expected-value threshold).
+**Backing.** Critic 4 kill shot and build-vs-buy estimate ($60–150k, one quarter); E21 (**RETRACTED
+v4.4** — the per-action expected-value threshold is a domain transfer (D), not a novel asset), C18.
 
 **Mistake to avoid.** Never deny the incumbent can build it — the honest position is that it is a
 feature until a reference plant makes it a product.
@@ -423,10 +435,10 @@ MiyahThon winners were selected on **technical and commercial viability**, judge
 
 | Sub-criterion | What we bring | Evidence / grade | Honest read |
 |---|---|---|---|
-| **Problem evidence** | Sept 2026 Israel (5/6 plants down); 2008–09 Gulf; Shuqaiq 2021 (~28% daily production lost) | E5/E6 (A/B), E28 (A) | **Strong.** Verified, dated, sourced. |
+| **Problem evidence** | Shuqaiq 2021 (Saudi Red Sea; RO suspended, ~28% daily production lost); 2008–09 Arabian Gulf (weeks–months of shutdowns, >650 t fish) | E28 (A), E5 (A/B) | **Strong.** Verified, dated, sourced — and on Saudi and regional ground. |
 | **Mechanism soundness** | Latency is the cost driver; lysis adds AOM; the five responses are the industry's own | E20 (D), E30–E35 (B) | **Good but consensus-grade.** Mechanism is the guide's, not measured by us. |
 | **Buildability / demo** | Software-only, offline replay, working frontend, 0 console errors; ~$150–600 compute | FEASIBILITY §6; demo verified | **Strong.** A working artefact exists. |
-| **Differentiation / novelty** | Method-choice by species from a probabilistic forecast, priced | E21 (**X**) | **Weakest link #1.** Unproven novelty, self-graded X; published taxonomy underneath. |
+| **Differentiation / novelty** | Method-choice by species from a probabilistic forecast, priced | E21 (**RETRACTED v4.4**), C18 | **Weakest link #1.** No novel claim survives — the adjacent space is **occupied** (SEAWATCH®/Fugro, Spectromarine; Luhede et al. 2025 applies the same threshold to a fishery). Our differentiation is a **domain transfer (grade D)**, not a moat. |
 | **Validation** | None. Pre-registered tests exist (T1–T8, D1–D3, K1–K9); no result | FEASIBILITY §3–4 | **Weakest link #2 (co-equal).** No measured anchor; all world-facing tests deferred. |
 
 **Technical weakest link:** *no measured validation* — the controller's benefit is unfalsified and
@@ -441,7 +453,7 @@ genuinely strong (graded ledger, retractions, forbidden-claims list) — but int
 | **Pricing** | P0 SAR 60–120k → P1 SAR 15–35k/month → P2 → P3 share-of-savings | BUSINESS_MODEL §2 (draft) | **Plausible, unvalidated.** No operator has agreed a price. |
 | **Unit economics** | ACV ~SAR 300k, GM 85–88%, CAC SAR 150–400k | BUSINESS_MODEL §4 (**D**) | **Weakest link.** CAC is 50–133% of revenue; never self-funding at current CAC. |
 | **GTM & team** | Staged funnel; P0 wedge; channel options | GTM §2/§6 | **Weak.** No domain co-founder, no sales record, no reference plant, 5-buyer market, 12–24 month cycles. |
-| **Defensibility & risk** | Species→method taxonomy + accumulated plant history; scored risk register | E21 (X); RISK_REGISTER | **Weak.** Moat is a moat only against someone with no plant relationship. |
+| **Defensibility & risk** | Species→method taxonomy + accumulated plant history; scored risk register | E21 (**RETRACTED v4.4**), C18; RISK_REGISTER | **Weak.** No novelty claim survives (SEAWATCH®/Fugro, Spectromarine occupy the space); the moat is a moat only against someone with no plant relationship. |
 | **Honesty (judge signal)** | Ceiling stated, forbidden-claims list, null-result stories pre-written | BUSINESS_MODEL §4; RISK §5 | **Strong.** Candour reads as competence to judges who punish inflation. |
 
 **Commercial weakest link:** *no signed customer and a CAC that exceeds the ACV* — the business is a
@@ -467,7 +479,7 @@ stick and in cloud storage.
 | # | Time | Shot (screen) | Narration (what must land) |
 |---|---|---|---|
 | 1 | 0:00–0:08 | Title card: "BloomShield — the decision layer on top of the forecast you already get." | "Saudi Arabia already monitors and forecasts blooms. Thirty-five smart buoys, AI intake models 24 to 72 hours ahead. **We don't forecast — we decide what to do about the forecast.**" |
-| 2 | 0:08–0:22 | Forecast alert panel: "BLOOM EXPECTED IN ~8 H", P = 62%, confidence 71%, chl-a 84 µg/L Category IV. | "This alert is simulated, and we say so. It shows what a raw forecast stops at: a lead time and a probability. The plant's real forecast is an input we consume — we hold no accuracy figure and never quote one." |
+| 2 | 0:08–0:22 | Forecast alert panel: "BLOOM EXPECTED IN ~8 H", P = 62%, surrogate agreement 71%, chl-a 63.1 µg/L Category IV (the site's own 28.8-yr record event). | "This alert is simulated, and we say so. It shows what a raw forecast stops at: a lead time and a probability. The plant's real forecast is an input we consume — we hold no accuracy figure and never quote one." |
 | 3 | 0:22–0:38 | Decision panel: costs C_fa 25k, C_hit 531,894, C_mit 281,894, R = 10, p* = 9.1%. | "Here's the decision a raw forecast leaves out. Act when the hit is more likely than the false-alarm-to-hit ratio: p* = 1 over 1 plus R. In the default, the avoided hit is worth ten times a false alarm, so the threshold sits at nine percent." |
 | 4 | 0:38–0:54 | Slider dragged from 62% down to 9%: verdict flips ACT → WAIT; drag back to 10%: flips to ACT. | "Watch the verdict flip. Above nine percent the layer says act; below it, wait. That flip point is the product — a rule, not a mood. And note: every cost here is modelled; the headline holds only while R is about nine or more." |
 | 5 | 0:54–1:08 | Response-train view: five cards — Intercept, Capture, Media Filter, Polish, Throttle — one marked Recommended. | "The response set is the industry's own five, from Guide 78 — the plant's own treatment train. We propose no device. Oxidation is the rejected counterfactual: it bursts the cells and releases the organic matter that fouls the membrane." |
@@ -493,7 +505,7 @@ banner.
 
 | Step | Click | What to say |
 |---|---|---|
-| **1. Forecast alert** | On load, the **Forecast alert panel** sits at the top of the Command center. Point at it. (If you are not there, click **"Command center"** in the left nav.) | "Bloom expected in about eight hours, probability 62%, confidence 71%, chlorophyll 84 — Category IV, severe. This is simulated, and labelled. A raw forecast stops here: a lead time and a probability. What it doesn't give you is a decision." |
+| **1. Forecast alert** | On load, the **Forecast alert panel** sits at the top of the Command center. Point at it. (If you are not there, click **"Command center"** in the left nav.) | "Bloom expected in about eight hours, probability 62%, surrogate agreement 71% — that is agreement between the surrogate signals, not a forecast-accuracy figure — chlorophyll 63.1, our site's record event, Category IV severe. This is simulated, and labelled. A raw forecast stops here: a lead time and a probability. What it doesn't give you is a decision." |
 | **2. Decision slider (the flip)** | In the **"Risk & cost decision"** panel on the right, find the **"Vary bloom probability p"** slider (default 62%). **Drag it left to 9.** The verdict flips from **ACT – PRE-DOSE** to **WAIT – MONITOR**. **Drag it right to 10.** It flips back to **ACT – PRE-DOSE**. | "The layer computes the threshold — p-star equals one over one plus R. At the default costs, R is ten, so the threshold is nine point one percent. Above it: act. Below it: wait. The flip point is shown on the gauge, so you can see this is a rule, not a mood. And I'll say it plainly: the costs are modelled; this holds only while R is about nine or more." |
 | **3. Advance to authorization** | If the replay has not yet reached stage 6, click the **⏭ Step forward** button (bottom replay dock) until the status reads **"Awaiting operator authorization."** (At stage 6 the step button locks — that is intentional.) | "The replay has walked the bloom from a regional anomaly to a confirmed approach at Intake A. It now waits for a human — nothing is autonomous." |
 | **4. Five response cards** | Click **"Response train"** in the left nav. The **Response menu** shows the five cards: **Intercept, Capture, Media Filter, Polish, Throttle**, with one marked **Recommended** (at risk 89, that is **Polish**). | "Five responses, the industry's own from Guide 78: avoid, separate gently, separate conventionally, polish, or contain. The recommended one updates with risk. We propose no device — every lever belongs to the plant." |

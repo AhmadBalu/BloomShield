@@ -1,7 +1,9 @@
 # BloomShield v4 — Plan
 ## What we build, in what order, with what gate, by when
 
-**Date:** Oct 10, 2026 · **Owner:** Ahmd (lead) · **Horizon:** MiyahThon prototype phase → final (Dec 14–16) → senior project semester
+**Date:** Oct 10, 2026 · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Owner:** Ahmd (lead) · **Horizon:** MiyahThon prototype phase → final (Dec 14–16) → senior project semester
+
+> **Version note.** `v1.0` in this file is the **frozen model/demo artefact** version (the Nov 30 freeze), not this document's revision — the doc set as a whole is **v4.4 (Oct 12, 2026)**.
 
 ---
 
@@ -50,6 +52,8 @@ on whatever real data exists and demonstrated end-to-end on the public-data simu
 | W2.4 | Retrospective replay: last bloom → "this is what it cost, this is what the accelerations would have saved" | M2 demo | Nov 15 |
 | W2.5 | Calibrate FCI coefficients and the C_hit / C_mit / C_fa decision constants on plant data (if G1 passes) | calibrated model + ±error band | Nov 22 |
 | W2.6 | Freeze model version for the hackathon; publish the residual error honestly on the demo page | frozen v1.0-frozen | Nov 30 |
+
+**Decision-threshold condition (W2.3b).** `R = (C_hit − C_mit)/C_fa` is a *ratio*, so an equal error in both costs cancels — what matters is whether the ratio holds. The 'act at ~10%' headline therefore holds **only while R ≥ 9**; at R = 2.5 the same rule says **WAIT** on a 10% signal (p* = 28.6%). Both figures are **MODELLED** (grade D, SIMULATED), not measured — the project has no plant data to calibrate `R`. The layer is **advisory**, human-in-the-loop, and does not control the fouling load.
 
 **Gate G2:** the retrospective must show the model reproduces at least one real bloom's cost
 direction and magnitude within the stated error band, or it is not shown to a judge as proof.

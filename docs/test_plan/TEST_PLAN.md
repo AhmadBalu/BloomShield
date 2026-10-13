@@ -1,14 +1,14 @@
 # BloomShield v4 — Test & Validation Plan
 ## Bench-free validation: what we can prove, in what order, and with what acceptance criteria
 
-**Date:** Oct 10, 2026 · **Status:** v4 · **Companion:** `../feasibility/RETROSPECTIVE_PROTOCOL.md`
+**Date:** Oct 10, 2026 · **Status:** v4.5 (Oct 12, 2026) · **Companion:** `../feasibility/RETROSPECTIVE_PROTOCOL.md`
 
 ---
 
 ## 1. What changed from v2/v3 and why
 
-v2 planned a **bench rig** (Chamber Gate) to measure acoustic extraction and lysis. v3 showed the
-physics cannot scale (400–700 mL/min per channel ⇒ ~1,000 channels for a 1% slipstream), so the
+v2 planned a **bench rig** (Chamber Gate) to measure a hardware treatment concept. That line of
+work was retired — the project proposes no physical treatment device (E15, a scope rule) — so the
 bench lost its purpose. v4 therefore validates **software behaviour and economic claims**, in four
 layers, none of which needs a lab.
 
@@ -64,6 +64,11 @@ plant data exists (they are the tests behind kill criteria K6 and K7).
 
 **Worked default used by D1/D3:** `C_hit − C_mit = 250,000 SAR`, `C_fa = 25,000 SAR` ⇒ `R = 10`,
 `p\* ≈ 9%` (labelled ESTIMATED — see `../feasibility/FEASIBILITY.md` §4.3).
+
+**Validity condition for D1/D3:** `R = (C_hit − C_mit)/C_fa` is a *ratio*, so an equal error in both
+costs cancels — the `p\* ≈ 9%` default holds **only while R ≥ 9** (at R = 2.5 the same rule says
+**WAIT** on a 10% signal, p\* = 28.6%). Every threshold is **MODELLED** (ESTIMATED), not measured.
+The layer under test is **advisory** (human-in-the-loop) and does not control the fouling load.
 
 ---
 

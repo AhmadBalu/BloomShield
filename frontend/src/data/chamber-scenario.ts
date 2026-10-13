@@ -5,8 +5,8 @@
 // intent, NOT measured results — they are replaced by a real plant's records in the
 // M1 retrospective. See v4/architecture/CONTROLLER_SPEC.md.
 //
-// v4 note: no acoustic device exists in this design. Coagulant dosing stays inside
-// the plant's own envelope, and the oxidant setpoint is never raised for cell
+// v4 note: no physical treatment device exists in this design. Coagulant dosing stays
+// inside the plant's own envelope, and the oxidant setpoint is never raised for cell
 // control (guardrail G-a).
 
 export const CHAMBER = {

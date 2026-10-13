@@ -1,7 +1,7 @@
 # BloomShield v4 — Risk Register
 ## Rescored for the software-only model, with triggers and owners
 
-**Date:** Oct 10, 2026 · **Scale:** L = likelihood (1 rare … 5 near-certain) · I = impact
+**Date:** Oct 10, 2026 · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Scale:** L = likelihood (1 rare … 5 near-certain) · I = impact
 (1 minor … 5 project-ending) · score = L × I
 
 ---
@@ -49,9 +49,15 @@ and a threshold that decides act-versus-wait. They are scored in the same format
 |---|---|---|---|---|---|---|---|
 | R18 | **Forecast skill for marine HABs at the site is unproven** — the alert's probability p is not trustworthy | 4 | 4 | **16** | Calibrate p against plant records (T8, `../feasibility/RETROSPECTIVE_PROTOCOL.md` §4b); ship as **modelled/labelled**, never as an accuracy claim (no marine-HAB skill figure exists — E13 is a freshwater lake); expose a confidence floor below which the alert is downgraded | Any backtest where p fails to separate hit from no-hit events | Ahmad H. |
 | R19 | **Operator distrusts a probabilistic recommendation** — wants a yes/no, not a number | 4 | 3 | 12 | Show the threshold *with the costs* so the number is auditable; offer a deterministic-rule mode; sell to the champion who owns the SOP | ≥2 of 10 discovery calls reject probability framing | Faisal |
-| R20 | **False-alarm fatigue erodes trust** if the threshold is set too low (the p\* ≈ 9% default may over-trigger) | 3 | 3 | 9 | Hysteresis (test D2); log every decision and its outcome so the true false-alarm rate is visible; keep p\* adjustable and show the trade-off | >2 pre-doses the plant judges unwarranted in a season | Mohammed |
+| R20 | **False-alarm fatigue erodes trust** if the threshold is set too low (the p\* ≈ 9% default, valid only while R ≥ 9, may over-trigger) | 3 | 3 | 9 | Hysteresis (test D2); log every decision and its outcome so the true false-alarm rate is visible; keep p\* adjustable and show the trade-off | >2 pre-doses the plant judges unwarranted in a season | Mohammed |
 | R21 | **Over-fitting the decision model to one plant** | 3 | 4 | 12 | Keep the rule to three interpretable cost terms (`C_fa`, `C_hit`, `C_mit`), no learned black box; report `R` with a CI; re-derive per plant, never transfer | A second plant's `R` differs >2× with no explanation | Ahmad H. |
 | R22 | **Reliance on a third-party forecast feed we do not control** (accuracy, rate-limits, ToS, outage) | 3 | 3 | 9 | Treat the feed as a replaceable input behind an adapter; degrade to plant-observation surrogates and `HOLD` on stale data (G-c); never build on a single vendor | Any feed outage or ToS change | Mohammed |
+
+**Threshold validity (applies to R18–R22).** `R = (C_hit − C_mit)/C_fa` is a *ratio*, so an equal
+error in both costs cancels: the `p\* ≈ 9%` default holds **only while R ≥ 9** (at R = 2.5 the same
+rule says **WAIT** on a 10% signal, p\* = 28.6%). Every threshold is **MODELLED** (SIMULATED), not
+measured, until a plant calibrates `R`. The layer is **advisory** (human-in-the-loop) and does not
+control the fouling load.
 
 ---
 

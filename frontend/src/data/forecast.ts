@@ -10,10 +10,12 @@
  * Evidence anchors (IOC/UNESCO-IDA Guide No. 78, 2017):
  *   · Chl-a impact categories (Neumann et al., IDRA World Congress 2024):
  *       I <1 · II <10 · III (bloom) <20, outliers <100 · IV (severe) <100, outliers <250 µg/L
- *   · Cost driver = response latency, not membrane destruction. Sept 2026: 5 of 6
- *     Israeli coastal SWRO plants shut down; the feared membrane decline never
- *     materialised (Calcalist, Oct 2026) — the loss was production, chemicals and
- *     pretreatment overload. Shuqaiq (Red Sea, Aug 2021) lost ~28% of daily production.
+ *   · Cost driver = response latency, not membrane destruction. Shuqaiq (Saudi Red
+ *     Sea, Aug 2021): the entire RO production system was suspended and ~28% of total
+ *     daily production was lost, cause recorded as pretreatment clogging and
+ *     unacceptable feedwater quality (Desal. Water Treat. 252 (2022)); the 2008–09
+ *     Arabian Gulf plants shut for weeks–months, attributed to TEP/pretreatment
+ *     clogging (Richlen et al. 2010; Li et al. 2016).
  */
 
 export type ForecastBand = "low" | "watch" | "warning" | "severe";
@@ -23,7 +25,7 @@ export interface Forecast {
   horizonHours: number;
   /** Probability the bloom reaches the intake within the horizon (0–1). */
   probability: number;
-  /** Model confidence in the estimate (0–1). Not an accuracy figure. */
+  /** Agreement between the surrogate signals (0–1). NOT an accuracy figure. */
   confidence: number;
   /** Surrogate bloom intensity, chlorophyll-a in µg/L. */
   chlorophyllUgL: number;

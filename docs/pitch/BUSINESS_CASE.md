@@ -1,7 +1,7 @@
 # BloomShield — The Commercial Case
 ## The business half of the MiyahThon pitch. Judge-ready, self-contained, honest about the ceiling.
 
-**Date:** Oct 12, 2026 · **Status:** v4.2 · **Companion to:** `PROMPT_JUDGES.md` (technical half)
+**Date:** Oct 12, 2026 · **Status:** v4.2 (own content) · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Companion to:** `PROMPT_JUDGES.md` (technical half)
 **Scope of this document:** what we sell, to whom, for how much, why they buy, how big it can get, and what we cannot yet claim.
 
 > **Read this first.** Every cost, price and margin figure below is a **modelled or estimated** number, not a measured one. There is **no plant data, no pilot, no paying customer and no signed LOI**. Where a figure is modelled we label it **SIMULATED** or **ESTIMATED** in the line itself. A judge who finds an inflated number should discount the whole deck; so we do not inflate. The ceiling is small and we state it out loud.
@@ -45,7 +45,7 @@ Straight answer, no deflection:
 
 1. **This is not a venture-scale business, and we will not pretend it is.** A fund that needs a $50–100M-ARR path cannot return its capital here. The honest commercial shape is a **small, profitable, niche B2B software company** — fundable by **grant, strategic or acquisition**, not by a venture cheque. Saying this is the point: a judge who sees the ceiling stated plainly trusts every other number in the deck.
 2. **It is worth *winning the hackathon* because the judged criteria are technical AND commercial *viability* — and viability is not the same word as scale.** A working decision layer for a national water-security risk is a complete, buildable, cheap-to-falsify artefact. The competition rewards a defensible, well-evidenced business model, not the biggest TAM.
-3. **It is worth *doing* because the underlying problem is a water-security event, not an OPEX line.** When a bloom takes plants offline (five of six Israeli coastal SWRO plants in Sept 2026; ~28% of daily production lost at Shuqaiq in Aug 2021), the loss is **uptime, chemicals and pretreatment overload** — not dead membranes. A cheap software layer that produces a documented decision during an abnormal event is national-resilience infrastructure. That is a real reason to build it, independent of whether it becomes a large company.
+3. **It is worth *doing* because the underlying problem is a water-security event, not an OPEX line.** When a bloom takes plants offline (Shuqaiq, Red Sea, Aug 2021: RO production suspended, **~28% of daily production lost** and pumping to the Asir and Jazan regions cut **30%**; the 2008–09 Arabian Gulf: weeks to months of shutdowns), the loss is **uptime, chemicals and pretreatment overload** — not dead membranes. A cheap software layer that produces a documented decision during an abnormal event is national-resilience infrastructure. That is a real reason to build it, independent of whether it becomes a large company.
 4. **The honest growth axis is not "all water."** It is **adjacent hazards on the same rails** — turbidity events, oil, brine intrusion, seasonal organic load. Same plant, same decision layer, more decisions. We treat that as an unproven expansion path, not a sized market.
 
 ---
@@ -156,11 +156,11 @@ So the honest answer is not a defence of the moat — it is a **strategic reposi
 
 ### The narrow gap, stated honestly
 
-> **Nobody was found selecting the treatment method by species from a probabilistic forecast, with the false-alarm cost as a first-class term.**
+> **The "unoccupied space" version of this claim is retracted.** What was found: **SEAWATCH® (Fugro)** already sells 7-day desalination intake forecasts and states pretreatment (DAF, chemical dosing) "can be activated before the event arrives"; **Spectromarine** already sells "predictive biofouling control ... decision enablement, not reporting" (both vendor material, grade **C**); **Luhede et al. 2025** already applies the identical act/wait cost threshold, to a shellfish fishery (grade **A**).
 
-We grade that claim **X — unverified, treat as risk, not asset.** A negative search result is a to-do, not a moat. Possible explanations include "not worth doing" — we treat that as a live risk, not a compliment. The falsifier is ten operator conversations (Q2): if one plant says "we already vary method by species and season," the wedge is smaller than we claim.
+We hold what survives as **grade D — a domain transfer, not an asset.** A negative search result is a to-do, not a moat — and here the search did not even come back negative. Possible explanations include "not worth doing" — we treat that as a live risk, not a compliment. The falsifier is ten operator conversations (Q2): if one plant says "we already vary method by species and season," the wedge is smaller than we claim.
 
-**What is genuinely ours, in the words of our own hostile incumbent:** applying an **explicit expected-value threshold to a probabilistic bloom forecast, per response action, with the false-alarm cost (C_fa) as a first-class term** — and selling the **retrospective (P0) as the wedge**. Everything else — the five responses, the no-lysis rule, species/method matching — is a re-labelling of published consensus.
+**What is genuinely ours, in the words of our own hostile incumbent:** *at most* a **domain transfer (grade D)** — applying an explicit expected-value threshold to a probabilistic bloom forecast **at an SWRO intake**, per response action, with the false-alarm cost (C_fa) as a first-class term — and selling the **retrospective (P0) as the wedge**. The threshold itself is not novel (Luhede et al. 2025 applies it to a fishery; the cost-loss ratio is textbook), and everything else — the five responses, the no-lysis rule, species/method matching — is a re-labelling of published consensus.
 
 ---
 
@@ -170,7 +170,7 @@ The path is deliberately slow-honest: **Gulf water procurement is government-anc
 
 | Stage | What happens | Deliverable we bring | Realistic timing |
 |---|---|---|---|
-| **0. Intro** | Mentor / SWCC introduction; 15 minutes | One-pager + verified Sept 2026 timeline | Pre-final, Dec 2026 |
+| **0. Intro** | Mentor / SWCC introduction; 15 minutes | One-pager + verified Shuqaiq / 2008–09 timeline | Pre-final, Dec 2026 |
 | **1. Discovery** | 30-minute, cost-questions-only conversations; we listen | Nothing — we learn their currency (uptime, chemicals, compliance) | Dec 2026 – Q1 2027 |
 | **2. Data talk** | NDA + aggregated 12–24 months of records | Data request sheet; on-prem/aggregated ingestion design | Q1 2027 |
 | **3. P0 retrospective** | **Free or subsidised on one event** — the wedge | Bloom-cost report, assumptions on page one | Q1–Q2 2027 |

@@ -20,7 +20,7 @@ const PROVEN: { claim: string; source: string; grade: Grade }[] = [
   {
     claim:
       "Full-scale pretreatment removes ~90% of chlorophyll/SDI but only ~30% of TEP",
-    source: "Adom plant (Ashkelon), 300,000 m³/d",
+    source: "Full-scale 300,000 m³/d SWRO plant (peer-reviewed)",
     grade: "A",
   },
   {
@@ -41,15 +41,15 @@ const PROVEN: { claim: string; source: string; grade: Grade }[] = [
   },
   {
     claim:
-      "Sept 2026: 5 of 6 Israeli coastal SWRO plants shut down; the six supply >60% of national drinking water",
-    source: "CNN / BBC, Sep 2026 · weeks later 3 still reduced (Calcalist)",
-    grade: "B",
+      "2021 Shuqaiq (Saudi Red Sea): the entire RO production system was suspended — ~28% of daily production lost, cause recorded as pretreatment clogging",
+    source: "Desal. Water Treat. 252 (2022)",
+    grade: "A",
   },
   {
     claim:
-      "The ~$15M replacement-membrane stockpile went unused — the feared deterioration was not observed",
-    source: "Calcalist, Oct 2026",
-    grade: "B",
+      "2008–09 Arabian Gulf: desalination plants shut for weeks–months; attributed to TEP and pretreatment clogging, not membrane death",
+    source: "Richlen et al. 2010 · Li et al. 2016, Desalination 383 (KAUST)",
+    grade: "A",
   },
 ];
 

@@ -60,7 +60,7 @@ export function ForecastPanel({
           <small>chance it reaches Intake A within {forecast.horizonHours} h</small>
         </div>
         <div className="fc-metric">
-          <span>Model confidence</span>
+          <span>Surrogate agreement</span>
           <strong>{confidencePct}%</strong>
           <small>self-reported, not a calibrated accuracy figure</small>
         </div>
@@ -115,10 +115,13 @@ export function ForecastPanel({
           })}
         </div>
         <p className="fc-measured-note">
-          Every bloom day in 28.8 years falls in <b>Nov–Apr</b>, peaking in{" "}
-          <b>February</b>. <b>May–October recorded zero</b>. Events are short —
-          median <b>1 day</b> (longest 13) — so the decision window is days, and
-          latency is the cost. Base rate above 5 µg/L:{" "}
+          <b>Above 5 µg/L</b>, every bloom day in 28.8 years falls in{" "}
+          <b>Nov–Apr</b>, peaking in <b>February</b>; <b>May–October records zero at
+          that threshold</b>. A weak Jun–Oct signal appears only near the detection
+          floor (≤1 µg/L) — and published work on this sea reports a second summer
+          bloom, so we state ours as <b>threshold-dependent</b>, not absolute.
+          Events are short — median <b>1 day</b> (longest 13) — so the decision
+          window is days, and latency is the cost. Base rate above 5 µg/L:{" "}
           <b>{MEASURED_CLIMATOLOGY.baseRate[2].daysPct}%</b> of observed days, about{" "}
           <b>{MEASURED_CLIMATOLOGY.baseRate[2].eventsPerYear} events/year</b> — so an
           imminent-bloom alert is an <b>uncommon, high-information state</b>, not a
@@ -135,10 +138,11 @@ export function ForecastPanel({
         <strong>Why this matters:</strong> a raw forecast stops here. The lead
         time is what lets the plant <em>top up chemicals, clear storage and
         roster the shift</em> before the bloom arrives. The cost driver is
-        response latency — not membrane destruction. Israel, Sept 2026: five of
-        six coastal SWRO plants shut down, yet the feared membrane decline never
-        materialised (Calcalist, Oct 2026) — the loss was production, chemicals
-        and pretreatment overload.
+        response latency — not membrane destruction. Shuqaiq, Saudi Red Sea,
+        Aug 2021: the entire RO production system was suspended and ~28% of
+        daily production was lost, with the cause recorded as pretreatment
+        clogging (Desal. Water Treat. 252 (2022)) — the loss was production,
+        chemicals and pretreatment overload.
       </p>
 
       <div className="fc-caveats">

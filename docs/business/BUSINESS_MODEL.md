@@ -1,7 +1,7 @@
 # BloomShield v4 — Business Model
 ## Selling avoided bloom cost to SWRO operators
 
-**Date:** Oct 10, 2026 · **Status:** v4 · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v4.5 (Oct 12, 2026) · **Author:** Ahmd + Hermes
 
 ---
 
@@ -41,6 +41,12 @@ when, at what confidence. That decision is priced by the act/wait rule:
 > **R = (C_hit − C_mit)/C_fa**. Default: C_hit − C_mit = **250,000 SAR**, C_fa = **25,000 SAR**
 > → R = 10 → **p* ≈ 9%**. *SIMULATED* (see `../problem/PROBLEM_STATEMENT.md` §4.2).
 
+**Threshold validity (why the headline is conditional).** `R = (C_hit − C_mit)/C_fa` is a *ratio*, so
+an equal error in both costs cancels; the 'act at ~10%' figure holds **only while R ≥ 9** (at R = 2.5
+the same rule says **WAIT** on a 10% signal, p* = 28.6%). The default is **MODELLED** (SIMULATED),
+not measured — no plant data exists to calibrate it (§8). The layer is **advisory**
+(human-in-the-loop) and does not control the fouling load.
+
 The sale is therefore **timing**: the controller tells the plant that a ~10% bloom risk already
 justifies a cheap coagulant top-up (low C_fa → low p*), while a throttle should wait for a far
 higher confidence (high C_fa → high p*). A raw forecast cannot make that call. The fee is set
@@ -53,12 +59,12 @@ against hypothetical hardware.
 
 | Role | Who | What they care about |
 |---|---|---|
-| Economic buyer | Corporate/SPV owner (SWCC under the new structure, ACWA Power, Veolia Arabia, Doosan, Metito) | Water security, OPEX per m³, penalty/uptime clauses |
+| Economic buyer | The **operator/developer** running the plant under a 25-year build-own-operate contract — **ACWA Power, TAQA, Marafiq, Engie, Acciona, GS Inima, Marubeni, Aljomaih Energy & Water, Metito**; the operations/performance team owns the pretreatment-start decision. **Not SWA** (regulator + capital-project client) and **not SWPC** (offtaker/spec-writer — a gate, not a buyer). | Water security, OPEX per m³, penalty/uptime clauses |
 | User-champion | Plant manager / operations & automation head | Not being surprised; chemicals budget; CIP pain; regulator questions |
 | Blocker | Whoever owns data governance | No raw plant data leaves the site — must be designed for, not argued away |
-| Channel | Pretreatment EPCs, membrane suppliers, chemical vendors, SWCC's own R&D arm | Attaching a decision layer to kit they already sell |
+| Channel | Pretreatment EPCs, membrane suppliers, chemical vendors, SWCC's Institute for Innovation in Water Technologies and Advanced Research | Attaching a decision layer to kit they already sell |
 
-**Entry motion:** mentor/SWCC introduction → retrospective conversation (not a demo) →
+**Entry motion:** mentor/SWCC introduction or **SWIC's Desalination Technology Incubation and Acceleration Program** → retrospective conversation (not a demo) →
 free/subsidised P0 on one event → paid P1 pilot on one plant → reference plant → regional rollout.
 
 **National-priority framing:** Vision 2030 water security + the Sept 2026 regional shock makes

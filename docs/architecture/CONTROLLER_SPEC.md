@@ -1,7 +1,7 @@
 # BloomShield v4 — Response Controller Specification
 ## States, transitions, setpoints, guardrails, and the tests that prove them
 
-**Date:** Oct 10, 2026 · **Status:** v4 · **Companion:** `SYSTEM_ARCHITECTURE.md`, `FCI_MODEL.md`
+**Date:** Oct 10, 2026 · **Status:** v4.5 (Oct 12, 2026) · **Companion:** `SYSTEM_ARCHITECTURE.md`, `FCI_MODEL.md`
 
 ---
 
@@ -84,10 +84,9 @@ The selector therefore prefers **non-lytic** methods where they are adequate, an
 "pop the algae" as a cost *and* a risk, not just a chemistry choice.
 
 **The method set is deliberately limited to the plant's own treatment train.** We do not
-propose physical treatment devices: acoustophoresis (acoustic trapping in flowing water) is a
-documented dead end at plant scale (E15), and the design stays inside the plant's existing
-depth-selectable draw, coagulation/DAF, UF and throttle levers. The decision layer is the
-product — not hardware.
+propose any physical treatment device (E15 — a scope decision, not an evidence claim), and the
+design stays inside the plant's existing depth-selectable draw, coagulation/DAF, UF and throttle
+levers. The decision layer is the product — not hardware.
 
 ---
 
@@ -199,11 +198,18 @@ where   R = (C_hit - C_mit) / C_fa
 ```
 
 **Worked default (kept consistent across the repo):** `C_hit - C_mit = 250,000 SAR` and
-`C_fa = 25,000 SAR` give **R = 10** and **p\* ≈ 9%** — act once the bloom is a better than
+`C_fa = 25,000 SAR` give **R = 10** and **p\* ≈ 9%** (valid only while **R ≥ 9**) — act once the bloom is a better than
 ~1-in-11 chance. `p`, `C_fa`, `C_hit`, `C_mit` and `p*` are shown with every recommendation
 (guardrail G-e); the FCI model (`FCI_MODEL.md` §6) owns these quantities and their uncertainty
 bands. Because `R` is set by the *ratio* of downside to false-alarm cost, the rule is cheap to
 state and cheap to audit — and it is what a raw forecast does **not** give a plant.
+
+**Validity condition (stated once for this spec).** Because `R` is a *ratio*, an equal error in both
+costs cancels — what decides the threshold is whether the ratio holds, not the absolute magnitudes.
+The worked headline 'act at ~10%' therefore holds **only while R ≥ 9**; at R = 2.5 the same rule says
+**WAIT** on a 10% signal (p* = 28.6%). `p` and the costs are **MODELLED** (SIMULATED/ESTIMATED),
+never measured — no plant data exists to calibrate `R`. The layer is **advisory** (human-in-the-loop,
+G-f) and does not control the fouling load.
 
 ---
 
@@ -299,7 +305,7 @@ rule is not absolute (E40) — the controller carries both, or it carries neithe
 
 ## 6. Simulation & validation (no bench, no plant needed)
 
-1. **Replay engine:** feed historical exposure series (Sept 2026 Israel, 2008–09 Gulf, plus a
+1. **Replay engine:** feed historical exposure series (Shuqaiq 2021, 2008–09 Gulf, plus a
    synthetic Gulf series) and a synthetic plant configuration through the state machine.
 2. **Property tests:** hysteresis monotonicity; no oscillation above a set rate; guardrails hold
    across the full state × load × configuration space.

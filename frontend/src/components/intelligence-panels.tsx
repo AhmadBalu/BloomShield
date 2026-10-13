@@ -100,10 +100,10 @@ export function FusionPanel({
       </div>
       <div className="confidence">
         <span>
-          Model confidence{" "}
+          Surrogate agreement{" "}
           <Info
             size={13}
-            aria-label="Scripted confidence; not statistically calibrated"
+            aria-label="Agreement between surrogate signals; self-reported, not a calibrated accuracy figure"
           />
         </span>
         <strong>{risk ? `${risk.confidence}%` : "—"}</strong>

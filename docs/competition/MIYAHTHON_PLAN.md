@@ -55,8 +55,11 @@ what separates us from a forecasting entry:
 
 1. **Alert** — the controller shows a bloom **~8 h** from the intake, **P = 62%**, with the lead
    time, the confidence/provenance tag, and the surrogates it rode in on (chl-a/turbidity/UV254).
-2. **Decision** — the layer computes the threshold (**p\* ≈ 9%** at `R = 10`) and recommends
-   **pre-dose now**: "the forecast is only 62%, but avoiding the hit is worth ~10× a false alarm."
+2. **Decision** — the layer computes the threshold (**p\* ≈ 9%** at `R = 10`; valid only while
+   `R ≥ 9`) and recommends **pre-dose now**: "the forecast is only 62%, but avoiding the hit is
+   worth ~10× a false alarm." Because `R` is a **ratio**, an equal error in both costs cancels —
+   what matters is whether the ratio holds; the ~10% headline holds **only while R ≥ 9**, and at
+   **R = 2.5 the same rule says WAIT on a 10% signal (p\* = 28.6%)**.
 3. **Slider** — drag **P down through the threshold** and the recommendation **flips from pre-dose
    to wait**. The flip point is shown, so the audience sees the decision is a rule, not a mood.
 4. **Menu** — the recommendation names the method from the industry's own five (depth bias →
@@ -93,7 +96,7 @@ Use `../pitch/PITCH_DECK.md` §4 verbatim, plus these competition-specific ones:
 | *"What have you measured yourself?"* | "Nothing physical — and we won't pretend otherwise. What we have is verified third-party evidence, a prototype that runs on real historical bloom data, and a measurement protocol ready for the first plant that gives us records." |
 | *"What's the national benefit?"* | "Resilience: Saudi plants are the world's largest desalinated-water producers; a bloom-induced outage is a water-security event, not just an OPEX line. Our layer is a cheap insurance policy that produces a documented record during abnormal events." |
 | *"How is this different from the AI-startup entry?"* | "They predict; we decide and act. Our demo takes a raw forecast, adds a lead time and a probability, and thresholds it against the cost of a false alarm versus the cost of being hit — then picks the method. And we've written down what would prove us wrong." |
-| *"The forecast already says a bloom is coming — why do we need you?"* | "Because a forecast isn't a decision. Ours adds a lead time, a probability, and a rule: act when the hit is more likely than the false-alarm/hit ratio. In the demo the bloom is ~8 h out at P = 62% and the layer says pre-dose; drag P below ~9% and it flips to wait. That flip point is auditable." |
+| *"The forecast already says a bloom is coming — why do we need you?"* | "Because a forecast isn't a decision. Ours adds a lead time, a probability, and a rule: act when the hit is more likely than the false-alarm/hit ratio. In the demo the bloom is ~8 h out at P = 62% and the layer says pre-dose; drag P below ~9% (while R ≥ 9) and it flips to wait. That flip point is auditable." |
 
 ---
 

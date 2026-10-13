@@ -1,7 +1,7 @@
 # BloomShield v4.2 — Saudi National Fit & Vision 2030 Positioning
 ## The document a Saudi judging panel and a national programme scorer will read against
 
-**Date:** Oct 12, 2026 · **Status:** v4.2 · **Companion to:** `../problem/PROBLEM_STATEMENT.md`,
+**Date:** Oct 12, 2026 · **Status:** v4.2 (own content) · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Companion to:** `../problem/PROBLEM_STATEMENT.md`,
 `../research/EVIDENCE_LEDGER.md`, `../regulatory/REGULATORY.md`, `../business/GTM.md`,
 `../competition/MIYAHTHON_PLAN.md`, `PROMPT_JUDGES.md`
 
@@ -45,10 +45,11 @@ secondary — re-verify before quoting"*; it is not repeated as a hard number an
 
 ## 1. Why this is a Saudi problem — evidenced locally
 
-A national panel discounts imported case studies. The September 2026 Israeli event is the
-**regional shock** that shows the class of failure — it is not a Saudi data point, and we do not
-present it as one (`PROBLEM_STATEMENT.md` §2.1; `README.md`). The evidence that makes this a
-*Saudi* problem is domestic and regional:
+A national panel discounts imported case studies — so our lead case is **not** imported. It is
+**Shuqaiq, on Saudi Arabia's own Red Sea coast, August 2021**: the entire RO production system
+suspended, **~28% of total daily production lost**, pumping to the Asir and Jazan regions cut
+**30%**, with the cause recorded as pretreatment clogging and unacceptable feedwater quality. The
+evidence that makes this a *Saudi* problem is domestic and regional, and it starts on our coast:
 
 ### 1.1 The 2008–09 Arabian Gulf event — the founding local case
 | Fact | Source | Grade |
@@ -93,7 +94,7 @@ slide.
   which then advect westward. This is the origin system for the 2008–09 event and the basis of
   our **Gulf of Oman / Fujairah demo scenario** (`PROMPT_JUDGES.md` slide 12).
 - **The practical consequence:** Saudi desalination intakes sit downstream of three different
-  bloom-generating hydrographic regimes, on **~3,400 km of Red Sea and Arabian Gulf coast**
+  bloom-generating hydrographic regimes, on **~3,500 km of Red Sea and Arabian Gulf coast**
   (E25, grade **B**). The exposure is structural, not accidental.
 
 **Falsifier (carry it into the deck):** if Gulf bloom events do not actually impose production
@@ -380,7 +381,7 @@ measurement protocol pre-registered before we see any plant's data."*
 
 ### Q2. "Saudi Arabia already has 35 buoys and AI forecasts. What is new here?"
 **A:** *"Prediction is solved here, and we do not pitch it — Saudi Arabia runs 35 smart buoys
-across ~3,400 km of coast (E25), a satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and
+across ~3,500 km of coast (E25), a satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and
 TAQA already forecast 24–72 h ahead (E27). We sit **downstream** of that forecast. The gap is the
 decision: a forecast tells you a bloom is coming; it does not tell you whether a ~10% risk
 justifies pre-dosing, or which of your five standard responses to run for the species in the
@@ -456,7 +457,7 @@ pitch, and we report it as such (`GTM.md` §7; `FEASIBILITY.md` kill criterion 3
 | Item | Ledger/source | Grade | Action required |
 |---|---|---|---|
 | Saudi desalination capacity (7.5–9 M m³/day; NTP 4.6 → ~16) | E16 | **B/C** | **Re-verify against a primary source. Do not quote until verified.** |
-| 35 smart buoys / ~3,400 km coast | E25 | **B** | Verified this round; safe with the B chip. |
+| 35 smart buoys / ~3,500 km coast | E25 | **B** | Verified this round; safe with the B chip. |
 | Satellite→drone→buoy→lab stack | E26 | **B** | Verified this round. |
 | SWCC/ACWA/TAQA AI forecasting 24–72 h | E27 | **C** | ⚠ Re-verify before quoting in a deck. |
 | Shuqaiq 2021 (~28% daily production; −30% Asir/Jazan) | E28 | **A** | Verified. |

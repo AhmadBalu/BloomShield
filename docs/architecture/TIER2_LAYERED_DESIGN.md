@@ -1,7 +1,7 @@
 # BloomShield v3 — Tier 2: Layered Bloom Mitigation Design
 ## Corrected per operator-grade review (DAF, not settler)
 
-**Date:** Oct 9, 2026 · **Status:** v3 · **Supersedes:** the "Settle-Intact inclined-plate" front-runner
+**Date:** Oct 9, 2026 · **Doc revision:** v3 — this document's own last-revised marker · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Supersedes:** the "Settle-Intact inclined-plate" front-runner
 
 ---
 
@@ -58,6 +58,7 @@
                     ┌───────────────────▼─────────────────────────┐
    ⑤ CONTAIN ────────┤ THROTTLE / STOP · suspend chlorination ·     │
                     │  DBNPA · CIP after (pH 12 / ~2% citric) (E35)│
+                    │  (paired with toxin barrier + monitoring)    │
                     └─────────────────────────────────────────────┘
 ```
 
@@ -94,7 +95,7 @@ processes — it sequences them, and the **forecast-aware decision layer** decid
 - **Why it belongs in the menu:** it is the dominant installed SWRO pretreatment on earth. The earlier menu omitted it; it is now stage ③.
 
 ## 4c. ⑤ Contain — throttle / stop the intake, then re-tune the train
-- Mechanism: at severe load, reduce capacity or **shut down the RO** to avoid severe, somewhat irreversible fouling; **suspend chlorination–dechlorination**; consider a **non-oxidizing biocide** (e.g. **DBNPA**) to the RO; **CIP afterwards** — pH 12 alkaline for biofilm, ~2% citric acid for iron (E35, Ch. 9 §9.10.6–9.10.7).
+- Mechanism: at severe load, reduce capacity or **shut down the RO** to avoid severe, somewhat irreversible fouling; **suspend chlorination–dechlorination**; consider a **non-oxidizing biocide** (e.g. **DBNPA**) to the RO; **CIP afterwards** — pH 12 alkaline for biofilm, ~2% citric acid for iron (E35, Ch. 9 §9.10.6–9.10.7). **Suspending chlorination is paired with the plant's toxin barrier and toxin monitoring — never a substitute for them (ledger #11 / G-n).**
 - **Honest limit:** lowering flux/recovery gives only **minor** benefit — "a better result may be obtained by optimizing the pretreatment" (E35). Containment is the last resort, not a strategy; the FCI engine shows its production-loss cost explicitly.
 
 ## 4d. The decision that ties it together — forecast-aware ACT/WAIT
@@ -110,6 +111,12 @@ worked default:  C_hit - C_mit = 250,000 SAR,  C_fa = 25,000 SAR  →  R = 10,  
 Cheap reversible actions (a low-dose pre-dose) fire at a *much* lower `p` than expensive,
 hard-to-reverse ones (throttling the intake): thresholds are per action, set by that action's own
 `C_fa` (`FCI_MODEL.md` §6b; `CONTROLLER_SPEC.md` §3e–§3g).
+
+**Threshold validity.** `R = (C_hit − C_mit)/C_fa` is a *ratio*, so an equal error in both costs
+cancels: the worked 'act at ~10%' holds **only while R ≥ 9** (at R = 2.5 the same rule says **WAIT**
+on a 10% signal, p* = 28.6%). `R = 10`, `p* ≈ 9%` are **MODELLED** (SIMULATED) defaults, not
+measured — the project has no plant data to calibrate them. The controller's advice is **advisory**
+(human-in-the-loop) and does not control the fouling load.
 
 ---
 

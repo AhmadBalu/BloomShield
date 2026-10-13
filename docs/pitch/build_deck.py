@@ -5,11 +5,22 @@ Why: python-pptx's default template renders plain white bullet walls.
 Rendering designed HTML through headless chromium and placing full-bleed
 images gives real typography, colour and layout control.
 
-v4.2 (Oct 12 2026) — rebuilt to match docs/pitch/WINNING_PITCH.md. The previous
-slide set was pre-pivot: it had no forecast alert, no decision rule, and no
-measured evidence, and it still carried the withdrawn "Cost AND risk" claim.
-This set fixes all three, leads with the site's measured bloom window, and
-states the decision rule WITH its validity condition on the slide.
+Doc-set revision: v4.5 (de-foreignisation) — the opening shock is now Saudi Arabia's own event
+  (Shuqaiq, Red Sea, Aug 2021) supported by the 2008-09 Arabian Gulf; the full-scale TEP study is
+  cited generically. Doc-set revision: v4.4 (Oct 12 2026) — this deck build is the v4.3 15-slide build; v4.4 changed documentation alignment only.
+
+v4.3 (Oct 12 2026) — 15 slides. Adds the two new strongest arguments:
+  * THE DAF-BYPASS DECISION (slide 9) — SWCC's Ras Al Khair (Enflo-DAF +
+    dual media) and Al-Zawrah (DAF on a bypass line, out of service during
+    normal operation) already own the hardware; a human decides when to
+    engage it, by judgement, today. That decision is the product. The slide
+    states the falsifier.
+  * MARKET REALITY (slide 8) — SWA's 2025 AI report, KAUST pilots, the
+    2026 EO/ML paper that occupies the regional forecast layer, and the
+    35 NCEC buoys (environmental monitoring, not plant operations).
+The measured-window slide (2) is retained: it is the strongest measured fact.
+No slide or sentence carries the withdrawn "Cost AND risk" fouling-control
+claim, and every p* mention carries the R >= 9 condition.
 """
 import subprocess, os, glob, sys
 from pptx import Presentation
@@ -19,7 +30,7 @@ CHROME = "/root/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome"
 W, H = 1920, 1080
 OUT = "/root/.hermes/cache/scratch/deck_build"
 DECK = "/root/bloomshield Latest/docs/pitch/BloomShield_Pitch.pptx"
-TOTAL = 14
+TOTAL = 15
 
 # ---------- design system ----------
 CSS = """
@@ -54,6 +65,10 @@ ul.b li.bad{color:#ff8080;font-weight:700}
 ul.b li.bad:before{background:#ff8080}
 ul.b li.dim{color:#8fb0c6;font-size:28px}
 ul.b li.dim:before{width:12px;height:12px;top:18px;background:#5b7f96}
+ul.small-ul{gap:18px}
+ul.small-ul li{font-size:27px;line-height:1.34;padding-left:38px}
+ul.small-ul li:before{top:12px;width:13px;height:13px}
+ul.small-ul li.dim{font-size:24px}
 .src{position:absolute;bottom:118px;left:120px;font-size:20px;color:#6f92a8;font-style:italic}
 
 /* stat cards */
@@ -181,20 +196,21 @@ slides.append(page(f"""<div class="wrap">
   <div class="rule"></div>
   <div class="months">{months_html()}</div>
   <ul class="b" style="margin-top:34px">
-    <li class="hi">Every bloom day in 28.8 years falls in Nov–Apr. May–October: zero.</li>
+    <li class="hi">Above 5 µg/L, every bloom day in 28.8 years falls in Nov–Apr. May–October records zero <b>at that threshold</b>.</li>
     <li>Bloom days above 5 µg/L are <b>2.84%</b> of the record — about <b>3.1 events a year</b>.</li>
     <li>Events are short: median <b>1 day</b>, longest 13. The decision window is days.</li>
+    <li class="warn">Stated as threshold-dependent, not absolute: a weak Jun–Oct signal appears at ≤1 µg/L, and published work on this sea reports a second, summer bloom. We do not claim the summer bloom is absent.</li>
   </ul>
   <div class="src">Our analysis of Copernicus CMEMS L3 multi-4 km daily chlorophyll-a, Fujairah box, 1998–2026 (6,714 valid days). Bloom days per month at CHL &gt; 5 µg/L. Reproduction script in the repo.</div>
 </div>""", 2))
 
 # 3 THE SHOCK
-slides.append(w("Five of six plants went down", "September 2026", [
-    ("A microalgae carpet <b>100 km × 7 km</b> reached the Israeli coast", ""),
-    ("Five of six coastal desalination plants were taken offline", "hi"),
-    ("Those six plants supply <b>more than 60%</b> of the country's drinking water", ""),
-    ("Weeks later, three were still at reduced capacity", ""),
-], 3, "Source: CNN / BBC, September 2026"))
+slides.append(w("A bloom shut Shuqaiq's RO system down", "August 2021 — Saudi Red Sea coast", [
+    ("A bloom hit the <b>Shuqaiq</b> intake: fish kills, discoloured, odorous water", ""),
+    ("The <b>entire Shuqaiq RO production system</b> was suspended", "hi"),
+    ("<b>~28%</b> of total daily production lost; pumping to <b>Asir and Jazan</b> cut <b>30%</b>", "hi"),
+    ("Recorded cause: <b>pretreatment clogging</b> and unacceptable feedwater quality (high SDI)", ""),
+], 3, "Source: Desalination &amp; Water Treatment 252 (2022) — peer-reviewed"))
 
 # 4 WHAT IT COST — and the correction we made to our own story
 slides.append(page(f"""<div class="wrap">
@@ -202,19 +218,19 @@ slides.append(page(f"""<div class="wrap">
   <h1 class="sm">It was not the membranes</h1>
   <div class="rule"></div>
   <div class="stats">
-    <div class="stat"><div class="n">$15M</div><div class="l">spent on replacement
-      membranes as insurance</div></div>
-    <div class="stat"><div class="n warn">0</div><div class="l">deterioration observed —
-      the stockpile was never needed</div></div>
-    <div class="stat"><div class="n bad">?</div><div class="l">efficacy of the emergency
-      copper algicide spray — never published</div></div>
+    <div class="stat"><div class="n bad">−28%</div><div class="l">of total daily production lost at
+      Shuqaiq — the RO system was suspended</div></div>
+    <div class="stat"><div class="n warn">−30%</div><div class="l">of water pumped to the Asir and
+      Jazan regions</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">documented cases of failed membranes
+      as the recorded cause</div></div>
   </div>
   <ul class="b" style="margin-top:40px">
-    <li class="hi">The real loss was uptime, chemicals and pretreatment overload</li>
+    <li class="hi">The recorded cause was pretreatment clogging and feedwater quality — not destroyed membranes</li>
     <li class="warn">We corrected our own earlier version of this story — which had
       pitched membrane destruction as the flagship cost</li>
   </ul>
-  <div class="src">Source: Calcalist, October 2026</div>
+  <div class="src">Sources: Desal. Water Treat. 252 (2022); 2008–09 Arabian Gulf (Richlen et al. 2010)</div>
 </div>""", 4))
 
 # 5 REGIONAL
@@ -223,17 +239,18 @@ slides.append(page(f"""<div class="wrap">
   <h1 class="sm">The Gulf has lived this before</h1>
   <div class="rule"></div>
   <div class="stats">
-    <div class="stat"><div class="n">2008–09</div><div class="l">Cochlodinium polykrikoides —
-      weeks to months of shutdowns, &gt;650 t fish deaths</div></div>
-    <div class="stat"><div class="n bad">−28%</div><div class="l">of daily production lost at
-      Shuqaiq, Red Sea, Aug 2021 — RO suspended</div></div>
-    <div class="stat"><div class="n">−30%</div><div class="l">pumping to the Asir and Jazan
-      regions</div></div>
+    <div class="stat"><div class="n">2008–09</div><div class="l">Cochlodinium polykrikoides — desalination
+      plants shut for weeks to months</div></div>
+    <div class="stat"><div class="n bad">&gt;650 t</div><div class="l">of fish killed across the
+      Arabian Gulf</div></div>
+    <div class="stat"><div class="n">TEP</div><div class="l">and pretreatment clogging — the attributed
+      cause, not membrane death</div></div>
   </div>
   <ul class="b" style="margin-top:40px">
-    <li class="hi">Cause: pretreatment clogging and unacceptable feedwater quality — not dead membranes</li>
+    <li class="hi">The region responded by adopting DAF and ultrafiltration — a bloom is a design condition here</li>
+    <li>The authors call for monitoring <b>and technology to prevent desalination plant closures</b></li>
   </ul>
-  <div class="src">Sources: Richlen et al. 2010; Desal. Water Treat. 252 (2022)</div>
+  <div class="src">Sources: Richlen et al. 2010, Harmful Algae; Li et al. 2016, Desalination 383 (KAUST); Desalination 2022 HAB-fouling review</div>
 </div>""", 5))
 
 # 6 MECHANISM
@@ -243,7 +260,7 @@ slides.append(page(f"""<div class="wrap">
   <div class="rule"></div>
   <div class="stats">
     <div class="stat"><div class="n">~90%</div><div class="l">of chlorophyll and SDI removed by
-      conventional pretreatment at Adom</div></div>
+      conventional pretreatment at a full-scale 300,000 m³/d plant</div></div>
     <div class="stat"><div class="n bad">~30%</div><div class="l">of TEP removed — the
       polysaccharide that actually fouls RO</div></div>
   </div>
@@ -251,7 +268,7 @@ slides.append(page(f"""<div class="wrap">
     <li class="hi">TEP — transparent exopolymer particles — is a primary RO biofoulant</li>
     <li class="bad">Lysing cells RELEASES more of it — so "kill the bloom" can make things worse</li>
   </ul>
-  <div class="src">Sources: Meng et al. 2020 (Water Research 181:115930); Adom full-scale study (300,000 m³/d)</div>
+  <div class="src">Sources: Meng et al. 2020 (Water Research 181:115930); full-scale 300,000 m³/d SWRO study (peer-reviewed)</div>
 </div>""", 6))
 
 # 7 THE TOXIN STRENGTH — new; this was the hole the review found
@@ -274,29 +291,65 @@ slides.append(page(f"""<div class="wrap">
   <div class="src">Source: IOC/UNESCO–IDA Guide No. 78 (2017) — Ch. 6 §6.2 p.200, §6.6 p.199; Ch. 8 §8.3 p.228</div>
 </div>""", 7))
 
-# 8 WHAT SAUDI HAS (the concession)
+# 8 MARKET REALITY — what already exists here, conceded plainly
 slides.append(page(f"""<div class="wrap">
-  <div class="kicker">What Saudi Arabia already has</div>
-  <h1 class="sm">Prediction is already solved here</h1>
+  <div class="kicker">The market is real — and crowded</div>
+  <h1 class="sm">Prediction and AI are already arriving here</h1>
   <div class="rule"></div>
-  <ul class="b">
-    <li class="hi"><b>35 smart monitoring buoys</b> across ~3,400 km of Red Sea and Arabian Gulf coast</li>
-    <li>A full stack: satellite detection → drone verification → smart buoys → mobile labs</li>
-    <li class="hi"><b>SWCC, ACWA Power and TAQA</b> already run AI intake models forecasting blooms 24–72 h ahead</li>
-    <li>And the hardware: DAF designed for red tides; UF in-line coagulation proven as bloom mode</li>
+  <ul class="b small-ul">
+    <li><b>SWA</b> published a 2025 report, "AI Applications in The Desalination Industry" —
+      the operator is already looking at AI</li>
+    <li><b>KAUST is piloting AI in desalination.</b> Najat Amin: most implementations
+      "sit somewhere between well-validated laboratory models and site-specific pilot
+      projects, rather than routine deployment"</li>
+    <li class="dim">Ghaffour names the obstacles: retrofit cost and complexity, legacy
+      equipment that will not connect, data quality, specialist shortage</li>
+    <li>The regional <b>forecast layer is academically occupied</b> — the 2026 EO/ML paper
+      forecasts HABs in the Arabian Gulf and Sea of Oman</li>
+    <li class="warn">The <b>35 smart buoys</b> (~3,500 km, completed July 2026) belong to the
+      National Center for Environmental Compliance — <b>environmental</b> monitoring, not
+      plant operations. Whether that data reaches intake teams is not established</li>
   </ul>
-  <ul class="b" style="margin-top:36px">
-    <li class="warn">So we do not pitch prediction. And we do not pitch treatment hardware.</li>
+  <ul class="b" style="margin-top:26px">
+    <li class="hi">So we pitch neither prediction, nor plant-wide AI, nor fouling control —
+      we sit in the one decision between the forecast and the intake</li>
   </ul>
-  <div class="src">Sources: Arab News / NCEC (2026); industry analysis (2026) — graded B/C, re-verify before quoting</div>
+  <div class="src">Sources: Arab News (14 Sep 2026); KAUST (2026); 2026 EO/ML HAB-forecasting paper; NCEC (2026)</div>
 </div>""", 8))
 
-# 9 WHAT WE DO NOT CLAIM — the deliberate fence, before the Q&A
+# 9 THE DAF-BYPASS DECISION — the strongest new argument
+slides.append(page(f"""<div class="wrap">
+  <div class="kicker">The decision already being made — by hand</div>
+  <h1 class="sm">The DAF is installed. Someone decides when to switch it on.</h1>
+  <div class="rule"></div>
+  <div class="mrow">
+    <div class="mcard ok"><div class="t">Ras Al Khair — SWCC flagship</div>
+      <div class="d">The world's largest SWRO. Runs Enflo-DAF plus dual media filtration —
+      installed and available.</div></div>
+    <div class="mcard ok"><div class="t">Al-Zawrah — FEWA, UAE</div>
+      <div class="d">The DAF "is equipped with a bypass line and will be out of service
+      during normal operation" — engaged only in red-tide periods.</div></div>
+  </div>
+  <ul class="b small-ul" style="margin-top:30px">
+    <li class="hi">Engage or bypass is a human judgement call, made today, with no decision support</li>
+    <li>That call <b>is the product</b> — no hardware, no capex. The same installed asset, timed better.</li>
+    <li class="dim">Desalination 2022 review: DAF/UF adoption rose after the 2008–09 Gulf HABs;
+      it names the future direction as "intelligent monitoring and prediction of HABs"</li>
+  </ul>
+  <div class="rulebox" style="margin-top:24px">
+    <div class="cond"><b>What would falsify it:</b> if a plant's logs show its operators
+      already engage the DAF at the right moment — catching every costly bloom with few
+      wasted engagements — the decision is already made well, and we add nothing.</div>
+  </div>
+  <div class="src">Sources: IWA Water Practice &amp; Technology 7(4) (Ras Al Khair); IDA (Al-Zawrah); Desalination 2022 HAB-fouling review</div>
+</div>""", 9))
+
+# 10 WHAT WE DO NOT CLAIM — the deliberate fence, before the Q&A
 slides.append(page(f"""<div class="wrap">
   <div class="kicker">Read this before you tear it apart</div>
   <h1 class="sm">What we do not claim</h1>
   <div class="rule"></div>
-  <ul class="b">
+  <ul class="b small-ul">
     <li>We do not forecast. Saudi already does. We consume that forecast.</li>
     <li>We do not control, reduce or optimise your fouling load — we cannot measure it online,
       and we will not pretend otherwise</li>
@@ -308,9 +361,9 @@ slides.append(page(f"""<div class="wrap">
   <ul class="b" style="margin-top:30px">
     <li class="hi">What we do sell is narrower, and real: <b>which response, and when</b></li>
   </ul>
-</div>""", 9))
+</div>""", 10))
 
-# 10 THE DECISION — the rule, WITH its limit on the slide
+# 11 THE DECISION — the rule, WITH its limit on the slide
 slides.append(page(f"""<div class="wrap">
   <div class="kicker">The decision the forecast leaves out</div>
   <h1 class="xs">Act now, or wait? Decide by expected value</h1>
@@ -330,9 +383,9 @@ slides.append(page(f"""<div class="wrap">
     <div class="ex">Every figure here is ESTIMATED, not measured. Calibrating R from one plant's
       false-alarm and hit records is the first thing the money buys.</div>
   </div>
-</div>""", 10))
+</div>""", 11))
 
-# 11 THE FIVE RESPONSES — the industry's own menu
+# 12 THE FIVE RESPONSES — the industry's own menu
 slides.append(page(f"""<div class="wrap">
   <div class="kicker">The menu is the industry's, not ours</div>
   <h1 class="sm">Five responses — read off the practitioners' guide</h1>
@@ -350,14 +403,14 @@ slides.append(page(f"""<div class="wrap">
     <div class="mcard ok"><div class="t">4 · Polish</div>
       <div class="d">Coagulation + UF/MF. &gt;99% cell removal at 0.5–1.5 mg Fe/L</div></div>
     <div class="mcard mid"><div class="t">5 · Contain</div>
-      <div class="d">Throttle or stop; suspend chlorination; non-oxidizing biocide; CIP after</div></div>
+      <div class="d">Throttle or stop; suspend chlorination; non-oxidizing biocide; CIP after.<br><i>Paired with the plant's toxin barrier + monitoring &mdash; never a substitute (ledger #11 / G-n).</i></div></div>
     <div class="mcard no"><div class="t">— not a response</div>
       <div class="d">Oxidant lysis. It converts cells into the foulant we are trying to keep out</div></div>
   </div>
   <div class="src">Source: IOC/UNESCO–IDA Guide No. 78 (2017), Ch. 9 — page-cited in the repo (grade B: consensus manual)</div>
-</div>""", 11))
+</div>""", 12))
 
-# 12 THE METHOD SET / no hardware
+# 13 THE METHOD SET / no hardware
 slides.append(page(f"""<div class="wrap">
   <div class="kicker">The method set</div>
   <h1 class="xs">Your own levers — we add no hardware</h1>
@@ -365,7 +418,7 @@ slides.append(page(f"""<div class="wrap">
   <ul class="b">
     <li class="hi">Every method the controller selects among <b>already exists in the plant</b></li>
     <li class="dim">Subsurface/depth draw · coagulation + DAF · granular media · UF in-line · controlled throttle</li>
-    <li>We propose no physical treatment device — acoustophoresis is a documented dead end</li>
+    <li>We propose no physical treatment device — nothing to buy, nothing to build</li>
     <li class="warn">That is why this is software, not a hardware sale</li>
   </ul>
   <div class="mrow" style="margin-top:36px">
@@ -375,18 +428,18 @@ slides.append(page(f"""<div class="wrap">
     <div class="mcard ok"><div class="t">UF in-line</div><div class="d">the dissolved residual</div></div>
     <div class="mcard no"><div class="t">oxidant</div><div class="d">flagged against — lysis adds foulant</div></div>
   </div>
-</div>""", 12))
+</div>""", 13))
 
-# 13 PROVE OR KILL
+# 14 PROVE OR KILL
 slides.append(w("How we prove it — or kill it", "Validation", [
     ("Pre-registered tests on one plant's own records", "hi"),
     ("We beat the naive baseline, or we report the null", ""),
     ("Kill criteria are written down <b>before</b> we see any data", ""),
     ("K2: if the records show no bloom cost, we report the null and stop selling avoided cost", "dim"),
     ("What is NOT proven: that our selector improves outcomes", "warn"),
-], 13))
+], 14))
 
-# 14 BUSINESS + THE ASK
+# 15 BUSINESS + THE ASK
 slides.append(page(f"""<div class="wrap">
   <div class="kicker">The ask</div>
   <h1 class="xs">One plant. One dataset. Then we know.</h1>
@@ -404,7 +457,7 @@ slides.append(page(f"""<div class="wrap">
     <li class="hi">Ask now: one plant's 12–24 months of production, dosing, CIP and turbidity records — under NDA</li>
     <li class="warn">Money asked at this stage: prize/grant funding for ~$150–600 of compute. Not a product sale.</li>
   </ul>
-</div>""", 14))
+</div>""", 15))
 
 # ---------- render ----------
 os.makedirs(OUT, exist_ok=True)

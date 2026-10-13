@@ -108,13 +108,13 @@ export const RESPONSES: MitigationResponse[] = [
     tagline: "Sealed / throttled intake",
     useWhen:
       "Extreme bloom — no safe draw point and no viable separation left.",
-    does: "Containment, not treatment: throttle or stop the intake, and crucially suspend chlorination-dechlorination. Add a non-oxidizing biocide to the RO (e.g. DBNPA) instead of an oxidant, then CIP after the event — alkaline pH 12 for biofilm, ~2% citric acid for iron (Ch.9 §9.10.6/§9.10.7 pp.306-307). Lowering flux and recovery gives only minor benefit; optimising pretreatment is the better lever. The headline cost is production: in the 2021 Shuqaiq (Red Sea) event ~28% of total daily production was lost, and in Sept 2026 five of six Israeli coastal SWRO plants shut down.",
+    does: "Containment, not treatment: throttle or stop the intake, and crucially suspend chlorination-dechlorination. Add a non-oxidizing biocide to the RO (e.g. DBNPA) instead of an oxidant, then CIP after the event — alkaline pH 12 for biofilm, ~2% citric acid for iron (Ch.9 §9.10.6/§9.10.7 pp.306-307). Lowering flux and recovery gives only minor benefit; optimising pretreatment is the better lever. The headline cost is production: in the 2021 Shuqaiq (Red Sea) event the entire RO production system was suspended, at ~28% of total daily production lost.",
     tepToMembrane: 0,
     uptime: 30,
     lysis: "N/A",
     cost: "High · lost production",
     basis:
-      "Pause is a modelled production-tradeoff decision, not a removal figure. Shutdown scale anchored to Shuqaiq 2021 (~28% of daily production lost, Desal. Water Treat. 252 (2022)) and the Sept 2026 Israeli coastal shutdowns.",
+      "Pause is a modelled production-tradeoff decision, not a removal figure. Shutdown scale anchored to Shuqaiq 2021 (~28% of daily production lost, Desal. Water Treat. 252 (2022)) and the 2008–09 Arabian Gulf shutdowns (Richlen et al. 2010).",
   },
 ];
 
@@ -169,7 +169,7 @@ export const PROVEN = [
     grade: "A",
     claim:
       "Full-scale pretreatment removes ~90% of chlorophyll/SDI but only ~30% of TEP — the gap we manage",
-    source: "Adom plant, Ashkelon, 300,000 m³/d",
+    source: "Full-scale 300,000 m³/d SWRO plant (peer-reviewed)",
   },
   {
     grade: "A",
@@ -187,14 +187,14 @@ export const PROVEN = [
     source: "Evides Oosterschelde, three-year UF campaign",
   },
   {
-    grade: "B",
-    claim: "Sept 2026: 5 of 6 Israeli coastal SWRO plants shut down; the six supply >60% of national drinking water",
-    source: "CNN / BBC, Sep 2026",
+    grade: "A",
+    claim: "2021 Shuqaiq (Saudi Red Sea): the entire RO production system was suspended — ~28% of daily production lost, cause recorded as pretreatment clogging",
+    source: "Desal. Water Treat. 252 (2022)",
   },
   {
-    grade: "B",
-    claim: "The ~$15M replacement-membrane stockpile went unused — the feared deterioration was not observed",
-    source: "Calcalist, Oct 2026",
+    grade: "A/B",
+    claim: "2008–09 Arabian Gulf: desalination plants shut for weeks–months; the shutdowns are attributed to TEP and pretreatment clogging, not membrane death",
+    source: "Richlen et al. 2010 · Li et al. 2016, Desalination 383 (KAUST)",
   },
 ];
 

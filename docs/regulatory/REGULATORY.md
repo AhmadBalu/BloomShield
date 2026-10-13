@@ -1,7 +1,7 @@
 # BloomShield v4 — Regulatory & Compliance Note (KSA focus)
 ## What a software-only bloom-response layer must respect, and what it must not assume
 
-**Date:** Oct 10, 2026 · **Status:** v4 · **Caveat:** this is an engineering team's reading,
+**Date:** Oct 10, 2026 · **Status:** v4.5 (Oct 12, 2026) · **Caveat:** this is an engineering team's reading,
 **not legal advice**. Every item marked ⚠ needs confirmation from the plant's own compliance
 officer or a university/industry mentor before it is stated to a judge or a customer.
 
@@ -27,12 +27,15 @@ Those four questions are the entire regulatory surface of v4.
 
 | Body | Role relevant to us | Our exposure |
 |---|---|---|
-| **SWA — Saudi Water Authority** (the sector regulator, successor to the desalination regulator role) | Regulates the water sector including desalination; sets performance, quality, service obligations | Indirect: our customer answers to SWA; our recommendations must not conflict with SWA-required operating procedures ⚠ |
-| **SWCC** | National desalination operator/owner, and now also a commercial entity under the sector's transformation | Potential first customer **and** the body whose procedures define the baseline response ⚠ |
+| **SWA — Saudi Water Authority** (the sector regulator; also runs capital-project procurement) | Regulates the water sector including desalination; sets performance, quality, service obligations; procures major capital projects | Indirect: SWA is **not our buyer** — it regulates the sector and buys **capital projects**, not operational software. The plant we serve answers to SWA, so our recommendations must not conflict with SWA-required operating procedures ⚠ |
+| **SWPC — Saudi Water Partnership Company** | The offtaker; tenders every PPP/IWP project and writes the specifications | A **gate, not a buyer** — the specifications we must fit define the envelope, but SWPC does not buy operational software ⚠ |
+| **SWCC** | National desalination operator/owner, and now also a commercial entity under the sector's transformation | An incumbent **operator** (not the regulator); potential first customer, reachable via its **Institute for Innovation in Water Technologies and Advanced Research**, and the body whose procedures define the baseline response ⚠ |
 | **MOMRA / MEWA** (Ministry of Environment, Water & Agriculture) | Environmental dimensions of marine works and discharges | Only if a plant changes intake/discharge behaviour on our advice ⚠ |
 | **National Cybersecurity Authority (NCA)** | Critical-infrastructure cybersecurity controls (ECC, and OT-specific controls) apply to water infrastructure | **Real and immediate**: reading a plant historian or running software on plant premises means meeting NCA control expectations; design for on-premise/off-site separation ⚠ |
 | **Saudi PDPL** | Personal data protection | Low exposure — we handle operating data, not personal data; still, avoid names in logs |
-| **NCEC / environmental protection** | Marine environmental protection; algicide use in coastal waters | Relevant to our *narrative*: Israel's Sept 2026 emergency response was an aerial copper algicide spray with unpublished results — discharge-based algicide use is exactly the kind of measure that attracts scrutiny our no-oxidant design rule avoids ⚠ |
+| **NCEC / environmental protection** | Marine environmental protection; algicide use in coastal waters | Relevant to our *narrative*: discharge-based algicide use during a bloom — the oxidant/copper route — is exactly the kind of measure that attracts scrutiny, and it operates by lysis, which our no-oxidant design rule avoids (E30); oxidants degrade some but not all toxins, so it is not a substitute for a toxin barrier (E40) ⚠ |
+
+**Who buys (correcting the common mis-frame).** The chain is **regulator → offtaker → operator**. **SWA** regulates and runs capital-project procurement — it is **not** the buyer of a decision layer. **SWPC** tenders the PPP/IWP projects and writes their specs — a **gate, not a buyer**. The **buyers are the operators/developers** who run the plants under 25-year build-own-operate contracts (**ACWA Power, TAQA, Marafiq, Engie, Acciona, GS Inima, Marubeni, Aljomaih Energy & Water, Metito**), with operations and performance teams deciding when to start pretreatment. About **nine IWPs are in operation (≈4.16 M m³/d)**, with seven more planned — a small commercial universe. The realistic entry point for a student team is **SWIC's Desalination Technology Incubation and Acceleration Program**, whose published remit includes improving reliability during periods of deteriorating seawater quality.
 
 ---
 
@@ -78,6 +81,13 @@ it is **method**:
 | The **assumptions are logged with the action** | Every decision record carries p, the lead time, the costs used, the rule, and the provenance/freshness of the forecast |
 | The **cost bases are the plant's own**, editable by its staff | A threshold the plant can defend as *its* numbers is a threshold it owns |
 | A **false alarm is itself documented** | If the bloom did not arrive, the record says so — the false-alarm cost is visible, not hidden (the `C_fa` side of `../feasibility/RETROSPECTIVE_PROTOCOL.md` §4b) |
+
+**State this alongside the threshold.** `R = (C_hit − C_mit)/C_fa` is a *ratio*, so an equal error in
+both costs cancels — the default (`R = 10`, `p\* ≈ 9%`) holds **only while R ≥ 9**; at R = 2.5 the
+same rule says **WAIT** on a 10% signal (p\* = 28.6%). The threshold the plant defends with is
+therefore **MODELLED** (ESTIMATED) until its own records set `R` — an uncalibrated default, logged
+as such. The recommendation remains **advisory** (human-in-the-loop) and does not control the
+fouling load.
 
 **The argument in one line:** a pre-emptive action justified by a written, repeatable expected-value
 rule with logged inputs is far easier to defend than an operator's judgement call, because it turns
@@ -146,13 +156,15 @@ quietly recommends a chemistry change and leaves the public-health question to t
 
 ---
 
-## 6. Competition-side regulatory hooks (why Sept 2026 helps us)
+## 6. Competition-side regulatory hooks (why a local bloom event helps us)
 
-- An emergency algicide spraying operation whose results were never published, in a country with
-  strong environmental enforcement, shows the pressure operators face when a bloom arrives —
-  and how thin the decision-support layer is behind those emergency measures.
+- **Shuqaiq 2021 (Saudi Red Sea):** a bloom suspended the plant's entire RO production and cost
+  water delivered to two regions (E28) — the failure mode has already happened here, so the
+  pressure to document a response is real, not theoretical.
 - Regulators in the Gulf increasingly ask for **documented operational justification** during
   abnormal events. An auditable bloom-cost and response log is exactly that artefact.
+- Discharge-based algicide use during a bloom — the oxidant/copper route — is the kind of measure
+  that attracts scrutiny, and it operates by lysis, which our no-oxidant design rule avoids (E30).
 - This is a narrative and product-fit argument, **not** a claim of regulatory endorsement. ⚠
 
 ---

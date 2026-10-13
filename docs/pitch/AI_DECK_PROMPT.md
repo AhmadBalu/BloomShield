@@ -1,12 +1,15 @@
 # Prompt: generate the BloomShield pitch deck with an AI
 
+**Doc-set revision:** v4.5 (Oct 12, 2026) · **Generates:** the 15-slide competition deck (`build_deck.py`).
+
 Copy everything below the line into Gamma / Copilot / ChatGPT / any deck generator.
 
 ---
 
-You are generating a **13-slide investor/competition pitch deck** for a project called
+You are generating a **15-slide competition pitch deck** for a project called
 **BloomShield**. Output a complete deck, one slide at a time, with a headline and 3–6 short
-bullets per slide. Write it as slides — not as an essay.
+bullets per slide. Write it as slides — not as an essay. The slide order below is fixed: it
+mirrors the deck the team actually presents (`docs/pitch/build_deck.py` → `BloomShield_Pitch.pptx`).
 
 ## What BloomShield is (get this exactly right)
 
@@ -22,141 +25,253 @@ forecasting the plant already has, and answers the two questions the forecast do
 - It is **not** a forecasting product. Forecasting already exists and is free in this market.
 - It is **not** a treatment hardware product. The plant already owns the hardware.
 - It is **software only** — no devices, no chemicals, no sensors of its own.
+- **We propose no physical treatment device — nothing to buy, nothing to build.** (This is the only
+  hardware statement the deck makes.)
 
 **The core idea:** a raw forecast says *a bloom is coming* — that is not a decision. Every operator
-today either forecasts, or runs one fixed treatment train regardless of what is blooming. Nobody
-was found choosing **whether to act now or wait**, and **which treatment for which species**, from a
-probabilistic forecast. That choice is the product. And because a bloom's damage is done by the
-organic matter released when cells are **lysed** — the industry's own guide states this in its own
-words — the response menu avoids lysis ("don't pop the algae").
+today either forecasts, or runs one fixed treatment train regardless of what is blooming. The
+adjacent space is **occupied, and we name the occupants rather than deny them**:
+**SEAWATCH® (Fugro)** sells 7-day desalination intake-water-quality forecasts with pretreatment
+"activated before the event arrives" and caution/warning thresholds co-set with operations
+(seawatch.ai/industries/desalination; vendor material, grade C); **Spectromarine** sells
+"predictive biofouling control … decision enablement, not reporting" (grade C); and
+**Luhede et al. 2025** (*Journal of Environmental Management* 373:123288) published the act/wait
+cost threshold for HABs (implied c/d = 3/30 ≈ 10%) for a **shellfish fishery**. Never claim novelty or
+uniqueness. What survives is only a **domain transfer (grade D)** —
+applying cost-loss decision theory to an SWRO intake with a no-lysis-constrained response menu —
+and it is **not a moat**. And because a bloom's damage is done by the organic matter released when
+cells are **lysed** — the industry's own guide states this in its own words — the response menu
+avoids lysis ("don't pop the algae").
+
+**Never name or compare any physical treatment device or add-on treatment technology** — the
+only device statement the deck makes is the fence above.
 
 ## Audience
 
 Desalination plant managers, an operator's innovation team, and competition judges at a
 university water-technology hackathon in Saudi Arabia. They are technically literate and
 **hostile to hype**. Precision reads as competence; exaggeration reads as inexperience.
+Roughly half the score is technical and half is commercial viability — so the buyer and the
+ceiling must be as precise as the engineering.
 
-## The 13 slides
+## Who buys this (get the buyer exactly right)
 
-1. **Title** — BloomShield. Subtitle: *The forecast-aware adaptive pretreatment controller for SWRO
-   intakes. Forecasts say a bloom is coming. We decide whether to act, and which response, for this
-   species.*
+- The **buyers are the plant operators and developers** running 25-year build-own-operate
+  contracts — **ACWA Power, TAQA, Marafiq, Engie, Acciona, GS Inima, Marubeni, Aljomaih Energy &
+  Water, Metito** — whose operations and performance teams decide when to start pretreatment.
+- **SWA (Saudi Water Authority)** regulates the sector and runs capital-project procurement — it
+  does **not** buy operational software. Never let the deck imply SWA is the customer; that invites
+  the answer "we don't buy that."
+- **SWPC** is the offtaker and tenders the IWP projects, writing the specs — a **gate, not a buyer**.
+- **SWCC**, the incumbent government operator, is reachable via its **Institute for Innovation in
+  Water Technologies and Advanced Research**.
+- The realistic entry point for a student team is **SWIC's Desalination Technology Incubation and
+  Acceleration Program**.
+- The commercial universe is about **nine existing IWPs (4.16M m³/d)**, rising with **seven
+  planned** — small, and it matches the honest **single-digit-$M ARR** ceiling.
+- **Never imply endorsement or approval** by SWCC, SWA, MEWA, Monsha'at, KAUST or any university.
+  Alignment with stated priorities only.
 
-2. **The shock** — In September 2026 a microalgae carpet 100 km × 7 km reached the Israeli
-   coast. Five of six coastal desalination plants were taken offline; those six supply more than
-   60% of the country's drinking water. Weeks later, three were still at reduced capacity.
+## The 15 slides
 
-3. **What it actually cost** — The state bought ~$15M of replacement membranes as insurance.
-   The feared membrane damage never materialised — "no such deterioration observed". The real
-   loss was uptime, chemicals and pretreatment overload. The emergency answer was an aerial
-   copper algicide spray whose results were never published.
+1. **Title** — BloomShield. Subtitle: *A forecast-aware adaptive pretreatment controller. You
+   already know the bloom is coming — we decide what to do about it, and when.* Footer:
+   MiyahThon 2026 · Effat University, Jeddah · Pillar 2 (desalination / sustainable production).
 
-4. **It happens here too** — 2008–09 Gulf: *Cochlodinium polykrikoides*, weeks to months of
-   shutdowns, >650 t of fish deaths. Shuqaiq, Red Sea, Aug 2021: RO production suspended,
-   ~28% of total daily production lost, pumping to Asir and Jazan cut 30%. Cause was
-   pretreatment clogging and unacceptable feedwater quality — not dead membranes.
+2. **This site's bloom window is known** *(the strongest measured fact in the project — lead with
+   it)*. Our own analysis of Copernicus CMEMS L3 multi-4 km daily chlorophyll-a for the Fujairah
+   intake box (56.8–57.6°E, 24.8–25.6°N), 1998-01-01 to 2026-10-03: **28.8 years, 6,714 valid days**
+   of 10,503 (63.9% coverage). Above **5 µg/L**, bloom days are **2.84%** of observed days — about
+   **3.13 events a year**; median event **1 day** (longest 13). Every bloom day falls in **Nov–Apr**;
+   **May–October records zero *at that threshold*** — stated as threshold-dependent, **not
+   absolute**. The headline demo scenario is the largest event on record: a **single-pixel
+   63.1 µg/L on 2003-03-06** (spatial mean that day **24.0 µg/L**). Name the reproduction script
+   (`python3 data/scripts/bloom_event_stats.py`). Twelve monthly bars, Nov–Apr highlighted.
 
-5. **Why it happens: it is not the cells** — A bloom's damage is done by the organic matter
-   (AOM/TEP) released when cells are **lysed**, not by intact cells, which pretreat easily. The
-   industry's own guide says so: "chlorination will destroy HAB cells, [and] broken cells will
-   release AOM … the AOM is more important in terms of negative impacts than the intact cells."
-   At the Adom plant (Ashkelon, 300,000 m³/day) conventional pretreatment removed ~90% of
-   chlorophyll and SDI — but only ~30% of TEP. So "kill the bloom" can make things worse.
+3. **A bloom shut Shuqaiq's RO system down** *(kicker: "August 2021 — Saudi Red Sea coast")* —
+   **Shuqaiq, Red Sea, Saudi Arabia, August 2021** (grade A). A bloom hit the Shuqaiq intake: fish
+   kills, discoloured, odorous water. The **entire Shuqaiq RO production system was suspended**;
+   **~28% of total daily production was lost**; pumping to **Asir and Jazan was cut 30%**. The
+   recorded cause was **pretreatment clogging and unacceptable feedwater quality (high SDI) — not
+   membrane failure**. Source: *Desalination & Water Treatment* 252 (2022), peer-reviewed. This is
+   the opener — the local, grade-A event that sets the problem.
 
-6. **What Saudi Arabia already has** — 35 smart monitoring buoys across ~3,400 km of Red Sea and
-   Arabian Gulf coastline. A full stack: satellite detection → drone verification → smart buoys →
-   mobile labs. SWCC, ACWA Power and TAQA already run AI intake models forecasting blooms 24–72 h
-   ahead. **Conclusion: prediction is solved. We do not pitch it, and we do not forecast.**
+4. **It was not the membranes** — the correction the deck builds on. The loss in a bloom is
+   **production, chemicals and pretreatment overload**, not destroyed membranes: at Shuqaiq 2021 the
+   documented cause was **pretreatment clogging / high SDI**, and the same pattern runs through the
+   Gulf record. Do **not** carry any "$15M membrane stockpile that turned out not to be needed"
+   figure — that opener is retired and that number is gone. Every claim stands on its own evidence.
 
-7. **The gap: a raw forecast gives no way to decide** — "A bloom is coming" is not a decision.
-   Every incumbent either forecasts, or runs one fixed treatment train regardless of what is
-   blooming. The methods are not interchangeable: DAF captures buoyant cells and particulate TEP
-   but misses the dissolved fraction; depth-selective draw is void in well-mixed water; UF catches
-   the dissolved residual only with in-line coagulation. Nobody was found choosing **act-versus-wait**
-   or **method-by-species** from a probabilistic forecast.
+5. **The Gulf has lived this before** — this is a Gulf problem, not an imported case study.
+   **2008–09 Arabian Gulf:** *Cochlodinium polyrikoides*; desalination plants shut for **weeks to
+   months**; **>650 t** of fish killed across the Arabian Gulf. The attributed cause was **TEP and
+   pretreatment clogging — not membrane death.** The region responded by **adopting DAF and
+   ultrafiltration** — a bloom is a design condition on this coast, not a freak. Sources: Richlen
+   et al. 2010 (*Harmful Algae*); Li et al. 2016 (*Desalination* 383, KAUST); *Desalination* 2022
+   HAB-fouling review.
 
-8. **The product — a forecast-aware adaptive controller** — (1) A **forecast alert**: a bloom is
-   *N* hours away, with a **probability** and a **confidence/provenance** tag. (2) A **risk-and-cost
-   decision layer**: **act or wait**. (3) A **no-lysis response menu** priced for the species. It
-   returns an **FCI** (Fouling-Cost Impact, in riyals, with an error band) and logs an auditable
-   decision. The method set is the plant's own levers; **we add no hardware**; oxidant is always
-   flagged against.
+6. **It is not the cells — it is what they leak** — a bloom's damage is done by the organic matter
+   (AOM/TEP) released when cells are **lysed**, not by intact cells, which pretreat easily. At a
+   **full-scale 300,000 m³/d SWRO plant**, conventional pretreatment removed **~90% of chlorophyll
+   and SDI — but only ~30% of TEP**. The industry's own guide: "broken cells will release AOM …
+   the AOM is more important in terms of negative impacts than the intact cells." So "kill the
+   bloom" can make things worse. Sources: Meng et al. 2020 (*Water Research* 181:115930); the
+   peer-reviewed full-scale 300,000 m³/d study.
 
-9. **The decision rule** — Decide by expected value, not by instinct: **ACT when `p > p\*`**, where
-   **`p\* = 1/(1+R)`** and **`R = (C_hit − C_mit) / C_fa`**. Show the worked example boldly: with an
-   avoided-hit cost of 250,000 SAR and a false-alarm cost of 25,000 SAR, **R = 10** and the threshold
-   is **p\* ≈ 9%** — because avoiding the hit saves far more than a false alarm costs, even a fairly
-   unlikely forecast justifies pre-dosing. Mark it **ESTIMATED** (modelled default; calibrated from a
-   plant's own records).
+7. **No-lysis is a health argument too** — and it protects the toxin barrier. Chlorine lyses cells
+   and releases AOM **and intracellular toxins**; the guide says "retaining toxins inside the algal
+   cells will improve their removal in SWRO pretreatment processes," allowing "intracellular toxin
+   removal upstream of the RO step." **State the limit with equal force:** oxidants *do* degrade
+   some toxins — no-lysis is the better default, **not** a toxin-control strategy, and **never** a
+   substitute for the plant's toxin barrier.
 
-10. **The menu is the industry's own five** — The practitioners' reference defines five responses:
-    **① avoid** (subsurface intake) · **② separate gently** (coagulation + DAF) · **③ separate
-    conventionally** (coagulation + granular media filtration — the most widely installed SWRO
-    pretreatment in the world) · **④ polish** (coagulation + UF) · **⑤ contain** (throttle/pause +
-    suspend chlorination + DBNPA + CIP). The guide's own rule — broken cells release AOM, and the AOM
-    matters more than the intact cells — is why the menu avoids lysis. No device; oxidant flagged
-    against.
+8. **Prediction and AI are already arriving here** — the concession slide. **SWA** published a 2025
+   report, "AI Applications in The Desalination Industry." **KAUST is piloting AI in desalination**
+   (Najat Amin: most implementations "sit somewhere between well-validated laboratory models and
+   site-specific pilot projects, rather than routine deployment"; Prof. Ghaffour names retrofit
+   cost, legacy equipment that will not connect, data quality and a specialist shortage). The
+   regional **forecast layer is academically occupied** — the 2026 EO/ML paper forecasts HABs in the
+   Arabian Gulf and Sea of Oman. The **35 smart buoys** (~3,500 km, July 2026) belong to the
+   **National Center for Environmental Compliance** — **environmental** monitoring, not plant
+   operations; whether that data reaches intake teams is not established. **Conclusion: we pitch
+   neither prediction, nor plant-wide AI, nor fouling control — we sit in the one decision between
+   the forecast and the intake.**
 
-11. **How we prove it — or kill it** — Pre-registered tests (T1–T8) on one plant's own records. We
-    beat the naive baseline, or we report the null. Kill criteria are written down *before* we see any
-    data (K2: if the records show no bloom cost, we report the null and stop selling avoided cost).
-    The decision threshold is calibrated from the plant's own false-alarm vs hit costs. What is NOT
-    proven: that our selector improves outcomes — that needs a pilot, and we say so.
+9. **The DAF is installed. Someone decides when to switch it on.** — the strongest new argument.
+   **Ras Al Khair** (SWCC flagship, the world's largest SWRO) runs **Enflo-DAF plus dual media
+   filtration**, installed and available. **Al-Zawrah (FEWA, UAE)** has a DAF "equipped with a
+   bypass line … out of service during normal operation," engaged only in red-tide periods. Engage
+   or bypass is a **human judgement call, made today, with no decision support** — and that call
+   **is the product**: no hardware, no capex, the same installed asset timed better. State the
+   falsifier: *if a plant's logs show its operators already engage the DAF at the right moment —
+   catching every costly bloom with few wasted engagements — the decision is already made well, and
+   we add nothing.*
 
-12. **Business** — P0 Retrospective: SAR 60–120k per plant (what did your last bloom actually
-    cost? delivered under NDA, free first). P1 Copilot: SAR 15–35k per plant per month.
-    P2 Control integration, with a share-of-savings alternative. Honest ceiling: a handful of
-    Gulf plants — a single-digit-$M ARR business. Real, fundable, and small.
+10. **What we do not claim** — the fence, before Q&A. We do not forecast (we consume that forecast).
+    We do not **control, reduce or optimise** the fouling load — we cannot measure it online. There
+    is **no TEP sensor** — we use surrogates and say so. We hold **no forecast-accuracy figure** for
+    any marine HAB. We have **no plant data, no pilot, no customer, and no endorsement** from any
+    Saudi entity. What we sell is narrower and real: **which response, and when.**
 
-13. **The ask** — One plant. One dataset. 12–24 months of production, dosing, CIP and turbidity
-    records under NDA. We return a retrospective on what the last bloom actually cost — free.
-    Only then do we discuss a paid pilot. Money asked at this stage: prize/grant funding for
-    ~$150–600 of compute and team travel — not a product sale.
+11. **Act now, or wait? Decide by expected value** — the money slide. **ACT when `p > p*`**, where
+    **`p* = 1/(1+R)`** and **`R = (C_hit − C_mit) / C_fa`**. Worked default (all **modelled /
+    ESTIMATED**, never measured): avoided hit **250,000 SAR**, false-alarm cost **25,000 SAR** →
+    **R = 10 → p* ≈ 9.1%**. **State the condition on the slide:** this "act at ~10%" headline holds
+    **ONLY while R ≥ 9**; at **R = 2.5 the same rule says WAIT on a 10% signal (p* = 28.6%)**. The
+    alert carries lead time and a probability, e.g. *"bloom expected at the intake in ~8 h,
+    P = 62%"*, with a provenance tag labelled **"Surrogate agreement — self-reported, not a
+    calibrated accuracy figure"** (never a forecast-accuracy number).
+
+12. **Five responses — read off the practitioners' guide** — the menu is the industry's, not ours
+    (IOC/UNESCO–IDA Guide No. 78, grade B). **① avoid** (subsurface / beach-well intake) · **②
+    separate gently** (coagulation + DAF; seawater removal only 40–50%) · **③ separate
+    conventionally** (coagulation + granular media — the most widely installed SWRO pretreatment) ·
+    **④ polish** (coagulation + UF/MF; >99% cell removal at 0.5–1.5 mg Fe/L) · **⑤ contain**
+    (throttle / stop, suspend chlorination, non-oxidizing biocide, CIP after — paired with the
+    plant's toxin barrier and monitoring, **never a substitute**). The rejected counterfactual:
+    **oxidative lysis** (chlorination, copper, ferrate). No device; oxidant flagged against.
+
+13. **Your own levers — we add no hardware** — every method the controller selects among
+    **already exists in the plant**: subsurface/depth draw · coagulation + DAF · granular media · UF
+    in-line · controlled throttle. **We propose no physical treatment device — nothing to buy,
+    nothing to build** — which is why this is software, not a hardware sale.
+
+14. **How we prove it — or kill it** — pre-registered tests on one plant's own records; we beat the
+    naive baseline, or we report the null. Kill criteria are written down **before** we see any data
+    (K2: if the records show no bloom cost, we report the null and stop selling avoided cost). What
+    is **NOT** proven: that our selector improves outcomes — that needs a pilot, and we say so.
+
+15. **One plant. One dataset. Then we know.** — the ask. P0 Retrospective: **SAR 60–120k (est.)** —
+    what did your last bloom actually cost, on your own records, under NDA, free first. P1 Copilot:
+    **SAR 15–35k / plant / month (est.)** — the recurring decision layer. Ceiling, honestly:
+    **10–20 Gulf plants ≈ a single-digit-$M ARR business.** The ask now: one plant's **12–24 months
+    of production, dosing, CIP and turbidity records — under NDA.** Money asked at this stage: prize
+    / grant funding for **~$150–600 of compute** — not a product sale.
 
 ## Design direction
 
 - **Dark, technical, restrained.** Deep navy background (near-black, e.g. #04121f → #0a2233
   gradient), white/light-grey body text, one cyan accent (e.g. #5fd4ff) used sparingly.
-- **Big numbers as visual anchors.** Where a slide has a statistic ($15M, 28%, 90% vs 30%,
-  35 buoys, **R = 10 / p\* ≈ 9%**), show it large as a stat card rather than burying it in a sentence.
-- **Show the decision rule as a visual (slide 9).** A horizontal probability axis with the threshold
-  `p\*` marked (~9%) and the recommendation flipping across it — amber ("wait") on the low side,
-  cyan ("pre-dose") on the high side.
-- **Amber** for caveats and "what is not proven". **Red** only for genuine danger (lysis,
-  oxidant). Never more than three colours plus neutrals.
-- Generous whitespace. No clip-art, no stock photos of water, no 3D bevels, no drop shadows,
-  no emoji. Sans-serif throughout.
+- **Big numbers as visual anchors.** Where a slide has a statistic (`28.8 years`, `6,714 days`,
+  `2.84%`, `63.1 µg/L`, `28%`, `90% vs 30%`, `35 buoys`, **`R = 10 / p* ≈ 9% (R ≥ 9)`**), show it
+  large as a stat card rather than burying it in a sentence. There is no `$15M` card — that figure
+  is retired.
+- **Show the decision rule as a visual (slide 11).** A horizontal probability axis with the
+  threshold `p*` marked (~9%; **valid only while R ≥ 9**) and the recommendation flipping across it
+  — amber ("wait") on the low side, cyan ("pre-dose") on the high side. Mark the R = 2.5 reversal
+  point (p* = 28.6%) in red.
+- **Amber** for caveats and "what is not proven". **Red** only for genuine danger (lysis, oxidant).
+  Never more than three colours plus neutrals.
+- Generous whitespace. No clip-art, no stock photos of water, no 3D bevels, no drop shadows, no
+  emoji. Sans-serif throughout.
 - One idea per slide. If a bullet needs two sentences, cut it.
 
 ## Hard rules — do not violate
 
-1. **Never claim we forecast, or that prediction is the missing piece.** Saudi Arabia already
-   does it. Slide 6 exists to concede this.
-2. **Never propose a physical treatment device** (ultrasonic/ultrasound transducers, acoustic
-   treatment, bubble curtains, UV, light). Our method set is the plant's own levers only. We
-   sell a decision layer, not hardware.
-3. **Never claim "zero TEP" or "removes all TEP",** and never claim a TEP sensor. TEP is
-   measured by surrogates; say so if asked.
-4. **Never claim membrane replacement will happen because of a bloom.** The best-documented
-   modern event showed the feared deterioration did not appear.
-5. **No forecast-accuracy percentage** we cannot cite.
-6. **No savings figure from a plant that has not given us data.** Label anything modelled as
+1. **Never claim we forecast, or that prediction is the missing piece.** Saudi Arabia already does
+   it. Slide 8 exists to concede this.
+2. **Never claim novelty or exclusivity.** Name the prior art: **SEAWATCH (Fugro)**,
+   **Spectromarine**, **Luhede et al. 2025**. The only surviving claim is a **domain transfer
+   (grade D)** — and it is **not a moat**.
+3. **Never propose, name or compare any physical treatment device or add-on technology.** The
+   method set is the plant's own levers; the only hardware statement is "nothing to buy, nothing
+   to build."
+4. **Never claim "zero TEP" or "removes all TEP,"** and never claim a TEP sensor. TEP is measured by
+   surrogates (chlorophyll-a, turbidity, UV254, fluorescence) — say so if asked.
+5. **Never claim membrane replacement happens because of a bloom.** The documented cause at Shuqaiq
+   was pretreatment clogging and unacceptable feedwater quality (high SDI), not membrane failure.
+6. **No forecast-accuracy percentage.** The demo field is labelled **"Surrogate agreement —
+   self-reported, not a calibrated accuracy figure"** and must never be presented as accuracy.
+7. **No savings figure from a plant that has not given us data.** Label everything modelled as
    SIMULATED or ESTIMATED.
-7. **No market size without a source**, and no implied endorsement by SWCC, SWA, or any
-   university — we have introductions, not approvals.
-8. **Do not say "algae killer" or "kill the bloom"** as our approach. Lysis is the thing we
-   avoid.
-9. Every number on a slide must be traceable to a named source or explicitly marked as our own
-   estimate.
-10. **Never present the default decision threshold as measured.** `R = 10` and `p\* ≈ 9%` are a
-   modelled default — mark them ESTIMATED; they are calibrated only by a plant's own records.
-11. **Never call the alert a TEP measurement.** It rides on surrogates (chlorophyll-a, turbidity,
-   UV254, fluorescence); there is no online TEP sensor.
+8. **No market size without a source.** Do not describe SWA as the customer; operators buy, SWA
+   regulates, SWPC is the gate. No implied endorsement by SWCC, SWA, MEWA, Monsha'at, KAUST or any
+   university — alignment with stated priorities only.
+9. **Do not say "algae killer" or "kill the bloom"** as our approach. Lysis is the thing we avoid.
+10. **Never present the default decision threshold as measured.** `R = 10` and `p* ≈ 9.1%` are a
+    modelled default — mark them ESTIMATED, and carry the condition **valid only while R ≥ 9**
+    (at R = 2.5, p* = 28.6% and the same rule says WAIT). Every cost figure is MODELLED.
+11. **Never claim we control, reduce or optimise the fouling load**, and **never claim the no-lysis
+    rule removes the plant's toxin barrier** — it keeps the toxin upstream; the barrier stays.
+12. Every number on a slide must be traceable to a named source or explicitly marked as our own
+    estimate. Never carry a claim without its evidence.
 
 ## Tone
 
 Plain, direct, unhurried. Short sentences. No marketing adjectives ("revolutionary",
-"game-changing", "cutting-edge", "seamless"). Conceding what we do not know is a feature of
-this deck, not a weakness — the audience trusts the team that says "this part is unproven".
+"game-changing", "cutting-edge", "seamless", "disrupting"). Conceding what we do not know is a
+feature of this deck, not a weakness — the audience trusts the team that says "this part is
+unproven".
 
-Deliver all 13 slides.
+## IF ASKED
+
+- **"Why did you drop your original opening example?"** It was a September 2026 Mediterranean bloom, not a Gulf event, and we are
+  entering a Saudi competition; that is not our story to tell here. The specific detail we
+  used to hang the loss on — a $15M membrane stockpile that turned out not to be needed — is also
+  gone, because we could not stand it up as cleanly as the rest of the deck. We replaced both with
+  the Saudi case we can cite end to end: **Shuqaiq, Red Sea, August 2021** (grade A). The lesson is
+  unchanged — the loss was production, not membranes — and now the event is ours.
+- **"Your demo says 63.1 µg/L — where is that from?"** Our own analysis of Copernicus CMEMS L3
+  4 km daily chlorophyll-a for the Fujairah intake box, 1998–2026. It is the **single-pixel maximum
+  on 2003-03-06**, the largest event in the 28.8-year record; the spatial mean that day was
+  24.0 µg/L. Reproduce it with `data/scripts/bloom_event_stats.py`. (An earlier, higher figure was wrong — it exceeded anything in the 28.8-year record — and was
+  corrected.)
+- **"You say May–October is zero — is that true?"** Only **at the 5 µg/L threshold** we use; it is
+  **threshold-dependent, not absolute**. At ≤1 µg/L there are **62 June–October days**, and
+  published work on this sea reports a second, summer bloom. We state it as a seasonal window at a
+  stated threshold, never as "no bloom in summer."
+- **"Who actually buys this?"** The **plant operators and developers** on 25-year build-own-operate
+  contracts — ACWA Power, TAQA, Marafiq, Engie, Acciona, GS Inima, Marubeni, Aljomaih Energy &
+  Water, Metito — whose operations teams decide when to start pretreatment. **SWA** regulates the
+  sector and runs capital procurement; it does **not** buy operational software. **SWPC** is the
+  offtaker and writes the project specs — a gate, not a buyer. **SWCC** is reachable via its
+  Institute for Innovation in Water Technologies and Advanced Research. Our realistic entry point
+  is **SWIC's Desalination Technology Incubation and Acceleration Program**.
+- **"Fugro already sells this — what is left?"** SEAWATCH by Fugro sells 7-day desalination intake
+  forecasts with pre-event pretreatment activation (vendor material, grade C). What it does not
+  publish is the **act/wait economic decision** — turning your bloom probability into a threshold
+  using your own false-alarm and hit costs. That gap is narrower than "a forecast": it is a
+  **domain transfer (grade D)** of cost-loss decision theory to an SWRO intake with a
+  no-lysis-constrained response menu, and we say plainly it is **not a moat**.
+
+Deliver all 15 slides.

@@ -128,6 +128,12 @@ From **one plant's records** all three terms can be estimated:
 (`C_hit − C_mit = 250,000 SAR`, `C_fa = 25,000 SAR` ⇒ `R = 10`, `p\* ≈ 9%`) is what we show **until**
 a plant gives us these records.
 
+**The rule's validity is condition-dependent.** `R` is a *ratio*, so an equal error in both costs
+cancels — before the plant's records arrive the threshold holds **only while R ≥ 9** (a 10% signal
+means **WAIT**, not act, at R = 2.5, where `p\*` = 28.6%). The default (`R = 10`, `p\* ≈ 9%`) is
+**MODELLED** (ESTIMATED), not measured. The layer is **advisory** (human-in-the-loop) and does not
+control the fouling load.
+
 > **State this every time:** until that data exists, **every threshold is literature-default and
 > modelled (ESTIMATED)**. `R = 10` is not this plant's number — it is the default we ship and label.
 > The retrospective's job is to *replace* it; if the records cannot support the estimate (K8), we

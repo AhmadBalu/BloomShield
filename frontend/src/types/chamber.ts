@@ -6,8 +6,7 @@
 //
 // v4 note: there is NO BloomShield device here. The train is the plant's own kit
 // (depth-selectable draw, gentle coagulation + DAF, UF with in-line coagulation),
-// sequenced by the controller. Acoustic treatment of bloom water was ruled out on
-// throughput grounds in v3 and is not part of v4.
+// sequenced by the controller. We propose no physical treatment device (E15).
 
 export type ChamberMode = "STANDBY" | "EVENT" | "ISOLATING" | "FAULT";
 

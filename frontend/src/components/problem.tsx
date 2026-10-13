@@ -5,7 +5,7 @@ const POINTS = [
   {
     icon: <ClockCountdown size={22} weight="duotone" />,
     title: "Latency is the cost",
-    body: "Blooms outrun the pretreatment train. In Sept 2026 five of six Israeli coastal plants went offline within days — weeks later three were still at reduced output.",
+    body: "Blooms outrun the pretreatment train. In August 2021 a bloom suspended the entire Shuqaiq RO production system on Saudi Arabia's Red Sea coast — ~28% of daily production lost.",
   },
   {
     icon: <Drop size={22} weight="duotone" />,
@@ -15,7 +15,7 @@ const POINTS = [
   {
     icon: <Skull size={22} weight="duotone" />,
     title: "Killing makes it worse",
-    body: "Oxidants and cavitation lyse cells and release more TEP into the feed. Israel's own emergency answer was an aerial copper algicide spray — its results were never published.",
+    body: "Oxidants and cavitation lyse cells and release more AOM — the industry's own guide states the released AOM matters more than the intact cells. We never select an oxidant.",
   },
   {
     icon: <WarningCircle size={22} weight="duotone" />,
@@ -40,14 +40,13 @@ export function Problem() {
 
         <div className="problem-grid">
           <div className="problem-number">
-            <span className="eyebrow">Verified, Sept 2026</span>
-            <strong>5 of 6</strong>
-            <span className="problem-number-unit">Israeli coastal SWRO plants offline</span>
+            <span className="eyebrow">Verified, Aug 2021 — Saudi Red Sea</span>
+            <strong>~28%</strong>
+            <span className="problem-number-unit">of Shuqaiq&rsquo;s daily production lost</span>
             <p>
-              The six plants supply more than 60% of the country&rsquo;s drinking water. A
-              ~$15M replacement-membrane stockpile was bought as insurance — and the feared
-              deterioration was never observed. The loss was uptime, chemicals and
-              pretreatment overload.
+              A bloom suspended the entire Shuqaiq RO production system; water pumped to
+              the Asir and Jazan regions was cut 30%. The recorded cause was pretreatment
+              clogging and unacceptable feedwater quality — not dead membranes.
             </p>
           </div>
 

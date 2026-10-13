@@ -30,7 +30,7 @@ introduction** and a **cheap, checkable first deliverable**.
 
 | Stage | Ask | Deliverable we bring | Success test |
 |---|---|---|---|
-| 1. Intro | 15 minutes | One-pager + the Sept 2026 timeline (verified sources only) | They name their own bloom pain |
+| 1. Intro | 15 minutes | One-pager + the Shuqaiq / 2008–09 timeline (verified sources only) | They name their own bloom pain |
 | 2. Discovery | 30 minutes, cost questions only | Nothing — listen | We learn their real currency: uptime, chemicals, or compliance |
 | 3. Data talk | NDA + aggregated, 12–24 months | Data request sheet (`../feasibility/RETROSPECTIVE_PROTOCOL.md` §2) | Records land |
 | 4. Retrospective | Signed off internally | Bloom-cost report with assumptions on page 1 | They dispute a coefficient, not the premise |
@@ -48,7 +48,7 @@ constantly; the way in is asking what a bloom *cost them last time* and writing 
 | KSA national | SWCC-operated plants; SWCC R&D/innovation arm; MEDRC-type centres | Owner of the biggest capacity; Vision 2030 mandate |
 | KSA private/PPP | ACWA Power, Marafiq, Jubail/Shuaibah SPVs | Commercial decision speed, OPEX accountability |
 | Regional IOCs | Veolia Arabia, Doosan Enerbility, Metito, Fisia Italimpianti (built Ghallilah with DAF) | Build/operate contracts; already treated blooms as a design case |
-| Proof-rich neighbours | Israeli coastal operators (post-Sept-2026), UAE plants (2008–09 veterans, Ghallilah/RAK) | They have the two best-documented bloom events in the world |
+| Proof-rich neighbours | UAE plants (2008–09 veterans, Ghallilah/RAK) | Veterans of the best-documented regional bloom event, with proven DAF-for-red-tide design |
 | Channel | Pretreatment EPCs, coagulant suppliers, membrane distributors | Distribution without a sales team |
 
 **Rabigh / Riyadh bootcamp contacts are the highest-value assets of the next two weeks** —
@@ -80,7 +80,7 @@ collect names and roles, not brochures.
 | Asset | Owner | Done means |
 |---|---|---|
 | One-pager (AR + EN) | Faisal | Verified sources only; no unhedged claim |
-| Sept 2026 timeline slide with 4 citations | Ahmd | Every fact traceable |
+| Shuqaiq / 2008–09 timeline slide with citations | Ahmd | Every fact traceable |
 | Data request sheet + NDA template outline | Mohammed | Legal-reviewed by university mentor if possible |
 | Retrospective report template | Ahmad Hakeem | Assumptions on page 1, numbers on page 2 |
 | 90-second backup demo video | Team | Tested twice on the actual venue laptop |

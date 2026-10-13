@@ -1,7 +1,7 @@
 # BloomShield — Response Options: the industry-standard five
 ## What operators actually do during a bloom, ranked by the industry's own reference
 
-**Date:** Oct 11, 2026 · **Method:** mined the industry reference text directly (not summaries);
+**Date:** Oct 11, 2026 · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Method:** mined the industry reference text directly (not summaries);
 every claim below carries a page-level citation and a grade. Nothing here is invented.
 
 ---
@@ -121,10 +121,9 @@ That is the no-lysis rule, in the industry's own words, in the industry's own ma
 means the demo's "Conventional — kill the bloom" counterfactual is not a straw man: it is the
 documented standard error.
 
-Also in Ch. 7 §7.4 (p. 214): copper sulfate is "cell lysis but little toxin degradation"; ultrasound
-appears only as "perhaps"; and "**high costs will likely prohibit the frequent use of these
-methods**." Most bloom-control techniques "remain experimental or are practical only on a small
-scale."
+Also in Ch. 7 §7.4 (p. 214): copper sulfate is "cell lysis but little toxin degradation", and
+"**high costs will likely prohibit the frequent use of these methods**." Most bloom-control
+techniques "remain experimental or are practical only on a small scale."
 
 ---
 
@@ -174,7 +173,6 @@ such as saxitoxin (Ch. 7 §7.3.3, p. 210; Ch. 8 §8.3, p. 228). Therefore:
 | Cartridge filters | protection only; "will most likely foul during or following a bloom" | §9.9.1, §9.11 |
 | Oxidants (Cl₂, ClO₂, KMnO₄, H₂O₂, ferrate) | "broken cells will release AOM"; DBPs; bromate | §9.2, §9.11 |
 | Copper sulfate | "cell lysis but little toxin degradation" | Ch. 7 §7.4 |
-| Ultrasound | listed as "perhaps"; plant-scale impractical | Ch. 7 §7.4 |
 
 ---
 
@@ -189,7 +187,7 @@ The app's five `ResponseKey`s already map cleanly onto the industry five — wit
 | `capture` | ② coagulation + DAF | ✅ correct |
 | — | **③ coagulation + granular media filtration** | ❌ **MISSING — and it is the most widely used SWRO pretreatment in the world** |
 | `polish` | ④ coagulation + UF/MF | ✅ correct |
-| `pause` | ⑤ containment (throttle/stop + DBNPA + CIP) | ⚠️ should include **suspend chlorination** explicit |
+| `pause` | ⑤ containment (throttle/stop + DBNPA + CIP) | ⚠️ should include **suspend chlorination** explicit — and paired with the plant's toxin barrier and toxin monitoring, never a substitute (ledger #11 / G-n) |
 
 **Three concrete corrections to make:**
 1. **Add GMF** as its own option (or split "Capture" into DAF and GMF variants). Today's menu
@@ -203,6 +201,15 @@ The app's five `ResponseKey`s already map cleanly onto the industry five — wit
 
 ---
 
+**Decision-layer note.** These five are the menu the controller *selects among*; the ACT/WAIT layer
+that does the selecting uses `p* = 1/(1+R)` (`R = (C_hit − C_mit)/C_fa`). Because `R` is a *ratio*,
+an equal error in both costs cancels, so the modelled 'act at ~10%' default holds **only while
+R ≥ 9** (at R = 2.5 the same rule says **WAIT** on a 10% signal, p* = 28.6%). It is **MODELLED**
+(grade D, SIMULATED), and the layer is **advisory** (human-in-the-loop) and does not control the
+fouling load.
+
+---
+
 ## 6. Sources added to the ledger
 
 | # | Claim | Source | Grade |
@@ -212,7 +219,7 @@ The app's five `ResponseKey`s already map cleanly onto the industry five — wit
 | E32 | Coagulation + granular media is the most commonly used SWRO pretreatment; algal removal 20–90%+, TOC 20–30% single-stage / 40–60% two-stage; UF 99%+ vs dual media 74% for algae | Guide, Ch. 9 §9.6, §9.6.6 | **B** |
 | E33 | UF bloom-mode is stabilised by coagulation at 0.5–1.5 mg Fe/L; >99% cell removal; >80% biopolymer removal needs 5–10 mg Fe/L; shear can release AOM; _Noctiluca_ plugs fibres | Guide, Ch. 9 §9.8.5, p. 296 | **B** |
 | E34 | Full-scale pilot: severe bloom (chl-a baseline <100, outliers <250 µg/L) makes UF non-sustainable; in-line coagulation at 0.5 mg/L Fe³⁺ restored permeability >300 L/(m²·h·bar); DAF+coarse media+UF gave COD removal 70–90%, filtrate turbidity <0.1 NTU, SDI <3 | Neumann et al., IDRA WC 2024, Abu Dhabi (DuPont; Sohar + Jamnagar 1-yr pilots) | **B** |
-| E35 | At severe blooms the consented operator actions are: reduce capacity, shut down the RO, suspend chlorination, add a non-oxidizing biocide (DBNPA), and CIP afterwards (pH 12 for biofilm, ~2% citric acid for iron) | Guide, Ch. 9 §9.10.6–9.10.7, pp. 306–307 | **B** |
+| E35 | At severe blooms the consented operator actions are: reduce capacity, shut down the RO, suspend chlorination, add a non-oxidizing biocide (DBNPA), and CIP afterwards (pH 12 for biofilm, ~2% citric acid for iron). *Suspending chlorination is paired with the plant's toxin barrier and toxin monitoring — never a substitute (ledger #11 / G-n).* | Guide, Ch. 9 §9.10.6–9.10.7, pp. 306–307 | **B** |
 | E36 | Velocity caps do not stop algal entrainment; microstrainers and cartridge filters foul during blooms | Guide, Ch. 6 §6.6 p. 199; Ch. 9 §9.7, §9.9, §9.11 | **B** |
 | E37 | Chl-a impact categories for a warm-coast SWRO site: **I <1**, **II <10**, **III (bloom) <20** (outliers <100), **IV (severe) <100** (outliers <250) µg/L | Neumann et al., IDRA WC 2024, Fig. 3 | **B** |
 | E39 | **No-lysis has a public-health justification, not only a fouling one.** Chlorine lyses cells and releases AOM *and* intracellular toxins; "Retaining toxins inside the algal cells will improve their removal in SWRO pretreatment processes." Suspending intake chlorination during a bloom retains toxins intracellularly and enables intracellular toxin removal upstream of the RO | Guide, Ch. 6 §6.2 p. 200, §6.6 p. 199; Ch. 8 §8.3 p. 228 | **B** |

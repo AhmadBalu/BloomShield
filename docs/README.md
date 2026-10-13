@@ -1,8 +1,17 @@
 # BloomShield v4 — The Bloom-Fouling Avoidance Platform
 ## Version index & what changed from v3
 
-**Date:** Oct 10, 2026 · **Status:** v4 kickoff · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v4.5 (Oct 12, 2026) · **Author:** Ahmd + Hermes
 **Team:** 4-person Effat University CS team · **Target:** MiyahThon 3 (Jeddah, Dec 2026)
+
+> **Revision note.** This index is at **v4.4 (Oct 12, 2026)**. The `v4.1`/`v4.2` labels below are historical change-log markers (when each change landed), kept as a record.
+>
+> **v4.5 sweep (de-foreignisation).** Foreign, single-country material was removed from every
+> project material and the problem evidence re-anchored on the **regional** record — **Shuqaiq,
+> Red Sea, Saudi Arabia (Aug 2021)** as the lead case (E28), supported by the **2008–09 Arabian
+> Gulf** (E5). No finding was deleted; the full-scale 300,000 m³/d TEP result (E2) is kept with a
+> generic site descriptor. Ledger entries E6/E7/E8 are retired (see `research/EVIDENCE_LEDGER.md`
+> §8 C19).
 
 ---
 
@@ -23,8 +32,9 @@ Three things define v4:
 
 1. **Evidence hardening.** Every load-bearing citation was re-checked this round. Two v3
    claims failed verification or were mis-attributed and are corrected below.
-2. **Sharpened problem statement.** The Sept 2026 Israel event is now documented well
-   enough to say precisely what the loss was — and, honestly, what it was *not*.
+2. **Sharpened problem statement.** The Shuqaiq event (Saudi Red Sea, Aug 2021) and the
+   regional record are now documented well enough to say precisely what the loss was — and,
+   honestly, what it was *not*.
 3. **A build plan with numbers.** The FCI model, the controller state machine, the
    retrospective protocol and the pilot measurement plan are now specified, not gestured at.
 
@@ -32,6 +42,12 @@ Three things define v4:
 (lead time + probability) and a **risk-and-cost decision layer** (act when p exceeds
 p* = 1/(1+R); default R = 10 → p* ≈ 9%). The response menu is now the **industry-standard five**.
 §3b logs the change.
+
+The act/wait headline is condition-dependent: `R = (C_hit − C_mit)/C_fa` is a *ratio*, so an equal
+error in both costs cancels, and 'act at ~10%' holds **only while R ≥ 9** (at R = 2.5 the same rule
+says **WAIT** on a 10% signal, p* = 28.6%). `p* ≈ 9%` is **MODELLED** (grade D, SIMULATED), not
+measured — no plant data exists to calibrate `R`. The layer is **advisory**, human-in-the-loop, and
+does not control the fouling load.
 
 ---
 
@@ -41,7 +57,7 @@ p* = 1/(1+R); default R = 10 → p* ≈ 9%). The response menu is now the **indu
 v4/
 ├── README.md                      ← (this file) index + v3→v4 change log
 ├── PLAN.md                        ← the v4 work plan: workstreams, gates, 9-week plan
-├── problem/PROBLEM_STATEMENT.md   ← problem as money; Sept 2026 evidence; FCI metric
+├── problem/PROBLEM_STATEMENT.md   ← problem as money; Shuqaiq 2021 evidence; FCI metric
 ├── business/
 │   ├── BUSINESS_MODEL.md          ← segments, pricing, unit economics, ceiling
 │   ├── GTM.md                     ← go-to-market, pilot LOI path, channel partners
@@ -78,14 +94,14 @@ v4/
 
 | # | v3 statement | v4 status | Detail |
 |---|---|---|---|
-| 1 | "State bought ~$15M of replacement membranes *fearing deterioration*" as evidence of membrane loss | **CORRECTED** | Verified (Calcalist, Oct 2026): the state *did* buy ~NIS 45M of membranes; but "so far, no such deterioration has been observed." The proven loss in that event was **downtime + turbidity/pretreatment overload + chemical spend**, not membrane death. v4 must not pitch membrane replacement as an observed certainty. |
+| 1 | Membrane replacement pitched as the flagship bloom cost | **CORRECTED** | The documented plant-level events (Shuqaiq, E28; 2008–09 Gulf, E5) show the loss was **production, chemicals and pretreatment overload**, with pretreatment clogging — not membrane failure — the recorded cause. v4 demotes membrane replacement to a second-order risk. *(v4.5: the foreign event and the membrane-stockpile figure that first drove this correction were removed from every material — no claim depended on them.)* |
 | 2 | "ML forecast onset accuracy TPR 45–60% (Lin 2023)" | **CORRECTED — mis-attributed** | Lin, Pierson & Mesman 2023 (GMD 16:35–53) exists and does show data-driven bloom forecasting — in a **well-monitored freshwater mesotrophic lake**, not marine/coastal HABs, and the 45–60% figure is not in it. v4 cites it as "forecasting is feasible but skill-limited" and states plainly that **we have no verified marine-HAB TPR figure**. |
-| 3 | "TEP dominance in Gulf SWRO is unproven" | **CLOSED** | Verified Gulf/Red-Sea evidence found: Red Sea SWRO pilot study links TEP in RO feed to fouling (Li et al., *Desalination* 383, 2016, KAUST); 2008 Gulf shutdowns attributed to TEP/pretreatment clogging; full-scale Adom (Ashkelon, 300,000 m³/d) data shows conventional pretreatment cut chlorophyll/SDI ~90% but TEP only **~30%**. |
+| 3 | "TEP dominance in Gulf SWRO is unproven" | **CLOSED** | Verified Gulf/Red-Sea evidence found: Red Sea SWRO pilot study links TEP in RO feed to fouling (Li et al., *Desalination* 383, 2016, KAUST); 2008 Gulf shutdowns attributed to TEP/pretreatment clogging; a full-scale **300,000 m³/d Mediterranean SWRO plant** (peer-reviewed) shows conventional pretreatment cut chlorophyll/SDI ~90% but TEP only **~30%**. |
 | 4 | "UF + in-line coagulation at 0.4–0.8 mg Fe/L (Evides)" | **DOWNGRADED** | Evides Oosterschelde (3 years of UF-as-SWRO-pretreatment during algal blooms) is real; the **verified** figure is that buffer-tank dosing was **unstable at 1–4 mg Fe/L** in 2010 and the fix was **moving coagulation in-line** for the 2011 bloom. The 0.4–0.8 figure was not verified → do not cite it. |
 | 5 | "DAF is the industry standard for algal water" | **CONFIRMED + strengthened** | Ghallilah (RAK, 68 Ml/d, FEWA/Aquatech) DAF for red tide — confirmed. DAF > conventional gravity settling for algal-laden water — confirmed (*Desal. Water Treat.* 245 (2022) 45). |
 | 6 | "Intake depth switching avoids the bloom" | **STRENGTHENED, with a caveat** | Saudi-specific evidence: subsurface (well) intakes at three Jeddah SWRO plants removed ~all algae, up to 99% of bacteria, 84–100% of biopolymer NOM and a high share of TEP. Caveat: that is a **capex intake-design** result, not a moving-tap result — it proves intake choice is a fouling lever, not that our controller works. |
 | 7 | Tier-2 stack (depth-select → gentle coag + DAF → UF + in-line coag) | **KEPT in v4, then REPLACED in v4.2** | No research overturned it *in v4*; only the Fe/L figure moved. v4.2 replaced the menu with the industry-standard five (§3b, row 11). |
-| 8 | "No oxidant → no added lysis" | **KEPT, and vindicated narratively** | Israel's emergency response (Sept 2026) was **aerial copper-sulfate spraying** — an algicidal, lytic route — with results never published. That is the paradigm our thesis argues against, in the wild. |
+| 8 | "No oxidant → no added lysis" | **KEPT** | The rule is the guide's own consensus (E30) and carries a public-health justification (E39): oxidative lysis releases AOM, and the guide states AOM matters more than the intact cells. *(v4.5 removed the foreign algicide illustration; the rule stands on the guide, not on that example.)* |
 | 9 | Software/control-only, IP-clean | **KEPT** | Still orchestrating published unit processes; no device patents claimed. |
 
 ### 3b. v4.1 → v4.2 change log (product framing)
@@ -122,8 +138,8 @@ v4/
 | The industry-standard five responses | **B** — IOC/UNESCO–IDA Guide No. 78, page-cited per option (E30–E37). Consensus manual → B, not A (regraded v4.2) |
 | No-lysis also protects the toxin barrier | **B** — Guide Ch. 6 §6.2/§6.6, Ch. 8 §8.3; toxins stay intracellular and are removed in pretreatment (E39). Limit at E40 |
 | Forecast alert (lead time + probability) | **D** — our construction on top of the plant's existing forecast (E25–E27); a translation of their signal, not a prediction |
-| Act/wait decision rule (p* ≈ 9%) | **D** — our reasoning; C_hit, C_mit, C_fa stay **SIMULATED** until one plant's records (M1/G1) |
-| **Method-by-species selection** is novel and unsold | **D/X** — no competitor found; apply a skeptical lens, not a victory lap |
+| Act/wait decision rule (p* ≈ 9%; valid only while R ≥ 9) | **D** — our reasoning; C_hit, C_mit, C_fa stay **SIMULATED** until one plant's records (M1/G1) |
+| **Method-by-species selection + cost-loss threshold** is a *domain transfer*, not a moat | **D** — the adjacent space is **occupied** (SEAWATCH®/Fugro sells desalination intake forecasts with pre-event DAF/dosing activation; Spectromarine sells "predictive biofouling control"; Luhede et al. 2025 applies the same threshold to a fishery). Surviving claim: applying cost-loss decision theory at an SWRO intake with a no-lysis menu — an incumbent can add it in a sprint (E21 **RETRACTED**, C18) |
 | Our controller improves outcomes | **UNPROVEN** — simulation + one plant pilot required; this is the whole bet |
 | Market | niche B2B, **single-digit-$M ARR** ceiling; wins MiyahThon, not a unicorn |
 
