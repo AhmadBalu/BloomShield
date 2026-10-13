@@ -1,6 +1,6 @@
 # Prompt: the BloomShield **competition / judges** deck
 
-**Doc-set revision:** v4.8 (Oct 13, 2026)
+**Doc-set revision:** v4.8.1 (Oct 13, 2026)
 
 Self-contained. Copy everything below the line into Claude / ChatGPT / Gamma / any deck
 generator. Produces a 15-slide defence for a technical hackathon panel — deliberately a
@@ -227,8 +227,7 @@ Carry a small grade chip on every number in the deck.
     does **not** replace the plant's toxin monitoring. Grade the prior art from
     `../research/IMAGE_DETECTION_PRIOR_ART.md` — cite it, never an invented figure.
 
-13. **Fishers see it first — validated at where and when, not at what** *(the fisher-intake
-    channel — a design proposal, not built)*. A fishing crew photographs discoloured water at sea
+13. **Fishers see it first — validated at where and when, not at what** *(the fisher-intake channel — designed, and built as a local web prototype in `app/`; no fisher enrolled, nothing deployed)* **A working web prototype of this channel exists in the repo (`app/`)**: Arabic-first RTL, opens the phone camera, attaches a coarse position, issues a receipt with the next steps, and shows a community feed — it runs locally with **no backend and nothing leaves the device**; if the room allows, demo it from a phone.. A fishing crew photographs discoloured water at sea
     and reports it to the plant: **Telegram bot primary**, WhatsApp Business, SMS/MMS fallback, an
     offline capture queue uploaded on return, and VHF relayed by a shore station. Position and time
     are coarse **by design** — a privacy decision, stated as one. The report is stamped
@@ -390,7 +389,6 @@ use it deliberately on slides 4, 6, 7 and 11.
   bloom *locations and timing* (Puerto Rico ciguatera hotspots, 35-fold cell counts; Blake et al.,
   *Marine Policy* 2022), not species identification from a field photo, which no study validates.
   The classifier makes the provisional call and the plant confirms.
-- **"Does this app exist?"** No. **No fisher is enrolled, no channel is connected, and no app is
-  published** — the fisher-intake channel is a design proposal, like the detection layer itself.
+- **"Does this app exist?"** A **web prototype exists in the repo (`app/`)** — Arabic-first, camera photo, coarse geolocation, receipt, community feed; it runs locally with **no backend and nothing sent anywhere**. **No fisher is enrolled, the channel is not connected to any plant, and it is not published to any app store** — the classifier side remains a design proposal.
 
 Deliver all 15 slides.
