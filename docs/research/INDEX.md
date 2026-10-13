@@ -1,6 +1,6 @@
 # BloomShield v4 — Research Index & Change Log
 
-**Date:** Oct 11, 2026 · **Purpose:** navigate the doc set at **v4.7 (Oct 13, 2026)**, record every place research forced a change,
+**Date:** Oct 11, 2026 · **Purpose:** navigate the doc set at **v4.8 (Oct 13, 2026)**, record every place research forced a change,
 and keep the open-questions list honest.
 
 > **v4.7 note (photo-based bloom identification).** A first-class component is added —
@@ -9,6 +9,15 @@ and keep the open-questions list honest.
 > tier **P5** (`../business/BUSINESS_MODEL.md` §2.3), evidence entry **E53** and forbidden claim
 > **#16** (`EVIDENCE_LEDGER.md`). **Design proposal, NOT built** (grade **D**); no accuracy figure
 > of ours. Prior-art and any published classifier performance: `IMAGE_DETECTION_PRIOR_ART.md`.
+
+> **v4.8 note (fisher intake channel).** The **channel** behind the photo feature is specified —
+> how a photo travels from a boat at sea to the plant: `../architecture/FISHER_INTAKE.md` and
+> graded prior art `FISHER_REPORTING_PRIOR_ART.md`. Evidence entry **E54** and forbidden claim
+> **#17** (`EVIDENCE_LEDGER.md`); checker ceiling raised to **E54**. Governing finding:
+> **fishers are validated at WHERE and WHEN, not at WHAT**. Channel pattern **occupied** (EPA
+> bloomWatch, UKCEH Bloomin' Algae, CyanoTRACKER, Mote CSIC, PICES-MAFF FishGIS, Gigila/Vanuatu) —
+> no novelty claimed; only the SWRO-intake integration is ours, grade **D**. Design proposal,
+> NOT built; participation numbers MODELLED.
 
 ---
 
@@ -24,13 +33,15 @@ v4/
 ├── feasibility/FEASIBILITY.md           ← dimension verdicts, K1–K9 kill criteria, decision rule
 ├── feasibility/RETROSPECTIVE_PROTOCOL.md← the M2/P0 measurement protocol + pre-registered tests (T1–T8)
 ├── lit/LITERATURE_REVIEW.md             ← re-verified evidence base (+ IOC/IDA Guide No. 78 & IDRA 2024)
-├── research/EVIDENCE_LEDGER.md          ← E1–E53 grades + forbidden-claims list
+├── research/EVIDENCE_LEDGER.md          ← E1–E54 grades + forbidden-claims list
 ├── research/RESPONSE_OPTIONS.md         ← the industry-standard five, mined from the IOC/IDA guide
 ├── research/DECISION_LAYER_PRIOR_ART.md ← prior art for the act/wait decision rule
 ├── research/IMAGE_DETECTION_PRIOR_ART.md← prior art + grading for photo taxon classification
+├── research/FISHER_REPORTING_PRIOR_ART.md ← graded prior art: fisher/community reporting channel + fisher LEK (E54)
 ├── research/INDEX.md                    ← (this file)
 ├── architecture/SYSTEM_ARCHITECTURE.md  ← three-tier system, data flow, build/buy boundary
 ├── architecture/DETECTION_LAYER.md      ← photo-based bloom identification (proposal; NOT built; E53)
+├── architecture/FISHER_INTAKE.md        ← the fisher intake channel: photo at sea → plant (proposal; NOT built; E54)
 ├── architecture/FCI_MODEL.md            ← FCI equations, defaults, calibration, error bands
 ├── architecture/CONTROLLER_SPEC.md      ← states, setpoints, interlocks, guardrails, tests
 ├── architecture/MITIGATION_REDESIGN.md  ← carried from v3 (divert → capture → polish)
@@ -88,6 +99,18 @@ the five responses is right. A first-class component is added to close that spec
 
 ---
 
+## 2d. What v4.8 changed (Oct 13) — the fisher intake channel
+
+v4.7 specified what is done with a photo. v4.8 specifies **how the photo gets there**.
+
+| # | Trigger | Change | Evidence |
+|---|---|---|---|
+| C16 | The v4.7 feature had no spec for how a photo travels from a boat at sea to the plant | Added the **fisher intake channel**: Telegram bot primary → WhatsApp Business → SMS/MMS fallback → offline capture queue uploaded on return → VHF radio relayed by a shore station (a VHF report can never carry a photo); payload = photo, **coarse position by design** (privacy: fine position is a fishing-ground secret), local time, pseudonymous vessel token, free text as annotation-not-datum | our design (D) — **E54** |
+| C17 | Research established a boundary on what fishers contribute | Documented that **fishers are validated at WHERE and WHEN, not at WHAT**: LEK identifies hotspots measuring ~35× more toxin-producing cells (Puerto Rico, bioRxiv 2021.10.10.463731, B); reconstructs red-tide severity (Blake et al. 2022, A); recognised Chile 2016 before official confirmation (Front. Public Health 2026, A) — but **no located study validates taxon identification from a fisher's field photograph**, and Bloomin' Algae documents look-alike misidentification | `FISHER_REPORTING_PRIOR_ART.md` |
+| C18 | A channel claim would have been a novelty claim | The channel pattern is **occupied** (EPA bloomWatch, Bloomin' Algae, CyanoTRACKER, Mote CSIC, PICES-MAFF FishGIS, Gigila/Vanuatu) — all public-health reporting with human expert verification, none feeding a desalination intake. **No novelty claimed**; only the SWRO-intake integration is ours, grade D. Added the pipeline **permission column**: a lone uncorroborated report may only bias a cheap reversible action, never a throttle or shutdown | **E54**; forbidden claim **#17**; `../architecture/FISHER_INTAKE.md` §5 |
+
+---
+
 ## 3. What did NOT change from v3
 - Tier-2 layered mitigation: depth selection → gentle coagulation + DAF → UF in-line backup.
 - The design rule: **no oxidant, no added lysis**; low-shear.
@@ -111,6 +134,7 @@ the five responses is right. A first-class component is added to close that spec
 | Q7 | Does a plant's record contain the **false-alarm side** (`C_fa`) at all — the input needed to calibrate `p\*`? | Q1 (extended retrospective §4b, test T7) | No (Q1 subsumes it; K8 if absent) |
 | Q8 | A **labelled image set** for the P5 photo classifier, and a held-out per-class accuracy figure | collect/curate consented field photos; train + validate; grade the publisher's result | No — but no classifier call is trustworthy without it (E53, `../architecture/DETECTION_LAYER.md` §10) |
 | Q9 | Whether cyanobacteria can be separated from eukaryotic algae in a field photo at all | appears in the labelled set's per-class confusion, especially the cyanobacteria row | No — but if it cannot, the class must be dropped or forced to "unknown" (E53) |
+| Q10 | A shore-station/cooperative contact to host the VHF rung of the fisher intake channel, and a pilot that measures the pre-registered participation/corroboration/misidentification thresholds | cooperative introductions; pilot design per `../architecture/FISHER_INTAKE.md` §11 | No — but the channel has no existence without it (E54) |
 
 ---
 

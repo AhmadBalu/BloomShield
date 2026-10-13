@@ -1,7 +1,7 @@
 # BloomShield v4 — The Bloom-Fouling Avoidance Platform
 ## Version index & what changed from v3
 
-**Date:** Oct 10, 2026 · **Status:** v4.7 (Oct 13, 2026) · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v4.8 (Oct 13, 2026) · **Author:** Ahmd + Hermes
 **Team:** 4-person Effat University CS team · **Target:** MiyahThon 3 (Jeddah, Dec 2026)
 
 > **v4.7 note (photo-based bloom identification).** A new first-class component is added:
@@ -11,6 +11,16 @@
 > (`research/EVIDENCE_LEDGER.md`). It closes the **species-unknown-at-the-intake** gap: a phone
 > photo → taxon call → species-aware response selection. It is a **design proposal — NOT built**
 > (grade **D**); no accuracy figure of ours is quoted.
+
+> **v4.8 note (fisher intake channel).** The **channel** half of the photo feature is specified:
+> how a photo travels from a boat at sea to the plant — `architecture/FISHER_INTAKE.md` (channel
+> ladder Telegram → WhatsApp → SMS/MMS → offline queue → VHF; coarse position by design; a lone
+> uncorroborated report can only bias a cheap reversible action, never a throttle or shutdown),
+> with graded prior art in `research/FISHER_REPORTING_PRIOR_ART.md`, ledger entry **E54** and
+> forbidden claim **#17**. Governing finding: **fishers are validated at WHERE and WHEN, not at
+> WHAT**. The channel pattern is **occupied** (EPA bloomWatch, Bloomin' Algae, CyanoTRACKER,
+> Mote CSIC, FishGIS, Gigila/Vanuatu) — we claim no novelty for it; only the SWRO-intake
+> integration is ours, grade **D**.
 
 > **Revision note.** This index is at **v4.4 (Oct 12, 2026)**. The `v4.1`/`v4.2` labels below are historical change-log markers (when each change landed), kept as a record.
 >
@@ -75,14 +85,16 @@ v4/
 │   └── RETROSPECTIVE_PROTOCOL.md  ← M2: how to prove fouling-$ on one plant's records
 ├── lit/LITERATURE_REVIEW.md       ← re-verified evidence base, gaps stated plainly
 ├── research/
-│   ├── EVIDENCE_LEDGER.md         ← every claim → source → grade → forbidden claims (E1–E53)
+│   ├── EVIDENCE_LEDGER.md         ← every claim → source → grade → forbidden claims (E1–E54)
 │   ├── RESPONSE_OPTIONS.md        ← the industry-standard five, mined from the IOC/IDA guide (E30–E37)
 │   ├── DECISION_LAYER_PRIOR_ART.md← prior-art check for the act/wait decision rule
 │   ├── IMAGE_DETECTION_PRIOR_ART.md ← prior art + grading for photo taxon classification (sibling deliverable)
+│   ├── FISHER_REPORTING_PRIOR_ART.md← graded prior art for the fisher/community reporting channel + fisher LEK (E54)
 │   └── INDEX.md                   ← change log (v3→v4) and open to-verify list
 ├── architecture/
 │   ├── SYSTEM_ARCHITECTURE.md     ← 3-tier system, data flow, what we build vs buy
 │   ├── DETECTION_LAYER.md         ← photo-based bloom identification (design proposal, NOT built; E53)
+│   ├── FISHER_INTAKE.md           ← the fisher intake channel: photo at sea → plant (design proposal, NOT built; E54)
 │   ├── FCI_MODEL.md               ← the Fouling-Cost Impact model, equations + calibration
 │   ├── CONTROLLER_SPEC.md         ← control states, setpoints, interlocks, fail-safes
 │   ├── MITIGATION_REDESIGN.md     ← carried from v3 (divert → capture → polish)
@@ -154,6 +166,7 @@ v4/
 | Act/wait decision rule (p* ≈ 9%; valid only while R ≥ 9) | **D** — our reasoning; C_hit, C_mit, C_fa stay **SIMULATED** until one plant's records (M1/G1) |
 | **Method-by-species selection + cost-loss threshold** is a *domain transfer*, not a moat | **D** — the adjacent space is **occupied** (SEAWATCH®/Fugro sells desalination intake forecasts with pre-event DAF/dosing activation; Spectromarine sells "predictive biofouling control"; Luhede et al. 2025 applies the same threshold to a fishery). Surviving claim: applying cost-loss decision theory at an SWRO intake with a no-lysis menu — an incumbent can add it in a sprint (E21 **RETRACTED**, C18) |
 | Photo-based bloom identification (P5) | **D** — a **design proposal**, NOT built; no classifier, no labelled set, no accuracy figure of ours (E53). Supplies the species axis the concentration signals lack; never a lab confirmation, never a substitute for toxin monitoring |
+| Fisher intake channel (photo at sea → plant) | **D** — a **design proposal**, NOT built; no fishers enrolled, no app published (E54). Occupied channel pattern — no novelty claimed; the fisher is validated at **where and when, not at what**; a lone uncorroborated report never causes a throttle or shutdown |
 | Our controller improves outcomes | **UNPROVEN** — simulation + one plant pilot required; this is the whole bet |
 | Market | niche B2B, **single-digit-$M ARR** ceiling; wins MiyahThon, not a unicorn |
 

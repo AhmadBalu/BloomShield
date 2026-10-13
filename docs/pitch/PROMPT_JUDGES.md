@@ -1,14 +1,14 @@
 # Prompt: the BloomShield **competition / judges** deck
 
-**Doc-set revision:** v4.7 (Oct 13, 2026)
+**Doc-set revision:** v4.8 (Oct 13, 2026)
 
 Self-contained. Copy everything below the line into Claude / ChatGPT / Gamma / any deck
-generator. Produces a 14-slide defence for a technical hackathon panel — deliberately a
+generator. Produces a 15-slide defence for a technical hackathon panel — deliberately a
 *different deck* from the investor version (`PROMPT_INVESTOR.md`), not a reskin.
 
 ---
 
-You are writing a **14-slide competition deck** for **BloomShield**, entered in a national
+You are writing a **15-slide competition deck** for **BloomShield**, entered in a national
 water-technology hackathon in Saudi Arabia (MiyahThon, Jeddah, December 2026). Write slides —
 headline plus 3–5 short bullets each. Not an essay.
 
@@ -58,6 +58,20 @@ plants. **Two layers, both ours:**
   belongs to whoever published it, at their grade, and must be attributed and graded wherever it
   appears (`../research/IMAGE_DETECTION_PRIOR_ART.md`). It is **not** a laboratory confirmation and
   does **not** replace the plant's toxin monitoring.
+- **A fisher-intake channel is proposed on top of that detection layer (a design proposal, NOT
+  built).** A fishing crew photographs discoloured water at sea and reports it to the plant —
+  Telegram bot primary, WhatsApp Business, SMS/MMS fallback, an offline capture queue uploaded on
+  return, and VHF relayed by a shore station. Position and time are coarse BY DESIGN (a privacy
+  decision, stated as one). Reports are stamped UNVALIDATED and pass a corroboration gate: a lone
+  uncorroborated photo can only bias a cheap reversible action — never a throttle or shutdown.
+  Verification ladder: T0 raw photo → T1 second independent vessel → T2 matched satellite/buoy
+  observation → T3 plant-sample confirmation. **The honest split — fishers are validated at where
+  and when, not at what** (Puerto Rico ciguatera-LEK study, 35-fold more toxin-producing
+  dinoflagellate cells; Blake et al., *Marine Policy* 2022; Chile 2016) — but no study validates
+  taxon ID from a fisher's field photograph. The channel is not novel: EPA bloomWatch, UKCEH
+  Bloomin' Algae, CyanoTRACKER, Mote Marine's CSIC app, PICES-MAFF FishGIS (Indonesia) — none
+  feeds a desalination intake; the integration is a domain transfer, grade D. **Status: design
+  proposal, NOT built; no fishers enrolled; no app published; no accuracy figure of ours.**
 
 **The technical core:** a bloom's damage is done by the organic matter (AOM/TEP) released when
 cells are **lysed**, not by the intact cells, which pretreat easily. The industry's own reference
@@ -104,7 +118,7 @@ This is the mechanism that wins the room. A team that pre-states its kill criter
 ambushed, and a domain judge can immediately see the difference between a claim and a hope.
 Carry a small grade chip on every number in the deck.
 
-## The 14 slides
+## The 15 slides
 
 1. **Title / the claim.** BloomShield — predict the risk, then decide.
    Subtitle: *Forecasts already say a bloom is coming. We predict this site's own risk, then decide
@@ -213,14 +227,38 @@ Carry a small grade chip on every number in the deck.
     does **not** replace the plant's toxin monitoring. Grade the prior art from
     `../research/IMAGE_DETECTION_PRIOR_ART.md` — cite it, never an invented figure.
 
-13. **How we prove it — or kill it.** Pre-registered tests **T1–T8** on one plant's own records,
+13. **Fishers see it first — validated at where and when, not at what** *(the fisher-intake
+    channel — a design proposal, not built)*. A fishing crew photographs discoloured water at sea
+    and reports it to the plant: **Telegram bot primary**, WhatsApp Business, SMS/MMS fallback, an
+    offline capture queue uploaded on return, and VHF relayed by a shore station. Position and time
+    are coarse **by design** — a privacy decision, stated as one. The report is stamped
+    **UNVALIDATED** and passes a **corroboration gate**: a lone uncorroborated photo can only bias a
+    **cheap reversible action** — never a throttle or shutdown. Verification ladder: **T0** raw
+    photo → **T1** second independent vessel → **T2** matched satellite/buoy observation → **T3**
+    plant-sample confirmation. **State the honest split on the slide:** fishers are validated at
+    **where and when, not at what** — fishers' local ecological knowledge identified ciguatera
+    hotspots with **35-fold more toxin-producing dinoflagellate cells** than the areas they called
+    cold (Puerto Rico, 21 commercial fishers, with cell counts and fish toxicity testing);
+    fishermen's LEK reconstructs historical red-tide severity (Blake et al., *Marine Policy* 2022);
+    in the Chile 2016 crisis fishing communities recognised anomalies before official confirmation.
+    **But no study validates taxon ID from a fisher's field photograph**, and existing
+    citizen-science programmes warn that duckweed is routinely mistaken for cyanobacteria — the
+    classifier makes the provisional call and the plant confirms. **The channel is not novel — name
+    the occupants:** EPA bloomWatch, UKCEH Bloomin' Algae, CyanoTRACKER, Mote Marine's CSIC app, and
+    the PICES-MAFF FishGIS programme in Indonesia — all freshwater-cyanobacteria or red-tide
+    public-health reporting, all relying on human expert verification, none feeding a desalination
+    intake's pretreatment decision. The only claim that survives is that integration — a **domain
+    transfer, grade D**. **Status, never softened: design proposal, NOT built; no fishers enrolled;
+    no app published; no accuracy figure of ours.**
+
+14. **How we prove it — or kill it.** Pre-registered tests **T1–T8** on one plant's own records,
     plus decision-layer acceptance tests **D1–D3**: the threshold must move correctly with the cost
     pair, the controller must not churn on noisy probability updates (hysteresis), and **every
     modelled figure must be reproducible from stated inputs.** Kill criteria **K1–K9** written down
     *before* seeing any data. What is **NOT** proven: that our selector improves outcomes — that
     needs a pilot, and we say so on the slide.
 
-14. **The live demo, then the impact and the ask.** The demo is the close: the forecast alert firing
+15. **The live demo, then the impact and the ask.** The demo is the close: the forecast alert firing
     at **~8 h / P = 62%** (provenance tag = **"Surrogate agreement," self-reported, not an accuracy
     figure**), then dragging the **probability slider** and watching the recommendation flip from
     **WAIT to PRE-DOSE at the threshold** — live, not a screenshot. Then the framing: water security
@@ -241,7 +279,7 @@ Carry a small grade chip on every number in the deck.
 - **The falsifier line is typographically distinct** — set it apart and smaller, in amber, with
   a leading arrow. It must never look like a normal bullet.
 - **Slide 9 is the hero.** The threshold axis should be the most striking graphic in the deck.
-- **Slide 14 must be legible as a demo, not described as one** — show the alert and the slider.
+- **Slide 15 must be legible as a demo, not described as one** — show the alert and the slider.
 - No stock photos of water, no clip art, no 3D bevels, no emoji. Sans-serif. Generous whitespace.
 
 ## Hard rules — do not violate
@@ -347,5 +385,12 @@ use it deliberately on slides 4, 6, 7 and 11.
 - **"Why would fishers report for you?"** It has to give them something back — a shared bloom map,
   or a faster warning for their own boats, or a small incentive. Say plainly that the **incentive
   design is unsolved** and is a real risk to this feature.
+- **"Can fishers actually tell one bloom from another?"** No, and **we do not claim it**: they are
+  validated at **where and when, not at what** — the evidence supports their local knowledge of
+  bloom *locations and timing* (Puerto Rico ciguatera hotspots, 35-fold cell counts; Blake et al.,
+  *Marine Policy* 2022), not species identification from a field photo, which no study validates.
+  The classifier makes the provisional call and the plant confirms.
+- **"Does this app exist?"** No. **No fisher is enrolled, no channel is connected, and no app is
+  published** — the fisher-intake channel is a design proposal, like the detection layer itself.
 
-Deliver all 14 slides.
+Deliver all 15 slides.

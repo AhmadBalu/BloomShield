@@ -1,7 +1,7 @@
 # BloomShield v4 — Evidence Ledger
 ## Every claim → source → grade → what we are forbidden to say
 
-**Date:** Oct 10, 2026 · **rev. v4.7, Oct 13, 2026** · **Grading:** **A** peer-reviewed/primary and verified this round ·
+**Date:** Oct 10, 2026 · **rev. v4.8, Oct 13, 2026** · **Grading:** **A** peer-reviewed/primary and verified this round ·
 **B** credible institutional/news, verified this round · **C** secondary/industry, plausible but
 unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown — never quote as fact
 
@@ -13,6 +13,16 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
 > `../research/IMAGE_DETECTION_PRIOR_ART.md` for any external classifier claim. Forbidden claim
 > **#16** added so no accuracy figure of ours can be quoted and no photo taxon call can be
 > presented as a laboratory confirmation. Consistency checker ceiling raised to **E53**.
+
+> **v4.8 note (fisher intake channel).** **E54** added for the **fisher intake channel** — how a
+> photo travels from a boat at sea to the plant. The channel pattern is **occupied** (EPA
+> bloomWatch, UKCEH Bloomin' Algae, CyanoTRACKER, Mote CSIC, PICES-MAFF FishGIS, Gigila/Vanuatu —
+> catalogued in `../research/FISHER_REPORTING_PRIOR_ART.md`) and **we claim no novelty for it**;
+> only the **integration into an SWRO intake decision** is ours, grade **D**. The governing
+> finding: **fishers are validated at WHERE and WHEN, not at WHAT** — no located study validates
+> taxon identification from a fisher's field photograph. Forbidden claim **#17** added.
+> Consistency checker ceiling raised to **E54**. Channel spec:
+> `../architecture/FISHER_INTAKE.md`.
 
 > **v4.2 note.** A hostile-review round (see `../critique/`) found four defects, all fixed here:
 > **(1)** guide-sourced entries were over-graded — a consensus manual is **B**, not A (E30–E36
@@ -102,6 +112,7 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
 | E51 | **Our own measured asset (reproducible).** Copernicus CMEMS L3 multi-4 km daily chlorophyll-a for the Fujairah box (56.8–57.6°E, 24.8–25.6°N), 1998-01-01 → 2026-10-03: **6,714 valid days of 10,503 (63.9% coverage)**; bloom days >5 µg/L = **2.84% of observed days**, ~**3.13 events/year**, median event **1 day**; **every bloom day falls in Nov–Apr**, May–Oct records zero; record single-pixel max **63.1 µg/L (2003-03-06)**. Reproduce with `python3 data/scripts/bloom_event_stats.py` | Copernicus CMEMS L3 CHL (dataset); our extraction/computation | **A** (source dataset) **/ D** (our derived statistics) | verified this round — the dataset is authoritative; the statistics are **our own computation**, reproducible by the named script. A **measurable asset**, not a forecast |
 | E52 | **Sensing hardware for SWRO monitoring is commercially occupied — we are not first.** **Spectromarine** sells optical water-quality sensing (chlorophyll α/β, phycocyanin, DOM, TOC, turbidity) with SCADA/PLC-historian integration and the positioning "decision enablement, not reporting", piloted 2023. Saudi Arabia runs its **own 35-buoy network across ~3,500 km** (E25) inside a satellite→drone→buoy→lab stack (E26). **What that means for P3:** we do not claim a novel sensor. The defensible P3 target is the **coverage gap** — plants and countries with no monitoring network — and P3 is sold as an *enabler for the prediction layer*, not as a standalone instrument. | Spectromarine (vendor, **C**); E25/E26 (state network, **B**) | **C** | added v4.6 with the P3 product line — states the limit before a judge does. **No sensor cost, margin or performance figure is held; P3 pricing is ESTIMATED and per-site.** |
 | E53 | **Photo-based bloom identification (community / fisher reporting + image classification) — a design proposal, NOT built.** A fisher / boat crew / intake operator / coastal resident photographs discoloured water on a phone; an image classifier returns a **taxon call** — `bloom / no-bloom`, and among blooms `buoyant dinoflagellate` (*Cochlodinium*, *Noctiluca*) / `diatom` / `cyanobacteria` — with a confidence and a `provenance = UNVALIDATED` tag. It supplies the **species axis** the concentration signals lack (satellite chl-a gives a pigment number, not a taxon; a buoy gives one point, not extent), biases **which** of the five responses the planner proposes, and labels bloom events for the risk layer. It needs no capital equipment and covers area no buoy reaches. **We have built no classifier and measured no accuracy.** | our design/integration reasoning; any classifier performance figure belongs to its publisher and is catalogued at `../research/IMAGE_DETECTION_PRIOR_ART.md` | **D** | added v4.7 with the **P5** product line. Limits that travel with it: uncontrolled field photos (lighting, turbidity, colour cast, angle); a **labelled training/validation set does not exist yet**; cyanobacteria-vs-eukaryote discrimination from a field photo may be **flatly unreliable**; species identity often needs microscopy / lab confirmation; and it is **not** a substitute for the plant's toxin monitoring or its lab confirmation. **No accuracy figure of ours is quoted; below its pre-registered accuracy floor the call is discarded for response selection (see `../architecture/DETECTION_LAYER.md` §10).** |
+| E54 | **The fisher intake channel — how a photo travels from a boat at sea to the plant. A design proposal, NOT built.** Telegram bot primary, WhatsApp Business, SMS/MMS fallback, offline capture queue uploaded on return, VHF voice relayed by a shore station (a VHF report can never carry a photo). Payload: photo, **coarse position by design** (a privacy decision — fine position is a fishing-ground secret), local time, pseudonymous vessel token, optional free text as **annotation-not-datum**. Pipeline: **a lone uncorroborated report may only bias a cheap reversible action and can never cause a throttle or shutdown**; verification ladder T0 raw photo → T1 second independent vessel → T2 matched satellite/buoy → T3 plant sample confirmation (the only tier that may be called *confirmation*). **Governing finding: fishers are validated at WHERE and WHEN, not at WHAT** — fisher LEK identified ciguatera hotspots measuring ~35× more toxin-producing dinoflagellate cells than the areas called cold (bioRxiv 2021.10.10.463731, B); LEK reconstructs historical red-tide severity (Blake et al., *Marine Policy* 2022, A); Chilean fishing communities recognised the 2016 crisis before official confirmation (Front. Public Health 2026, A) — but **no located study validates taxon identification from a fisher's field photograph**, and Bloomin' Algae (UKCEH) publicly documents duckweed/filamentous-algae misidentification. **The channel pattern is occupied** (EPA bloomWatch, Bloomin' Algae, CyanoTRACKER, Mote CSIC, PICES-MAFF FishGIS, Gigila/Vanuatu) — **we claim no novelty for it**; every occupant is freshwater-cyanobacteria or red-tide public-health reporting with HUMAN EXPERT verification, and **none feeds a desalination intake's pretreatment decision. Only the integration is ours, grade D**, and the automated taxon call riding on the channel remains unvalidated (E53). | our channel design; graded channel prior art at `../research/FISHER_REPORTING_PRIOR_ART.md`; channel spec `../architecture/FISHER_INTAKE.md` | **D** | added v4.8. Participation numbers are **MODELLED PROJECTIONS, not data** (fleet size, reports/month, corroboration rate, latency — attrition named as a real risk). Pre-registered thresholds (participation floor ≥10 tokens ≥1 report/month ×3 months; corroboration ≥50% in 24 h; a misidentification ceiling fixed with the plant) must be met before the channel earns a grade above D. It is sensing, not treatment — adds nothing to the treatment path, never claims to control/reduce/optimise the fouling load. |
 
 ---
 
@@ -160,6 +171,15 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
     `../research/IMAGE_DETECTION_PRIOR_ART.md`; a photo taxon call is an **unvalidated
     observation**. It is also never a substitute for the plant's toxin monitoring or its lab
     confirmation (E53).
+17. ❌ **Never claim fishers identify taxa reliably, and never claim we have enrolled fishers or
+    published an app.** The fisher intake channel is a **design proposal, NOT built** — no
+    fishers are enrolled, no bot/app is published, no shore-station agreement exists (E54).
+    **Never present a fisher photo as a laboratory confirmation** — the fisher is validated at
+    **where and when, not at what**: no located study validates taxon identification from a
+    fisher's field photograph, and the channel pattern is **occupied** (EPA bloomWatch, Bloomin'
+    Algae, CyanoTRACKER, Mote CSIC, FishGIS — named, not claimed as novel). Only the SWRO-intake
+    integration is ours, grade **D**; the automated taxon call remains unvalidated (E53,
+    forbidden claim #16).
 
 ---
 

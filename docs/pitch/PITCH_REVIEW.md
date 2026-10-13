@@ -26,12 +26,21 @@ violation costs more than a false alarm. **Prior audit: CLOSE BUT LEAKING — 6.
 >
 > Still partially open: the **un-chipped market figures** in `PROMPT_INVESTOR.md` / `EXECUTIVE_SUMMARY.md`.
 >
-> **Added later still (v4.7, Oct 13 2026).** The deck is now **16 slides**: **slide 14** adds a
+> **Added later still (v4.7, Oct 13 2026).** The deck was **16 slides** as of that build: **slide 14** adds a
 > **detection layer — photo-based bloom identification** (a phone photo plus an image classifier
 > returning a taxon call, feeding species-aware response selection; a **design proposal, not
 > built**, no accuracy figure of our own, integration reasoning grade **D**). Every **"15 slides" /
 > "15-slide"** figure in this audit's body (§0 table and the §5 checks) describes the 18:36
 > snapshot and is **superseded**.
+>
+> **Added later still (v4.8, Oct 13 2026).** The deck is now **17 slides**: **slide 15** adds the
+> **fisher-intake channel** (a fishing crew photographs discoloured water at sea and reports it —
+> Telegram bot primary, WhatsApp Business, SMS/MMS fallback, offline capture queue, VHF relayed by
+> a shore station; coarse position/time by design; UNVALIDATED stamp + corroboration gate;
+> verification ladder T0→T3; **a design proposal, not built** — no fishers enrolled, no app
+> published, integration grade **D**; the honest split is fishers validated at where and when, not
+> at what). The v4.7 build's slides 15–16 are now 16–17, and the **"16 slides" / "15 slides"**
+> figures in this audit's body describe earlier snapshots and are **superseded**.
 >
 > **POSITION CHANGE (v4.6, Oct 12 2026).** The **"never claim we forecast" rule above has been REVERSED by the founder**, and this audit's two "✅ clean" rows for that rule are therefore no longer describing current policy. The project now states a **two-layer predict-then-decide** position: it **predicts the site's seasonal bloom risk itself** (measured from 28.8 years of Copernicus record, reproducible via `data/scripts/bloom_event_stats.py`) and **consumes** any day-level event forecast the plant already receives. The still-forbidden claim is narrowed to a **day-level event-forecast accuracy figure**. Note the supporting test: `data/scripts/forecast_skill.py` shows a persistence forecast does **not** beat a seasonal baseline (BSS negative at every lead time and threshold), which is precisely why the claim is kept at the seasonal-risk layer.
 

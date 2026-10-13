@@ -1,7 +1,7 @@
 # BloomShield v4 — Detection Layer
 ## Photo-based bloom identification (community / fisher reporting + image classification)
 
-**Date:** Oct 13, 2026 · **Doc-set revision:** v4.7 (Oct 13, 2026) · **Author:** Ahmd + Hermes
+**Date:** Oct 13, 2026 · **Doc-set revision:** v4.8 (Oct 13, 2026) · **Author:** Ahmd + Hermes
 **Component:** a **design proposal — NOT built.** No classifier of ours exists; no accuracy
 figure of ours is quoted anywhere in this document.
 
@@ -15,6 +15,19 @@ figure of ours is quoted anywhere in this document.
 > whoever published it, with **their** grade — the prior art is catalogued in
 > `../research/IMAGE_DETECTION_PRIOR_ART.md` (a separate research deliverable) and must be
 > cited and graded **there**, never reproduced here as if it were ours.
+
+> **v4.8 addition — the key channel finding.** The community/fisher half of this feature is now
+> bounded by a finding the research established: **fishers are validated at WHERE and WHEN, not
+> at WHAT.** Fisher local ecological knowledge identifies *where* and *when* anomalies occur
+> (hotspots later measuring ~35× more toxin-producing cells, Puerto Rico; historical red-tide
+> severity reconstruction, Blake et al. 2022; pre-official recognition, Chile 2016), but **no
+> located study validates taxon identification from a fisher's field photograph** — and the
+> UK's own citizen-science programme (Bloomin' Algae) publicly documents routine look-alike
+> misidentification. Every input in §3 therefore arrives as a where/when anomaly observation;
+> the taxon axis is carried entirely by the (unvalidated) classifier and ultimately by the lab.
+> The channel that transports the photo — the fisher intake — is specified in
+> `FISHER_INTAKE.md` (§13 here), with graded prior art in
+> `../research/FISHER_REPORTING_PRIOR_ART.md` and ledger entry **E54** / forbidden claim **#17**.
 
 The feature is: **Photo-based bloom identification (community / fisher reporting + image
 classification)**. A fisher, boat crew, plant intake operator or coastal resident photographs
@@ -277,6 +290,25 @@ and the phone cameras actually used on the coast.
 
 ---
 
+## 13. Pointer: the fisher intake channel (how the photo actually arrives)
+
+This document specifies what is done with a photo once it exists. **How the photo travels from
+a boat at sea to this layer is specified separately**, in `FISHER_INTAKE.md`: the channel ladder
+(Telegram bot primary → WhatsApp Business → SMS/MMS fallback → offline capture queue uploaded on
+return → VHF radio relayed by a shore station), the payload (photo, **coarse position by design**
+— a privacy decision — local time, pseudonymous vessel token, free text as annotation-not-datum),
+and the pipeline's **permission column**, which hard-caps what the channel may trigger: **a lone,
+uncorroborated report may only bias a cheap reversible action and can never cause a throttle or
+a shutdown.** The channel pattern itself is **occupied prior art** (EPA bloomWatch, UKCEH
+Bloomin' Algae, CyanoTRACKER, Mote Marine CSIC, PICES-MAFF FishGIS, Gigila/Vanuatu — all
+human-expert-verified public-health reporting, none feeding a desalination intake); we claim no
+novelty for it, and only the SWRO-intake integration is ours, grade **D** (ledger **E54**,
+forbidden claim **#17**). The governing finding carries into every §3 input here: the fisher is
+validated at **where and when, not at what**.
+
+---
+
 *Related: `../architecture/SYSTEM_ARCHITECTURE.md` (where the layer sits), `../business/BUSINESS_MODEL.md`
-(P5, the offered tier), `figures/fig09_detection_layer.svg` (the pipeline), `../research/EVIDENCE_LEDGER.md`
-E53 and forbidden claim #16.*
+(P5, the offered tier), `../architecture/FISHER_INTAKE.md` (the channel that transports the photo),
+`figures/fig09_detection_layer.svg` (the pipeline), `../research/EVIDENCE_LEDGER.md`
+E53/E54 and forbidden claims #16/#17.*

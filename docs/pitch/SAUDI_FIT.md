@@ -1,7 +1,7 @@
 # BloomShield v4.2 — Saudi National Fit & Vision 2030 Positioning
 ## The document a Saudi judging panel and a national programme scorer will read against
 
-**Date:** Oct 12, 2026 · **Status:** v4.2 (own content) · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Companion to:** `../problem/PROBLEM_STATEMENT.md`,
+**Date:** Oct 12, 2026 · **Status:** v4.2 (own content) · **Doc-set revision:** v4.8 (Oct 13, 2026) · **Companion to:** `../problem/PROBLEM_STATEMENT.md`,
 `../research/EVIDENCE_LEDGER.md`, `../regulatory/REGULATORY.md`, `../business/GTM.md`,
 `../competition/MIYAHTHON_PLAN.md`, `PROMPT_JUDGES.md`
 
@@ -325,7 +325,7 @@ part of the score, not decoration. **Recommended split:**
 ### 7.1 What must be in Arabic
 | Item | Why |
 |---|---|
-| **Deck headlines / slide titles** (at minimum a full Arabic mirror of the 16 slides) | A national panel reads Arabic natively; English-only headlines read as an imported pitch. |
+| **Deck headlines / slide titles** (at minimum a full Arabic mirror of the 17 slides) | A national panel reads Arabic natively; English-only headlines read as an imported pitch. |
 | **The one-pager** (`GTM.md` §5 already specifies AR + EN) | It is the leave-behind; it must be usable by a ministry or programme official. |
 | **The problem statement — the local events** (2008–09, Shuqaiq 2021) | These are Saudi events; naming them in Arabic signals ownership of the problem. |
 | **The five responses and the product one-liner** | The operational vocabulary must match what operators actually say. |
@@ -430,7 +430,7 @@ rung either happens or it does not; there is no partial credit for intent.
 
 | Rung | Name | What must be true | Artefact | Honest status today |
 |---|---|---|---|---|
-| **M0** | **Concept** | A defensible problem, a software-only product, an evidence ledger, a demo that runs offline on a replayed event | This doc set + the 16-slide deck + the controller demo | ✅ **held** |
+| **M0** | **Concept** | A defensible problem, a software-only product, an evidence ledger, a demo that runs offline on a replayed event | This doc set + the 17-slide deck + the controller demo | ✅ **held** |
 | **M1** | **One plant's records** | One operator signs an NDA and hands over 12–24 months of production/dosing/CIP/turbidity records | Signed NDA + the data-request sheet, filled | ❌ **not held — the single blocker** |
 | **M2** | **One retrospective** | A bloom-cost report on real records, assumptions on page 1, published only with written consent | The P0 retrospective (real, not SIMULATED) | ❌ not held (a SIMULATED draft exists) |
 | **M3** | **One pilot** | One plant runs the decision layer against its own forecast; a measured avoided-cost is produced | Signed pilot (LOI → paid P1) + a verified avoided-cost number | ❌ not held |

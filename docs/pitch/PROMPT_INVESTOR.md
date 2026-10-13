@@ -1,14 +1,14 @@
 # Prompt: the BloomShield **investor** deck
 
-**Doc-set revision:** v4.7 (Oct 13, 2026)
+**Doc-set revision:** v4.8 (Oct 13, 2026)
 
 Self-contained. Copy everything below the line into Claude / ChatGPT / Gamma / any deck
-generator. Produces a 12-slide investment case — deliberately a *different deck* from the
+generator. Produces a 13-slide investment case — deliberately a *different deck* from the
 competition version (`PROMPT_JUDGES.md`), not a reskin.
 
 ---
 
-You are writing a **12-slide investor deck** for **BloomShield**, a seed-stage company being
+You are writing a **13-slide investor deck** for **BloomShield**, a seed-stage company being
 formed in Saudi Arabia. Write slides — headline plus 3–5 short bullets each. Not an essay.
 
 ## The audience — write for them specifically
@@ -55,6 +55,20 @@ forecasting the plant already has, and answers the two questions the forecast do
   whoever published it, at their grade, and must be attributed and graded wherever it appears
   (`../research/IMAGE_DETECTION_PRIOR_ART.md`). It is **not** a laboratory confirmation and does
   **not** replace the plant's toxin monitoring.
+- **A fisher-intake channel is proposed on top of that detection layer (a design proposal, NOT
+  built).** A fishing crew photographs discoloured water at sea and reports it to the plant —
+  Telegram bot primary, WhatsApp Business, SMS/MMS fallback, an offline capture queue uploaded on
+  return, and VHF relayed by a shore station. Position and time are coarse BY DESIGN (a privacy
+  decision, stated as one). Reports are stamped UNVALIDATED and pass a corroboration gate: a lone
+  uncorroborated photo can only bias a cheap reversible action — never a throttle or shutdown.
+  Verification ladder: T0 raw photo → T1 second independent vessel → T2 matched satellite/buoy
+  observation → T3 plant-sample confirmation. **The honest split — fishers are validated at where
+  and when, not at what** (Puerto Rico ciguatera-LEK study, 35-fold more toxin-producing
+  dinoflagellate cells; Blake et al., *Marine Policy* 2022; Chile 2016) — but no study validates
+  taxon ID from a fisher's field photograph. The channel is not novel: EPA bloomWatch, UKCEH
+  Bloomin' Algae, CyanoTRACKER, Mote Marine's CSIC app, PICES-MAFF FishGIS (Indonesia) — none
+  feeds a desalination intake; the integration is a domain transfer, grade D. **Status: design
+  proposal, NOT built; no fishers enrolled; no app published; no accuracy figure of ours.**
 
 **Prior art exists — name it, never deny it.** **SEAWATCH® (Fugro)** sells 7-day desalination
 intake forecasts with pre-treatment "activated before the event arrives" (seawatch.ai/industries/
@@ -98,7 +112,7 @@ Build the deck as **"the bet sheet."** Every slide should feel like it is fillin
 a wager: *what we are betting on, what it costs to be wrong, and what it pays if we are right.*
 The visual motif is a running ledger of the bet on the right edge of most slides.
 
-## The 12 slides
+## The 13 slides
 
 1. **Title / the bet, stated in one sentence.** BloomShield. *We sell the decision a bloom forecast
    leaves out: act now, or wait — and if we act, which of the industry's five responses.* Footer:
@@ -150,7 +164,31 @@ The visual motif is a running ledger of the bet on the right edge of most slides
    **D**, and it does not replace the plant's toxin monitoring. Prior art is graded in
    `../research/IMAGE_DETECTION_PRIOR_ART.md`.
 
-7. **The decision rule — show it as a picture, not a paragraph.** A horizontal probability axis with
+7. **A crew at sea sees it first — the fisher-intake channel** *(a design proposal, not built)*.
+   A fishing crew photographs discoloured water **at sea** and reports it to the plant:
+   **Telegram bot primary**, WhatsApp Business, SMS/MMS fallback, an offline capture queue
+   uploaded on return, and VHF relayed by a shore station. Position and time are coarse **by
+   design** — a privacy decision, stated as one. The report is stamped **UNVALIDATED** and passes
+   a **corroboration gate**: a lone uncorroborated photo can only bias a **cheap reversible
+   action** — never a throttle or shutdown. Verification ladder: **T0** raw photo → **T1** second
+   independent vessel → **T2** matched satellite/buoy observation → **T3** plant-sample
+   confirmation. **The honest split — fishers are validated at where and when, not at what:**
+   fishers' local ecological knowledge identified ciguatera hotspots with **35-fold more
+   toxin-producing dinoflagellate cells** than the areas they called cold (Puerto Rico, 21
+   commercial fishers, with cell counts and fish toxicity testing); fishermen's LEK reconstructs
+   historical red-tide severity (Blake et al., *Marine Policy* 2022); in the Chile 2016 crisis
+   fishing communities recognised anomalies before official confirmation. **But no study validates
+   taxon ID from a fisher's field photograph**, and existing citizen-science programmes warn that
+   duckweed is routinely mistaken for cyanobacteria — the classifier makes the provisional call
+   and the plant confirms. **The channel is not novel — name the occupants:** EPA bloomWatch, UKCEH
+   Bloomin' Algae, CyanoTRACKER, Mote Marine's CSIC app, and the PICES-MAFF FishGIS programme in
+   Indonesia — all freshwater-cyanobacteria or red-tide public-health reporting, all relying on
+   human expert verification, none feeding a desalination intake's pretreatment decision. The only
+   claim that survives is that integration — a **domain transfer, grade D**. **Status, never
+   softened: design proposal, NOT built; no fishers enrolled; no app published; no accuracy figure
+   of ours.**
+
+8. **The decision rule — show it as a picture, not a paragraph.** A horizontal probability axis with
    the threshold marked at ~9% (**while R ≥ 9**): amber "wait" on the low side, cyan "pre-dose" on
    the high side. Under it: **ACT when p > p*; p* = 1/(1+R); R = (C_hit − C_mit)/C_fa.** Mark the
    defaults **ESTIMATED — calibrated from the plant's own records.** State the condition plainly:
@@ -159,7 +197,7 @@ The visual motif is a running ledger of the bet on the right edge of most slides
    is *per action* — a cheap reversible coagulant top-up and an expensive, hard-to-reverse throttle
    deserve different confidence bars.
 
-8. **The moat — and be honest about what it is.** **Not** a patent on the physics, and **not**
+9. **The moat — and be honest about what it is.** **Not** a patent on the physics, and **not**
    novelty — the expected-value maths and the cost-loss threshold are textbook, and **SEAWATCH
    (Fugro)**, **Spectromarine** and **Luhede et al. 2025** occupy the adjacent space. What we hold
    is (a) **the calibrated cost pair** — C_fa and C_hit measured on a real plant, which a competitor
@@ -168,12 +206,12 @@ The visual motif is a running ledger of the bet on the right edge of most slides
    decision record a regulated operator can show a regulator. State plainly what is *not*
    defensible: anyone can build a dashboard, and this is a **switching cost, not a fortress.**
 
-9. **Unit economics.** ACV per plant (P1, mid-capacity) **≈ SAR 300k (~$80k)**. Gross margin
+10. **Unit economics.** ACV per plant (P1, mid-capacity) **≈ SAR 300k (~$80k)**. Gross margin
    **85–90%**, software-only. CAC **SAR 150–400k** P0-led and high-touch — one plant per quarter
    realistically. Payback inside year one on P0+P1. Show the P0→P1 conversion as the core operating
    metric of the company.
 
-10. **The ceiling — say it before they ask.** The market is about **nine existing IWPs in the Gulf
+11. **The ceiling — say it before they ask.** The market is about **nine existing IWPs in the Gulf
    (4.16M m³/d)**, rising with **seven planned** — a small, precisely bounded universe of
    **operators and developers** (ACWA Power, TAQA, Marafiq, Engie, Acciona, GS Inima, Marubeni,
    Aljomaih Energy & Water, Metito) who run 25-year build-own-operate contracts and decide on
@@ -182,7 +220,7 @@ The visual motif is a running ledger of the bet on the right edge of most slides
    hazards on the same rails** (turbidity events, oil, brine intrusion, seasonal organic load).
    Same plant, same decision layer, more decisions.
 
-11. **Why this is buildable by this team — and the structural tailwind.** Software-only, no wet lab,
+12. **Why this is buildable by this team — and the structural tailwind.** Software-only, no wet lab,
     no fabrication. The controller, the alert and the decision layer run on **public and replayed
     data** today — the demo already exists, and the measured window is our own computation. The only
     missing input is one plant's records, and access costs nothing but a conversation. **Vision 2030:
@@ -194,7 +232,7 @@ The visual motif is a running ledger of the bet on the right edge of most slides
     this profile. **The Kingdom's own hackathon program is where this project came from.** Any
     Vision 2030 statistic must be re-verified against a primary source before it goes on a slide.
 
-12. **The ask — and the terms in plain language.** What we want now: a **SAFE of SAR 600k–1.5M
+13. **The ask — and the terms in plain language.** What we want now: a **SAFE of SAR 600k–1.5M
     (~$160–400k)** to fund one plant integration and two hires, *or* a non-dilutive equivalent from
     the national ladder. What the money buys: convert one retrospective into one paid copilot and one
     reference plant. What we promise to report: **if the plant's records show no bloom cost, we will
@@ -211,7 +249,7 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 - **Stat cards, not sentences.** Large numerals for `28.8 years`, `6,714 days`, `2.84%`,
   `63.1 µg/L`, `28%`, `90% vs 30%`, `SAR 300k ACV`, `85–90% margin`, and **`R = 10 / p* ≈ 9%`
   (R ≥ 9)**. There is no `$15M` card — that figure is retired.
-- **Slide 7 is the hero.** The threshold axis must be the single most striking graphic in the
+- **Slide 8 is the hero.** The threshold axis must be the single most striking graphic in the
   deck. If someone photographs one slide, it is that one.
 - No stock photos of water, no clip art, no 3D bevels, no emoji. Sans-serif. Generous whitespace.
 
@@ -310,5 +348,12 @@ smarter than the deck. Never oversell — the asymmetry argument is strong enoug
 - **"Why would fishers report for you?"** It has to give them something back — a shared bloom map,
   or a faster warning for their own boats, or a small incentive. Say plainly that the **incentive
   design is unsolved** and is a real risk to this feature.
+- **"Can fishers actually tell one bloom from another?"** No, and **we do not claim it**: they are
+  validated at **where and when, not at what** — the evidence supports their local knowledge of
+  bloom *locations and timing* (Puerto Rico ciguatera hotspots, 35-fold cell counts; Blake et al.,
+  *Marine Policy* 2022), not species identification from a field photo, which no study validates.
+  The classifier makes the provisional call and the plant confirms.
+- **"Does this app exist?"** No. **No fisher is enrolled, no channel is connected, and no app is
+  published** — the fisher-intake channel is a design proposal, like the detection layer itself.
 
-Deliver all 12 slides.
+Deliver all 13 slides.
