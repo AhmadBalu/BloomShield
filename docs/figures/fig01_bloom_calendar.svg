@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="580" viewBox="0 0 980 580" role="img" aria-label="Measured bloom calendar at the intake">
+<title>Measured bloom calendar at the intake</title>
+<rect width="980" height="580" fill="#08131f"/>
+<rect x="0" y="0" width="980" height="4" fill="#5fd4ff"/>
+<text x="40" y="54" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="25" fill="#eaf6ff" font-weight="bold" text-anchor="start" letter-spacing="0" opacity="1.0">The bloom window is known — it is not a guess</text>
+<text x="40" y="80" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#8fb0c6" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">Copernicus CMEMS L3 multi-4 km daily chlorophyll-a · Fujairah box 56.8–57.6°E, 24.8–25.6°N · 1998–2026 · 6,714 valid</text>
+<text x="40" y="99" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#8fb0c6" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">days</text>
+<line x1="62" y1="440.0" x2="916" y2="440.0" stroke="#33454f" stroke-width="1" opacity="0.9"/>
+<text x="54" y="444.0" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="11.5" fill="#5b7f96" font-weight="normal" text-anchor="end" letter-spacing="0" opacity="1.0">0</text>
+<line x1="62" y1="362.5" x2="916" y2="362.5" stroke="#33454f" stroke-width="1" stroke-dasharray="2 4" opacity="0.55"/>
+<text x="54" y="366.5" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="11.5" fill="#5b7f96" font-weight="normal" text-anchor="end" letter-spacing="0" opacity="1.0">25</text>
+<line x1="62" y1="285.0" x2="916" y2="285.0" stroke="#33454f" stroke-width="1" stroke-dasharray="2 4" opacity="0.55"/>
+<text x="54" y="289.0" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="11.5" fill="#5b7f96" font-weight="normal" text-anchor="end" letter-spacing="0" opacity="1.0">50</text>
+<line x1="62" y1="207.5" x2="916" y2="207.5" stroke="#33454f" stroke-width="1" stroke-dasharray="2 4" opacity="0.55"/>
+<text x="54" y="211.5" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="11.5" fill="#5b7f96" font-weight="normal" text-anchor="end" letter-spacing="0" opacity="1.0">75</text>
+<line x1="62" y1="130.0" x2="916" y2="130.0" stroke="#33454f" stroke-width="1" stroke-dasharray="2 4" opacity="0.55"/>
+<text x="54" y="134.0" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="11.5" fill="#5b7f96" font-weight="normal" text-anchor="end" letter-spacing="0" opacity="1.0">100</text>
+<rect x="70" y="387.3" width="58" height="52.7" rx="3" fill="#5fd4ff" opacity="0.92"/>
+<text x="99.0" y="378.3" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">17</text>
+<text x="99.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">Jan</text>
+<rect x="140" y="145.5" width="58" height="294.5" rx="3" fill="#5fd4ff" opacity="0.92"/>
+<text x="169.0" y="136.5" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">95</text>
+<text x="169.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">Feb</text>
+<rect x="210" y="266.4" width="58" height="173.60000000000002" rx="3" fill="#5fd4ff" opacity="0.92"/>
+<text x="239.0" y="257.4" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">56</text>
+<text x="239.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">Mar</text>
+<rect x="280" y="412.1" width="58" height="27.9" rx="3" fill="#5fd4ff" opacity="0.92"/>
+<text x="309.0" y="403.1" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">9</text>
+<text x="309.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">Apr</text>
+<rect x="350" y="437" width="58" height="3" rx="1.5" fill="#fbbf24" opacity="0.55"/>
+<text x="379.0" y="426" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#fbbf24" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">0</text>
+<text x="379.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">May</text>
+<rect x="420" y="437" width="58" height="3" rx="1.5" fill="#fbbf24" opacity="0.55"/>
+<text x="449.0" y="426" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#fbbf24" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">0</text>
+<text x="449.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">Jun</text>
+<rect x="490" y="437" width="58" height="3" rx="1.5" fill="#fbbf24" opacity="0.55"/>
+<text x="519.0" y="426" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#fbbf24" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">0</text>
+<text x="519.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">Jul</text>
+<rect x="560" y="437" width="58" height="3" rx="1.5" fill="#fbbf24" opacity="0.55"/>
+<text x="589.0" y="426" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#fbbf24" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">0</text>
+<text x="589.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">Aug</text>
+<rect x="630" y="437" width="58" height="3" rx="1.5" fill="#fbbf24" opacity="0.55"/>
+<text x="659.0" y="426" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#fbbf24" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">0</text>
+<text x="659.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">Sep</text>
+<rect x="700" y="437" width="58" height="3" rx="1.5" fill="#fbbf24" opacity="0.55"/>
+<text x="729.0" y="426" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#fbbf24" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">0</text>
+<text x="729.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">Oct</text>
+<rect x="770" y="409.0" width="58" height="31.0" rx="3" fill="#5fd4ff" opacity="0.92"/>
+<text x="799.0" y="400.0" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">10</text>
+<text x="799.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">Nov</text>
+<rect x="840" y="427.6" width="58" height="12.4" rx="3" fill="#5fd4ff" opacity="0.92"/>
+<text x="869.0" y="418.6" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">4</text>
+<text x="869.0" y="462" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">Dec</text>
+<path d="M70 106 H478" stroke="#5fd4ff" stroke-width="2" fill="none"/>
+<text x="274.0" y="98" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#5fd4ff" font-weight="bold" text-anchor="middle" letter-spacing="1.2" opacity="1.0">BLOOM SEASON — Nov to Apr</text>
+<path d="M490 106 H898" stroke="#fbbf24" stroke-width="2" fill="none"/>
+<text x="694.0" y="98" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#fbbf24" font-weight="bold" text-anchor="middle" letter-spacing="1.2" opacity="1.0">MAY–OCT — ZERO AT THIS THRESHOLD</text>
+<line x1="40" y1="524" x2="940" y2="524" stroke="#33454f" stroke-width="1" opacity="1.0"/><text x="40" y="540" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12" fill="#5b7f96" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">Threshold: CHL &gt; 5 µg/L · 191 bloom days = 2.84% of observed days · ~3.1 events/yr · median event 1 day (longest 13). NOT a cell count</text><text x="40" y="557" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12" fill="#5b7f96" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">and NOT TEP — a satellite surrogate. At ≤1 µg/L, 62 Jun–Oct days appear.</text>
+</svg>

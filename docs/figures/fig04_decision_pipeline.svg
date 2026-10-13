@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-label="The decision layer pipeline">
+<title>The decision layer pipeline</title>
+<rect width="1000" height="480" fill="#08131f"/>
+<rect x="0" y="0" width="1000" height="4" fill="#5fd4ff"/>
+<text x="40" y="54" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="25" fill="#eaf6ff" font-weight="bold" text-anchor="start" letter-spacing="0" opacity="1.0">A decision layer — not a forecast and not hardware</text>
+<text x="40" y="80" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#8fb0c6" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">We consume the forecast the plant already receives and return one action</text>
+<rect x="60" y="150" width="200" height="150" rx="8" fill="#0f2131" stroke="#5b7f96" stroke-width="1.6" opacity="1.0"/>
+<text x="160.0" y="184" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="15" fill="#5b7f96" font-weight="bold" text-anchor="middle" letter-spacing="0.8" opacity="1.0">FORECAST</text>
+<text x="160.0" y="216" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">Already arriving</text>
+<text x="160.0" y="237" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">(SWCC / SEAWATCH /</text>
+<text x="160.0" y="258" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">national AI)</text>
+<rect x="116.0" y="270" width="88" height="20" rx="10" fill="#5b7f96" opacity="0.16"/>
+<text x="160.0" y="284" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="10.5" fill="#5b7f96" font-weight="bold" text-anchor="middle" letter-spacing="0.7" opacity="1.0">NOT OURS</text>
+<path d="M272 218.0 l16 7 l-16 7 z" fill="#8fb0c6"/>
+<rect x="300" y="150" width="200" height="150" rx="8" fill="#0f2131" stroke="#5fd4ff" stroke-width="1.6" opacity="1.0"/>
+<text x="400.0" y="184" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="15" fill="#5fd4ff" font-weight="bold" text-anchor="middle" letter-spacing="0.8" opacity="1.0">DECISION LAYER</text>
+<text x="400.0" y="216" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">Cost-loss rule</text>
+<text x="400.0" y="237" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">p &gt; p* = 1/(1+R)</text>
+<text x="400.0" y="258" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">→ ACT or WAIT</text>
+<rect x="356.0" y="270" width="88" height="20" rx="10" fill="#5fd4ff" opacity="0.16"/>
+<text x="400.0" y="284" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="10.5" fill="#5fd4ff" font-weight="bold" text-anchor="middle" letter-spacing="0.7" opacity="1.0">OURS</text>
+<path d="M512 218.0 l16 7 l-16 7 z" fill="#8fb0c6"/>
+<rect x="540" y="150" width="200" height="150" rx="8" fill="#0f2131" stroke="#5fd4ff" stroke-width="1.6" opacity="1.0"/>
+<text x="640.0" y="184" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="15" fill="#5fd4ff" font-weight="bold" text-anchor="middle" letter-spacing="0.8" opacity="1.0">RESPONSE</text>
+<text x="640.0" y="216" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">Which of the five</text>
+<text x="640.0" y="237" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">levers, and when</text>
+<text x="640.0" y="258" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">(seq) 'act' fires</text>
+<rect x="596.0" y="270" width="88" height="20" rx="10" fill="#5fd4ff" opacity="0.16"/>
+<text x="640.0" y="284" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="10.5" fill="#5fd4ff" font-weight="bold" text-anchor="middle" letter-spacing="0.7" opacity="1.0">OURS</text>
+<path d="M752 218.0 l16 7 l-16 7 z" fill="#8fb0c6"/>
+<rect x="780" y="150" width="200" height="150" rx="8" fill="#0f2131" stroke="#5b7f96" stroke-width="1.6" opacity="1.0"/>
+<text x="880.0" y="184" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="15" fill="#5b7f96" font-weight="bold" text-anchor="middle" letter-spacing="0.8" opacity="1.0">PLANT</text>
+<text x="880.0" y="216" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">Existing train:</text>
+<text x="880.0" y="237" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">draw · DAF · GMF</text>
+<text x="880.0" y="258" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#8fb0c6" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">· UF · throttle</text>
+<rect x="836.0" y="270" width="88" height="20" rx="10" fill="#5b7f96" opacity="0.16"/>
+<text x="880.0" y="284" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="10.5" fill="#5b7f96" font-weight="bold" text-anchor="middle" letter-spacing="0.7" opacity="1.0">THEIRS</text>
+<path d="M880 318 V362 H390 V322" fill="none" stroke="#7ee0a0" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M382 330 l8 -10 l8 10 z" fill="#7ee0a0"/>
+<text x="635" y="384" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12.5" fill="#7ee0a0" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">ONE PLANT'S OWN RECORDS — calibration closes the loop (and can kill the rule)</text>
+<line x1="40" y1="424" x2="960" y2="424" stroke="#33454f" stroke-width="1" opacity="1.0"/><text x="40" y="440" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12" fill="#5b7f96" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">Advisory: a human authorises every action. We add no hardware, claim no fouling control, and do not claim the forecast. Validation is a</text><text x="40" y="457" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12" fill="#5b7f96" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">retrospective on the plant's closed records.</text>
+</svg>

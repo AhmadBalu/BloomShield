@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460" role="img" aria-label="Removal gap between chlorophyll and TEP">
+<title>Removal gap between chlorophyll and TEP</title>
+<rect width="980" height="460" fill="#08131f"/>
+<rect x="0" y="0" width="980" height="4" fill="#5fd4ff"/>
+<text x="40" y="54" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="25" fill="#eaf6ff" font-weight="bold" text-anchor="start" letter-spacing="0" opacity="1.0">It is not the cells — it is what they leak</text>
+<text x="40" y="80" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#8fb0c6" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">Conventional pretreatment at a full-scale 300,000 m³/d SWRO plant (peer-reviewed, non-attributed)</text>
+<rect x="60" y="150" width="700" height="44" rx="6" fill="#0f2131" opacity="1.0"/>
+<rect x="60" y="150" width="630.0" height="44" rx="6" fill="#5fd4ff" opacity="0.9"/>
+<text x="76" y="179" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="14.5" fill="#08131f" font-weight="bold" text-anchor="start" letter-spacing="0" opacity="1.0">Chlorophyll-a removed</text>
+<text x="778" y="180" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="17" fill="#5fd4ff" font-weight="bold" text-anchor="start" letter-spacing="0" opacity="1.0">≈90%</text>
+<rect x="60" y="220" width="700" height="44" rx="6" fill="#0f2131" opacity="1.0"/>
+<rect x="60" y="220" width="630.0" height="44" rx="6" fill="#5fd4ff" opacity="0.9"/>
+<text x="76" y="249" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="14.5" fill="#08131f" font-weight="bold" text-anchor="start" letter-spacing="0" opacity="1.0">Silt density index (SDI) removed</text>
+<text x="778" y="250" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="17" fill="#5fd4ff" font-weight="bold" text-anchor="start" letter-spacing="0" opacity="1.0">≈90%</text>
+<rect x="60" y="290" width="700" height="44" rx="6" fill="#0f2131" opacity="1.0"/>
+<rect x="60" y="290" width="210.0" height="44" rx="6" fill="#ff8080" opacity="0.9"/>
+<text x="76" y="319" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="14.5" fill="#08131f" font-weight="bold" text-anchor="start" letter-spacing="0" opacity="1.0">Transparent exopolymer particles (TEP) removed</text>
+<text x="778" y="320" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="17" fill="#ff8080" font-weight="bold" text-anchor="start" letter-spacing="0" opacity="1.0">≈30%</text>
+<line x1="270.0" y1="290" x2="690.0" y2="290" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 4" opacity="1.0"/>
+<text x="480.0" y="324" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#fbbf24" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">THE GAP  ≈60 points — and the dissolved fraction is the one that fouls RO</text>
+<line x1="40" y1="404" x2="940" y2="404" stroke="#33454f" stroke-width="1" opacity="1.0"/><text x="40" y="420" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12" fill="#5b7f96" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">Consequence: 'kill the bloom' can make fouling WORSE — lysing cells releases the AOM/TEP that survives pretreatment. No-lysis is also a</text><text x="40" y="437" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="12" fill="#5b7f96" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">public-health argument (retain toxins intracellularly for upstream removal).</text>
+</svg>
