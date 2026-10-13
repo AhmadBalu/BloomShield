@@ -30,7 +30,8 @@
  *     are modelled projections for a design that has never been deployed.
  */
 
-/** The channel a fisher can actually use to get a photo to the plant. */
+/** The channel ladder. The fisher app (prototype in app/) is the primary rung;
+ *  messaging apps and radio are fallbacks for crews who will not install anything. */
 export interface FisherChannel {
   key: string;
   name: string;
@@ -54,12 +55,21 @@ export interface FisherChannel {
  */
 export const FISHER_CHANNELS: FisherChannel[] = [
   {
+    key: "app",
+    name: "BloomShield fisher app (prototype)",
+    fisherAction: "Open the app, take the photo, send — a receipt comes back instantly.",
+    why: "The primary rung: the richest payload (photo + coarse position + sea state), an offline queue built in, and the crew sees the shared regional map in return.",
+    limit: "A web prototype in the repo (app/) — no backend yet, nothing leaves the device; not published to any app store.",
+    modelledSharePct: 45,
+    offlineCapable: true,
+  },
+  {
     key: "telegram",
     name: "Telegram bot",
     fisherAction: "Send the photo to the bot's chat — same app the crew already uses.",
     why: "No install, no account to create, no app-store step. Lowest friction for a crew that will not adopt a new app.",
     limit: "Needs mobile data. Data coverage offshore is intermittent, so this is the primary rung, not the only one.",
-    modelledSharePct: 55,
+    modelledSharePct: 25,
     offlineCapable: false,
   },
   {
@@ -68,7 +78,7 @@ export const FISHER_CHANNELS: FisherChannel[] = [
     fisherAction: "Send the photo to the plant's public number.",
     why: "The default messaging app for boat crews in the Gulf; a photo and a location share in two taps.",
     limit: "Photo metadata (position, time) is stripped by the app, so the crew must confirm the position by hand.",
-    modelledSharePct: 25,
+    modelledSharePct: 15,
     offlineCapable: false,
   },
   {
@@ -77,7 +87,7 @@ export const FISHER_CHANNELS: FisherChannel[] = [
     fisherAction: "Text a short code with the position and an MMS photo.",
     why: "Works on the weakest signal and on non-smartphone handsets still in service on small boats.",
     limit: "Image quality is heavily compressed — a degraded photo weakens the classifier call, so it counts as a lower tier.",
-    modelledSharePct: 12,
+    modelledSharePct: 8,
     offlineCapable: false,
   },
   {
@@ -86,7 +96,7 @@ export const FISHER_CHANNELS: FisherChannel[] = [
     fisherAction: "Capture with the bot while out of signal; the report uploads when the boat regains data.",
     why: "Reports taken offshore at the moment of sighting are the most valuable and the least connectable. The queue protects them.",
     limit: "The report arrives hours late. Useful for the climatology and the next event, not for today's decision.",
-    modelledSharePct: 6,
+    modelledSharePct: 5,
     offlineCapable: true,
   },
   {
@@ -190,6 +200,22 @@ export const FISHER_PIPELINE: PipelineStep[] = [
     detail:
       "The report updates the prior. The plant acts when the modelled probability clears the cost-loss threshold — and that threshold is a projection, not a measurement.",
     allowed: "Sequenced pretreatment response within the five standard options.",
+    human: true,
+  },
+  {
+    at: "t+15:05",
+    title: "Regional bloom database",
+    detail:
+      "The screened report lands in the regional bloom-report database — one entry per coarse cell and day. This shared record, not any single plant's queue, is the asset.",
+    allowed: "Stored and versioned. No response change.",
+    human: false,
+  },
+  {
+    at: "t+15:30",
+    title: "Broadcast to every plant in the area",
+    detail:
+      "Corroborated anomalies are pushed to all desalination intakes in range — and back to the crews as the shared map. One report serves every intake; the shared map is part of what a fisher gets back.",
+    allowed: "Advisory data to subscriber plants. Never a control signal — each plant's own decision layer and a human decide.",
     human: true,
   },
   {

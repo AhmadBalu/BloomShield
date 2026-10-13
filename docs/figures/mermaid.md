@@ -23,18 +23,19 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    F["Fishing crew sees discoloured water<br/>takes a photo at sea"] --> CH
-    CH{"Channel"} --> T["Telegram bot - primary"]
+    F["Fishing crew sees discoloured water<br/>takes a photo at sea"] --> APP["BloomShield fisher app - PRIMARY<br/>prototype in app/ - no backend yet"]
+    APP --> CH{"Fallbacks for crews who will not install anything"}
+    CH --> T["Telegram bot"]
     CH --> W["WhatsApp Business"]
-    CH --> S["SMS / MMS fallback"]
+    CH --> S["SMS / MMS"]
     CH --> O["Offline queue - uploads on return"]
     CH --> V["VHF via shore station<br/>voice only - no photo"]
-    T & W & S & O & V --> Q["Report received<br/>stamped UNVALIDATED<br/>coarse position by design"]
-    Q --> CL["Classifier - provisional taxon call<br/>no accuracy figure of ours"]
+    APP & T & W & S & O & V --> DB1["REGIONAL BLOOM DATABASE<br/>one entry per coarse cell + day"]
+    DB1 --> CL["Deep-learning validity screen<br/>provisional call - no accuracy figure of ours"]
     CL --> G{"Corroboration gate"}
     G -->|"lone report"| C1["Cheap reversible action only<br/>NEVER throttle or shutdown"]
-    G -->|"second vessel or satellite match"| C2["Feeds the decision layer"]
-    C2 --> P["Plant sample confirms - T3"]
+    G -->|"second vessel or satellite match"| BR["BROADCAST to every desalination<br/>plant in the area - advisory only,<br/>never a control signal"]
+    BR --> P["Plant sample confirms - T3<br/>each plant's own decision + a human"]
 ```
 
 ## Verification ladder T0–T3

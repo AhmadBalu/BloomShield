@@ -165,7 +165,7 @@ The visual motif is a running ledger of the bet on the right edge of most slides
    `../research/IMAGE_DETECTION_PRIOR_ART.md`.
 
 7. **A crew at sea sees it first — the fisher-intake channel** *(the classifier side a design proposal; a working local web prototype exists in `app/`; no fisher enrolled, nothing deployed)*. **A working web prototype of this channel exists in the repo (`app/`)**: Arabic-first RTL, opens the phone camera, attaches a coarse position, issues a receipt with the next steps, and shows a community feed — it runs locally with **no backend and nothing leaves the device**; if the room allows, demo it from a phone. A fishing crew photographs discoloured water **at sea** and reports it to the plant:
-   **Telegram bot primary**, WhatsApp Business, SMS/MMS fallback, an offline capture queue
+   **our fisher app (prototype) primary**, Telegram bot, WhatsApp Business, SMS/MMS fallback, an offline capture queue
    uploaded on return, and VHF relayed by a shore station. Position and time are coarse **by
    design** — a privacy decision, stated as one. The report is stamped **UNVALIDATED** and passes
    a **corroboration gate**: a lone uncorroborated photo can only bias a **cheap reversible
@@ -179,7 +179,7 @@ The visual motif is a running ledger of the bet on the right edge of most slides
    fishing communities recognised anomalies before official confirmation. **But no study validates
    taxon ID from a fisher's field photograph**, and existing citizen-science programmes warn that
    duckweed is routinely mistaken for cyanobacteria — the classifier makes the provisional call
-   and the plant confirms. **The channel is not novel — name the occupants:** EPA bloomWatch, UKCEH
+   and the plant confirms. Screened reports land in a **regional bloom database** and are **pushed to every desalination plant in the area** — one report serves every intake, and the shared map is part of what the fisher gets back. **The channel is not novel — name the occupants:** EPA bloomWatch, UKCEH
    Bloomin' Algae, CyanoTRACKER, Mote Marine's CSIC app, and the PICES-MAFF FishGIS programme in
    Indonesia — all freshwater-cyanobacteria or red-tide public-health reporting, all relying on
    human expert verification, none feeding a desalination intake's pretreatment decision. The only

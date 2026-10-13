@@ -5,7 +5,7 @@ Why: python-pptx's default template renders plain white bullet walls.
 Rendering designed HTML through headless chromium and placing full-bleed
 images gives real typography, colour and layout control.
 
-Doc-set revision: v4.8 (Oct 13, 2026) — 17 slides. Adds the fisher-intake channel (slide 15),
+Doc-set revision: v4.8.1 (Oct 13, 2026) — 17 slides. Slide 15 names the fisher app prototype as the primary channel and adds the regional-database + broadcast step.
   the fisher angle on the detection layer: a fishing crew photographs discoloured water at sea
   and reports it to the plant — Telegram bot primary, WhatsApp Business, SMS/MMS fallback,
   offline capture queue uploaded on return, VHF relayed by a shore station. Position and time
@@ -476,8 +476,11 @@ slides.append(page(f"""<div class="wrap">
   <h1 class="xs">Fishers see it first — validated at where and when, not at what</h1>
   <div class="rule"></div>
   <ul class="b small-ul">
-    <li class="hi">A crew photographs discoloured water at sea and reports it — <b>Telegram bot primary</b>,
-      WhatsApp Business, SMS/MMS fallback, offline queue uploaded on return, VHF via a shore station</li>
+    <li class="hi">A crew photographs discoloured water at sea and reports it — <b>our fisher app primary</b>
+      (prototype in <b>app/</b>), with Telegram, WhatsApp, SMS, an offline queue and VHF as fallbacks for
+      crews who will not install anything</li>
+    <li>Screened reports land in a <b>regional bloom database</b> and are <b>pushed to every desalination
+      plant in the area</b> — one report serves every intake; the shared map is what the crew gets back</li>
     <li class="dim">Position and time coarse <b>by design</b> — a privacy decision. Reports stamped
       <b>UNVALIDATED</b>: a lone photo can only bias a <b>cheap reversible action</b> — never a throttle or shutdown</li>
     <li>Ladder: <b>T0</b> raw photo → <b>T1</b> second independent vessel → <b>T2</b> satellite/buoy match

@@ -70,6 +70,11 @@ do what the validated columns permit: mark *where* and *when* something looked w
 
 ## 3. The channel ladder
 
+**The primary rung is our own fisher app** (web prototype in the repo, `app/`): it collects the
+richest payload and shows the crew the shared regional map in return. The messaging and radio
+rungs below are **fallbacks** — for crews who will not install anything, and for the moment the
+app has no backend and is not published.
+
 Five rungs, ordered by what they cost the fisher in attention. Each exists because the sea does
 not have uniform connectivity, and each has a stated limit.
 
@@ -125,6 +130,32 @@ category, separate from treatment. It adds no device, adds nothing to the treatm
 never claims to control, reduce or optimise the fouling load. It measures where and when the
 water *looks* wrong; it does not treat anything.
 
+## 5b. Where the report goes — the regional database and the broadcast
+
+The pipeline above ends at one plant's decision layer. The full architecture is broader, and the
+broader part is the shared asset:
+
+1. **Ingest.** Every submission — from the fisher app (primary), the messaging fallbacks, or the
+   VHF relay — lands in **one regional bloom-report database**, deduplicated to one entry per
+   coarse cell and day.
+2. **Screen.** The deep-learning validity screen runs on each image: is this water, is this a
+   surface feature, is it consistent with a bloom — producing the provisional taxon call of
+   `DETECTION_LAYER.md`, tagged `UNVALIDATED_FIELD_PHOTO`. The screen **raises and lowers
+   confidence; it never confirms** — no accuracy figure of ours exists, and a photo call is not a
+   laboratory confirmation.
+3. **Corroborate.** The T0–T3 ladder (§6) decides how much weight the entry carries.
+4. **Broadcast.** Corroborated anomalies are **pushed to every desalination plant in the area**,
+   not just the reporting crew's nearest intake — one report serves every intake in range. The
+   same record goes back to the crews as the **shared regional map**, which is half the answer to
+   "why would a fisher report?".
+
+**Fences on the broadcast:** what is pushed is **advisory data** — an observation with a
+verification tier and a timestamp. It is never a control signal, it carries no write path to any
+plant's control system, and each receiving plant's own decision process (and a human) decides
+what, if anything, to do. Unscreened and uncorroborated entries stay inside the database and are
+not broadcast.
+
+---
 ---
 
 ## 6. Verification ladder T0–T3
