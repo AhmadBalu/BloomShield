@@ -1,39 +1,15 @@
 # BloomShield v4 — Pitch Deck Plan & Hostile Q&A
 ## Slide-by-slide, with the source of every number
 
-**Date:** Oct 10, 2026 · **Status:** v4.1 (own content) · **Doc-set revision:** v4.8 (Oct 13, 2026) · **Format:** 3-minute pitch + live demo + Q&A
+**Date:** Oct 10, 2026 · **Status:** v4.1 (own content) · **Doc-set revision:** v4.9 (Oct 13, 2026) — photo-detection/fisher channel removed (founder decision, 2026-10-13) · **Format:** 3-minute pitch + live demo + Q&A
 **Hard rule:** any slide number that is not in `../research/EVIDENCE_LEDGER.md` is deleted or
 tagged **SIMULATED** before rehearsal.
 
 ---
 
-## 1. Deck structure (the render is 17 slides / 3 minutes)
+## 1. Deck structure (the render is 15 slides / 3 minutes)
 
-> **v4.8 note:** the deck rendered by `build_deck.py` (`BloomShield_Pitch.pptx`) is now **17
-> slides**. Slide 15 adds the **fisher-intake channel** — the fisher angle on the detection
-> layer: a fishing crew photographs discoloured water at sea and reports it to the plant
-> (Telegram bot primary, WhatsApp Business, SMS/MMS fallback, offline capture queue uploaded on
-> return, VHF relayed by a shore station); position and time are coarse **by design** (a privacy
-> decision, stated as one); reports are stamped **UNVALIDATED** and pass a corroboration gate —
-> a lone uncorroborated photo can only bias a cheap reversible action, never a throttle or
-> shutdown; verification ladder T0 raw photo → T1 second independent vessel → T2 matched
-> satellite/buoy observation → T3 plant-sample confirmation. **The honest split: fishers are
-> validated at where and when, not at what** (Puerto Rico ciguatera-LEK study — 35-fold more
-> toxin-producing dinoflagellate cells in the hotspots they named; Blake et al., *Marine Policy*
-> 2022; Chile 2016) — but no study validates taxon ID from a fisher's field photograph, and
-> citizen-science programmes report duckweed routinely mistaken for cyanobacteria. The channel
-> is not novel: EPA bloomWatch, UKCEH Bloomin' Algae, CyanoTRACKER, Mote Marine's CSIC app,
-> PICES-MAFF FishGIS (Indonesia) — all freshwater-cyanobacteria or red-tide public-health
-> reporting with human expert verification, none feeds a desalination intake's pretreatment
-> decision; the integration is a domain transfer, grade D. **Status: design proposal, NOT
-> built; no fishers enrolled; no app published; no accuracy figure of ours.**
-
-> **v4.7 note:** the deck rendered by `build_deck.py` (`BloomShield_Pitch.pptx`) was **16
-> slides**. This index adds the **detection layer** — photo-based bloom identification — as
-> row 11, in its argument position: after the product/menu slides and before validation. It is a
-> **design proposal, not built**; we hold **no accuracy figure of our own**, the integration
-> reasoning is grade **D**, and it does not replace the plant's toxin monitoring. Prior art is
-> graded in `../research/IMAGE_DETECTION_PRIOR_ART.md`.
+> **v4.9 note:** the photo-based detection layer (added v4.7) and the fisher-intake channel (added v4.8) were **removed** from the deck and this index by founder decision (2026-10-13). The render is **15 slides**.
 
 > **v4.1 reframe:** the deck is built around a **forecast-aware adaptive pretreatment controller**.
 > The arc: *prediction is already a commodity in the Gulf* → *but a raw forecast gives an operator no
@@ -53,8 +29,6 @@ tagged **SIMULATED** before rehearsal.
 | 8 | **The product — a forecast-aware adaptive controller** | (1) a **forecast alert**: lead time + probability + confidence; (2) a **risk-and-cost decision layer**: act or wait; (3) a **no-lysis response menu**. Advisory; the plant's own levers, no hardware | this repo |
 | 9 | **The decision rule (the money slide)** | Act when the hit is more likely than the false-alarm/hit ratio: **p\* = 1/(1+R)**, **R = (C_hit − C_mit)/C_fa**. Worked default: 250,000 / 25,000 SAR ⇒ **R = 10, p\* ≈ 9%** (holds while R ≥ 9) — avoiding the hit saves far more than a false alarm costs, so even a fairly unlikely forecast justifies pre-dosing | our model (**ESTIMATED**); `../feasibility/FEASIBILITY.md` §4.3 |
 | 10 | **The menu is the industry's own five** | avoid (subsurface intake) · separate gently (coag + DAF) · separate conventionally (coag + GMF) · polish (coag + UF) · contain (throttle + suspend chlorination + DBNPA + CIP). The guide's no-lysis rule rules out oxidant; we add no device. *Suspending chlorination is paired with the plant's toxin barrier and monitoring — never a substitute for them (ledger #11)* | IOC/UNESCO–IDA Guide No. 78 Ch. 9 (B, E30–E35); `../research/RESPONSE_OPTIONS.md` |
-| 11 | **Detection layer — photo-based bloom identification** | A fisher, boat crew or intake operator photographs discoloured water on a phone; an image classifier returns a **taxon call** (bloom vs none; among blooms a buoyant dinoflagellate, diatom or cyanobacteria) that feeds **species-aware response selection** and supplies labelled events to the risk layer. **Design proposal, NOT built; no accuracy figure of our own; integration reasoning grade D** — not a lab confirmation, and it does not replace the plant's toxin monitoring | `../research/IMAGE_DETECTION_PRIOR_ART.md` (prior art, graded) |
-| 11b | **Fisher-intake channel (slide 15 in the render)** | A fishing crew photographs discoloured water **at sea** and reports it to the plant — **Telegram bot primary**, WhatsApp Business, SMS/MMS fallback, an offline capture queue uploaded on return, VHF relayed by a shore station. Position and time are coarse **by design** (a privacy decision, stated as one). The report is stamped **UNVALIDATED** and passes a corroboration gate — a lone uncorroborated photo can only bias a **cheap reversible action**, never a throttle or shutdown. Verification ladder: **T0** raw photo → **T1** second independent vessel → **T2** matched satellite/buoy observation → **T3** plant-sample confirmation. **The honest split — fishers are validated at where and when, not at what:** fishers' local ecological knowledge identified ciguatera hotspots with **35-fold more toxin-producing dinoflagellate cells** than the areas they called cold (Puerto Rico, 21 commercial fishers, with cell counts and fish toxicity testing); fishermen's LEK reconstructs historical red-tide severity (Blake et al., *Marine Policy* 2022); in the Chile 2016 crisis fishing communities recognised anomalies before official confirmation. But **no study validates taxon ID from a fisher's field photograph**, and existing citizen-science programmes warn that duckweed is routinely mistaken for cyanobacteria — the classifier makes the provisional call and the plant confirms. The channel is **not novel** — name the occupants: **EPA bloomWatch, UKCEH Bloomin' Algae, CyanoTRACKER, Mote Marine's CSIC app, PICES-MAFF FishGIS (Indonesia)** — all freshwater-cyanobacteria or red-tide public-health reporting, all relying on human expert verification, none feeding a desalination intake's pretreatment decision; the integration is a domain transfer, **grade D**. **Status: design proposal, NOT built; no fishers enrolled; no app published; no accuracy figure of ours** | Puerto Rico ciguatera LEK study (peer-reviewed); Blake et al. 2022; Chile 2016 crisis reporting; prior art graded in `../research/IMAGE_DETECTION_PRIOR_ART.md` |
 | 12 | **How we prove it** | Pre-registered tests (T1–T8) on one plant's records; we beat the naive baseline or report the null; the decision threshold is calibrated from the plant's own false-alarm vs hit costs | `../feasibility/FEASIBILITY.md` §3; `../feasibility/RETROSPECTIVE_PROTOCOL.md` §4b |
 | 13 | **Business** | P0 retrospective (SAR 60–120k) → P1 Copilot (SAR 15–35k/plant/month) → P2 control integration; share-of-savings alternative; honest niche ceiling | `../business/BUSINESS_MODEL.md` |
 | 14 | **The ask** | One plant's records under NDA + a mentor introduction. That is the whole ask. | — |

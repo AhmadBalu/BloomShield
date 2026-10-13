@@ -3,7 +3,7 @@
 <rect width="980" height="580" fill="#08131f"/>
 <rect x="0" y="0" width="980" height="4" fill="#5fd4ff"/>
 <text x="40" y="54" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="25" fill="#eaf6ff" font-weight="bold" text-anchor="start" letter-spacing="0" opacity="1.0">Every claim carries its grade</text>
-<text x="40" y="80" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#8fb0c6" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">Evidence ledger v4.7 · 39 graded entries · A peer-reviewed · B institutional · C vendor/secondary · D our reasoning · X</text>
+<text x="40" y="80" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#8fb0c6" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">Evidence ledger v4.7 · 40 graded entries · A peer-reviewed · B institutional · C vendor/secondary · D our reasoning · X</text>
 <text x="40" y="99" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="13.5" fill="#8fb0c6" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">unverified</text>
 <rect x="90" y="224.0" width="110" height="176.0" rx="4" fill="#5fd4ff" opacity="0.9"/>
 <text x="145.0" y="212.0" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="19" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">11</text>
@@ -17,8 +17,8 @@
 <text x="457.0" y="324.0" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="19" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">4</text>
 <text x="457.0" y="426" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="14.5" fill="#fbbf24" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">Grade C</text>
 <text x="457.0" y="448" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="10.5" fill="#5b7f96" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">vendor / secondary</text>
-<rect x="558" y="304.0" width="110" height="96.0" rx="4" fill="#8fb0c6" opacity="0.9"/>
-<text x="613.0" y="292.0" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="19" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">6</text>
+<rect x="558" y="288.0" width="110" height="112.0" rx="4" fill="#8fb0c6" opacity="0.9"/>
+<text x="613.0" y="276.0" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="19" fill="#eaf6ff" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">7</text>
 <text x="613.0" y="426" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="14.5" fill="#8fb0c6" font-weight="bold" text-anchor="middle" letter-spacing="0" opacity="1.0">Grade D</text>
 <text x="613.0" y="448" font-family="DejaVu Sans, Segoe UI, Helvetica, sans-serif" font-size="10.5" fill="#5b7f96" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">our own reasoning</text>
 <rect x="714" y="352.0" width="110" height="48.0" rx="4" fill="#ff8080" opacity="0.9"/>

@@ -1,16 +1,15 @@
 # BloomShield v4 — Problem Statement & Positioning
 ## From "algae present" to "response latency": the bloom-cost problem, stated as money
 
-**Date:** Oct 10, 2026 · **Status:** v4.7 (Oct 13, 2026) — forecast-aware adaptive pretreatment controller · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v4.9 (Oct 13, 2026) — forecast-aware adaptive pretreatment controller · **Author:** Ahmd + Hermes
 _(Body markers `v4.1`/`v4.2` are historical change notes — when each correction landed.)_
 **Supersedes:** v3 `problem/PROBLEM_STATEMENT.md` (v3 remains in the repo as lineage)
 
-> **v4.7 note (photo-based bloom identification).** The project's **detection layer**
-> (`../architecture/DETECTION_LAYER.md`) is added as a first-class component. It closes the
-> **species-unknown-at-the-intake** gap stated in §3.2 — satellites give concentration, not
-> species. It is a **design proposal — NOT built**, graded **D** (ledger E53); no accuracy figure
-> of ours is quoted, and it is never a substitute for the plant's lab confirmation or its toxin
-> monitoring.
+> **v4.9 note (2026-10-13).** The photo-based bloom identification / fisher-reporting feature
+> (v4.7–v4.8) was **removed from the project by founder decision** — it is no longer part of any
+> product surface, and `../architecture/DETECTION_LAYER.md` was deleted (git history preserves
+> it). The species gap described in §3.2 stands as an open gap; the plant's lab sample remains
+> the only taxon input. Ledger **E53/E54 struck** as **RETRACTED/RETIRED v4.9**.
 
 ---
 
@@ -167,13 +166,11 @@ them returns a **taxon**. At the intake, at the moment the decision has to be ma
 generally does **not** know whether the bloom is a buoyant dinoflagellate, a diatom or a
 cyanobacterium — and the species is what decides which response is right (the bullets above). The
 plant's lab sample can name the organism, but it is a spot check that arrives late. That is a gap
-in the *observation*, not in the forecast, and it is the gap the project's **photo-based bloom
-identification (community / fisher reporting + image classification)** component is designed to
-close (`../architecture/DETECTION_LAYER.md`): a fisher, boat crew, intake operator or coastal
-resident photographs discoloured water on a phone; an image classifier returns a taxon call; the
-call feeds the species-aware selection below and supplies labelled bloom events to the risk layer.
-It is a **design proposal — NOT built** (grade **D**, ledger E53), it needs no capital equipment,
-and it is never a substitute for the plant's lab confirmation or its toxin monitoring.
+in the *observation*, not in the forecast — and it stays an **open gap**: no photo-based or
+community-reporting component fills it (a v4.7–v4.8 design proposal to that effect was **removed
+from the project in v4.9** by founder decision; ledger E53/E54 struck as RETRACTED/RETIRED).
+The plant's lab sample remains the only taxon input, and the species-aware selection below runs
+on it when it exists and on the concentration signals when it does not.
 
 So the operator's real question is not *"is a bloom coming?"* — they know. It is:
 
@@ -234,10 +231,10 @@ cheapest adequate response **for the species detected and the confidence that it
 is the sale.
 
 **Where the species input comes from.** Where the plant already knows the taxon (a lab sample, a
-historian flag), that is the input. Where it does not, the project's **detection layer**
-(`../architecture/DETECTION_LAYER.md`) is the design that supplies a taxon call from a coastal
-photograph — a **design proposal, not a built classifier**, tagged unvalidated and corroborated
-before it may drive an irreversible action.
+historian flag), that is the input. Where it does not, the species axis is simply absent — the
+selection falls back on the concentration signals and states the unknown. (The v4.7–v4.8
+photo/community-reporting design that filled this slot was **removed in v4.9** by founder
+decision; ledger E53/E54 struck as RETRACTED/RETIRED.)
 
 The "unoccupied space" claim is **falsified and retracted** (ledger E21 retracted,
 C18). What was found: **SEAWATCH® (Fugro)** already sells desalination intake forecasts and

@@ -19,7 +19,6 @@ All prices **ESTIMATED** · all savings **MODELLED** until one plant's own recor
 |---|---|---|
 | P1 — Decision layer (the engine) | **15,000 – 35,000** | mid-capacity plant ≈ 25,000/month → **ACV ≈ SAR 300k/yr (~$80k)** |
 | P2 — Response Control licence (optional) | 15,000 | only if they bought the integration |
-| P5 — Fisher photo reporting | 2,000 – 5,000 (or bundled free with P1) | it is our data-collection machine, not a paywall |
 | P3 service contract (if buoy sold) | ~2,000 – 5,000 | sensor cleaning 2–4×/season + calibration |
 
 **Typical all-in year 1 (no hardware):**

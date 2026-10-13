@@ -1,12 +1,13 @@
 # BloomShield v4 — Business Model
 ## Selling avoided bloom cost to SWRO operators
 
-**Date:** Oct 10, 2026 · **Status:** v4.7 (Oct 13, 2026) · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v4.9 (Oct 13, 2026) · **Author:** Ahmd + Hermes
 
-> **v4.7 note (photo-based bloom identification → P5).** A new tier is added to the product
-> ladder: **P5, Photo-based bloom identification (community / fisher reporting + image
-> classification)**. It is a **design proposal — NOT built** (grade **D**, ledger E53); no
-> accuracy figure of ours is quoted. See §2.3.
+> **v4.9 note (2026-10-13) — P5 removed.** By founder decision, the photo-based bloom
+> identification / fisher-reporting feature (tier **P5**) is **removed from the project** — it is
+> no longer part of any product surface, and §2.3 is deleted. The ladder returns to **P0–P4**.
+> Ledger **E53/E54 struck** as **RETRACTED/RETIRED v4.9**; forbidden claim **#16** remains in
+> force (no working classifier exists).
 
 ---
 
@@ -20,7 +21,7 @@
 
 ---
 
-## 2. What we sell (six offerings, one ladder)
+## 2. What we sell (five offerings, one ladder)
 
 | # | Product | What the operator gets | Price (draft) | Type |
 |---|---|---|---|---|
@@ -29,7 +30,6 @@
 | **P2** | **Response Control** | Forecast-aware sequencing of response mode / dose / timing across the industry-standard five, no-oxidant guardrail, audit trail for regulators | **SAR 250–600k** one-time integration + SAR 15k/month | license + SaaS |
 | **P3** | **Monitoring hardware — sensors or a complete buoy** | Water-quality sensing (chlorophyll-a, phycocyanin, turbidity, TOC) supplied as a **sensor package the customer fits to their own buoy**, or as a **complete monitored buoy**. Feeds the prediction model with local data **where no monitoring network exists** | **ESTIMATED** — sensor package and full-buoy tiers; priced per site. See §2.2 | hardware + installation + service |
 | **P4** | **Share-of-savings option** | Same as P1 with fees tied to verified avoided cost | 20–30% of verified avoided cost, year 1 | alternative to P1 |
-| **P5** | **Photo-based bloom identification** (community / fisher reporting + image classification) | The **species axis** the concentration signals lack: a phone photo → taxon call {bloom / no-bloom; buoyant dinoflagellate, diatom, cyanobacteria}, tagged **UNVALIDATED**, feeding species-aware response selection. **Design proposal — NOT built** (grade **D**, E53); no accuracy figure of ours | **ESTIMATED** — SAR 2–5k/site/month (software service), or bundled with P1/P3 at no extra charge. Priced per site. See §2.3 | software + community programme |
 
 **Why P0 first:** operators do not buy metrics they cannot check. A retrospective on *their own*
 records is the cheapest way to make the number credible — and it is the same work as the M2
@@ -47,40 +47,6 @@ step — without it there is no local signal, and without a local signal the pre
 sharpening. We sell the sensing two ways because buyers differ: **bring your own buoy** (sensor package,
 cheapest, uses the customer's existing mooring) or **we supply the buoy** (turnkey, for sites with no
 asset at all).
-
-### 2.3 Photo-based bloom identification (P5) — the species axis
-
-**What it is.** A fisher, boat crew, plant intake operator or coastal resident photographs
-discoloured water on a phone; an image classifier returns a **taxon call** —
-`bloom / no-bloom`, and among blooms `buoyant dinoflagellate` (e.g. *Cochlodinium*,
-*Noctiluca*) / `diatom` / `cyanobacteria` — tagged **UNVALIDATED**. The call feeds the
-**species-aware response selection** (which of the five levers, §2.1) and supplies labelled bloom
-events back to the risk/prediction layer. Satellites give chlorophyll concentration but no
-species; buoys give point chemistry but no spatial extent; the **species is what decides which
-response is right**. A photo is cheap, needs no capital equipment, covers area no buoy reaches,
-and is genuinely taxon-level. Full design: `../architecture/DETECTION_LAYER.md`.
-
-**Why P5, not a fold-in to P3 (one-line justification).** P3 is *capital hardware* with an
-installation motion; P5 is a *software + community-programme* service with an entirely different
-delivery and margin, so folding them would misprice both — but they pair naturally: **hardware
-senses the water, the community reports what it looks like.**
-
-**Target buyer.** The same operator/developer as P1 (`../problem/PROBLEM_STATEMENT.md` §5), and
-the same coverage-gap sites as P3 where the taxon is otherwise unknown at the intake. It needs no
-plant engineering sign-off — the cheapest possible adjacent SKU to attach to a P1 subscription.
-
-**Price (ESTIMATED, our figure).** **SAR 2–5k/site/month** as a software service, or **bundled
-with P1/P3 at no extra charge** where it is an input to a tier the buyer already pays for. Both
-numbers are **ESTIMATED** — we hold no cost, margin or performance figure for an image
-classifier, and this SKU has never been sold.
-
-**Status, stated plainly.** A **design proposal — NOT built** (grade **D**, ledger E53). We have
-no trained classifier, no labelled set, no measured accuracy, and we quote no accuracy figure of
-ours. Its limits travel with it: phone photos are uncontrolled; a labelled training and
-validation set does not exist yet; cyanobacteria-vs-eukaryote discrimination from a field photo
-may be unreliable; species identity often needs microscopy or lab confirmation; and it is **not**
-a substitute for the plant's toxin monitoring or lab confirmation. Prior-art and any published
-classifier performance are catalogued and graded in `../research/IMAGE_DETECTION_PRIOR_ART.md`.
 
 ### 2.1 The deliverable is the decision layer (software IP + optional sensing hardware)
 
@@ -129,7 +95,7 @@ this a resilience story for Saudi regulators, not just an efficiency story for a
 |---|---|---|
 | ACV per plant (P1, mid-capacity) | SAR 300k (~$80k) | SAR 25k/month |
 | Incremental COGS | ~10–15% | cloud + Copernicus access + model maintenance |
-| **Gross margin** | **~85–88% on software (P0–P2; P5 is software-shaped but unbuilt)** | hardware (P3) carries materially lower margin and is quoted per site |
+| **Gross margin** | **~85–88% on software (P0–P2)** | hardware (P3) carries materially lower margin and is quoted per site |
 | CAC (P0-led, high-touch B2B) | SAR 150–400k | 3–6 months of selling, one plant per quarter realistically |
 | Payback | 6–16 months | improving as the reference plant shortens the cycle |
 | Renewal logic | Switching cost rises with history depth (their hydrography + fouling history lives in our model) | target >90% gross retention |
@@ -191,6 +157,8 @@ not into a vacuum — a harder sale, and a more defensible one.
   plant's existing forecast (E25–E27). We sell the decision on top of it.
 - **No claim that the p* ≈ 9% default is calibrated** — C_hit, C_mit and C_fa stay SIMULATED
   until one real plant's bloom + CIP + chemical + production records arrive (M1/G1).
-- **No claim of a working bloom classifier.** P5 is a **design proposal, not built**. We never
-  quote an accuracy figure we have not measured, and we never present a photo taxon call as a
-  laboratory confirmation (forbidden claim #16, `../research/EVIDENCE_LEDGER.md`).
+- **No claim of a working bloom classifier.** No image model exists — the photo-based bloom
+  identification feature was **removed from the project in v4.9** (founder decision; ledger E53
+  struck as RETRACTED/RETIRED). We never quote an accuracy figure we have not measured, and we
+  never present a photo taxon call as a laboratory confirmation (forbidden claim #16,
+  `../research/EVIDENCE_LEDGER.md`).

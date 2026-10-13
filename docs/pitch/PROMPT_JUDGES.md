@@ -1,14 +1,14 @@
 # Prompt: the BloomShield **competition / judges** deck
 
-**Doc-set revision:** v4.8.1 (Oct 13, 2026)
+**Doc-set revision:** v4.9 (Oct 13, 2026) — photo-detection/fisher channel removed (founder decision, 2026-10-13)
 
 Self-contained. Copy everything below the line into Claude / ChatGPT / Gamma / any deck
-generator. Produces a 15-slide defence for a technical hackathon panel — deliberately a
+generator. Produces a 13-slide defence for a technical hackathon panel — deliberately a
 *different deck* from the investor version (`PROMPT_INVESTOR.md`), not a reskin.
 
 ---
 
-You are writing a **15-slide competition deck** for **BloomShield**, entered in a national
+You are writing a **13-slide competition deck** for **BloomShield**, entered in a national
 water-technology hackathon in Saudi Arabia (MiyahThon, Jeddah, December 2026). Write slides —
 headline plus 3–5 short bullets each. Not an essay.
 
@@ -46,32 +46,6 @@ plants. **Two layers, both ours:**
 - **P3 — water-quality sensing — is offered** (sensors for the customer's own buoy, or a complete
   buoy) for sites with **no monitoring network**, where the sensor enables the prediction layer.
   Sensing **measures**; it never treats. Never conflate the two.
-- **A detection layer — photo-based bloom identification — is proposed (a design proposal, NOT
-  built).** A fisher, boat crew, intake operator or coastal resident photographs discoloured water
-  on a phone; an image classifier returns a **taxon call** (bloom vs none; among blooms a buoyant
-  dinoflagellate such as *Cochlodinium* or *Noctiluca*, a diatom, or cyanobacteria) that feeds the
-  species-aware response selection and supplies labelled events to the risk layer. The reasoning: a
-  satellite gives chlorophyll concentration but **not the species**, a buoy gives point chemistry but
-  no spatial extent, and the **species** is what decides which of the five responses is correct.
-  **Status, never softened: a design proposal, NOT built.** We hold **no accuracy figure of our
-  own**; the integration reasoning is ours and is grade **D**. Any classifier performance figure
-  belongs to whoever published it, at their grade, and must be attributed and graded wherever it
-  appears (`../research/IMAGE_DETECTION_PRIOR_ART.md`). It is **not** a laboratory confirmation and
-  does **not** replace the plant's toxin monitoring.
-- **A fisher-intake channel is proposed on top of that detection layer (a design proposal, NOT
-  built).** A fishing crew photographs discoloured water at sea and reports it to the plant —
-  Telegram bot primary, WhatsApp Business, SMS/MMS fallback, an offline capture queue uploaded on
-  return, and VHF relayed by a shore station. Position and time are coarse BY DESIGN (a privacy
-  decision, stated as one). Reports are stamped UNVALIDATED and pass a corroboration gate: a lone
-  uncorroborated photo can only bias a cheap reversible action — never a throttle or shutdown.
-  Verification ladder: T0 raw photo → T1 second independent vessel → T2 matched satellite/buoy
-  observation → T3 plant-sample confirmation. **The honest split — fishers are validated at where
-  and when, not at what** (Puerto Rico ciguatera-LEK study, 35-fold more toxin-producing
-  dinoflagellate cells; Blake et al., *Marine Policy* 2022; Chile 2016) — but no study validates
-  taxon ID from a fisher's field photograph. The channel is not novel: EPA bloomWatch, UKCEH
-  Bloomin' Algae, CyanoTRACKER, Mote Marine's CSIC app, PICES-MAFF FishGIS (Indonesia) — none
-  feeds a desalination intake; the integration is a domain transfer, grade D. **Status: design
-  proposal, NOT built; no fishers enrolled; no app published; no accuracy figure of ours.**
 
 **The technical core:** a bloom's damage is done by the organic matter (AOM/TEP) released when
 cells are **lysed**, not by the intact cells, which pretreat easily. The industry's own reference
@@ -118,7 +92,7 @@ This is the mechanism that wins the room. A team that pre-states its kill criter
 ambushed, and a domain judge can immediately see the difference between a claim and a hope.
 Carry a small grade chip on every number in the deck.
 
-## The 15 slides
+## The 13 slides
 
 1. **Title / the claim.** BloomShield — predict the risk, then decide.
    Subtitle: *Forecasts already say a bloom is coming. We predict this site's own risk, then decide
@@ -216,48 +190,14 @@ Carry a small grade chip on every number in the deck.
     limit:** Spectromarine already sells SWRO water-quality sensing with SCADA integration (E52), so
     we claim **no novel sensor**, and P3 pricing is **ESTIMATED**, per site.
 
-12. **A photo names the species — the detection layer** *(a design proposal, not built)*. A
-    satellite gives bloom **concentration**, a buoy gives **point chemistry** — neither gives the
-    **species**, and the species decides which of the five responses is right. A phone photo plus an
-    image classifier returns a **taxon call**: bloom vs none; among blooms, a buoyant dinoflagellate
-    (*Cochlodinium*, *Noctiluca*), diatom, or cyanobacteria. That call feeds **species-aware
-    selection** and supplies **labelled events** to the risk layer — cheap, area-wide, taxon-level.
-    **State its status on the slide: design proposal, NOT built.** We hold **no accuracy figure of
-    our own**; the integration reasoning is grade **D**; it is **not** a laboratory confirmation and
-    does **not** replace the plant's toxin monitoring. Grade the prior art from
-    `../research/IMAGE_DETECTION_PRIOR_ART.md` — cite it, never an invented figure.
-
-13. **Fishers see it first — validated at where and when, not at what** *(the fisher-intake channel — designed, and built as a local web prototype in `app/`; no fisher enrolled, nothing deployed)* **A working web prototype of this channel exists in the repo (`app/`)**: Arabic-first RTL, opens the phone camera, attaches a coarse position, issues a receipt with the next steps, and shows a community feed — it runs locally with **no backend and nothing leaves the device**; if the room allows, demo it from a phone.. A fishing crew photographs discoloured water at sea
-    and reports it to the plant: **our fisher app (prototype) primary**, Telegram bot, WhatsApp Business, SMS/MMS fallback, an
-    offline capture queue uploaded on return, and VHF relayed by a shore station. Position and time
-    are coarse **by design** — a privacy decision, stated as one. The report is stamped
-    **UNVALIDATED** and passes a **corroboration gate**: a lone uncorroborated photo can only bias a
-    **cheap reversible action** — never a throttle or shutdown. Verification ladder: **T0** raw
-    photo → **T1** second independent vessel → **T2** matched satellite/buoy observation → **T3**
-    plant-sample confirmation. **State the honest split on the slide:** fishers are validated at
-    **where and when, not at what** — fishers' local ecological knowledge identified ciguatera
-    hotspots with **35-fold more toxin-producing dinoflagellate cells** than the areas they called
-    cold (Puerto Rico, 21 commercial fishers, with cell counts and fish toxicity testing);
-    fishermen's LEK reconstructs historical red-tide severity (Blake et al., *Marine Policy* 2022);
-    in the Chile 2016 crisis fishing communities recognised anomalies before official confirmation.
-    **But no study validates taxon ID from a fisher's field photograph**, and existing
-    citizen-science programmes warn that duckweed is routinely mistaken for cyanobacteria — the
-    classifier makes the provisional call and the plant confirms. Screened reports land in a **regional bloom database** and are **pushed to every desalination plant in the area** — one report serves every intake, and the shared map is part of what the fisher gets back. **The channel is not novel — name
-    the occupants:** EPA bloomWatch, UKCEH Bloomin' Algae, CyanoTRACKER, Mote Marine's CSIC app, and
-    the PICES-MAFF FishGIS programme in Indonesia — all freshwater-cyanobacteria or red-tide
-    public-health reporting, all relying on human expert verification, none feeding a desalination
-    intake's pretreatment decision. The only claim that survives is that integration — a **domain
-    transfer, grade D**. **Status, never softened: design proposal, NOT built; no fishers enrolled;
-    no app published; no accuracy figure of ours.**
-
-14. **How we prove it — or kill it.** Pre-registered tests **T1–T8** on one plant's own records,
+12. **How we prove it — or kill it.** Pre-registered tests **T1–T8** on one plant's own records,
     plus decision-layer acceptance tests **D1–D3**: the threshold must move correctly with the cost
     pair, the controller must not churn on noisy probability updates (hysteresis), and **every
     modelled figure must be reproducible from stated inputs.** Kill criteria **K1–K9** written down
     *before* seeing any data. What is **NOT** proven: that our selector improves outcomes — that
     needs a pilot, and we say so on the slide.
 
-15. **The live demo, then the impact and the ask.** The demo is the close: the forecast alert firing
+13. **The live demo, then the impact and the ask.** The demo is the close: the forecast alert firing
     at **~8 h / P = 62%** (provenance tag = **"Surrogate agreement," self-reported, not an accuracy
     figure**), then dragging the **probability slider** and watching the recommendation flip from
     **WAIT to PRE-DOSE at the threshold** — live, not a screenshot. Then the framing: water security
@@ -278,7 +218,7 @@ Carry a small grade chip on every number in the deck.
 - **The falsifier line is typographically distinct** — set it apart and smaller, in amber, with
   a leading arrow. It must never look like a normal bullet.
 - **Slide 9 is the hero.** The threshold axis should be the most striking graphic in the deck.
-- **Slide 15 must be legible as a demo, not described as one** — show the alert and the slider.
+- **Slide 13 must be legible as a demo, not described as one** — show the alert and the slider.
 - No stock photos of water, no clip art, no 3D bevels, no emoji. Sans-serif. Generous whitespace.
 
 ## Hard rules — do not violate
@@ -374,21 +314,4 @@ use it deliberately on slides 4, 6, 7 and 11.
   using your own false-alarm and hit costs. That gap is narrower than "a forecast": it is a
   **domain transfer (grade D)** of cost-loss decision theory to an SWRO intake with a
   no-lysis-constrained response menu, and we say plainly it is **not a moat**.
-- **"Does the classifier actually work?"** We have **not built or validated one, and we hold no
-  accuracy figure**. Published work classifies bloom imagery in controlled conditions; moving to an
-  uncontrolled phone photo is exactly where accuracy is known to degrade. It is a **design
-  proposal**, and we say so.
-- **"Can a phone photo really tell cyanobacteria from algae?"** Possibly not, and **we do not claim
-  it can**. Species identity often needs microscopy or lab confirmation; we treat a photo call as
-  an **unvalidated signal that must be corroborated — never as a confirmation**.
-- **"Why would fishers report for you?"** It has to give them something back — a shared bloom map,
-  or a faster warning for their own boats, or a small incentive. Say plainly that the **incentive
-  design is unsolved** and is a real risk to this feature.
-- **"Can fishers actually tell one bloom from another?"** No, and **we do not claim it**: they are
-  validated at **where and when, not at what** — the evidence supports their local knowledge of
-  bloom *locations and timing* (Puerto Rico ciguatera hotspots, 35-fold cell counts; Blake et al.,
-  *Marine Policy* 2022), not species identification from a field photo, which no study validates.
-  The classifier makes the provisional call and the plant confirms.
-- **"Does this app exist?"** A **web prototype exists in the repo (`app/`)** — Arabic-first, camera photo, coarse geolocation, receipt, community feed; it runs locally with **no backend and nothing sent anywhere**. **No fisher is enrolled, the channel is not connected to any plant, and it is not published to any app store** — the classifier side remains a design proposal.
-
-Deliver all 15 slides.
+Deliver all 13 slides.

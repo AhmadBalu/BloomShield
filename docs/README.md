@@ -1,26 +1,16 @@
 # BloomShield v4 — The Bloom-Fouling Avoidance Platform
 ## Version index & what changed from v3
 
-**Date:** Oct 10, 2026 · **Status:** v4.8 (Oct 13, 2026) · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v4.9 (Oct 13, 2026) · **Author:** Ahmd + Hermes
 **Team:** 4-person Effat University CS team · **Target:** MiyahThon 3 (Jeddah, Dec 2026)
 
-> **v4.7 note (photo-based bloom identification).** A new first-class component is added:
-> **photo-based bloom identification (community / fisher reporting + image classification)** —
-> `architecture/DETECTION_LAYER.md`, figure `figures/fig09_detection_layer.svg`, product tier
-> **P5** (`business/BUSINESS_MODEL.md` §2.3), evidence entry **E53** and forbidden claim **#16**
-> (`research/EVIDENCE_LEDGER.md`). It closes the **species-unknown-at-the-intake** gap: a phone
-> photo → taxon call → species-aware response selection. It is a **design proposal — NOT built**
-> (grade **D**); no accuracy figure of ours is quoted.
-
-> **v4.8 note (fisher intake channel).** The **channel** half of the photo feature is specified:
-> how a photo travels from a boat at sea to the plant — `architecture/FISHER_INTAKE.md` (channel
-> ladder Telegram → WhatsApp → SMS/MMS → offline queue → VHF; coarse position by design; a lone
-> uncorroborated report can only bias a cheap reversible action, never a throttle or shutdown),
-> with graded prior art in `research/FISHER_REPORTING_PRIOR_ART.md`, ledger entry **E54** and
-> forbidden claim **#17**. Governing finding: **fishers are validated at WHERE and WHEN, not at
-> WHAT**. The channel pattern is **occupied** (EPA bloomWatch, Bloomin' Algae, CyanoTRACKER,
-> Mote CSIC, FishGIS, Gigila/Vanuatu) — we claim no novelty for it; only the SWRO-intake
-> integration is ours, grade **D**.
+> **v4.9 note (2026-10-13) — photo-based bloom identification REMOVED.** By founder decision, the
+> **photo-based bloom identification / fisher-reporting feature is removed from the project** —
+> it is no longer part of any product surface (P5 deleted; the ladder returns to P0–P4), and
+> `architecture/DETECTION_LAYER.md`, `architecture/FISHER_INTAKE.md`,
+> `research/IMAGE_DETECTION_PRIOR_ART.md` and `research/FISHER_REPORTING_PRIOR_ART.md` were
+> deleted (git history preserves them). Ledger entries **E53/E54 are struck** as
+> **RETRACTED/RETIRED v4.9**; forbidden claims **#16/#17 remain in force**.
 
 > **Revision note.** This index is at **v4.4 (Oct 12, 2026)**. The `v4.1`/`v4.2` labels below are historical change-log markers (when each change landed), kept as a record.
 >
@@ -88,13 +78,9 @@ v4/
 │   ├── EVIDENCE_LEDGER.md         ← every claim → source → grade → forbidden claims (E1–E54)
 │   ├── RESPONSE_OPTIONS.md        ← the industry-standard five, mined from the IOC/IDA guide (E30–E37)
 │   ├── DECISION_LAYER_PRIOR_ART.md← prior-art check for the act/wait decision rule
-│   ├── IMAGE_DETECTION_PRIOR_ART.md ← prior art + grading for photo taxon classification (sibling deliverable)
-│   ├── FISHER_REPORTING_PRIOR_ART.md← graded prior art for the fisher/community reporting channel + fisher LEK (E54)
 │   └── INDEX.md                   ← change log (v3→v4) and open to-verify list
 ├── architecture/
 │   ├── SYSTEM_ARCHITECTURE.md     ← 3-tier system, data flow, what we build vs buy
-│   ├── DETECTION_LAYER.md         ← photo-based bloom identification (design proposal, NOT built; E53)
-│   ├── FISHER_INTAKE.md           ← the fisher intake channel: photo at sea → plant (design proposal, NOT built; E54)
 │   ├── FCI_MODEL.md               ← the Fouling-Cost Impact model, equations + calibration
 │   ├── CONTROLLER_SPEC.md         ← control states, setpoints, interlocks, fail-safes
 │   ├── MITIGATION_REDESIGN.md     ← carried from v3 (divert → capture → polish)
@@ -103,7 +89,6 @@ v4/
 ├── risk/RISK_REGISTER.md          ← rescored risks with owners + triggers
 ├── test_plan/TEST_PLAN.md         ← bench-free validation: simulation + pilot protocol
 ├── figures/                       ← 9 generated SVG figures (fig01–fig09); see figures/README.md
-│   └── fig09_detection_layer.svg  ← photo → classifier → taxon call → response selection (E53)
 ├── pitch/
 │   ├── EXECUTIVE_SUMMARY.md       ← one-page, for a plant manager or a judge
 │   ├── PITCH_DECK.md              ← slide-by-slide deck plan + judge Q&A
@@ -165,8 +150,7 @@ v4/
 | Forecast alert (lead time + probability) | **D** — our construction on top of the plant's existing forecast (E25–E27); a translation of their signal, not a prediction |
 | Act/wait decision rule (p* ≈ 9%; valid only while R ≥ 9) | **D** — our reasoning; C_hit, C_mit, C_fa stay **SIMULATED** until one plant's records (M1/G1) |
 | **Method-by-species selection + cost-loss threshold** is a *domain transfer*, not a moat | **D** — the adjacent space is **occupied** (SEAWATCH®/Fugro sells desalination intake forecasts with pre-event DAF/dosing activation; Spectromarine sells "predictive biofouling control"; Luhede et al. 2025 applies the same threshold to a fishery). Surviving claim: applying cost-loss decision theory at an SWRO intake with a no-lysis menu — an incumbent can add it in a sprint (E21 **RETRACTED**, C18) |
-| Photo-based bloom identification (P5) | **D** — a **design proposal**, NOT built; no classifier, no labelled set, no accuracy figure of ours (E53). Supplies the species axis the concentration signals lack; never a lab confirmation, never a substitute for toxin monitoring |
-| Fisher intake channel (photo at sea → plant) | **D** — a **design proposal**, NOT built; no fishers enrolled, no app published (E54). Occupied channel pattern — no novelty claimed; the fisher is validated at **where and when, not at what**; a lone uncorroborated report never causes a throttle or shutdown |
+| ~~Photo-based bloom identification (P5) + fisher intake channel~~ | **REMOVED v4.9** — feature deleted from the project by founder decision (2026-10-13); no longer part of any product surface. Ledger E53/E54 struck as **RETRACTED/RETIRED v4.9**; forbidden claims #16/#17 remain in force |
 | Our controller improves outcomes | **UNPROVEN** — simulation + one plant pilot required; this is the whole bet |
 | Market | niche B2B, **single-digit-$M ARR** ceiling; wins MiyahThon, not a unicorn |
 

@@ -1,12 +1,12 @@
 # Prompt: generate the BloomShield pitch deck with an AI
 
-**Doc-set revision:** v4.8 (Oct 13, 2026) · **Generates:** the 17-slide competition deck (`build_deck.py`).
+**Doc-set revision:** v4.9 (Oct 13, 2026) — photo-detection/fisher channel removed (founder decision, 2026-10-13) · **Generates:** the 15-slide competition deck (`build_deck.py`).
 
 Copy everything below the line into Gamma / Copilot / ChatGPT / any deck generator.
 
 ---
 
-You are generating a **17-slide competition pitch deck** for a project called
+You are generating a **14-slide competition pitch deck** for a project called
 **BloomShield**. Output a complete deck, one slide at a time, with a headline and 3–6 short
 bullets per slide. Write it as slides — not as an essay. The slide order below is fixed: it
 mirrors the deck the team actually presents (`docs/pitch/build_deck.py` → `BloomShield_Pitch.pptx`).
@@ -30,25 +30,6 @@ plants. **Two layers, both ours:**
   buoy) for sites with **no monitoring network**, where the sensor is the enabling step for the
   prediction layer. The one hardware fence that still stands is: **we propose no physical
   TREATMENT device** — nothing added to the process train, nothing to buy there.
-- **A detection layer — photo-based bloom identification — is proposed (a design proposal, NOT
-  built).** A fisher, boat crew, intake operator or coastal resident photographs discoloured water
-  on a phone; an image classifier returns a **taxon call** (bloom vs none; among blooms a buoyant
-  dinoflagellate such as *Cochlodinium* or *Noctiluca*, a diatom, or cyanobacteria) that feeds the
-  species-aware response selection and supplies labelled events to the risk layer. The reasoning:
-  a satellite gives chlorophyll concentration but **not the species**, a buoy gives point chemistry
-  but no spatial extent, and the **species** is what decides which of the five responses is
-  correct. **Status, never softened: a design proposal, NOT built.** We hold **no accuracy figure
-  of our own**; the integration reasoning is ours and is grade **D**. Any classifier performance
-  figure belongs to whoever published it, at their grade, and must be attributed and graded
-  wherever it appears (`../research/IMAGE_DETECTION_PRIOR_ART.md`). It is **not** a laboratory
-  confirmation and does **not** replace the plant's toxin monitoring.
-- **The fisher-intake channel** is the fisher angle on that detection layer (slide 15): a fishing
-  crew photographs discoloured water at sea and reports it — Telegram bot primary, WhatsApp
-  Business, SMS/MMS fallback, an offline capture queue uploaded on return, VHF relayed by a shore
-  station. Reports are stamped UNVALIDATED and pass a corroboration gate; the honest split is
-  that **fishers are validated at where and when, not at what**. Status identical: design
-  proposal, NOT built; no fishers enrolled; no app published.
-
 **The core idea:** a raw forecast says *a bloom is coming* — that is not a decision. Every operator
 today either forecasts, or runs one fixed treatment train regardless of what is blooming. The
 adjacent space is **occupied, and we name the occupants rather than deny them**:
@@ -94,7 +75,7 @@ ceiling must be as precise as the engineering.
 - **Never imply endorsement or approval** by SWCC, SWA, MEWA, Monsha'at, KAUST or any university.
   Alignment with stated priorities only.
 
-## The 17 slides
+## The 14 slides
 
 1. **Title** — BloomShield. Subtitle: *A forecast-aware adaptive pretreatment controller. You
    already know the bloom is coming — we decide what to do about it, and when.* Footer:
@@ -201,46 +182,12 @@ ceiling must be as precise as the engineering.
     for **their own buoy**, or **the buoy itself**.* Do not let "no hardware" language contradict P3:
     the fence is on TREATMENT, not on sensing.
 
-14. **A photo names the species — the detection layer** *(a design proposal, not built)*. A
-    satellite gives bloom **concentration**, a buoy gives **point chemistry** — neither gives the
-    **species**, and the species decides which of the five responses is right. A phone photo plus an
-    image classifier returns a **taxon call**: bloom vs none; among blooms, a buoyant dinoflagellate
-    (*Cochlodinium*, *Noctiluca*), diatom, or cyanobacteria. That call feeds **species-aware
-    selection** and supplies **labelled events** to the risk layer — cheap, area-wide, taxon-level.
-    **State its status on the slide: design proposal, NOT built.** We hold **no accuracy figure of
-    our own**; the integration reasoning is grade **D**; it is **not** a laboratory confirmation and
-    does **not** replace the plant's toxin monitoring. Prior art is graded in
-    `../research/IMAGE_DETECTION_PRIOR_ART.md` — cite it, never an invented figure.
-
-15. **Fishers see it first — validated at where and when, not at what** *(a design proposal, not
-    built — the fisher-intake channel)*. A fishing crew photographs discoloured water **at sea** and
-    reports it to the plant: **Telegram bot primary**, WhatsApp Business, SMS/MMS fallback, an
-    offline capture queue uploaded on return, and VHF relayed by a shore station. Position and time
-    are coarse **by design** — a privacy decision, stated as one. The report is stamped
-    **UNVALIDATED** and passes a **corroboration gate**: a lone uncorroborated photo can only bias a
-    **cheap reversible action** — never a throttle or shutdown. Verification ladder: **T0** raw photo
-    → **T1** second independent vessel → **T2** matched satellite/buoy observation → **T3**
-    plant-sample confirmation. **The honest split:** fishers are validated at where and when, not at
-    what — fishers' local ecological knowledge identified ciguatera hotspots with **35-fold more
-    toxin-producing dinoflagellate cells** than the areas they called cold (Puerto Rico, 21
-    commercial fishers, with cell counts and fish toxicity testing); fishermen's LEK reconstructs
-    historical red-tide severity (Blake et al., *Marine Policy* 2022); in the Chile 2016 crisis
-    fishing communities recognised anomalies before official confirmation. **But no study validates
-    taxon ID from a fisher's field photograph**, and existing citizen-science programmes warn that
-    duckweed is routinely mistaken for cyanobacteria — the classifier makes the provisional call and
-    the plant confirms. **The channel is not novel — name the occupants:** EPA bloomWatch, UKCEH
-    Bloomin' Algae, CyanoTRACKER, Mote Marine's CSIC app, and the PICES-MAFF FishGIS programme in
-    Indonesia — all freshwater-cyanobacteria or red-tide public-health reporting, all relying on
-    human expert verification of photos, none feeding a desalination intake's pretreatment decision.
-    The only claim that survives is that integration — a **domain transfer, grade D**. **Status:
-    design proposal, NOT built; no fishers enrolled; no app published; no accuracy figure of ours.**
-
-16. **How we prove it — or kill it** — pre-registered tests on one plant's own records; we beat the
+14. **How we prove it — or kill it** — pre-registered tests on one plant's own records; we beat the
     naive baseline, or we report the null. Kill criteria are written down **before** we see any data
     (K2: if the records show no bloom cost, we report the null and stop selling avoided cost). What
     is **NOT** proven: that our selector improves outcomes — that needs a pilot, and we say so.
 
-17. **One plant. One dataset. Then we know.** — the ask. P0 Retrospective: **SAR 60–120k (est.)** —
+15. **One plant. One dataset. Then we know.** — the ask. P0 Retrospective: **SAR 60–120k (est.)** —
     what did your last bloom actually cost, on your own records, under NDA, free first. P1 Copilot:
     **SAR 15–35k / plant / month (est.)** — the recurring decision layer. Ceiling, honestly:
     **10–20 Gulf plants ≈ a single-digit-$M ARR business.** The ask now: one plant's **12–24 months
@@ -346,22 +293,4 @@ unproven".
   **domain transfer (grade D)** of cost-loss decision theory to an SWRO intake with a
   no-lysis-constrained response menu, and we say plainly it is **not a moat**.
 
-- **"Does the classifier actually work?"** We have **not built or validated one, and we hold no
-  accuracy figure**. Published work classifies bloom imagery in controlled conditions; moving to an
-  uncontrolled phone photo is exactly where accuracy is known to degrade. It is a **design
-  proposal**, and we say so.
-- **"Can a phone photo really tell cyanobacteria from algae?"** Possibly not, and **we do not claim
-  it can**. Species identity often needs microscopy or lab confirmation; we treat a photo call as
-  an **unvalidated signal that must be corroborated — never as a confirmation**.
-- **"Why would fishers report for you?"** It has to give them something back — a shared bloom map,
-  or a faster warning for their own boats, or a small incentive. Say plainly that the **incentive
-  design is unsolved** and is a real risk to this feature.
-- **"Can fishers actually tell one bloom from another?"** No, and **we do not claim it**: they are
-  validated at **where and when, not at what** — the evidence supports their local knowledge of
-  bloom *locations and timing* (Puerto Rico ciguatera hotspots, 35-fold cell counts; Blake et al.,
-  *Marine Policy* 2022), not species identification from a field photo, which no study validates.
-  The classifier makes the provisional call and the plant confirms.
-- **"Does this app exist?"** No. **No fisher is enrolled, no channel is connected, and no app is
-  published** — the fisher-intake channel is a design proposal, like the detection layer itself.
-
-Deliver all 17 slides.
+Deliver all 14 slides.

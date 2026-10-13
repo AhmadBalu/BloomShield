@@ -5,27 +5,9 @@ Why: python-pptx's default template renders plain white bullet walls.
 Rendering designed HTML through headless chromium and placing full-bleed
 images gives real typography, colour and layout control.
 
-Doc-set revision: v4.8.1 (Oct 13, 2026) — 17 slides. Slide 15 names the fisher app prototype as the primary channel and adds the regional-database + broadcast step.
-  the fisher angle on the detection layer: a fishing crew photographs discoloured water at sea
-  and reports it to the plant — Telegram bot primary, WhatsApp Business, SMS/MMS fallback,
-  offline capture queue uploaded on return, VHF relayed by a shore station. Position and time
-  are coarse BY DESIGN (a privacy decision, stated as one). Reports are stamped UNVALIDATED and
-  pass a corroboration gate: a lone uncorroborated photo can only bias a cheap reversible
-  action — never a throttle or shutdown. Verification ladder: T0 raw photo → T1 second
-  independent vessel → T2 matched satellite/buoy observation → T3 plant-sample confirmation.
-  The honest split: fishers are validated at where and when, not at what (Puerto Rico
-  ciguatera-LEK study, 35-fold more toxin-producing dinoflagellate cells in named hotspots;
-  Blake et al., Marine Policy 2022; Chile 2016) — but no study validates taxon ID from a
-  fisher's field photograph, and citizen-science programmes report duckweed routinely mistaken
-  for cyanobacteria. The channel is not novel: EPA bloomWatch, UKCEH Bloomin' Algae,
-  CyanoTRACKER, Mote Marine's CSIC app, PICES-MAFF FishGIS (Indonesia) — all
-  freshwater-cyanobacteria or red-tide public-health reporting with human expert verification,
-  none feeds a desalination intake's pretreatment decision. Integration is a domain transfer,
-  grade D. Status: design proposal, NOT built; no fishers enrolled; no app published; no
-  accuracy figure of ours; a photo call is not a laboratory confirmation and does not replace
-  the plant's toxin monitoring.
+Doc-set revision: v4.9 (Oct 13, 2026) — 15 slides. The photo-based detection layer (v4.7) and the fisher-intake channel (v4.8) were REMOVED by founder decision (2026-10-13); the deck is back to the pre-feature 15-slide structure.
 
-v4.7 (Oct 13, 2026) — 16 slides. Adds the photo-based bloom identification
+v4.7 (Oct 13, 2026) — 16 slides (SUPERSEDED, removed in v4.9). Added the photo-based bloom identification
   slide (14), the detection layer: a phone photo plus an image classifier returns a taxon call
   (bloom vs none; among blooms a buoyant dinoflagellate, diatom or cyanobacteria) that feeds the
   species-aware response selection and supplies labelled events to the risk layer. Status:
@@ -33,9 +15,9 @@ v4.7 (Oct 13, 2026) — 16 slides. Adds the photo-based bloom identification
   is grade D. Prior art graded in ../research/IMAGE_DETECTION_PRIOR_ART.md.
 Doc-set revision: v4.5 (de-foreignisation) — the opening shock is now Saudi Arabia's own event
   (Shuqaiq, Red Sea, Aug 2021) supported by the 2008-09 Arabian Gulf; the full-scale TEP study is
-  cited generically. Doc-set revision: v4.4 (Oct 12 2026) — that build was the v4.3 15-slide build; v4.4 changed documentation alignment only (v4.7 now supersedes it at 16 slides).
+  cited generically. Doc-set revision: v4.4 (Oct 12 2026) — that build was the v4.3 15-slide build; v4.4 changed documentation alignment only (v4.9 supersedes it at 15 slides).
 
-v4.3 (Oct 12 2026) — 15 slides (superseded by v4.7, which is 16 slides). Adds the two new strongest arguments:
+v4.3 (Oct 12 2026) — 15 slides (superseded by v4.9, which is 15 slides). Adds the two new strongest arguments:
   * THE DAF-BYPASS DECISION (slide 9) — SWCC's Ras Al Khair (Enflo-DAF +
     dual media) and Al-Zawrah (DAF on a bypass line, out of service during
     normal operation) already own the hardware; a human decides when to
@@ -56,7 +38,7 @@ CHROME = "/root/.cache/ms-playwright/chromium-1223/chrome-linux64/chrome"
 W, H = 1920, 1080
 OUT = "/root/.hermes/cache/scratch/deck_build"
 DECK = "/root/bloomshield Latest/docs/pitch/BloomShield_Pitch.pptx"
-TOTAL = 17
+TOTAL = 15
 
 # ---------- design system ----------
 CSS = """
@@ -456,59 +438,16 @@ slides.append(page(f"""<div class="wrap">
   </div>
 </div>""", 13))
 
-# 14 THE DETECTION LAYER — photo-based species identification (design proposal, not built)
-slides.append(page(f"""<div class="wrap">
-  <div class="kicker">The species is what the instruments leave out</div>
-  <h1 class="sm">A photo names the species</h1>
-  <div class="rule"></div>
-  <ul class="b small-ul">
-    <li class="hi">A satellite gives bloom <b>concentration</b>, a buoy gives <b>point chemistry</b> — neither gives the <b>species</b>, and the species decides which of the five responses is right</li>
-    <li>A phone photo plus an image classifier returns a taxon call: <b>bloom vs none</b>; among blooms, a buoyant dinoflagellate (<i>Cochlodinium</i>, <i>Noctiluca</i>), diatom, or cyanobacteria</li>
-    <li class="dim">The call feeds species-aware selection and supplies <b>labelled events</b> to the risk layer — cheap, area-wide, taxon-level</li>
-    <li class="warn">Status: <b>design proposal, NOT built.</b> We hold <b>no accuracy figure of our own</b>; the integration reasoning is grade <b>D</b>. Not a laboratory confirmation — it does <b>not</b> replace the plant's toxin monitoring</li>
-  </ul>
-  <div class="src">Prior art graded in ../research/IMAGE_DETECTION_PRIOR_ART.md — published classifiers are cited at their own grade; we claim no accuracy of our own.</div>
-</div>""", 14))
-
-# 15 THE FISHER-INTAKE CHANNEL — the fisher angle on the detection layer (design proposal, not built)
-slides.append(page(f"""<div class="wrap">
-  <div class="kicker">The fisher channel — reporting from the water</div>
-  <h1 class="xs">Fishers see it first — validated at where and when, not at what</h1>
-  <div class="rule"></div>
-  <ul class="b small-ul">
-    <li class="hi">A crew photographs discoloured water at sea and reports it — <b>our fisher app primary</b>
-      (prototype in <b>app/</b>), with Telegram, WhatsApp, SMS, an offline queue and VHF as fallbacks for
-      crews who will not install anything</li>
-    <li>Screened reports land in a <b>regional bloom database</b> and are <b>pushed to every desalination
-      plant in the area</b> — one report serves every intake; the shared map is what the crew gets back</li>
-    <li class="dim">Position and time coarse <b>by design</b> — a privacy decision. Reports stamped
-      <b>UNVALIDATED</b>: a lone photo can only bias a <b>cheap reversible action</b> — never a throttle or shutdown</li>
-    <li>Ladder: <b>T0</b> raw photo → <b>T1</b> second independent vessel → <b>T2</b> satellite/buoy match
-      → <b>T3</b> plant-sample confirmation</li>
-    <li class="hi"><b>Validated at WHERE and WHEN, not at WHAT:</b> Puerto Rico ciguatera-LEK study —
-      <b>35-fold more toxin-producing dinoflagellate cells</b> in the hotspots fishers named (21 fishers,
-      cell counts + fish toxicity testing); red-tide history from fishers' knowledge (Blake et al.,
-      <i>Marine Policy</i> 2022); Chile 2016: fishers saw it first</li>
-    <li class="warn"><b>No study validates taxon ID from a field photo</b> — duckweed is routinely mistaken
-      for cyanobacteria; the classifier makes the provisional call, the plant confirms</li>
-    <li class="dim">Occupied space: EPA bloomWatch · UKCEH Bloomin' Algae · CyanoTRACKER · Mote's CSIC app ·
-      PICES-MAFF FishGIS (Indonesia) — none feeds a desalination intake; integration = domain transfer, grade <b>D</b></li>
-    <li class="warn"><b>Design proposal, NOT built</b> — no fishers enrolled, no app published, no accuracy
-      figure of ours; not a laboratory confirmation</li>
-  </ul>
-  <div class="src">Sources: Puerto Rico ciguatera LEK study (peer-reviewed); Blake et al., Marine Policy 2022; citizen-reporting apps graded in ../research/IMAGE_DETECTION_PRIOR_ART.md</div>
-</div>""", 15))
-
-# 16 PROVE OR KILL
+# 14 PROVE OR KILL
 slides.append(w("How we prove it — or kill it", "Validation", [
     ("Pre-registered tests on one plant's own records", "hi"),
     ("We beat the naive baseline, or we report the null", ""),
     ("Kill criteria are written down <b>before</b> we see any data", ""),
     ("K2: if the records show no bloom cost, we report the null and stop selling avoided cost", "dim"),
     ("What is NOT proven: that our selector improves outcomes", "warn"),
-], 16))
+], 14))
 
-# 17 BUSINESS + THE ASK
+# 15 BUSINESS + THE ASK
 slides.append(page(f"""<div class="wrap">
   <div class="kicker">The ask</div>
   <h1 class="xs">One plant. One dataset. Then we know.</h1>
@@ -526,7 +465,7 @@ slides.append(page(f"""<div class="wrap">
     <li class="hi">Ask now: one plant's 12–24 months of production, dosing, CIP and turbidity records — under NDA</li>
     <li class="warn">Money asked at this stage: prize/grant funding for ~$150–600 of compute. Not a product sale.</li>
   </ul>
-</div>""", 17))
+</div>""", 15))
 
 # ---------- render ----------
 os.makedirs(OUT, exist_ok=True)

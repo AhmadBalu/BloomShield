@@ -67,7 +67,10 @@ THRESHOLD_MARKERS = ("R ≥ 9", "R >= 9", "R ≳ 9", "R ≥ ~9", "R >= ~9")
 # agents time. The negative lookbehind requires a real identifier boundary.
 P_STAR = re.compile(r"(?<![A-Za-z])p\*")
 E_REF = re.compile(r"\bE(\d{1,3})\b")
-MAX_E = 54  # raised v4.8 with E54 (fisher intake channel, grade D)
+# v4.9 (2026-10-13): the photo-detection / fisher-intake feature was removed from the project;
+# E53/E54 are struck in the ledger as RETRACTED/RETIRED v4.9 but their rows remain, so MAX_E
+# stays 54 — the struck entries must still resolve for cross-references elsewhere.
+MAX_E = 54  # raised v4.8 with E54 (fisher intake channel, grade D — feature removed v4.9)
 
 # A line that RECORDS a defect is not itself a defect. Struck-through text and the
 # audit-trail vocabulary used to describe corrections would otherwise trip every rule

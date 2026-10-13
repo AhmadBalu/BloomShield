@@ -1,23 +1,16 @@
 # BloomShield v4 — Research Index & Change Log
 
-**Date:** Oct 11, 2026 · **Purpose:** navigate the doc set at **v4.8 (Oct 13, 2026)**, record every place research forced a change,
+**Date:** Oct 11, 2026 · **Purpose:** navigate the doc set at **v4.9 (Oct 13, 2026)**, record every place research forced a change,
 and keep the open-questions list honest.
 
-> **v4.7 note (photo-based bloom identification).** A first-class component is added —
-> **photo-based bloom identification (community / fisher reporting + image classification)**:
-> `../architecture/DETECTION_LAYER.md`, figure `../figures/fig09_detection_layer.svg`, product
-> tier **P5** (`../business/BUSINESS_MODEL.md` §2.3), evidence entry **E53** and forbidden claim
-> **#16** (`EVIDENCE_LEDGER.md`). **Design proposal, NOT built** (grade **D**); no accuracy figure
-> of ours. Prior-art and any published classifier performance: `IMAGE_DETECTION_PRIOR_ART.md`.
-
-> **v4.8 note (fisher intake channel).** The **channel** behind the photo feature is specified —
-> how a photo travels from a boat at sea to the plant: `../architecture/FISHER_INTAKE.md` and
-> graded prior art `FISHER_REPORTING_PRIOR_ART.md`. Evidence entry **E54** and forbidden claim
-> **#17** (`EVIDENCE_LEDGER.md`); checker ceiling raised to **E54**. Governing finding:
-> **fishers are validated at WHERE and WHEN, not at WHAT**. Channel pattern **occupied** (EPA
-> bloomWatch, UKCEH Bloomin' Algae, CyanoTRACKER, Mote CSIC, PICES-MAFF FishGIS, Gigila/Vanuatu) —
-> no novelty claimed; only the SWRO-intake integration is ours, grade **D**. Design proposal,
-> NOT built; participation numbers MODELLED.
+> **v4.9 note (2026-10-13) — photo-based bloom identification REMOVED.** By founder decision,
+> the **photo-based bloom identification / fisher-reporting feature is removed from the project**.
+> Deleted: `../architecture/DETECTION_LAYER.md`, `../architecture/FISHER_INTAKE.md`,
+> `IMAGE_DETECTION_PRIOR_ART.md`, `FISHER_REPORTING_PRIOR_ART.md` (git history preserves them).
+> Product tier **P5** deleted — the ladder returns to **P0–P4**. Ledger entries **E53/E54 struck**
+> as **RETRACTED/RETIRED v4.9** (entry numbers kept so cross-references resolve); forbidden
+> claims **#16/#17 remain in force**. The v4.7/v4.8 change-log sections below (2c, 2d) are kept
+> as a dated record of what was added and then removed; their artefacts no longer exist.
 
 ---
 
@@ -28,20 +21,16 @@ v4/
 ├── README.md                            ← index + v3→v4 change log
 ├── PLAN.md                              ← workstreams W1–W4, gates G1–G2, 9-week schedule
 ├── problem/PROBLEM_STATEMENT.md         ← latency framing, Shuqaiq 2021 evidence, FCI metric
-├── business/BUSINESS_MODEL.md           ← P0–P5 ladder, pricing, unit economics, ceiling
+├── business/BUSINESS_MODEL.md           ← P0–P4 ladder, pricing, unit economics, ceiling
 ├── business/GTM.md                      ← funnel, target segments, collateral, channel
 ├── feasibility/FEASIBILITY.md           ← dimension verdicts, K1–K9 kill criteria, decision rule
 ├── feasibility/RETROSPECTIVE_PROTOCOL.md← the M2/P0 measurement protocol + pre-registered tests (T1–T8)
 ├── lit/LITERATURE_REVIEW.md             ← re-verified evidence base (+ IOC/IDA Guide No. 78 & IDRA 2024)
-├── research/EVIDENCE_LEDGER.md          ← E1–E54 grades + forbidden-claims list
+├── research/EVIDENCE_LEDGER.md          ← E1–E54 grades (E53/E54 struck v4.9) + forbidden-claims list
 ├── research/RESPONSE_OPTIONS.md         ← the industry-standard five, mined from the IOC/IDA guide
 ├── research/DECISION_LAYER_PRIOR_ART.md ← prior art for the act/wait decision rule
-├── research/IMAGE_DETECTION_PRIOR_ART.md← prior art + grading for photo taxon classification
-├── research/FISHER_REPORTING_PRIOR_ART.md ← graded prior art: fisher/community reporting channel + fisher LEK (E54)
 ├── research/INDEX.md                    ← (this file)
 ├── architecture/SYSTEM_ARCHITECTURE.md  ← three-tier system, data flow, build/buy boundary
-├── architecture/DETECTION_LAYER.md      ← photo-based bloom identification (proposal; NOT built; E53)
-├── architecture/FISHER_INTAKE.md        ← the fisher intake channel: photo at sea → plant (proposal; NOT built; E54)
 ├── architecture/FCI_MODEL.md            ← FCI equations, defaults, calibration, error bands
 ├── architecture/CONTROLLER_SPEC.md      ← states, setpoints, interlocks, guardrails, tests
 ├── architecture/MITIGATION_REDESIGN.md  ← carried from v3 (divert → capture → polish)
@@ -86,28 +75,15 @@ A second research session forced the product framing to sharpen.
 
 ---
 
-## 2c. What v4.7 changed (Oct 13) — photo-based bloom identification
+## 2c–2d. v4.7 (photo-based bloom identification) and v4.8 (fisher intake channel) — REMOVED v4.9
 
-The project's concentration signals name no **species**, and the species is what decides which of
-the five responses is right. A first-class component is added to close that specific gap.
-
-| # | Trigger | Change | Evidence |
-|---|---|---|---|
-| C13 | Satellites give chlorophyll concentration but no taxon; a buoy gives one point, not spatial extent; the plant's lab sample names the organism but is late | Added **photo-based bloom identification (community / fisher reporting + image classification)**: a phone photo → image classifier → taxon call `{bloom / no-bloom; buoyant dinoflagellate, diatom, cyanobacteria}`, tagged `UNVALIDATED`, feeding species-aware response selection and labelling bloom events for the risk layer | our design (D) — **E53**; prior art in `IMAGE_DETECTION_PRIOR_ART.md` |
-| C14 | A taxon call from an uncontrolled photo cannot be trusted like a measurement | Added a **corroboration gate** (second photo / plant lab sample / satellite anomaly), a **human-in-the-loop** rule, failure modes, and a **validation plan with a pre-registered accuracy floor** below which the call is discarded for selection | `../architecture/DETECTION_LAYER.md` |
-| C15 | A "we have a classifier" claim would be unearned | Documented as a **design proposal, NOT built** — no classifier, no labelled set, no accuracy figure of ours. Added as product tier **P5**, evidence entry **E53**, forbidden claim **#16** | `../business/BUSINESS_MODEL.md` §2.3; `EVIDENCE_LEDGER.md` E53 / #16; `../figures/fig09_detection_layer.svg` |
-
----
-
-## 2d. What v4.8 changed (Oct 13) — the fisher intake channel
-
-v4.7 specified what is done with a photo. v4.8 specifies **how the photo gets there**.
-
-| # | Trigger | Change | Evidence |
-|---|---|---|---|
-| C16 | The v4.7 feature had no spec for how a photo travels from a boat at sea to the plant | Added the **fisher intake channel**: Telegram bot primary → WhatsApp Business → SMS/MMS fallback → offline capture queue uploaded on return → VHF radio relayed by a shore station (a VHF report can never carry a photo); payload = photo, **coarse position by design** (privacy: fine position is a fishing-ground secret), local time, pseudonymous vessel token, free text as annotation-not-datum | our design (D) — **E54** |
-| C17 | Research established a boundary on what fishers contribute | Documented that **fishers are validated at WHERE and WHEN, not at WHAT**: LEK identifies hotspots measuring ~35× more toxin-producing cells (Puerto Rico, bioRxiv 2021.10.10.463731, B); reconstructs red-tide severity (Blake et al. 2022, A); recognised Chile 2016 before official confirmation (Front. Public Health 2026, A) — but **no located study validates taxon identification from a fisher's field photograph**, and Bloomin' Algae documents look-alike misidentification | `FISHER_REPORTING_PRIOR_ART.md` |
-| C18 | A channel claim would have been a novelty claim | The channel pattern is **occupied** (EPA bloomWatch, Bloomin' Algae, CyanoTRACKER, Mote CSIC, PICES-MAFF FishGIS, Gigila/Vanuatu) — all public-health reporting with human expert verification, none feeding a desalination intake. **No novelty claimed**; only the SWRO-intake integration is ours, grade D. Added the pipeline **permission column**: a lone uncorroborated report may only bias a cheap reversible action, never a throttle or shutdown | **E54**; forbidden claim **#17**; `../architecture/FISHER_INTAKE.md` §5 |
+> **v4.9 note (2026-10-13).** The photo-based bloom identification / fisher-reporting feature
+> added in v4.7–v4.8 (rows C13–C18) was **removed from the project** by founder decision
+> (2026-10-13). The specs, the prior-art files (`IMAGE_DETECTION_PRIOR_ART.md`,
+> `FISHER_REPORTING_PRIOR_ART.md`) and the figures were deleted; ledger **E53/E54** are struck as
+> **RETRACTED/RETIRED v4.9**; forbidden claims **#16/#17** remain in force. The species gap these
+> rows addressed is now stated as an **open gap** filled by the plant's own lab sample
+> (`../problem/PROBLEM_STATEMENT.md` §3). Git history preserves the removed rows.
 
 ---
 
@@ -132,9 +108,6 @@ v4.7 specified what is done with a photo. v4.8 specifies **how the photo gets th
 | Q5 | Published effect data for oxidant/algicide use during a bloom | watchdog/regulatory sources | No — narrative value only |
 | Q6 | Plant-level cost per bloom event in a Gulf plant | Q1 | No (Q1 subsumes it) |
 | Q7 | Does a plant's record contain the **false-alarm side** (`C_fa`) at all — the input needed to calibrate `p\*`? | Q1 (extended retrospective §4b, test T7) | No (Q1 subsumes it; K8 if absent) |
-| Q8 | A **labelled image set** for the P5 photo classifier, and a held-out per-class accuracy figure | collect/curate consented field photos; train + validate; grade the publisher's result | No — but no classifier call is trustworthy without it (E53, `../architecture/DETECTION_LAYER.md` §10) |
-| Q9 | Whether cyanobacteria can be separated from eukaryotic algae in a field photo at all | appears in the labelled set's per-class confusion, especially the cyanobacteria row | No — but if it cannot, the class must be dropped or forced to "unknown" (E53) |
-| Q10 | A shore-station/cooperative contact to host the VHF rung of the fisher intake channel, and a pilot that measures the pre-registered participation/corroboration/misidentification thresholds | cooperative introductions; pilot design per `../architecture/FISHER_INTAKE.md` §11 | No — but the channel has no existence without it (E54) |
 
 ---
 

@@ -132,7 +132,7 @@ ul.b.sm li{font-size:26px}
 </head>
 <body>
 <div id="brand">BLOOMSHIELD · INVESTOR</div>
-<div id="counter">1 / 13</div>
+<div id="counter">1 / 11</div>
 <div id="dots"></div>
 <div id="stage">
 
@@ -244,7 +244,7 @@ ul.b.sm li{font-size:26px}
         </ul>
       </div>
       <div class="figbox" style="width:460px;flex-shrink:0">
-        <img src="../figures/fig14_product_ladder.svg" alt="P0–P5 product ladder" style="width:460px">
+        <img src="../figures/fig14_product_ladder.svg" alt="P0–P4 product ladder" style="width:460px">
         <div class="figcap">The ladder this wedge opens. Pricing marked ESTIMATED where the plan marks it.</div>
       </div>
     </div>
@@ -269,68 +269,15 @@ ul.b.sm li{font-size:26px}
         </ul>
       </div>
       <div class="figbox" style="width:600px;flex-shrink:0">
-        <img src="../figures/fig14_product_ladder.svg" alt="P0–P5 product ladder" style="width:600px">
-        <div class="figcap">P0–P5. The software core (P0–P2) runs at 85–90% gross margin. Sensing (P3) is only offered where the plant has no monitoring network.</div>
+        <img src="../figures/fig14_product_ladder.svg" alt="P0–P4 product ladder" style="width:600px">
+        <div class="figcap">P0–P4. The software core (P0–P2) runs at 85–90% gross margin. Sensing (P3) is only offered where the plant has no monitoring network.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= SLIDE 6 · DETECTION LAYER ================= -->
+<!-- ================= SLIDE 6 · THE DECISION RULE (HERO) ================= -->
 <section class="slide" data-i="6">
-  <div class="wrap">
-    <div class="col">
-      <div class="kicker">A third input — design proposal, not built</div>
-      <h1 class="md">A photo names the species</h1>
-      <div class="rule"></div>
-      <ul class="b">
-        <li class="hi">A satellite gives bloom <b>concentration</b>. A buoy gives <b>point chemistry</b>. Neither gives the <b>species</b> — and the species decides which of the five responses is right</li>
-        <li>The layer: a fisher or an intake operator <b>photographs discoloured water on a phone</b>. An image classifier returns a <b>taxon call</b> — bloom vs none; among blooms, a buoyant dinoflagellate (<i>Cochlodinium</i>, <i>Noctiluca</i>), a diatom, or cyanobacteria</li>
-        <li class="dim">The call feeds the species-aware response menu and supplies labelled events to the risk layer. Cheap, area-wide, taxon-level</li>
-        <li class="warn"><b>Status, plainly: a design proposal, NOT built.</b> We hold <b>no accuracy figure of our own</b>. It is not a laboratory confirmation and does not replace the plant's toxin monitoring</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SLIDE 7 · FISHER CHANNEL ================= -->
-<section class="slide" data-i="7">
-  <div class="wrap">
-    <div style="display:flex;gap:56px;max-width:1760px">
-      <div class="dense" style="flex:1.55">
-        <div class="kicker">A crew at sea sees it first — fisher-intake channel</div>
-        <h1 class="md">Validated at where and when — not at what</h1>
-        <div class="rule"></div>
-        <ul class="b tight">
-          <li class="hi">A <b>working web prototype exists in the repo</b> (<span class="num">app/</span>): Arabic-first RTL, opens the phone camera, coarse position, a receipt with next steps, a community feed. Runs locally — <b>no backend, nothing leaves the device</b>. No fishers enrolled, nothing deployed</li>
-          <li>A crew photographs discoloured water <b>at sea</b> and reports it: our prototype primary · Telegram bot · WhatsApp Business · SMS/MMS · offline queue uploaded on return · VHF by shore station</li>
-          <li class="dim">Position and time are coarse <b>by design</b> — a privacy decision, stated as one</li>
-          <li>Screened reports land in a <b>regional bloom database</b> and are <b>pushed to every desalination plant in the area</b>. One report serves every intake; the shared map is what the crew gets back</li>
-          <li class="warn"><b>No study validates taxon ID from a fisher's field photo</b> — the classifier makes the provisional call; the plant confirms</li>
-        </ul>
-      </div>
-      <div style="flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center">
-        <div style="border:1px solid rgba(95,212,255,.3);border-radius:14px;padding:20px 26px;background:var(--panel)">
-          <div style="font-size:17px;letter-spacing:3px;color:var(--cyan);font-weight:700;margin-bottom:14px">CORROBORATION GATE</div>
-          <div style="font-size:23px;color:var(--muted);line-height:1.45">Reports are stamped <b style="color:var(--amber)">UNVALIDATED</b>. A lone uncorroborated photo can only bias a <b style="color:var(--text)">cheap reversible action</b> — never a throttle or shutdown.</div>
-          <div style="font-family:var(--mono);font-size:22px;color:var(--text);margin-top:18px;line-height:1.65">
-            T0 raw photo → T1 second vessel<br>
-            → T2 satellite/buoy match<br>
-            → T3 plant-sample confirmation
-          </div>
-        </div>
-        <div style="border:1px solid rgba(122,214,168,.35);border-radius:14px;padding:24px 30px;background:rgba(122,214,168,.05)">
-          <div style="font-size:17px;letter-spacing:3px;color:var(--green);font-weight:700;margin-bottom:12px">THE HONEST SPLIT</div>
-          <div style="font-size:23px;color:var(--muted);line-height:1.45">Puerto Rico ciguatera-LEK: <b style="color:var(--green)">35-fold more toxin-producing dinoflagellate cells</b> in hotspots fishers named · Blake et al., <i>Marine Policy</i> 2022 · Chile 2016: fishers saw it before official confirmation</div>
-        </div>
-        <div style="font-size:20px;color:var(--dim);line-height:1.5">Occupied space, named: EPA bloomWatch · UKCEH Bloomin' Algae · CyanoTRACKER · Mote Marine's CSIC app · PICES-MAFF FishGIS (Indonesia). None feeds a desalination intake. Our claim is the integration — a domain transfer only.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SLIDE 8 · THE DECISION RULE (HERO) ================= -->
-<section class="slide" data-i="8">
   <div class="wrap">
     <div class="col">
       <div class="kicker">The decision rule — shown as a picture, not a paragraph</div>
@@ -382,8 +329,8 @@ ul.b.sm li{font-size:26px}
   </div>
 </section>
 
-<!-- ================= SLIDE 9 · THE MOAT ================= -->
-<section class="slide" data-i="9">
+<!-- ================= SLIDE 7 · THE MOAT ================= -->
+<section class="slide" data-i="7">
   <div class="wrap">
     <div class="col">
       <div class="kicker">The moat — and be honest about what it is</div>
@@ -401,8 +348,8 @@ ul.b.sm li{font-size:26px}
   </div>
 </section>
 
-<!-- ================= SLIDE 10 · UNIT ECONOMICS (TABLE IS THE SLIDE) ================= -->
-<section class="slide" data-i="10">
+<!-- ================= SLIDE 8 · UNIT ECONOMICS (TABLE IS THE SLIDE) ================= -->
+<section class="slide" data-i="8">
   <div class="wrap" style="justify-content:center">
     <div style="max-width:1680px;width:100%">
       <div style="display:flex;gap:56px">
@@ -420,8 +367,6 @@ ul.b.sm li{font-size:26px}
               <td class="r"><span class="est" style="font-size:21px"><span class="tag">ESTIMATED</span> priced per site</span></td><td class="m">hardware + install + service</td></tr>
             <tr><td><span class="tier">P4</span></td><td>Share-of-savings option</td>
               <td class="r">20–30%<span class="est">of verified avoided cost</span></td><td class="m">alternative to P1</td></tr>
-            <tr><td><span class="tier">P5</span></td><td>Photo-based bloom identification<span class="sub">design proposal, NOT built — no accuracy figure of ours</span></td>
-              <td class="r"><span class="est" style="font-size:21px"><span class="tag">ESTIMATED</span> SAR 2–5k/site/mo</span></td><td class="m">software + community</td></tr>
           </table>
         </div>
         <div style="flex:1">
@@ -443,8 +388,8 @@ ul.b.sm li{font-size:26px}
   </div>
 </section>
 
-<!-- ================= SLIDE 11 · THE CEILING ================= -->
-<section class="slide" data-i="11">
+<!-- ================= SLIDE 9 · THE CEILING ================= -->
+<section class="slide" data-i="9">
   <div class="wrap">
     <div class="col">
       <div class="kicker">The ceiling — said before they ask</div>
@@ -471,8 +416,8 @@ ul.b.sm li{font-size:26px}
   </div>
 </section>
 
-<!-- ================= SLIDE 12 · BUILDABLE + TAILWIND ================= -->
-<section class="slide" data-i="12">
+<!-- ================= SLIDE 10 · BUILDABLE + TAILWIND ================= -->
+<section class="slide" data-i="10">
   <div class="wrap">
     <div style="display:flex;gap:80px;max-width:1620px">
       <div style="flex:1">
@@ -498,8 +443,8 @@ ul.b.sm li{font-size:26px}
   </div>
 </section>
 
-<!-- ================= SLIDE 13 · THE ASK ================= -->
-<section class="slide" data-i="13">
+<!-- ================= SLIDE 11 · THE ASK ================= -->
+<section class="slide" data-i="11">
   <div class="wrap">
     <div style="display:flex;gap:70px;align-items:center;max-width:1600px">
       <div class="dense" style="flex:1.4">
@@ -522,7 +467,7 @@ ul.b.sm li{font-size:26px}
         </div>
       </div>
       <div class="figbox" style="width:440px;flex-shrink:0">
-        <img src="../figures/fig14_product_ladder.svg" alt="P0–P5 product ladder" style="width:440px">
+        <img src="../figures/fig14_product_ladder.svg" alt="P0–P4 product ladder" style="width:440px">
         <div class="figcap">The ask funds the first two rungs. P2+ priced ESTIMATED in the plan.</div>
       </div>
     </div>

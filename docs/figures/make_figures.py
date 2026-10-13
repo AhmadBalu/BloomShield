@@ -473,66 +473,6 @@ def fig08_architecture() -> None:
     write("fig08_system_architecture.svg", p)
 
 
-def fig09_detection_layer() -> None:
-    """The photo-based bloom identification layer — design proposal, NOT built (E53)."""
-    W, H = 1080, 620
-    p = svg_open(W, H, "The photo-based detection layer")
-    p += header(W, "The species axis — where a photo enters the pipeline",
-                "Photo → classifier → taxon call → response selection · "
-                "design proposal, NOT built (grade D, ledger E53)")
-
-    bw2, bh2, gap, by = 228, 170, 24, 168
-    boxes = [
-        (48, "PHOTO REPORT",
-         "fisher · crew · operator\ncoastal resident\nphone + coarse\nlocation + timestamp",
-         CYAN, "COMMUNITY"),
-        (48 + 252, "CLASSIFIER",
-         "image model →\ntaxon call +\nconfidence\n(no model of ours yet)",
-         AMBER, "NOT BUILT"),
-        (48 + 504, "TAXON CALL",
-         "bloom / no-bloom;\nbuoyant dinoflagellate ·\ndiatom · cyanobacteria\nprovenance = UNVALIDATED",
-         GREEN, "ADVISORY"),
-        (48 + 756, "RESPONSE SELECTION",
-         "biases WHICH\nof the five levers:\nDAF · GMF · UF · contain\n(act/wait rule applies)",
-         CYAN, "OURS"),
-    ]
-    for x, title, body, col, tag in boxes:
-        p.append(rect(x, by, bw2, bh2, PANEL, stroke=col, sw=1.6))
-        p.append(txt(x + bw2 / 2, by + 32, title, 13.5, col, "bold", "middle", ls="0.6"))
-        for j, ln in enumerate(body.split("\n")):
-            p.append(txt(x + bw2 / 2, by + 62 + j * 20, ln, 11.5, MUTED, anchor="middle"))
-        p.append(f'<rect x="{x+bw2/2-46}" y="{by+bh2-30}" width="92" height="20" rx="10" '
-                 f'fill="{col}" opacity="0.16"/>')
-        p.append(txt(x + bw2 / 2, by + bh2 - 16, tag, 10.5, col, "bold", "middle", ls="0.7"))
-        if x != 48 + 756:
-            ax = x + bw2 + 5
-            p.append(f'<path d="M{ax} {by+bh2/2-8} l16 8 l-16 8 z" fill="{MUTED}"/>')
-
-    # corroboration gate strip
-    gy = by + bh2 + 34
-    p.append(rect(48, gy, W - 96, 84, PANEL2, stroke=AMBER, sw=1.4))
-    p.append(txt(66, gy + 28, "CORROBORATE BEFORE TRUST", 12, AMBER, "bold", ls="0.8"))
-    for j, ln in enumerate(wrap(
-            "A taxon call is a lead, not a fact. It may bias a cheap, reversible action; it may NOT "
-            "drive a throttle/shutdown until a second photo, a plant lab sample, or a satellite "
-            "anomaly in the same place and day (E51) corroborates it.", 116)):
-        p.append(txt(66, gy + 50 + j * 16, ln, 11.5, TEXT))
-
-    # accuracy floor note
-    fy = gy + 84 + 26
-    p.append(rect(48, fy, W - 96, 52, "2a1418", stroke=RED, sw=1.4))
-    p.append(txt(66, fy + 22, "BELOW THE ACCURACY FLOOR → DISCARDED FOR SELECTION", 11.5, RED, "bold", ls="0.5"))
-    p.append(txt(66, fy + 41, "proposed floor: bloom/no-bloom ≥ 0.90 · taxon ≥ 0.80 (our design "
-                 "decision, E53) — then kept only as a 'bloom reported' flag", 10.5, MUTED))
-
-    p.append(footer(W, H,
-                    "NOT built: no trained classifier, no labelled set, no measured accuracy of "
-                    "ours. Any classifier performance belongs to its publisher and is graded in "
-                    "research/IMAGE_DETECTION_PRIOR_ART.md. Never a lab confirmation; never a "
-                    "substitute for the plant's toxin monitoring."))
-    write("fig09_detection_layer.svg", p)
-
-
 def main() -> None:
     HERE.mkdir(parents=True, exist_ok=True)
     print("generating figures ->", HERE)
@@ -544,7 +484,6 @@ def main() -> None:
     fig06_evidence_grades()
     fig07_events_timeline()
     fig08_architecture()
-    fig09_detection_layer()
     print("done.")
 
 
