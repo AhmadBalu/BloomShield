@@ -19,77 +19,39 @@ body{font-family:'Avenir Next','Futura','Segoe UI',system-ui,sans-serif;color:va
 #stage{position:absolute;top:50%;left:50%;width:1920px;height:1080px;transform-origin:center center}
 .slide{position:absolute;inset:0;display:none;overflow:hidden;background:var(--bg)}
 .slide.active{display:block}
-/* ============ shared chrome ============ */
-.slide{padding:0}
-.wrap{position:absolute;inset:0;padding:88px 120px 120px 120px;display:flex;flex-direction:column;z-index:2}
-.wrap>*{flex-shrink:0}
-.kicker{font-size:24px;letter-spacing:5px;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:20px}
-h1{font-size:78px;line-height:1.05;font-weight:700;letter-spacing:-2px}
-h1.md{font-size:62px}
+/* ============ centered pitch layout ============ */
+.wrap{position:absolute;inset:0;padding:90px 160px 90px 160px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:left}
+.col{max-width:1420px;width:100%}
+.kicker{font-size:25px;letter-spacing:5px;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:22px}
+h1{font-size:74px;line-height:1.08;font-weight:700;letter-spacing:-2px}
+h1.md{font-size:60px}
 h1.sm{font-size:52px}
-.rule{width:132px;height:6px;background:var(--cyan);border-radius:3px;margin:28px 0 34px}
-ul.b{list-style:none;display:flex;flex-direction:column;gap:22px}
-ul.b li{font-size:30px;line-height:1.35;padding-left:42px;position:relative;color:#dcecf8}
-ul.b li::before{content:"";position:absolute;left:0;top:15px;width:15px;height:15px;border-radius:50%;background:var(--cyan)}
+.rule{width:132px;height:6px;background:var(--cyan);border-radius:3px;margin:28px 0 36px}
+ul.b{list-style:none;display:flex;flex-direction:column;gap:24px}
+ul.b li{font-size:30px;line-height:1.4;padding-left:44px;position:relative;color:#dcecf8}
+ul.b li::before{content:"";position:absolute;left:0;top:16px;width:15px;height:15px;border-radius:50%;background:var(--cyan)}
 ul.b li.hi{color:var(--cyan);font-weight:700}
 ul.b li.warn{color:var(--amber)}
 ul.b li.warn::before{background:var(--amber)}
 ul.b li.bad{color:var(--red)}
 ul.b li.bad::before{background:var(--red)}
 ul.b li.dim{color:var(--muted);font-size:26px}
-ul.b li.dim::before{width:11px;height:11px;top:16px;background:var(--dim)}
-ul.b.tight{gap:14px}
+ul.b li.dim::before{width:11px;height:11px;top:17px;background:var(--dim)}
+ul.b.tight{gap:15px}
 ul.b.sm li{font-size:26px}
 .num{font-family:var(--mono);letter-spacing:-1px}
-.src{position:absolute;bottom:112px;left:120px;right:120px;font-size:20px;color:var(--dim);font-style:italic}
-/* ============ evidence rail (signature) ============ */
-.rail{position:absolute;left:0;top:0;bottom:0;width:64px;background:var(--panel);
-  border-right:1px solid rgba(95,212,255,.18);display:flex;flex-direction:column;
-  align-items:center;justify-content:flex-start;padding:26px 0;gap:16px;z-index:3}
-.rail .rlab{writing-mode:vertical-rl;transform:rotate(180deg);font-size:17px;letter-spacing:6px;
-  color:var(--dim);text-transform:uppercase;font-weight:700;margin-top:6px}
-.rail .chips{display:flex;flex-direction:column;gap:12px;align-items:center}
-.rail .chip{font-family:var(--mono);font-size:19px;font-weight:700;color:var(--cyan);
-  border:1.5px solid rgba(95,212,255,.5);border-radius:8px;padding:7px 9px;background:rgba(95,212,255,.07)}
-.rail .chip.d{color:var(--amber);border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.06)}
-.rail .chip.m{color:var(--green);border-color:rgba(122,214,168,.5);background:rgba(122,214,168,.06)}
-.rail .chip.a{color:var(--green);border-color:rgba(122,214,168,.6)}
-.rail.slim{width:46px}
-.rail.slim .chip{font-size:16px;padding:5px 7px}
-/* content slides shift right of the rail */
-.railon .wrap{padding-left:150px}
-.railon .src{left:150px}
-/* ============ footer triad ============ */
-.footer{position:absolute;bottom:40px;left:120px;right:120px;display:flex;gap:40px;
-  font-size:19px;color:var(--dim);align-items:baseline;border-top:1px solid rgba(95,212,255,.14);padding-top:16px}
-.railon .footer{left:150px}
-.footer .seg{white-space:nowrap}
-.footer .seg span{white-space:normal;min-width:0}
-.footer .seg b{color:var(--cyan);font-weight:700;letter-spacing:2px;font-size:16px}
-.footer .seg span{color:var(--muted)}
-/* ============ economics spine (investor signature) ============ */
-.spine{position:absolute;bottom:88px;left:120px;right:120px;height:40px;z-index:3}
-.slide .src{bottom:112px}
-.slide.has-spine .src{bottom:142px}
-.railon .spine{left:150px}
-.spine .hair{position:absolute;top:14px;left:0;right:0;height:1px;background:rgba(95,212,255,.25)}
-.spine .tick{position:absolute;top:5px;width:60px;text-align:center;font-family:var(--mono);
-  font-size:19px;color:var(--dim);font-weight:700;cursor:default}
-.spine .tick::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);
-  width:9px;height:9px;border-radius:50%;background:var(--panel2);border:1px solid var(--dim)}
-.spine .tick .tl{position:absolute;top:26px;left:50%;transform:translateX(-50%);white-space:nowrap;
-  font-size:14px;color:var(--dim);font-weight:400;font-family:inherit;display:none}
-.spine .tick.cur{color:var(--cyan)}
-.spine .tick.cur::before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 12px rgba(95,212,255,.8)}
-.spine .tick.cur .tl{display:block;color:var(--cyan)}
+/* inline qualifier tag — MODELLED / ESTIMATED */
+.tag{display:inline-block;font-family:var(--mono);font-size:20px;font-weight:700;color:var(--amber);
+  border:1px solid rgba(251,191,36,.45);border-radius:7px;padding:2px 10px;background:rgba(251,191,36,.06);
+  vertical-align:middle;white-space:nowrap}
+.tag.g{color:var(--green);border-color:rgba(122,214,168,.5);background:rgba(122,214,168,.06)}
 /* ============ stat cards ============ */
 .stats{display:flex;gap:30px}
-.stat{flex:1;background:rgba(95,212,255,.06);border:1px solid rgba(95,212,255,.25);border-radius:18px;padding:30px 30px}
-.stat .n{font-family:var(--mono);font-size:66px;font-weight:700;color:var(--cyan);line-height:1}
+.stat{flex:1;background:rgba(95,212,255,.06);border:1px solid rgba(95,212,255,.25);border-radius:18px;padding:30px}
+.stat .n{font-family:var(--mono);font-size:64px;font-weight:700;color:var(--cyan);line-height:1}
 .stat .n.warn{color:var(--amber)} .stat .n.bad{color:var(--red)} .stat .n.green{color:var(--green)}
-.stat .l{font-size:22px;color:var(--muted);margin-top:14px;line-height:1.35}
-.stat .tag{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:15px;color:var(--amber);
-  border:1px solid rgba(251,191,36,.4);border-radius:6px;padding:3px 8px}
+.stat .l{font-size:23px;color:var(--muted);margin-top:14px;line-height:1.35}
 /* ============ month bars ============ */
 .months{display:flex;align-items:flex-end;gap:16px;height:200px;margin-top:6px}
 .mcell{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
@@ -100,70 +62,59 @@ ul.b.sm li{font-size:26px}
 .mval{font-family:var(--mono);font-size:19px;font-weight:700;margin-top:3px;color:var(--text)}
 .mcell.mz .mval{color:var(--dim)}
 /* ============ hero decision axis (slide 8) ============ */
-.axisbox{position:relative;height:228px;margin-top:2px}
-.axis{position:absolute;left:40px;right:40px;top:145px;height:4px;background:var(--dim);border-radius:2px}
-.zone{position:absolute;top:136px;height:22px}
+.axisbox{position:relative;height:250px;margin-top:6px}
+.axis{position:absolute;left:40px;right:40px;top:158px;height:4px;background:var(--dim);border-radius:2px}
+.zone{position:absolute;top:149px;height:22px}
 .zone.wait{left:40px;background:rgba(251,191,36,.22);border-radius:4px 0 0 4px}
 .zone.act{right:40px;background:rgba(95,212,255,.25);border-radius:0 4px 4px 0}
-.zlab{position:absolute;top:172px;font-size:32px;font-weight:700;letter-spacing:3px}
+.zlab{position:absolute;top:185px;font-size:34px;font-weight:700;letter-spacing:3px}
 .zlab.w{left:44%;color:var(--amber);transform:translateX(-50%)}
 .zlab.a{left:76%;color:var(--cyan);transform:translateX(-50%)}
-.pstar{position:absolute;top:28px;left:63%;transform:translateX(-50%);text-align:center}
-.pstar .pv{font-family:var(--mono);font-size:48px;font-weight:700;color:var(--cyan)}
-.pstar .pl{font-size:20px;color:var(--muted);margin-top:2px}
-.pstar::after{content:"";position:absolute;top:100px;left:50%;transform:translateX(-50%);
-  width:3px;height:40px;background:var(--cyan)}
-.axis .tickm{position:absolute;top:12px;transform:translateX(-50%);font-family:var(--mono);
-  font-size:18px;color:var(--muted);text-align:center}
-.axis .tickm::after{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);
+.pstar{position:absolute;top:26px;left:63%;transform:translateX(-50%);text-align:center}
+.pstar .pv{font-family:var(--mono);font-size:54px;font-weight:700;color:var(--cyan)}
+.pstar .pl{font-size:22px;color:var(--muted);margin-top:4px}
+.pstar::after{content:"";position:absolute;top:112px;left:50%;transform:translateX(-50%);
+  width:3px;height:44px;background:var(--cyan)}
+.axis .tickm{position:absolute;top:14px;transform:translateX(-50%);font-family:var(--mono);
+  font-size:20px;color:var(--muted);text-align:center}
+.axis .tickm::after{content:"";position:absolute;top:24px;left:50%;transform:translateX(-50%);
   width:2px;height:20px;background:rgba(95,212,255,.3)}
-.rulebox{border:1px solid rgba(95,212,255,.35);border-radius:16px;padding:20px 30px;background:rgba(95,212,255,.06)}
+.rulebox{border:1px solid rgba(95,212,255,.35);border-radius:16px;padding:22px 30px;background:rgba(95,212,255,.06)}
 .rulebox .eq{font-family:var(--mono);font-size:30px;color:var(--cyan);letter-spacing:-1px}
-.rulebox .cond{margin-top:12px;font-size:22px;color:var(--amber);line-height:1.35}
-.rulebox .ex{margin-top:8px;font-size:19px;color:var(--muted);line-height:1.35}
-/* ============ ladder rows (P0..P5 compare surface) ============ */
-.ladder{display:flex;flex-direction:column;gap:0;border:1px solid rgba(95,212,255,.25);border-radius:16px;overflow:hidden}
-.lrow{display:flex;align-items:center;gap:26px;padding:20px 30px;border-bottom:1px solid rgba(95,212,255,.12);background:var(--panel)}
-.lrow:last-child{border-bottom:none}
-.lrow.hl{background:var(--panel2)}
-.lrow .pid{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--cyan);width:64px;flex-shrink:0}
-.lrow .pname{font-size:26px;font-weight:700;width:360px;flex-shrink:0}
-.lrow .pdesc{font-size:22px;color:var(--muted);flex:1}
-.lrow .price{font-family:var(--mono);font-size:23px;color:var(--text);text-align:right;width:330px;flex-shrink:0}
-.lrow .price .est{color:var(--amber);font-size:16px;font-family:var(--mono)}
-/* ============ business tables ============ */
+.rulebox .cond{margin-top:12px;font-size:24px;color:var(--amber);line-height:1.35}
+.rulebox .ex{margin-top:8px;font-size:20px;color:var(--muted);line-height:1.35}
+/* ============ money tables ============ */
 .btable{width:100%;border-collapse:collapse}
-.btable th{font-size:20px;color:var(--cyan);text-align:left;padding:10px 16px;
+.btable th{font-size:22px;color:var(--cyan);text-align:left;padding:12px 18px;
   border-bottom:2px solid rgba(95,212,255,.35);letter-spacing:2px;text-transform:uppercase;font-weight:700}
-.btable td{font-size:24px;padding:13px 16px;border-bottom:1px solid rgba(95,212,255,.12);
+.btable td{font-size:26px;padding:15px 18px;border-bottom:1px solid rgba(95,212,255,.12);
   color:#dcecf8;vertical-align:middle;line-height:1.3}
 .btable tr:last-child td{border-bottom:none}
 .btable tr.hl td{background:var(--panel2)}
 .btable td.r{text-align:right;font-family:var(--mono);color:var(--text);white-space:nowrap}
-.btable td.m{text-align:right;color:var(--muted);font-size:20px;line-height:1.3}
-.btable td.r .est{color:var(--amber);font-size:16px;font-family:var(--mono);display:block;margin-top:2px;white-space:normal}
-.btable td .sub{display:block;font-size:19px;color:var(--muted);margin-top:3px;line-height:1.3}
-.btable td .tier{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--cyan)}
-.btable .foot{font-size:18px;color:var(--dim);font-style:italic;margin-top:10px;line-height:1.4}
-.btable.compact td{padding:6px 12px;font-size:21px}
-.btable.compact th{padding:6px 12px;font-size:18px}
-.btable.compact td .sub{font-size:17px}
-.btable.compact .tier{font-size:24px}
+.btable td.m{text-align:right;color:var(--muted);font-size:22px;line-height:1.3}
+.btable td.r .est{color:var(--amber);font-size:19px;font-family:var(--mono);display:block;margin-top:2px;white-space:normal}
+.btable td .sub{display:block;font-size:21px;color:var(--muted);margin-top:3px;line-height:1.3}
+.btable td .tier{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--cyan)}
+.btable .foot{font-size:21px;color:var(--dim);font-style:italic;margin-top:12px;line-height:1.4}
+/* dense variant for the two fullest slides */
+.dense ul.b{gap:14px}
+.dense ul.b li{font-size:25px;line-height:1.38}
+.dense .btable td{padding:10px 16px}
+.dense .btable th{padding:9px 16px}
 /* ============ threshold sensitivity strip ============ */
-.strip{display:flex;flex-wrap:wrap;gap:10px 14px;max-width:1620px;margin-top:10px}
-.strip .sseg{flex:1;border:1px solid rgba(95,212,255,.25);border-radius:12px;padding:8px 14px;
+.strip{display:flex;flex-wrap:wrap;gap:12px 16px;max-width:1420px;margin-top:12px}
+.strip .sseg{flex:1;border:1px solid rgba(95,212,255,.25);border-radius:12px;padding:10px 16px;
   background:var(--panel);text-align:center}
-.strip .sseg .rl{font-family:var(--mono);font-size:18px;color:var(--muted)}
-.strip .sseg .pv{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--cyan);margin-top:2px}
+.strip .sseg .rl{font-family:var(--mono);font-size:20px;color:var(--muted)}
+.strip .sseg .pv{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--cyan);margin-top:2px}
 .strip .sseg.hl{border-color:rgba(95,212,255,.6);background:var(--panel2)}
 .strip .sseg.danger{border-color:rgba(255,128,128,.4)}
 .strip .sseg.danger .pv{color:var(--red)}
-.strip .snote{font-size:17px;color:var(--dim);margin-top:8px;flex-basis:100%;text-align:left}
-/* ============ dividers ============ */
-.divider{background:var(--panel);display:block}
-.divider .dnum{font-family:var(--mono);font-size:270px;font-weight:700;color:rgba(95,212,255,.16);line-height:1}
-.divider .dtext{font-size:66px;font-weight:700;line-height:1.2;max-width:1500px;letter-spacing:-1.5px;margin-top:26px}
-.divider .dsub{font-size:28px;color:var(--muted);margin-top:36px;max-width:1300px;line-height:1.5}
+.strip .snote{font-size:20px;color:var(--dim);margin-top:8px;flex-basis:100%;text-align:left}
+/* ============ embedded figure ============ */
+.figbox img{display:block;background:var(--panel);border:1px solid rgba(95,212,255,.2);border-radius:12px;padding:14px}
+.figcap{font-size:19px;color:var(--dim);margin-top:10px;line-height:1.4}
 /* ============ nav chrome ============ */
 #counter{position:fixed;top:14px;right:18px;font-family:var(--mono);font-size:14px;color:var(--dim);z-index:50}
 #dots{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:50}
@@ -180,455 +131,362 @@ ul.b.sm li{font-size:26px}
 </style>
 </head>
 <body>
-<div id="brand">BLOOMSHIELD · INVESTOR · v4.8.1</div>
+<div id="brand">BLOOMSHIELD · INVESTOR</div>
 <div id="counter">1 / 13</div>
 <div id="dots"></div>
 <div id="stage">
 
 <!-- ================= SLIDE 1 · TITLE ================= -->
 <section class="slide active" data-i="1">
-  <div class="wrap" style="justify-content:center">
-    <div class="kicker" style="margin-bottom:30px">Seed-stage · Saudi Arabia · Desalination software</div>
-    <div style="font-size:150px;font-weight:700;letter-spacing:-5px;line-height:1;color:#fff">Bloom<span style="color:var(--cyan)">Shield</span></div>
-    <div style="width:220px;height:8px;border-radius:4px;background:var(--cyan);margin:44px 0"></div>
-    <div style="font-size:40px;color:#cfe6f5;line-height:1.45;max-width:1450px">
-      We sell the decision a bloom forecast leaves out:
-      <b style="color:var(--cyan)">act now, or wait</b> — and if we act,
-      <b style="color:var(--cyan)">which of the industry's five responses</b>.
-    </div>
-    <div style="margin-top:64px;border:1px solid rgba(122,214,168,.4);border-radius:14px;padding:26px 34px;max-width:1450px;background:rgba(122,214,168,.05)">
-      <div style="font-size:17px;letter-spacing:4px;color:var(--green);font-weight:700;margin-bottom:12px">THE WAGER, ONE LINE</div>
-      <div style="font-family:var(--mono);font-size:29px;color:var(--text)">
-        max downside per decision ≈ <span style="color:var(--amber)">25,000 SAR</span>
-        &nbsp;·&nbsp; typical protected value ≈ <span style="color:var(--green)">250,000 SAR</span>
-        &nbsp;·&nbsp; <span style="color:var(--muted)">every figure MODELLED</span>
+  <div class="wrap">
+    <div class="col" style="text-align:center;display:flex;flex-direction:column;align-items:center">
+      <div class="kicker" style="margin-bottom:30px">Seed-stage · Saudi Arabia · Desalination software</div>
+      <div style="font-size:150px;font-weight:700;letter-spacing:-5px;line-height:1;color:#fff">Bloom<span style="color:var(--cyan)">Shield</span></div>
+      <div style="width:220px;height:8px;border-radius:4px;background:var(--cyan);margin:44px 0"></div>
+      <div style="font-size:40px;color:#cfe6f5;line-height:1.45;max-width:1400px">
+        A bloom is an algae outbreak at a plant's seawater intake.
+        We sell the decision a bloom forecast leaves out:
+        <b style="color:var(--cyan)">act now, or wait</b> — and if we act,
+        <b style="color:var(--cyan)">which of the industry's five responses</b>.
       </div>
+      <div style="margin-top:60px;border:1px solid rgba(122,214,168,.4);border-radius:14px;padding:26px 34px;max-width:1400px;background:rgba(122,214,168,.05)">
+        <div style="font-size:17px;letter-spacing:4px;color:var(--green);font-weight:700;margin-bottom:12px">THE WAGER, ONE LINE</div>
+        <div style="font-family:var(--mono);font-size:29px;color:var(--text)">
+          max downside per decision ≈ <span style="color:var(--amber)">25,000 SAR</span>
+          &nbsp;·&nbsp; typical protected value ≈ <span style="color:var(--green)">250,000 SAR</span>
+          &nbsp;·&nbsp; <span style="color:var(--muted)">every figure <span class="tag">MODELLED</span></span>
+        </div>
+      </div>
+      <div style="margin-top:54px;font-size:22px;color:var(--dim);letter-spacing:3px">MIYAHTHON 2026 · DHUL-QI'DAH 1448 · OCTOBER 2026</div>
     </div>
-    <div style="margin-top:56px;font-size:22px;color:var(--dim);letter-spacing:3px">MIYAHTHON 2026 · DHUL-QI'DAH 1448 · OCTOBER 2026</div>
-  </div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>the act/wait decision is the product</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>Shuqaiq 2021 (A) · our 28.8-yr record (own)</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>plant logs show operators already time it right</span></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 2 · WHY NOW ================= -->
-<section class="slide railon" data-i="2">
-  <div class="rail"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip a">A</div><div class="chip a">A</div><div class="chip m">C</div></div>
-  </div>
+<section class="slide" data-i="2">
   <div class="wrap">
-    <div class="kicker">Why now — the window</div>
-    <h1 class="md">A bloom on our own coast shut an RO system down — and the market still has not priced the difference</h1>
-    <div class="rule"></div>
-    <div class="stats" style="max-width:1620px">
-      <div class="stat"><div class="n bad">−28%</div><div class="l">of total daily production lost — Shuqaiq's entire RO system suspended</div></div>
-      <div class="stat"><div class="n warn">−30%</div><div class="l">of pumping to Asir and Jazan cut during the event</div></div>
-      <div class="stat"><div class="n">0</div><div class="l">membrane failures as the recorded cause</div></div>
+    <div class="col">
+      <div class="kicker">Why now — the window</div>
+      <h1 class="md">A bloom on our own coast shut an RO system down — and the market still has not priced the difference</h1>
+      <div class="rule"></div>
+      <div class="stats">
+        <div class="stat"><div class="n bad">−28%</div><div class="l">of total daily production lost — Shuqaiq's entire RO system suspended</div></div>
+        <div class="stat"><div class="n warn">−30%</div><div class="l">of pumping to Asir and Jazan cut during the event</div></div>
+        <div class="stat"><div class="n">0</div><div class="l">membrane failures as the recorded cause</div></div>
+      </div>
+      <ul class="b" style="margin-top:34px">
+        <li class="hi"><b>Shuqaiq, Red Sea, Saudi Arabia, August 2021</b> — fish kills and discoloured water at the intake.
+          The recorded cause: <b>pretreatment clogging and unacceptable feedwater quality (high SDI)</b> —
+          driven by TEP, sticky gel particles that algae release and that foul the intake.
+          Not membrane failure. (SWRO — seawater reverse osmosis — is the membrane process that turns this seawater into drinking water.)</li>
+        <li>Supported by the <b>2008–09 Arabian Gulf</b> <i>Cochlodinium polykrikoides</i> event — weeks to months of shutdowns, over 650 t of fish deaths</li>
+        <li class="dim">The loss is production, not membranes — and the decision is priced at zero. That is the window</li>
+      </ul>
     </div>
-    <ul class="b" style="margin-top:30px;max-width:1620px">
-      <li class="hi"><b>Shuqaiq, Red Sea, Saudi Arabia, August 2021</b> — fish kills and discoloration at the intake; recorded cause: <b>pretreatment clogging and unacceptable feedwater quality (high SDI)</b>, not membrane failure</li>
-      <li>Supported by the <b>2008–09 Arabian Gulf</b> <i>Cochlodinium polykrikoides</i> event — weeks to months of shutdowns, &gt;650 t of fish deaths</li>
-      <li class="dim">The loss is production, not membranes — and the decision is priced at zero. That is the window</li>
-    </ul>
-  </div>
-  <div class="src">Sources: Desalination &amp; Water Treatment 252 (2022) — peer-reviewed (grade A); Richlen et al. 2010, Harmful Algae (grade A). No retired figures carried.</div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>the loss is production, not membranes</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>Shuqaiq 2021, peer-reviewed (A) · Gulf 2008–09 (A)</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>a documented bloom-caused membrane failure at an IWP</span></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 3 · MEASURED EVIDENCE ================= -->
-<section class="slide railon" data-i="3">
-  <div class="rail"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip m">OWN</div><div class="chip">C</div></div>
-  </div>
+<section class="slide" data-i="3">
   <div class="wrap">
-    <div class="kicker">Our own measured evidence — the site's bloom window</div>
-    <h1 class="md">The season is known. The decision window is measured in days.</h1>
-    <div class="rule"></div>
-    <div class="stats" style="max-width:1620px">
-      <div class="stat"><div class="n">28.8<span style="font-size:34px"> yr</span></div><div class="l">record: CMEMS L3 daily chlorophyll-a, Fujairah intake box (56.8–57.6°E, 24.8–25.6°N)</div><div class="tag">63.9% coverage</div></div>
-      <div class="stat"><div class="n">6,714</div><div class="l">valid days, 1998-01-01 → 2026-10-03</div></div>
-      <div class="stat"><div class="n">2.84%</div><div class="l">of observed days above 5 µg/L — about 3.13 events a year</div></div>
-      <div class="stat"><div class="n warn">63.1</div><div class="l">µg/L — largest event on record, single pixel, 2003-03-06 (spatial mean 24.0 µg/L)</div></div>
-    </div>
-    <div style="display:flex;gap:60px;margin-top:22px;max-width:1620px">
-      <div style="flex:1.35">
-        <div style="font-size:20px;color:var(--muted);margin-bottom:6px">Bloom days per month, CHL &gt; 5 µg/L · 28.8 years</div>
-        <div class="months">
-          <div class="mcell"><div class="mbar" style="height:27px"></div><div class="mlab">Jan</div><div class="mval">17</div></div>
-          <div class="mcell mp"><div class="mbar" style="height:150px"></div><div class="mlab">Feb</div><div class="mval">95</div></div>
-          <div class="mcell mp"><div class="mbar" style="height:88px"></div><div class="mlab">Mar</div><div class="mval">56</div></div>
-          <div class="mcell"><div class="mbar" style="height:14px"></div><div class="mlab">Apr</div><div class="mval">9</div></div>
-          <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">May</div><div class="mval">0</div></div>
-          <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Jun</div><div class="mval">0</div></div>
-          <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Jul</div><div class="mval">0</div></div>
-          <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Aug</div><div class="mval">0</div></div>
-          <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Sep</div><div class="mval">0</div></div>
-          <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Oct</div><div class="mval">0</div></div>
-          <div class="mcell"><div class="mbar" style="height:16px"></div><div class="mlab">Nov</div><div class="mval">10</div></div>
-          <div class="mcell"><div class="mbar" style="height:8px"></div><div class="mlab">Dec</div><div class="mval">4</div></div>
-        </div>
+    <div class="col">
+      <div class="kicker">Our own measured evidence — the site's bloom window</div>
+      <h1 class="md">The season is known. The decision window is measured in days.</h1>
+      <div class="rule"></div>
+      <div class="stats">
+        <div class="stat"><div class="n">28.8<span style="font-size:34px"> yr</span></div><div class="l">record: CMEMS L3 daily chlorophyll-a, Fujairah intake box (56.8–57.6°E, 24.8–25.6°N)</div></div>
+        <div class="stat"><div class="n">6,714</div><div class="l">valid days, 1998-01-01 → 2026-10-03 (63.9% coverage)</div></div>
+        <div class="stat"><div class="n">2.84%</div><div class="l">of observed days above 5 µg/L — about 3.13 events a year</div></div>
+        <div class="stat"><div class="n warn">63.1</div><div class="l">µg/L — largest event on record, single pixel, 2003-03-06 (spatial mean 24.0 µg/L)</div></div>
       </div>
-      <ul class="b tight" style="flex:1">
-        <li class="hi">Median event <b class="num">1 day</b>, longest 13 — the decision window is days</li>
-        <li>Every bloom day falls in <b>Nov–Apr</b></li>
-        <li class="warn">Threshold-dependent, not absolute: May–Oct zero <b>only at the 5 µg/L threshold</b> — 62 Jun–Oct days at ≤1 µg/L; published work reports a summer bloom. We claim no absence</li>
-      </ul>
+      <div style="display:flex;gap:60px;margin-top:30px">
+        <div style="flex:1.35">
+          <div style="font-size:21px;color:var(--muted);margin-bottom:8px">Bloom days per month, CHL &gt; 5 µg/L · 28.8 years</div>
+          <div class="months">
+            <div class="mcell"><div class="mbar" style="height:27px"></div><div class="mlab">Jan</div><div class="mval">17</div></div>
+            <div class="mcell mp"><div class="mbar" style="height:150px"></div><div class="mlab">Feb</div><div class="mval">95</div></div>
+            <div class="mcell mp"><div class="mbar" style="height:88px"></div><div class="mlab">Mar</div><div class="mval">56</div></div>
+            <div class="mcell"><div class="mbar" style="height:14px"></div><div class="mlab">Apr</div><div class="mval">9</div></div>
+            <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">May</div><div class="mval">0</div></div>
+            <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Jun</div><div class="mval">0</div></div>
+            <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Jul</div><div class="mval">0</div></div>
+            <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Aug</div><div class="mval">0</div></div>
+            <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Sep</div><div class="mval">0</div></div>
+            <div class="mcell mz"><div class="mbar" style="height:8px"></div><div class="mlab">Oct</div><div class="mval">0</div></div>
+            <div class="mcell"><div class="mbar" style="height:16px"></div><div class="mlab">Nov</div><div class="mval">10</div></div>
+            <div class="mcell"><div class="mbar" style="height:8px"></div><div class="mlab">Dec</div><div class="mval">4</div></div>
+          </div>
+        </div>
+        <ul class="b tight" style="flex:1;justify-content:center">
+          <li class="hi">Median event <b class="num">1 day</b>. Longest 13. The decision window is days</li>
+          <li>Every bloom day falls in <b>Nov–Apr</b></li>
+          <li class="warn">Threshold-dependent, not absolute: May–Oct zero <b>only at the 5 µg/L threshold</b>. At ≤1 µg/L there are 62 Jun–Oct days, and published work reports a summer bloom. We claim no absence</li>
+        </ul>
+      </div>
     </div>
-  </div>
-  <div class="src">Our analysis of Copernicus CMEMS L3 multi-4 km daily chlorophyll-a (grade C input data; the window statistic is our own computation). Reproduce: data/scripts/bloom_event_stats.py</div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>season known, window is days</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>our own 28.8-yr record, reproducible by script</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>a re-run finds a May–Oct bloom day above 5 µg/L</span></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 4 · THE WEDGE (P0) ================= -->
-<section class="slide railon has-spine" data-i="4">
-  <div class="rail slim"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip m">MODELLED</div></div>
-  </div>
-  <div class="wrap" style="padding-right:420px">
-    <div class="kicker">The wedge — sell the retrospective, not the software</div>
-    <h1 class="md">The first sale is an audit, not a subscription</h1>
-    <div class="rule"></div>
-    <ul class="b">
-      <li class="hi"><b>P0 · Bloom-Cost Retrospective</b> — what did your last bloom actually cost <i>this</i> plant: CIP, chemicals, uptime, membrane amortisation, every assumption listed</li>
-      <li><span class="num" style="color:var(--cyan);font-size:36px">SAR 60–120k</span> one-off, delivered on the plant's own records under NDA</li>
-      <li>No integration, no hardware, no behaviour change</li>
-      <li class="hi">It is checkable by the buyer — and it converts, because <b>the report is the product demo</b></li>
-      <li class="warn">Every cost figure is MODELLED until that plant's records say otherwise</li>
-    </ul>
-  </div>
-  <div style="position:absolute;right:120px;top:250px;width:440px;z-index:2">
-    <img src="../figures/fig14_product_ladder.svg" alt="P0–P5 product ladder" style="width:440px;display:block;background:var(--panel);border:1px solid rgba(95,212,255,.2);border-radius:12px;padding:14px">
-    <div style="font-size:17px;color:var(--dim);margin-top:10px">The ladder this wedge opens. Pricing marked ESTIMATED where the plan marks it.</div>
-  </div>
-  <div class="src">P0 priced at cost-plus-effort; scope fixed in a one-page statement of work.</div>
-  <div class="spine">
-    <div class="hair"></div>
-    <div class="tick cur" style="left:4%">P0<span class="tl">retrospective — here</span></div>
-    <div class="tick" style="left:22%">P1</div>
-    <div class="tick" style="left:40%">P2</div>
-    <div class="tick" style="left:58%">P3</div>
-    <div class="tick" style="left:76%">P4</div>
-    <div class="tick" style="left:92%">P5</div>
-  </div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>the audit converts</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>the plant's own records, under NDA</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>records show no measurable bloom cost → we report the null</span></div>
+<section class="slide" data-i="4">
+  <div class="wrap">
+    <div style="display:flex;gap:70px;align-items:center;max-width:1560px">
+      <div style="flex:1">
+        <div class="kicker">The wedge — sell the retrospective, not the software</div>
+        <h1 class="md">The first sale is an audit, not a subscription</h1>
+        <div class="rule"></div>
+        <ul class="b">
+          <li class="hi"><b>P0 · Bloom-Cost Retrospective</b> — what did your last bloom actually cost <i>this</i> plant: CIP (cleaning cycles), chemicals, uptime, membrane amortisation. Every assumption listed</li>
+          <li><span class="num" style="color:var(--cyan);font-size:36px">SAR 60–120k</span> one-off, delivered on the plant's own records under NDA</li>
+          <li>No integration. No hardware. No behaviour change</li>
+          <li class="hi">It is checkable by the buyer — and it converts, because <b>the report is the product demo</b></li>
+          <li class="warn">Every cost figure is <span class="tag">MODELLED</span> until that plant's records say otherwise</li>
+        </ul>
+      </div>
+      <div class="figbox" style="width:460px;flex-shrink:0">
+        <img src="../figures/fig14_product_ladder.svg" alt="P0–P5 product ladder" style="width:460px">
+        <div class="figcap">The ladder this wedge opens. Pricing marked ESTIMATED where the plan marks it.</div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ================= SLIDE 5 · P1 COPILOT ================= -->
-<section class="slide railon has-spine" data-i="5">
-  <div class="rail slim"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip">C</div><div class="chip m">MODELLED</div></div>
-  </div>
+<section class="slide" data-i="5">
   <div class="wrap">
-    <div class="kicker">The product it converts into</div>
-    <h1 class="md">P1 · Fouling-$ Copilot — the recurring decision layer</h1>
-    <div class="rule"></div>
-    <div style="display:flex;gap:56px">
-      <ul class="b" style="flex:1">
-        <li>Lead-time alert: <span class="num" style="color:var(--cyan)">"bloom at intake in ~8 h, P = 62%"</span></li>
-        <li>A live cost index in riyals, with an error band</li>
-        <li class="hi">The act/wait recommendation, governed by the rule on the next slide</li>
-        <li>An event log, and a post-event savings report</li>
-        <li class="warn">Alert carries a provenance tag: <b>"Surrogate agreement — self-reported, not a calibrated accuracy figure"</b>. No forecast-accuracy number, ever</li>
-        <li class="hi" style="margin-top:8px"><span class="num" style="font-size:36px">SAR 15–35k</span> per plant per month, recurring — <b>the engine of the business</b></li>
-      </ul>
-      <div style="width:620px;flex-shrink:0">
-        <img src="../figures/fig14_product_ladder.svg" alt="P0–P5 product ladder" style="width:620px;display:block;background:var(--panel);border:1px solid rgba(95,212,255,.2);border-radius:12px;padding:14px">
-        <div style="font-size:17px;color:var(--dim);margin-top:10px">P0–P5. Software core (P0–P2, 85–90% gross margin); sensing (P3) only where the plant has no monitoring network.</div>
+    <div style="display:flex;gap:70px;align-items:center;max-width:1620px">
+      <div style="flex:1.2">
+        <div class="kicker">The product it converts into</div>
+        <h1 class="md">P1 · Fouling-$ Copilot — the recurring decision layer</h1>
+        <div class="rule"></div>
+        <ul class="b">
+          <li>Lead-time alert: <span class="num" style="color:var(--cyan)">"bloom at intake in ~8 h, P = 62%"</span></li>
+          <li>A live cost index in riyals, with an error band</li>
+          <li class="hi">The act/wait recommendation, governed by the rule on the hero slide</li>
+          <li>An event log, and a post-event savings report</li>
+          <li class="warn">The alert carries its source on its face: <b>"surrogate agreement — self-reported, not a calibrated accuracy figure"</b>. No forecast-accuracy number, ever</li>
+          <li class="hi" style="margin-top:8px"><span class="num" style="font-size:36px">SAR 15–35k</span> per plant per month, recurring — <b>the engine of the business</b></li>
+        </ul>
+      </div>
+      <div class="figbox" style="width:600px;flex-shrink:0">
+        <img src="../figures/fig14_product_ladder.svg" alt="P0–P5 product ladder" style="width:600px">
+        <div class="figcap">P0–P5. The software core (P0–P2) runs at 85–90% gross margin. Sensing (P3) is only offered where the plant has no monitoring network.</div>
       </div>
     </div>
-  </div>
-  <div class="src">Pricing per the product plan; P2 and P5 marked ESTIMATED there. Nothing added to the treatment path at any tier.</div>
-  <div class="spine">
-    <div class="hair"></div>
-    <div class="tick" style="left:4%">P0</div>
-    <div class="tick cur" style="left:22%">P1<span class="tl">copilot — the recurring engine</span></div>
-    <div class="tick" style="left:40%">P2</div>
-    <div class="tick" style="left:58%">P3</div>
-    <div class="tick" style="left:76%">P4</div>
-    <div class="tick" style="left:92%">P5</div>
-  </div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>a recurring decision layer operators renew</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>the rule (slide 8) · demo runs on public data today</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>post-event review shows alerts changed nothing</span></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 6 · DETECTION LAYER ================= -->
-<section class="slide railon" data-i="6">
-  <div class="rail"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip d">D</div><div class="chip d">NOT BUILT</div></div>
-  </div>
+<section class="slide" data-i="6">
   <div class="wrap">
-    <div class="kicker">A third input — design proposal, not built</div>
-    <h1 class="md">A photo names the species</h1>
-    <div class="rule"></div>
-    <ul class="b" style="max-width:1620px">
-      <li class="hi">A satellite gives bloom <b>concentration</b>, a buoy gives <b>point chemistry</b> — neither gives the <b>species</b>, and the species decides which of the five responses is right</li>
-      <li>The layer: a fisher or an intake operator <b>photographs discoloured water on a phone</b>; an image classifier returns a <b>taxon call</b> — bloom vs none; among blooms, a buoyant dinoflagellate (<i>Cochlodinium</i>, <i>Noctiluca</i>), a diatom, or cyanobacteria</li>
-      <li class="dim">The call feeds the species-aware response menu and supplies labelled events to the risk layer — cheap, area-wide, taxon-level. One more input the same rails carry</li>
-      <li class="warn"><b>Status, plainly: a design proposal, NOT built.</b> We hold <b>no accuracy figure of our own</b>; the integration reasoning is grade D. It is not a laboratory confirmation and does not replace the plant's toxin monitoring</li>
-      <li class="dim">Prior art named and graded in <span class="num">../research/IMAGE_DETECTION_PRIOR_ART.md</span> — published classifier figures belong to whoever published them, at their grade</li>
-    </ul>
-  </div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>species decides the response</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>integration reasoning ours — grade D, no accuracy claim</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>no classifier reaches usable field accuracy → the layer stays unbuilt</span></div>
+    <div class="col">
+      <div class="kicker">A third input — design proposal, not built</div>
+      <h1 class="md">A photo names the species</h1>
+      <div class="rule"></div>
+      <ul class="b">
+        <li class="hi">A satellite gives bloom <b>concentration</b>. A buoy gives <b>point chemistry</b>. Neither gives the <b>species</b> — and the species decides which of the five responses is right</li>
+        <li>The layer: a fisher or an intake operator <b>photographs discoloured water on a phone</b>. An image classifier returns a <b>taxon call</b> — bloom vs none; among blooms, a buoyant dinoflagellate (<i>Cochlodinium</i>, <i>Noctiluca</i>), a diatom, or cyanobacteria</li>
+        <li class="dim">The call feeds the species-aware response menu and supplies labelled events to the risk layer. Cheap, area-wide, taxon-level</li>
+        <li class="warn"><b>Status, plainly: a design proposal, NOT built.</b> We hold <b>no accuracy figure of our own</b>. It is not a laboratory confirmation and does not replace the plant's toxin monitoring</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- ================= SLIDE 7 · FISHER CHANNEL ================= -->
-<section class="slide railon" data-i="7">
-  <div class="rail"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip a">A</div><div class="chip d">D</div><div class="chip d">PROTOTYPE</div></div>
-  </div>
+<section class="slide" data-i="7">
   <div class="wrap">
-    <div class="kicker">A crew at sea sees it first — fisher-intake channel</div>
-    <h1 class="md">Validated at where and when — not at what</h1>
-    <div class="rule"></div>
-    <div style="display:flex;gap:52px">
-      <ul class="b tight sm" style="flex:1.25;gap:8px">
-        <li class="hi">A <b>working web prototype exists in the repo</b> (<span class="num">app/</span>): Arabic-first RTL, opens the phone camera, coarse position, a receipt with next steps, a community feed — runs locally, <b>no backend, nothing leaves the device</b>. No fisher enrolled, nothing deployed</li>
-        <li>A crew photographs discoloured water <b>at sea</b> and reports it: our prototype primary · Telegram bot · WhatsApp Business · SMS/MMS · offline queue uploaded on return · VHF by shore station</li>
-        <li class="dim">Position and time coarse <b>by design</b> — a privacy decision, stated as one</li>
-        <li>Screened reports land in a <b>regional bloom database</b> and are <b>pushed to every desalination plant in the area</b> — one report serves every intake; the shared map is what the crew gets back</li>
-        <li class="warn"><b>No study validates taxon ID from a fisher's field photo</b> — the classifier makes the provisional call; the plant confirms</li>
-      </ul>
-      <div style="flex:1">
-        <div style="border:1px solid rgba(95,212,255,.3);border-radius:14px;padding:22px 26px;background:var(--panel)">
-          <div style="font-size:17px;letter-spacing:3px;color:var(--cyan);font-weight:700;margin-bottom:12px">CORROBORATION GATE</div>
-          <div style="font-size:22px;color:var(--muted);line-height:1.45">Reports stamped <b style="color:var(--amber)">UNVALIDATED</b>. A lone uncorroborated photo can only bias a <b style="color:var(--text)">cheap reversible action</b> — never a throttle or shutdown.</div>
-          <div style="font-family:var(--mono);font-size:21px;color:var(--text);margin-top:16px;line-height:1.7">
+    <div style="display:flex;gap:56px;max-width:1760px">
+      <div class="dense" style="flex:1.55">
+        <div class="kicker">A crew at sea sees it first — fisher-intake channel</div>
+        <h1 class="md">Validated at where and when — not at what</h1>
+        <div class="rule"></div>
+        <ul class="b tight">
+          <li class="hi">A <b>working web prototype exists in the repo</b> (<span class="num">app/</span>): Arabic-first RTL, opens the phone camera, coarse position, a receipt with next steps, a community feed. Runs locally — <b>no backend, nothing leaves the device</b>. No fishers enrolled, nothing deployed</li>
+          <li>A crew photographs discoloured water <b>at sea</b> and reports it: our prototype primary · Telegram bot · WhatsApp Business · SMS/MMS · offline queue uploaded on return · VHF by shore station</li>
+          <li class="dim">Position and time are coarse <b>by design</b> — a privacy decision, stated as one</li>
+          <li>Screened reports land in a <b>regional bloom database</b> and are <b>pushed to every desalination plant in the area</b>. One report serves every intake; the shared map is what the crew gets back</li>
+          <li class="warn"><b>No study validates taxon ID from a fisher's field photo</b> — the classifier makes the provisional call; the plant confirms</li>
+        </ul>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center">
+        <div style="border:1px solid rgba(95,212,255,.3);border-radius:14px;padding:20px 26px;background:var(--panel)">
+          <div style="font-size:17px;letter-spacing:3px;color:var(--cyan);font-weight:700;margin-bottom:14px">CORROBORATION GATE</div>
+          <div style="font-size:23px;color:var(--muted);line-height:1.45">Reports are stamped <b style="color:var(--amber)">UNVALIDATED</b>. A lone uncorroborated photo can only bias a <b style="color:var(--text)">cheap reversible action</b> — never a throttle or shutdown.</div>
+          <div style="font-family:var(--mono);font-size:22px;color:var(--text);margin-top:18px;line-height:1.65">
             T0 raw photo → T1 second vessel<br>
             → T2 satellite/buoy match<br>
             → T3 plant-sample confirmation
           </div>
         </div>
-        <div style="border:1px solid rgba(122,214,168,.35);border-radius:14px;padding:20px 26px;background:rgba(122,214,168,.05);margin-top:18px">
-          <div style="font-size:17px;letter-spacing:3px;color:var(--green);font-weight:700;margin-bottom:10px">THE HONEST SPLIT</div>
-          <div style="font-size:21px;color:var(--muted);line-height:1.45">Puerto Rico ciguatera-LEK: <b style="color:var(--green)">35-fold more toxin-producing dinoflagellate cells</b> in hotspots fishers named · Blake et al., <i>Marine Policy</i> 2022 · Chile 2016: fishers saw it before official confirmation</div>
+        <div style="border:1px solid rgba(122,214,168,.35);border-radius:14px;padding:24px 30px;background:rgba(122,214,168,.05)">
+          <div style="font-size:17px;letter-spacing:3px;color:var(--green);font-weight:700;margin-bottom:12px">THE HONEST SPLIT</div>
+          <div style="font-size:23px;color:var(--muted);line-height:1.45">Puerto Rico ciguatera-LEK: <b style="color:var(--green)">35-fold more toxin-producing dinoflagellate cells</b> in hotspots fishers named · Blake et al., <i>Marine Policy</i> 2022 · Chile 2016: fishers saw it before official confirmation</div>
         </div>
-        <div style="font-size:18px;color:var(--dim);margin-top:6px;line-height:1.5">Occupied space, named: EPA bloomWatch · UKCEH Bloomin' Algae · CyanoTRACKER · Mote Marine's CSIC app · PICES-MAFF FishGIS (Indonesia) — none feeds a desalination intake. The integration is a domain transfer, grade D.</div>
+        <div style="font-size:20px;color:var(--dim);line-height:1.5">Occupied space, named: EPA bloomWatch · UKCEH Bloomin' Algae · CyanoTRACKER · Mote Marine's CSIC app · PICES-MAFF FishGIS (Indonesia). None feeds a desalination intake. Our claim is the integration — a domain transfer only.</div>
       </div>
     </div>
-  </div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>crews see it first, where-and-when validated</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>Puerto Rico LEK 35× · Blake 2022 · prototype runs locally</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>no field photo taxon validation exists — a lone photo never throttles</span></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 8 · THE DECISION RULE (HERO) ================= -->
-<section class="slide railon" data-i="8">
-  <div class="rail slim"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip m">MODELLED</div></div>
-  </div>
+<section class="slide" data-i="8">
   <div class="wrap">
-    <div class="kicker">The decision rule — shown as a picture, not a paragraph</div>
-    <h1 class="md">Act when the probability clears the cost threshold</h1>
-    <div class="rule" style="margin-bottom:20px"></div>
-    <div class="axisbox" style="max-width:1620px">
-      <div class="zone wait" style="width:59%"></div>
-      <div class="zone act" style="width:37%"></div>
-      <div class="axis">
-        <div class="tickm" style="left:0%">0%</div>
-        <div class="tickm" style="left:25%">25%</div>
-        <div class="tickm" style="left:50%">50%</div>
-        <div class="tickm" style="left:75%">75%</div>
-        <div class="tickm" style="left:100%">100%</div>
-      </div>
-      <div class="pstar"><div class="pv">p* ≈ 9.1%</div><div class="pl">act-threshold, at R = 10 <span style="color:var(--amber)">· MODELLED</span></div></div>
-      <div class="zlab w">WAIT</div>
-      <div class="zlab a">ACT</div>
-    </div>
-    <div style="display:flex;gap:32px;max-width:1620px;margin-top:20px">
-      <div class="rulebox" style="flex:1.3">
-        <div class="eq">ACT when p &gt; p* = 1/(1+R) · R = (C_hit − C_mit)/C_fa</div>
-        <div class="cond">The "act at ~10%" headline holds <b>only while R ≥ 9</b>. At R = 2.5 the same rule says WAIT on a 10% signal — p* = 28.6%.</div>
-        <div class="ex">Because R is a ratio, an equal error in both costs cancels — what matters is whether the ratio holds. Defaults ESTIMATED, calibrated from the plant's own records.</div>
-      </div>
-      <div style="flex:1;display:flex;flex-direction:column;gap:16px">
-        <div style="border:1px solid rgba(95,212,255,.3);border-radius:14px;padding:14px 20px;background:var(--panel)">
-          <div style="font-family:var(--mono);font-size:26px;color:var(--cyan)">C_fa = 25,000 SAR</div>
-          <div style="font-size:18px;color:var(--muted);margin-top:4px">a false alarm — a coagulant top-up that wasn't needed</div>
+    <div class="col">
+      <div class="kicker">The decision rule — shown as a picture, not a paragraph</div>
+      <h1 class="md">Act when the probability clears the cost threshold</h1>
+      <div class="rule" style="margin-bottom:20px"></div>
+      <div class="axisbox">
+        <div class="zone wait" style="width:59%"></div>
+        <div class="zone act" style="width:37%"></div>
+        <div class="axis">
+          <div class="tickm" style="left:0%">0%</div>
+          <div class="tickm" style="left:25%">25%</div>
+          <div class="tickm" style="left:50%">50%</div>
+          <div class="tickm" style="left:75%">75%</div>
+          <div class="tickm" style="left:100%">100%</div>
         </div>
-        <div style="border:1px solid rgba(255,128,128,.35);border-radius:14px;padding:14px 20px;background:rgba(255,128,128,.05)">
-          <div style="font-family:var(--mono);font-size:26px;color:var(--red)">C_hit − C_mit = 250,000 SAR</div>
-          <div style="font-size:18px;color:var(--muted);margin-top:4px">being caught unprepared — pretreatment overload, lost production</div>
+        <div class="pstar"><div class="pv">p* ≈ 9.1%</div><div class="pl">act-threshold, at R = 10 <span class="tag">MODELLED</span></div></div>
+        <div class="zlab w">WAIT</div>
+        <div class="zlab a">ACT</div>
+      </div>
+      <div style="display:flex;gap:32px;margin-top:26px">
+        <div class="rulebox" style="flex:1.3">
+          <div class="eq">ACT when p &gt; p* = 1/(1+R) · R = (C_hit − C_mit)/C_fa</div>
+          <div class="cond">The "act at ~10%" headline holds <b>only while R ≥ 9</b>. At R = 2.5 the same rule says WAIT on a 10% signal — p* = 28.6%.</div>
+          <div class="ex">Because R is a ratio, an equal error in both costs cancels. What matters is whether the ratio holds. Defaults <span class="tag">ESTIMATED</span> — calibrated from the plant's own records.</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:18px">
+          <div style="border:1px solid rgba(95,212,255,.3);border-radius:14px;padding:16px 22px;background:var(--panel)">
+            <div style="font-family:var(--mono);font-size:27px;color:var(--cyan)">C_fa = 25,000 SAR</div>
+            <div style="font-size:20px;color:var(--muted);margin-top:5px">a false alarm — an unneeded DAF or coagulant top-up. DAF is dissolved air flotation, the step that floats particles out before the membranes</div>
+          </div>
+          <div style="border:1px solid rgba(255,128,128,.35);border-radius:14px;padding:16px 22px;background:rgba(255,128,128,.05)">
+            <div style="font-family:var(--mono);font-size:27px;color:var(--red)">C_hit − C_mit = 250,000 SAR</div>
+            <div style="font-size:20px;color:var(--muted);margin-top:5px">being caught unprepared — pretreatment overload, lost production</div>
+          </div>
         </div>
       </div>
+      <div class="strip">
+        <div class="sseg"><div class="rl">R = 40</div><div class="pv">p* ≈ 2.4%</div></div>
+        <div class="sseg"><div class="rl">R = 20</div><div class="pv">p* ≈ 4.8%</div></div>
+        <div class="sseg hl"><div class="rl">R = 10 · default</div><div class="pv">p* ≈ 9.1%</div></div>
+        <div class="sseg"><div class="rl">R = 5</div><div class="pv">p* ≈ 16.7%</div></div>
+        <div class="sseg danger"><div class="rl">R = 2.5</div><div class="pv">p* ≈ 28.6%</div></div>
+        <div class="snote">p* = 1/(1+R) across the strip — every figure <span class="tag">MODELLED</span>. The act case holds only while <b style="color:var(--amber)">R ≥ 9</b>; at R = 2.5 the same rule says WAIT on a 10% signal.</div>
+      </div>
+      <ul class="b tight" style="margin-top:18px">
+        <li class="dim" style="font-size:24px">The threshold is <b style="color:var(--cyan)">per action</b> — a cheap reversible top-up and a hard-to-reverse throttle deserve different confidence bars. Source of the method: cost-loss decision theory, Luhede et al. 2025</li>
+      </ul>
     </div>
-    <div class="strip">
-      <div class="sseg"><div class="rl">R = 40</div><div class="pv">p* ≈ 2.4%</div></div>
-      <div class="sseg"><div class="rl">R = 20</div><div class="pv">p* ≈ 4.8%</div></div>
-      <div class="sseg hl"><div class="rl">R = 10 · default</div><div class="pv">p* ≈ 9.1%</div></div>
-      <div class="sseg"><div class="rl">R = 5</div><div class="pv">p* ≈ 16.7%</div></div>
-      <div class="sseg danger"><div class="rl">R = 2.5</div><div class="pv">p* ≈ 28.6%</div></div>
-      <div class="snote">p* = 1/(1+R) across the strip — every figure <span style="color:var(--amber)">MODELLED</span>. The act case holds only while <b style="color:var(--amber)">R ≥ 9</b>; at R = 2.5 the same rule says WAIT on a 10% signal.</div>
-    </div>
-    <ul class="b tight" style="margin-top:14px;max-width:1620px">
-      <li class="dim" style="font-size:22px">The threshold is <b style="color:var(--cyan)">per action</b> — a cheap reversible top-up and a hard-to-reverse throttle deserve different confidence bars</li>
-    </ul>
-  </div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>act when p &gt; p* = 1/(1+R)</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>cost-loss theory (Luhede et al. 2025) · cost pair MODELLED</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>R &lt; 9 — at R = 2.5 the rule says WAIT at p = 10%</span></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 9 · THE MOAT ================= -->
-<section class="slide railon" data-i="9">
-  <div class="rail"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip">C</div><div class="chip">C</div><div class="chip d">D</div></div>
-  </div>
+<section class="slide" data-i="9">
   <div class="wrap">
-    <div class="kicker">The moat — and be honest about what it is</div>
-    <h1 class="md">Not a patent. Not novelty. A relationship, a taxonomy, and a record.</h1>
-    <div class="rule"></div>
-    <ul class="b" style="max-width:1620px">
-      <li class="warn">What is <b>not</b> defensible: the expected-value maths is textbook, the cost-loss threshold is published (Luhede et al. 2025), and <b>SEAWATCH (Fugro)</b> and <b>Spectromarine</b> occupy the adjacent space. Anyone can build a dashboard</li>
-      <li class="hi"><b>(a) The calibrated cost pair</b> — C_fa and C_hit measured on a real plant. A competitor cannot obtain them without the same relationship</li>
-      <li class="hi"><b>(b) The response taxonomy priced per species</b> — operational knowledge, not public data</li>
-      <li class="hi"><b>(c) The audit trail</b> — a logged, defensible decision record a regulated operator can show a regulator</li>
-      <li class="dim">The surviving claim is a domain transfer — cost-loss decision theory applied to an SWRO intake with a no-lysis-constrained menu. Grade D. <b>It is not a moat.</b> This is a switching cost, not a fortress</li>
-    </ul>
-  </div>
-  <div class="src">SEAWATCH® (Fugro): 7-day desalination intake forecasts, vendor material (grade C) · Spectromarine: predictive biofouling control, "decision enablement" (grade C) · Luhede et al. 2025, J. Environ. Manage. 373:123288.</div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>cost pair + priced taxonomy + audit trail</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>prior art named at grade C; ours graded D</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>a competitor obtains the same plant relationship</span></div>
+    <div class="col">
+      <div class="kicker">The moat — and be honest about what it is</div>
+      <h1 class="md">Not a patent. Not novelty. A relationship, a taxonomy, and a record.</h1>
+      <div class="rule"></div>
+      <ul class="b">
+        <li class="warn">What is <b>not</b> defensible: the expected-value maths is textbook, the cost-loss threshold is published (Luhede et al. 2025), and <b>SEAWATCH (Fugro)</b> and <b>Spectromarine</b> occupy the adjacent space. Anyone can build a dashboard</li>
+        <li class="hi"><b>(a) The calibrated cost pair</b> — C_fa and C_hit measured on a real plant. A competitor cannot obtain them without the same relationship</li>
+        <li class="hi"><b>(b) The response taxonomy priced per species</b> — operational knowledge, not public data</li>
+        <li class="hi"><b>(c) The audit trail</b> — a logged, defensible decision record a regulated operator can show a regulator</li>
+        <li class="dim">The surviving claim is a domain transfer — cost-loss decision theory applied to a seawater RO intake with a no-lysis-constrained response menu. <b>It is not a moat.</b> It is a switching cost, not a fortress</li>
+      </ul>
+      <div class="figcap" style="margin-top:26px;font-size:21px">SEAWATCH® (Fugro): 7-day desalination intake forecasts, vendor material · Spectromarine: predictive biofouling control, "decision enablement" · Luhede et al. 2025, J. Environ. Manage. 373:123288.</div>
+    </div>
   </div>
 </section>
 
-<!-- ================= SLIDE 10 · UNIT ECONOMICS ================= -->
-<section class="slide railon has-spine" data-i="10">
-  <div class="rail slim"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip d">EST</div></div>
-  </div>
-  <div class="wrap">
-    <div class="kicker">Unit economics</div>
-    <h1 class="md">Payback inside year one on P0 + P1</h1>
-    <div class="rule"></div>
-    <div style="display:flex;gap:44px;max-width:1620px">
-      <div style="flex:1.55">
-        <div style="font-size:19px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:8px">PRODUCT &amp; PRICING LADDER</div>
-        <table class="btable compact">
-          <tr><th>Tier</th><th>What it is</th><th style="text-align:right">Price</th><th style="text-align:right">Model</th></tr>
-          <tr class="hl"><td><span class="tier">P0</span></td><td>Bloom-Cost Retrospective — the wedge</td>
-            <td class="r">SAR 60–120k<span class="est">one-off</span></td><td class="m">one-time, paid pilot wedge</td></tr>
-          <tr class="hl"><td><span class="tier">P1</span></td><td>Fouling-$ Copilot — the decision layer<span class="sub">lead-time + probability alert, live FCI, act/wait, event log</span></td>
-            <td class="r">SAR 15–35k<span class="est">per plant / month</span></td><td class="m">recurring — the engine</td></tr>
-          <tr><td><span class="tier">P2</span></td><td>Response Control<span class="sub">forecast-aware sequencing of the industry's five responses</span></td>
-            <td class="r">SAR 250–600k<span class="est">+ SAR 15k / month</span></td><td class="m">license + SaaS</td></tr>
-          <tr><td><span class="tier">P3</span></td><td>Monitoring hardware — sensors or a complete buoy</td>
-            <td class="r"><span class="est" style="font-size:19px">ESTIMATED — priced per site</span></td><td class="m">hardware + install + service</td></tr>
-          <tr><td><span class="tier">P4</span></td><td>Share-of-savings option</td>
-            <td class="r">20–30%<span class="est">of verified avoided cost</span></td><td class="m">alternative to P1</td></tr>
-          <tr><td><span class="tier">P5</span></td><td>Photo-based bloom identification<span class="sub">design proposal, NOT built — no accuracy figure of ours</span></td>
-            <td class="r"><span class="est" style="font-size:19px">ESTIMATED — SAR 2–5k/site/mo</span></td><td class="m">software + community</td></tr>
-        </table>
-      </div>
-      <div style="flex:1">
-        <div style="font-size:19px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:8px">UNIT ECONOMICS — P1</div>
-        <table class="btable compact">
-          <tr><th>Line</th><th style="text-align:right">Value</th></tr>
-          <tr class="hl"><td>ACV per plant (P1, mid-capacity)</td><td class="r">SAR 300k<span class="est">≈ $80k · SAR 25k/mo</span></td></tr>
-          <tr><td>Incremental COGS</td><td class="r">~10–15%<span class="est">cloud + data access + model upkeep</span></td></tr>
-          <tr class="hl"><td>Gross margin — software core (P0–P2)</td><td class="r" style="color:var(--green)">85–90%</td></tr>
-          <tr><td>CAC — P0-led, high-touch</td><td class="r">SAR 150–400k<span class="est">one plant per quarter, realistically</span></td></tr>
-          <tr class="hl"><td>Payback on P0 + P1</td><td class="r">6–16 months<span class="est">inside year one</span></td></tr>
-          <tr><td>Renewal logic</td><td class="r">&gt;90%<span class="est">gross retention target</span></td></tr>
-        </table>
-        <div class="foot">Core operating metric: the P0 → P1 conversion — the audit becomes the subscription.</div>
+<!-- ================= SLIDE 10 · UNIT ECONOMICS (TABLE IS THE SLIDE) ================= -->
+<section class="slide" data-i="10">
+  <div class="wrap" style="justify-content:center">
+    <div style="max-width:1680px;width:100%">
+      <div style="display:flex;gap:56px">
+        <div style="flex:1.55">
+          <div style="font-size:20px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:10px">PRODUCT &amp; PRICING LADDER</div>
+          <table class="btable">
+            <tr><th>Tier</th><th>What it is</th><th style="text-align:right">Price</th><th style="text-align:right">Model</th></tr>
+            <tr class="hl"><td><span class="tier">P0</span></td><td>Bloom-Cost Retrospective — the wedge</td>
+              <td class="r">SAR 60–120k<span class="est">one-off</span></td><td class="m">one-time, paid pilot wedge</td></tr>
+            <tr class="hl"><td><span class="tier">P1</span></td><td>Fouling-$ Copilot — the decision layer<span class="sub">lead-time + probability alert, live FCI, act/wait, event log</span></td>
+              <td class="r">SAR 15–35k<span class="est">per plant / month</span></td><td class="m">recurring — the engine</td></tr>
+            <tr><td><span class="tier">P2</span></td><td>Response Control<span class="sub">forecast-aware sequencing of the industry's five responses</span></td>
+              <td class="r">SAR 250–600k<span class="est">+ SAR 15k / month</span></td><td class="m">license + SaaS</td></tr>
+            <tr><td><span class="tier">P3</span></td><td>Monitoring hardware — sensors or a complete buoy</td>
+              <td class="r"><span class="est" style="font-size:21px"><span class="tag">ESTIMATED</span> priced per site</span></td><td class="m">hardware + install + service</td></tr>
+            <tr><td><span class="tier">P4</span></td><td>Share-of-savings option</td>
+              <td class="r">20–30%<span class="est">of verified avoided cost</span></td><td class="m">alternative to P1</td></tr>
+            <tr><td><span class="tier">P5</span></td><td>Photo-based bloom identification<span class="sub">design proposal, NOT built — no accuracy figure of ours</span></td>
+              <td class="r"><span class="est" style="font-size:21px"><span class="tag">ESTIMATED</span> SAR 2–5k/site/mo</span></td><td class="m">software + community</td></tr>
+          </table>
+        </div>
+        <div style="flex:1">
+          <div style="font-size:20px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:10px">UNIT ECONOMICS — P1</div>
+          <table class="btable">
+            <tr><th>Line</th><th style="text-align:right">Value</th></tr>
+            <tr class="hl"><td>ACV per plant (P1, mid-capacity)</td><td class="r">SAR 300k<span class="est">≈ $80k · SAR 25k/mo</span></td></tr>
+            <tr><td>Incremental COGS</td><td class="r">~10–15%<span class="est">cloud + data access + model upkeep</span></td></tr>
+            <tr class="hl"><td>Gross margin — software core (P0–P2)</td><td class="r" style="color:var(--green)">85–90%</td></tr>
+            <tr><td>CAC — P0-led, high-touch</td><td class="r">SAR 150–400k<span class="est">one plant per quarter, realistically</span></td></tr>
+            <tr class="hl"><td>Payback on P0 + P1</td><td class="r">6–16 months<span class="est">inside year one</span></td></tr>
+            <tr><td>Renewal logic</td><td class="r">&gt;90%<span class="est">gross retention target</span></td></tr>
+          </table>
+          <div class="foot">Core operating metric: the P0 → P1 conversion — the audit becomes the subscription.
+            All figures <span class="tag">ESTIMATED</span> — no plant has given us data yet. Recomputed on the first P0 engagement.</div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="src">All figures ESTIMATED — no plant has given us data yet. Recomputed on the first P0 engagement.</div>
-  <div class="spine">
-    <div class="hair"></div>
-    <div class="tick" style="left:4%">P0</div>
-    <div class="tick cur" style="left:22%">P1<span class="tl">ACV ≈ SAR 300k / plant / yr</span></div>
-    <div class="tick" style="left:40%">P2</div>
-    <div class="tick" style="left:58%">P3</div>
-    <div class="tick" style="left:76%">P4</div>
-    <div class="tick" style="left:92%">P5</div>
-  </div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>payback inside year one</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>ESTIMATED from the P0-led motion, no plant data yet</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>P0 → P1 conversion below 1 in 3</span></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 11 · THE CEILING ================= -->
-<section class="slide railon" data-i="11">
-  <div class="rail"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip m">STRUCTURAL</div><div class="chip d">EST</div></div>
-  </div>
+<section class="slide" data-i="11">
   <div class="wrap">
-    <div class="kicker">The ceiling — said before they ask</div>
-    <h1 class="md">A small, precisely bounded universe — and that is the pitch</h1>
-    <div class="rule"></div>
-    <div class="stats" style="max-width:1620px">
-      <div class="stat"><div class="n">9</div><div class="l">existing IWPs in the Gulf — 4.16M m³/d</div></div>
-      <div class="stat"><div class="n">+7</div><div class="l">planned — rising pipeline</div></div>
-      <div class="stat"><div class="n warn">1-digit</div><div class="l">$M ARR over 10–20 plants in 5 years — real, fundable, and small</div></div>
+    <div class="col">
+      <div class="kicker">The ceiling — said before they ask</div>
+      <h1 class="md">A small, precisely bounded universe — and that is the pitch</h1>
+      <div class="rule"></div>
+      <div class="stats">
+        <div class="stat"><div class="n">9</div><div class="l">existing IWPs (independent water producers) in the Gulf — 4.16M m³/d</div></div>
+        <div class="stat"><div class="n">+7</div><div class="l">planned — rising pipeline</div></div>
+        <div class="stat"><div class="n warn">1-digit</div><div class="l">$M ARR over 10–20 plants in 5 years — real, fundable, and small</div></div>
+      </div>
+      <div style="max-width:1150px;margin-top:30px">
+        <table class="btable">
+          <tr><th>Scenario</th><th style="text-align:right">Plants on P1 (yr 5)</th><th style="text-align:right">ACV each</th><th style="text-align:right">ARR (SAR)</th><th style="text-align:right">ARR (USD ≈ SAR 3.75)</th></tr>
+          <tr><td>Conservative</td><td class="r">10</td><td class="r">SAR 300k</td><td class="r">SAR 3.0M</td><td class="r">≈ $0.8M</td></tr>
+          <tr><td>Optimistic</td><td class="r">20</td><td class="r">SAR 300k</td><td class="r">SAR 6.0M</td><td class="r">≈ $1.6M</td></tr>
+        </table>
+        <div class="foot">Single-digit-$M ARR; the top of the range is under $2M. <span class="tag">ESTIMATED</span> — derived entirely from our own stated price and a "one plant per quarter" sales assumption, not from any market report.</div>
+      </div>
+      <ul class="b" style="margin-top:20px">
+        <li>Buyers: the <b>operators and developers</b> on 25-year build-own-operate contracts — ACWA Power, TAQA, Marafiq, Engie, Acciona, GS Inima, Marubeni, Aljomaih Energy &amp; Water, Metito</li>
+        <li class="hi">The expansion axis is <b>not "all water"</b> — it is adjacent hazards on the same rails: turbidity events, oil, brine intrusion, seasonal organic load. Same plant, same decision layer, more decisions</li>
+      </ul>
     </div>
-    <div style="max-width:1100px;margin-top:26px">
-      <table class="btable">
-        <tr><th>Scenario</th><th style="text-align:right">Plants on P1 (yr 5)</th><th style="text-align:right">ACV each</th><th style="text-align:right">ARR (SAR)</th><th style="text-align:right">ARR (USD ≈ SAR 3.75)</th></tr>
-        <tr><td>Conservative</td><td class="r">10</td><td class="r">SAR 300k</td><td class="r">SAR 3.0M</td><td class="r">≈ $0.8M</td></tr>
-        <tr><td>Optimistic</td><td class="r">20</td><td class="r">SAR 300k</td><td class="r">SAR 6.0M</td><td class="r">≈ $1.6M</td></tr>
-      </table>
-      <div class="foot" style="margin-top:6px">Single-digit-$M ARR; the top of the range is under $2M. <span style="color:var(--amber)">ESTIMATED</span> — derived entirely from our own stated price and a "one plant per quarter" sales assumption, not from any market report.</div>
-    </div>
-    <ul class="b" style="margin-top:14px;max-width:1620px">
-      <li>Buyers: the <b>operators and developers</b> on 25-year build-own-operate contracts — ACWA Power, TAQA, Marafiq, Engie, Acciona, GS Inima, Marubeni, Aljomaih Energy &amp; Water, Metito</li>
-      <li class="hi">The expansion axis is <b>not "all water"</b> — it is adjacent hazards on the same rails: turbidity events, oil, brine intrusion, seasonal organic load. Same plant, same decision layer, more decisions</li>
-    </ul>
-  </div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>single-digit-$M ARR is the honest ceiling</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>9 existing IWPs (4.16M m³/d) + 7 planned</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>adjacent hazards do not sell on the same rails</span></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 12 · BUILDABLE + TAILWIND ================= -->
-<section class="slide railon" data-i="12">
-  <div class="rail"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip m">OWN</div><div class="chip">C</div></div>
-  </div>
+<section class="slide" data-i="12">
   <div class="wrap">
-    <div class="kicker">Why this is buildable by this team — and the structural tailwind</div>
-    <h1 class="md">Software-only, running on public data today</h1>
-    <div class="rule"></div>
-    <div style="display:flex;gap:60px">
-      <ul class="b" style="flex:1">
-        <li>No wet lab, no fabrication, nothing in the treatment path</li>
-        <li>The controller, the alert and the decision layer run on <b>public and replayed data</b> today — the demo exists, the measured window is our own computation</li>
-        <li class="hi">The only missing input is <b>one plant's records</b> — access costs nothing but a conversation</li>
-      </ul>
-      <div style="flex:1;border-left:1px solid rgba(95,212,255,.2);padding-left:48px">
-        <div style="font-size:17px;letter-spacing:4px;color:var(--cyan);font-weight:700;margin-bottom:18px">MARKET STRUCTURE, NOT ENDORSEMENT</div>
+    <div style="display:flex;gap:80px;max-width:1620px">
+      <div style="flex:1">
+        <div class="kicker">Why this is buildable by this team — and the structural tailwind</div>
+        <h1 class="md">Software-only, running on public data today</h1>
+        <div class="rule"></div>
+        <ul class="b">
+          <li>No wet lab. No fabrication. Nothing in the treatment path</li>
+          <li>The controller, the alert and the decision layer run on <b>public and replayed data</b> today — the demo exists, the measured window is our own computation</li>
+          <li class="hi">The only missing input is <b>one plant's records</b> — access costs nothing but a conversation</li>
+        </ul>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;border-left:1px solid rgba(95,212,255,.2);padding-left:56px">
+        <div style="font-size:17px;letter-spacing:4px;color:var(--cyan);font-weight:700;margin-bottom:20px">MARKET STRUCTURE, NOT ENDORSEMENT</div>
         <ul class="b tight">
           <li>Water security is a declared national priority under <b>Vision 2030</b> and the National Water Strategy 2030</li>
           <li>The sector is regulated and government-anchored — <b>one reference plant is a doorway to the rest</b></li>
@@ -638,55 +496,36 @@ ul.b.sm li{font-size:26px}
       </div>
     </div>
   </div>
-  <div class="src">No Vision 2030 statistic is quoted without primary-source re-verification; alignment only — no endorsement by SWCC, SWA, MEWA, Monsha'at, KAUST or any university is claimed or implied.</div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>buildable now on public data</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>the demo exists · the window is our own computation</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>no plant will talk to us — the conversation is the test</span></div>
-  </div>
 </section>
 
 <!-- ================= SLIDE 13 · THE ASK ================= -->
-<section class="slide railon has-spine" data-i="13">
-  <div class="rail slim"><div class="rlab">Evidence</div>
-    <div class="chips"><div class="chip m">DEFINED</div></div>
-  </div>
-  <div class="wrap" style="padding-right:420px">
-    <div class="kicker">The ask — and the terms in plain language</div>
-    <h1 class="sm">One retrospective. One copilot. One reference plant.</h1>
-    <div class="rule"></div>
-    <ul class="b">
-      <li class="hi">Now: a <b>Pre-Seed SAFE of <span class="num" style="font-size:38px">SAR 600k–1.5M</span></b> (≈ $160–400k), to fund one plant integration + two hires — or its non-dilutive equivalent from the national ladder (Monsha'at, KAUST Innovation, Wa'ed-type programmes)</li>
-      <li>What the money buys: convert <b>one retrospective into one paid copilot</b> and one reference plant</li>
-      <li class="hi">What we promise to report: <b>if the plant's records show no bloom cost, we report the null result and return the capital conversation honestly</b> — each rung of the ladder below unlocks on falsifiable milestones</li>
-    </ul>
-    <div style="margin-top:12px;max-width:1300px">
-      <div style="font-size:17px;letter-spacing:3px;color:var(--cyan);font-weight:700;margin-bottom:8px">THE FUNDING LADDER</div>
-      <table class="btable compact">
-        <tr><th>Stage</th><th>When</th><th style="text-align:right">Money</th><th>Gate</th></tr>
-        <tr><td>Senior project</td><td>Semester 2027</td><td class="r">SAR 0–120k</td><td style="font-size:20px;color:var(--muted)">university / partner support — if the retrospective converts to a paid P0</td></tr>
-        <tr class="hl"><td>Pre-seed</td><td>2027</td><td class="r">SAR 600k–1.5M<span class="est">≈ $160–400k</span></td><td style="font-size:20px;color:var(--muted)">this ask — funds one plant integration + 2 hires</td></tr>
-        <tr><td>Seed-ready</td><td>Post-pilot</td><td class="r" style="font-size:20px;color:var(--muted)">2–4 plants on P1</td><td style="font-size:20px;color:var(--muted)">only if the pilot shows verified avoided cost</td></tr>
-      </table>
+<section class="slide" data-i="13">
+  <div class="wrap">
+    <div style="display:flex;gap:70px;align-items:center;max-width:1600px">
+      <div class="dense" style="flex:1.4">
+        <div class="kicker">The ask — and the terms in plain language</div>
+        <h1 class="sm">One retrospective. One copilot. One reference plant.</h1>
+        <div class="rule"></div>
+        <ul class="b">
+          <li class="hi">Now: a <b>Pre-Seed SAFE of <span class="num" style="font-size:38px">SAR 600k–1.5M</span></b> (≈ $160–400k), to fund one plant integration + two hires — or its non-dilutive equivalent from the national ladder (Monsha'at, KAUST Innovation, Wa'ed-type programmes)</li>
+          <li>What the money buys: convert <b>one retrospective into one paid copilot</b> and one reference plant</li>
+          <li class="hi">What we promise to report: <b>if the plant's records show no bloom cost, we report the null result and return the capital conversation honestly</b> — each rung of the ladder below unlocks on falsifiable milestones</li>
+        </ul>
+        <div style="margin-top:26px;max-width:1000px">
+          <div style="font-size:17px;letter-spacing:3px;color:var(--cyan);font-weight:700;margin-bottom:8px">THE FUNDING LADDER</div>
+          <table class="btable" style="font-size:24px">
+            <tr><th>Stage</th><th>When</th><th style="text-align:right">Money</th><th>Gate</th></tr>
+            <tr><td>Senior project</td><td>Semester 2027</td><td class="r">SAR 0–120k</td><td style="font-size:21px;color:var(--muted)">university / partner support — if the retrospective converts to a paid P0</td></tr>
+            <tr class="hl"><td>Pre-seed</td><td>2027</td><td class="r">SAR 600k–1.5M<span class="est">≈ $160–400k</span></td><td style="font-size:21px;color:var(--muted)">this ask — funds one plant integration + 2 hires</td></tr>
+            <tr><td>Seed-ready</td><td>Post-pilot</td><td class="r" style="font-size:21px;color:var(--muted)">2–4 plants on P1</td><td style="font-size:21px;color:var(--muted)">only if the pilot shows verified avoided cost</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="figbox" style="width:440px;flex-shrink:0">
+        <img src="../figures/fig14_product_ladder.svg" alt="P0–P5 product ladder" style="width:440px">
+        <div class="figcap">The ask funds the first two rungs. P2+ priced ESTIMATED in the plan.</div>
+      </div>
     </div>
-  </div>
-  <div style="position:absolute;right:120px;top:250px;width:440px;z-index:2">
-    <img src="../figures/fig14_product_ladder.svg" alt="P0–P5 product ladder" style="width:440px;display:block;background:var(--panel);border:1px solid rgba(95,212,255,.2);border-radius:12px;padding:14px">
-    <div style="font-size:17px;color:var(--dim);margin-top:10px">The ask funds the first two rungs. P2+ priced ESTIMATED in the plan.</div>
-  </div>
-  <div class="spine">
-    <div class="hair"></div>
-    <div class="tick cur" style="left:4%">P0<span class="tl">→ P1 — what this money buys</span></div>
-    <div class="tick" style="left:22%">P1</div>
-    <div class="tick" style="left:40%">P2</div>
-    <div class="tick" style="left:58%">P3</div>
-    <div class="tick" style="left:76%">P4</div>
-    <div class="tick" style="left:92%">P5</div>
-  </div>
-  <div class="footer">
-    <div class="seg"><b>CLAIM</b> <span>one retrospective becomes one paid copilot</span></div>
-    <div class="seg"><b>EVIDENCE</b> <span>P0 deliverable defined on the plant's own records</span></div>
-    <div class="seg"><b>FALSIFIER</b> <span>no bloom cost in the records → null reported, honestly</span></div>
   </div>
 </section>
 

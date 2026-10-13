@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BloomShield — عرض لجنة التحكيم</title>
 <style>
-/* ============ design system — dark technical, flat, no decoration ============ */
+/* ============ design system — pitch-first redesign ============
+   عمود محتوى واحد في الوسط، بلا سُلَّم أدلة، بلا ثلاثية (ادعاء/دليل/مفنِّد)، بلا رقاقات تصنيف.
+   الوسمان المضمّنان المسموح بهما بعد الأرقام: مُصاغ / تقديري. */
 :root{
   --bg:#08131f; --panel:#0f2131; --panel2:#132b3d;
   --cyan:#5fd4ff; --amber:#fbbf24; --green:#7ad6a8;
@@ -16,7 +18,7 @@
 html,body{width:100%;height:100%;background:var(--bg);overflow:hidden}
 body{font-family:"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;color:var(--text)}
 b,strong{font-weight:700}
-.mono,code,.chip{font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace}
 /* Latin tokens inside Arabic text stay LTR-isolated */
 .lt{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em;color:var(--cyan)}
 
@@ -27,31 +29,24 @@ b,strong{font-weight:700}
 
 /* top hairline accent */
 .slide::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--cyan)}
-.slide.divider::before{height:8px}
 
-/* content frame: main column + evidence rail (rail sits on the RIGHT in RTL) */
-.frame{position:absolute;inset:0;display:grid;grid-template-columns:352px 1fr;gap:0;padding:64px 80px 168px}
-.rail{border-inline-end:2px solid var(--hair);padding-inline-end:44px;display:flex;flex-direction:column;gap:18px}
-.main{padding-inline-start:64px;overflow:hidden}
-
-.rail-h{font-size:19px;letter-spacing:2px;color:var(--dim);font-weight:700;margin-bottom:4px}
-.rail-item{display:flex;gap:12px;align-items:flex-start}
-.chip{flex:none;display:inline-block;min-width:44px;text-align:center;padding:3px 10px;border-radius:7px;
-  font-size:19px;font-weight:700;letter-spacing:1px;border:1.5px solid}
-.chip.A{color:var(--green);border-color:var(--green);background:rgba(122,214,168,.08)}
-.chip.B{color:var(--cyan);border-color:var(--cyan);background:rgba(95,212,255,.08)}
-.chip.C{color:var(--amber);border-color:var(--amber);background:rgba(251,191,36,.08)}
-.chip.D{color:var(--muted);border-color:var(--dim);background:rgba(91,127,150,.10)}
-.chip.X{color:var(--danger);border-color:var(--danger);background:rgba(255,128,128,.08)}
-.chip.M{color:var(--amber);border-color:var(--amber);background:transparent}
-.rail-note{font-size:21px;line-height:1.45;color:var(--muted)}
-
-/* typography */
+/* centered content column (RTL: title top-right, column centered) */
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;padding:64px 110px 120px}
+.col{width:100%;max-width:1560px;margin:0 auto;display:flex;flex-direction:column;flex:1;min-height:0}
 .kicker{font-size:22px;letter-spacing:4px;color:var(--cyan);font-weight:700;margin-bottom:14px}
-h1{font-size:64px;line-height:1.18;font-weight:700;letter-spacing:-.5px}
-h2{font-size:27px;color:var(--muted);font-weight:400;line-height:1.5;margin-top:10px}
+h1{font-size:60px;line-height:1.18;font-weight:700;letter-spacing:-.5px}
 .rule{width:120px;height:5px;background:var(--cyan);border-radius:3px;margin:22px 0 30px}
-.lead{font-size:29px;color:var(--muted);line-height:1.6;max-width:1250px}
+.lead{font-size:29px;color:var(--muted);line-height:1.6;max-width:1300px}
+
+/* small inline qualifier after a number: مُصاغ / تقديري */
+.q{display:inline-block;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  font-size:17px;font-weight:700;color:var(--amber);direction:rtl;
+  border:1px dashed rgba(251,191,36,.55);border-radius:4px;padding:1px 10px 3px;
+  vertical-align:middle;white-space:nowrap}
+
+/* muted footnote at the bottom of a slide's content */
+.note{margin-top:auto;padding-top:20px;font-size:19px;color:var(--dim);line-height:1.5;max-width:1560px}
+.note b{color:var(--muted)}
 
 /* bullets */
 ul.b{list-style:none;display:flex;flex-direction:column;gap:19px}
@@ -60,8 +55,6 @@ ul.b li::before{content:"";position:absolute;inset-inline-start:0;top:16px;width
 ul.b li.hi{color:var(--cyan);font-weight:700}
 ul.b li.warn{color:var(--amber)}
 ul.b li.warn::before{background:var(--amber)}
-ul.b li.bad{color:var(--danger);font-weight:700}
-ul.b li.bad::before{background:var(--danger)}
 ul.b li.dim{color:var(--muted);font-size:24px}
 ul.b li.dim::before{width:10px;height:10px;background:var(--dim)}
 
@@ -72,7 +65,11 @@ ul.b li.dim::before{width:10px;height:10px;background:var(--dim)}
 .stat .n.warn{color:var(--amber)} .stat .n.green{color:var(--green)}
 .stat .l{font-size:21px;color:var(--muted);margin-top:12px;line-height:1.45}
 
-/* response cards (five industry options) */
+/* callout panel */
+.panel{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:28px 32px}
+.panel .ph{font-size:16px;letter-spacing:2px;color:var(--dim);font-weight:700;margin-bottom:12px}
+
+/* response cards */
 .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:24px}
 .cards.four{grid-template-columns:repeat(4,1fr)}
 .cards.three{grid-template-columns:repeat(3,1fr)}
@@ -82,21 +79,8 @@ ul.b li.dim::before{width:10px;height:10px;background:var(--dim)}
 .card.no{border-color:rgba(255,128,128,.4)} .card.no .t{color:var(--danger)}
 .card.mid{border-color:rgba(251,191,36,.45)} .card.mid .t{color:var(--amber)}
 
-/* footer triad: الادعاء · الدليل · المفنِّد */
-.triad{position:absolute;bottom:0;left:0;right:0;height:132px;display:grid;
-  grid-template-columns:1fr 1fr 1.25fr;background:var(--panel);border-top:2px solid var(--line)}
-.triad>div{padding:20px 34px;border-inline-start:1px solid var(--hair)}
-.triad>div:first-child{border-inline-start:none}
-.triad .k{font-size:17px;letter-spacing:3px;color:var(--dim);font-weight:700;margin-bottom:7px}
-.triad .v{font-size:21px;line-height:1.42;color:#dcecf8}
-.triad .fals .v{color:var(--amber)}
-.triad .fals .v::before{content:"←";margin-inline-end:10px;font-weight:700}
-
-/* chips inline */
-.gmark{display:inline-block;margin-inline-start:8px}
-
 /* divider slides (full-bleed, sparse) */
-.divider .frame{display:flex;flex-direction:column;justify-content:center;grid-template-columns:none}
+.divider .col{max-width:1500px}
 .divider h1{font-size:96px;max-width:1500px;line-height:1.15}
 .divider .lead{font-size:32px;margin-top:26px}
 
@@ -125,7 +109,7 @@ ul.b li.dim::before{width:10px;height:10px;background:var(--dim)}
 .axis{direction:ltr}
 .axis .lbl{font-family:inherit}
 
-/* ============ data table (shared, RTL) ============ */
+/* data table (shared, RTL) */
 table.dt{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--hair)}
 .dt th{background:var(--panel2);color:var(--cyan);font-size:19px;letter-spacing:1px;
   text-align:start;padding:13px 16px;border-bottom:2px solid var(--hair);font-weight:700}
@@ -138,12 +122,14 @@ table.dt{width:100%;border-collapse:collapse;background:var(--panel);border:1px 
 .dt tr.hi td:first-child{color:var(--cyan);font-weight:700}
 .dt tr.amb td{color:var(--amber)}
 .dt tr.bad td{color:var(--danger)}
+.dt.cpt td{padding:8px 14px;font-size:22px;line-height:1.35}
+.dt.cpt td .mut{font-size:19px}
 .dt.cpt2 td{padding:5px 12px;font-size:20px;line-height:1.3}
 .dt.cpt2 td .mut{font-size:18px}
 .dt.cpt2 td .lt{font-size:.85em}
 .dt td .lt{font-size:.85em}
 
-/* ============ inline bar chart (no JS) ============ */
+/* inline bar chart (no JS) */
 .barchart{display:flex;align-items:flex-end;gap:12px;height:340px;direction:ltr;
   border-bottom:2px solid var(--hair);padding:0 4px}
 .barchart .m{flex:1;display:flex;flex-direction:column;justify-content:flex-end;
@@ -155,54 +141,44 @@ table.dt{width:100%;border-collapse:collapse;background:var(--panel);border:1px 
 .barchart .ml{font-size:17px;color:var(--muted);margin-top:9px;text-align:center}
 .barnote{font-size:17px;color:var(--dim);line-height:1.5;margin-top:16px}
 
-/* print */
 @media print{
-  html,body{overflow:visible;background:#fff}
+  html,body{overflow:visible;background:var(--bg)}
   #stage{position:static;transform:none!important;width:1920px;height:auto}
   .slide{display:block!important;position:relative;width:1920px;height:1080px;page-break-after:always;break-after:page}
   #hud,.zones{display:none!important}
-  .triad{position:absolute}
 }
 </style>
 </head>
 <body>
 <div id="stage">
 
-<!-- ================= SLIDE 1 — العنوان / الادعاء (full-bleed) ================= -->
+<!-- ================= SLIDE 1 — العنوان (full-bleed) ================= -->
 <section class="slide divider active" data-n="1">
-  <div class="frame" style="grid-template-columns:none;padding:0 140px">
-    <div>
+  <div class="wrap" style="justify-content:center">
+    <div class="col">
       <div class="kicker">عرض لجنة التحكيم · مياهثون — <span class="lt">MiyahThon</span> · جدة 2026</div>
       <h1>BloomShield — <span style="color:var(--cyan)">توقّع الخطر، ثم القرار</span></h1>
       <div class="rule"></div>
       <p class="lead">التنبؤات تقول أصلًا إن الازدهار قادم. نحن نتوقع خطر هذا الموقع بأنفسنا،
         ثم نقرر هل نتحرك، وأيّ الاستجابات الخمس المعيارية في الصناعة، لهذا النوع.</p>
       <p style="margin-top:34px;font-size:24px;color:var(--dim)">كل رقم مُوثّق بمصدر أو موسوم صراحةً بأنه لنا.</p>
-      <div style="margin-top:56px;display:flex;gap:14px;align-items:center">
-        <span class="chip A">A</span><span style="font-size:21px;color:var(--muted)">سجل 28.8 سنة مقيس من بيانات <span class="lt">Copernicus CMEMS</span> — قابل لإعادة الإنتاج</span>
-      </div>
+      <p style="margin-top:24px;font-size:21px;color:var(--muted)">سجل <span class="lt">28.8</span> سنة مقيس من بيانات <span class="lt">Copernicus CMEMS</span> — حسابنا الخاص، قابل لإعادة الإنتاج.</p>
     </div>
   </div>
 </section>
 
 <!-- ================= SLIDE 2 — نافذة الازدهار المقيسة ================= -->
 <section class="slide" data-n="2">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip A">A</span><span class="rail-note">حسابنا الخاص على <span class="lt">CMEMS L3</span> اليومي <span class="lt">4 km</span>، <span class="lt">1998-01-01 → 2026-10-03</span> — يعاد بإنتاج <span class="lt">data/scripts/bloom_event_stats.py</span></span></div>
-      <div class="rail-item"><span class="chip M">مُصاغ</span><span class="rail-note">وسم الازدهار عند عتبة معلنة (<span class="lt">5 µg/L</span>) — الحساسية للعتبة معروضة أدناه</span></div>
-      <div class="rail-item"><span class="chip C">C</span><span class="rail-note">أعمال منشورة عن هذا البحر تذكر ازدهارًا صيفيًا ثانيًا — نُظهرها كتحفّظ لا كمخالفة</span></div>
-    </aside>
-    <div class="main">
+  <div class="wrap">
+    <div class="col">
       <div class="kicker">أقوى حقيقة مقيسة عندنا</div>
       <h1>نافذة ازدهار المأخذ: مقيسة على 28.8 سنة</h1>
       <div class="rule"></div>
-      <div class="stats">
-        <div class="stat"><div class="n green">63.9%</div><div class="l">تغطية صالحة: <span class="lt">6,714</span> يومًا من <span class="lt">10,503</span></div></div>
-        <div class="stat"><div class="n">2.84%</div><div class="l">أيام الازدهار فوق <span class="lt">5 µg/L</span> — نحو <span class="lt">3.13</span> حدثًا في السنة</div></div>
-        <div class="stat"><div class="n warn">1 يوم</div><div class="l">وسيط مدة الحدث (الأطول: <span class="lt">13</span> يومًا)</div></div>
-        <div class="stat"><div class="n warn">63.1<span style="font-size:34px"> µg/L</span></div><div class="l">أكبر حدث: بكسل مفرد في <span class="lt">2003-03-06</span> (المتوسط المكاني <span class="lt">24.0</span>)</div></div>
+      <p style="font-size:24px;color:var(--muted);line-height:1.55;max-width:1500px">حسبناها بأنفسنا من سجل القمر الصناعي لكلوروفيل عند صندوق مأخذ الفجيرة <span class="lt">(56.8–57.6°E، 24.8–25.6°N)</span>: <span class="lt">6,714</span> يومًا صالحًا من <span class="lt">10,503</span> — تغطية <span class="lt">63.9%</span>. نعرض التغطية لأن قلة البيانات هي الاعتراض الواضح.</p>
+      <div class="stats" style="margin-top:22px">
+        <div class="stat"><div class="n green">Nov–Apr</div><div class="l">كل يوم ازدهار فوق <span class="lt">5 µg/L</span> في <span class="lt">28.8</span> سنة يقع في هذه النافذة</div></div>
+        <div class="stat"><div class="n">2.84%</div><div class="l">من الأيام المرصودة أيام ازدهار فوق <span class="lt">5 µg/L</span> — نحو <span class="lt">3.13</span> حدثًا في السنة</div></div>
+        <div class="stat"><div class="n warn">1 يوم</div><div class="l">وسيط مدة الحدث (الأطول: <span class="lt">13</span> يومًا) — نافذة القرار أيام</div></div>
       </div>
       <div class="barchart" role="img" aria-label="أيام الازدهار شهريًا فوق 5 ميكروغرام لكل لتر">
         <div class="m"><div class="v">17</div><div class="bar" style="height:50px"></div><div class="ml">يناير</div></div>
@@ -218,43 +194,35 @@ table.dt{width:100%;border-collapse:collapse;background:var(--panel);border:1px 
         <div class="m"><div class="v">10</div><div class="bar" style="height:30px"></div><div class="ml">نوفمبر</div></div>
         <div class="m"><div class="v">4</div><div class="bar" style="height:12px"></div><div class="ml">ديسمبر</div></div>
       </div>
-      <div class="barnote">صندوق مأخذ الفجيرة <span class="lt">(56.8–57.6°E، 24.8–25.6°N)</span> — كل يوم ازدهار فوق العتبة يقع في نوفمبر–أبريل. أرقام الرسم: أيام الازدهار شهريًا، <span class="lt">CHL &gt; 5 µg/L</span>، سجل <span class="lt">28.8</span> سنة (بيانات تصنيف <span class="chip A">A</span>؛ العدّ حسابنا الخاص، يُعاد بإنتاج <span class="lt">data/scripts/bloom_event_stats.py</span>). مايو–أكتوبر: صفر <b>عند عتبة <span class="lt">5 µg/L</span> فقط</b> — إشارة ضعيفة تظهر عند <span class="lt">≤1 µg/L</span> (<span class="lt">62</span> يومًا بين يونيو وأكتوبر)، ونُشر عن هذا البحر ازدهار صيفي ثانٍ — وليس ادعاءً بغيابه.</div>
+      <div class="note">أرقام الرسم: أيام الازدهار شهريًا فوق <span class="lt">5 µg/L</span>، سجل <span class="lt">28.8</span> سنة — العدّ حسابنا الخاص، يُعاد بإنتاج <span class="lt">data/scripts/bloom_event_stats.py</span>. مايو–أكتوبر: صفر <b>عند عتبة <span class="lt">5 µg/L</span> فقط</b> — إشارة ضعيفة تظهر عند <span class="lt">≤1 µg/L</span> (<span class="lt">62</span> يومًا بين يونيو وأكتوبر)، ونُشر عن هذا البحر ازدهار صيفي ثانٍ — وليس ادعاءً بغيابه. أكبر حدث: بكسل مفرد <span class="lt">63.1 µg/L</span> في <span class="lt">2003-03-06</span> (المتوسط المكاني <span class="lt">24.0</span>).</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">لموسم الازدهار عند هذا المأخذ نافذة محددة يمكن التخطيط على أساسها.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">تحليلنا الخاص — تصنيف <span class="chip A">A</span>، معروض رقم التغطية معه.</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">إن كان السجل أرقّ من أن يوصف به موسم، ضعُف حجة التوقيت — لذلك نعرض رقم التغطية (<span class="lt">63.9%</span>).</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 3 — الشقيق 2021 ================= -->
 <section class="slide" data-n="3">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip A">A</span><span class="rail-note">محطة الشقيق، البحر الأحمر، المملكة العربية السعودية، أغسطس 2021 — حدث موثّق محليًا</span></div>
-      <div class="rail-item"><span class="chip A">A</span><span class="rail-note">سبب الانقطاع المسجّل: انسداد المعالجة الأولية وجودة مياه تغذية غير مقبولة (<span class="lt">SDI</span> مرتفع) — <b>لا</b> فشل الأغشية</span></div>
-      <div class="rail-item"><span class="chip A">A</span><span class="rail-note">البحر العربي <span class="lt">2008–09</span> — <span class="lt">Cochlodinium polykrikoides</span>: دعم إقليمي</span></div>
-    </aside>
-    <div class="main">
-      <div class="kicker">الحدث الذي وَضَع المشكلة</div>
+  <div class="wrap">
+    <div class="col">
+      <div class="kicker">الحدث الذي وَضَع المشكلة · أغسطس 2021 — ساحل البحر الأحمر السعودي</div>
       <h1>الشقيق 2021: الازدهار أوقف إنتاجًا حقيقيًا</h1>
       <div class="rule"></div>
-      <div class="stats" style="max-width:1050px">
-        <div class="stat"><div class="n warn">−28%</div><div class="l">من إجمالي الإنتاج اليومي عند إيقاف نظام التناضح العكسي <b>بأكمله</b></div></div>
-        <div class="stat"><div class="n warn">−30%</div><div class="l">انخفاض ضخ المياه إلى عسير وجازان</div></div>
+      <div style="display:flex;gap:56px;align-items:center;margin-top:30px">
+        <div style="flex:0 0 430px">
+          <div style="font-size:130px;font-weight:700;color:var(--cyan);line-height:1;direction:ltr;text-align:right">−28%</div>
+          <div style="font-size:22px;color:var(--muted);margin-top:10px;line-height:1.45">من إجمالي الإنتاج اليومي عند إيقاف نظام التناضح العكسي <b>بأكمله</b>؛ والضخ إلى عسير وجازان <span class="lt">−30%</span></div>
+        </div>
+        <div style="flex:1;min-width:0;font-size:25px;line-height:1.55;color:#dcecf8">ازدهار ضرب مأخذ <b>الشقيق</b> في <b>أغسطس 2021</b>: نفوق أسماك وماء مُخلَّور وكريه الرائحة — والسبب المسجّل كان <b>انسداد المعالجة الأولية وارتفاع <span class="lt">SDI</span></b> (<span class="lt">SDI</span> — مقياس قابلية مياه التغذية لانسداد الأغشية)، لا فشل الأغشية.</div>
       </div>
-      <table class="dt" style="margin-top:30px">
-        <thead><tr><th>الحدث</th><th>الموقع</th><th class="num">السنة</th><th>أثر الإنتاج</th><th>السبب الموثق</th><th>الدليل</th></tr></thead>
+      <table class="dt" style="margin-top:34px">
+        <thead><tr><th>الحدث</th><th>الموقع</th><th class="num">السنة</th><th>أثر الإنتاج</th><th>السبب الموثق</th><th>المصدر</th></tr></thead>
         <tbody>
           <tr class="hi">
             <td><b>الشقيق 2021</b></td>
             <td>الشقيق، ساحل البحر الأحمر، السعودية</td>
             <td class="num">أغسطس 2021</td>
-            <td>أُوقف نظام <span class="lt">RO</span> بالكامل — <span class="lt">−28%</span> من إجمالي الإنتاج اليومي؛ الضخ إلى عسير وجازان <span class="lt">−30%</span></td>
+            <td>أُوقف نظام <span class="lt">RO</span> بالكامل — <span class="lt">−28%</span> من الإنتاج اليومي؛ الضخ إلى عسير وجازان <span class="lt">−30%</span></td>
             <td>انسداد المعالجة الأولية وارتفاع <span class="lt">SDI</span> — لا فشل الأغشية</td>
-            <td><span class="chip A">A</span> <span class="mut"><span class="lt">Desal. Water Treat. 252 (2022)</span></span></td>
+            <td><span class="mut"><span class="lt">Desal. Water Treat. 252 (2022)</span></span></td>
           </tr>
           <tr>
             <td><b>ازدهار الخليج العربي</b></td>
@@ -262,209 +230,147 @@ table.dt{width:100%;border-collapse:collapse;background:var(--panel);border:1px 
             <td class="num">2008–09</td>
             <td>توقف أسابيع إلى أشهر؛ أكثر من <span class="lt">650</span> طنًا من نفوق الأسماك</td>
             <td>ازدهار <span class="lt">C. polykrikoides</span>؛ تلوث <span class="lt">TEP</span>/المعالجة الأولية</td>
-            <td><span class="chip A">A</span> <span class="mut"><span class="lt">Richlen et al. 2010, Harmful Algae</span></span></td>
+            <td><span class="mut"><span class="lt">Richlen et al. 2010, Harmful Algae</span></span></td>
           </tr>
         </tbody>
       </table>
-      <ul class="b" style="margin-top:22px">
-        <li class="dim">ليست دراسة مستوردة: الشقيق حدث سعودي في نطاق المحطة نفسها — وحدث <span class="lt">2008–09</span> يُظهر أن التعرّض على مستوى الحوض بأكمله.</li>
-      </ul>
+      <div class="note">ليست دراسة مستوردة: الشقيق حدث سعودي في نطاق المحطة نفسها — وحدث <span class="lt">2008–09</span> يُظهر أن التعرّض على مستوى الحوض بأكمله.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">الازدهار الطحلبي يكلّف المحطات السعودية إنتاجًا فعليًا، لا نظرية.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">حدث سعودي موثق (تصنيف <span class="chip A">A</span>) + حدث الخليج العربي <span class="lt">2008–09</span>.</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">إن لم تفرض أحداث الازدهار في الخليج خسارة إنتاج، فالسوق غير موجود هنا.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 4 — لم تكن الأغشية ================= -->
 <section class="slide" data-n="4">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip A">A</span><span class="rail-note">السبب المسجّل في الشقيق: انسداد المعالجة الأولية وارتفاع <span class="lt">SDI</span></span></div>
-      <div class="rail-item"><span class="chip X">X</span><span class="rail-note">رقم «مخزون أغشية بقيمة <span class="lt">$15M</span>»: <b>متقاعد</b> — لم يُقم، فلا نحمله</span></div>
-      <div class="rail-item"><span class="chip D">D</span><span class="rail-note">قرار تحرير تحريري منّا: صحّحنا نسختنا الأولى من هذه القصة</span></div>
-    </aside>
-    <div class="main">
+  <div class="wrap">
+    <div class="col">
       <div class="kicker">التصحيح</div>
       <h1>لم تكن الأغشية</h1>
       <div class="rule"></div>
-      <ul class="b" style="margin-top:8px">
-        <li>الخسارة المُتحقق منها في الازدهار هي <span class="hi" style="color:var(--cyan);font-weight:700">الإنتاج، الكيماويات، وزيادة حمل المعالجة الأولية</span> — لا أغشية ميتة.</li>
-        <li>في الشقيق كان السبب انسداد المعالجة الأولية وارتفاع <span class="lt">SDI</span> في مياه التغذية.</li>
-        <li class="bad">لا نحمل رقم «مخزون الأغشية بقيمة <span class="lt">$15M</span>» — أُسقط لأنه لم يُقم بوضوح.</li>
-        <li class="dim">هذه الشريحة موجودة لتبيّن أننا نتبع الدليل لا الدراما.</li>
+      <div class="stats" style="margin-top:56px">
+        <div class="stat"><div class="n warn">−28%</div><div class="l">من إجمالي الإنتاج اليومي عند الشقيق — نظام <span class="lt">RO</span> أُوقف بالكامل</div></div>
+        <div class="stat"><div class="n warn">−30%</div><div class="l">انخفاض ضخ المياه إلى عسير وجازان</div></div>
+        <div class="stat"><div class="n" style="color:var(--text)">0</div><div class="l">حالة موثقة لفشل أغشية كسبب مسجّل للانقطاع</div></div>
+      </div>
+      <ul class="b" style="margin-top:48px;max-width:1450px">
+        <li>الخسارة المُتحقق منها في الازدهار هي <b style="color:var(--text)">الإنتاج، الكيماويات، وزيادة حمل المعالجة الأولية</b> — لا أغشية ميتة.</li>
+        <li class="warn">صحّحنا نسختنا الأولى من هذه القصة، التي قدّمت تدمير الأغشية كأكبر كلفة. نتبع الدليل لا الدراما.</li>
       </ul>
+      <div class="note">لا نحمل رقم «مخزون أغشية بقيمة <span class="lt">$15M</span>» — أُسقط لأنه لم يُقم بوضوح.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">كلفة الازدهار تُقاس بالإنتاج والتشغيل، لا باستبدال الأغشية.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">سبب الانقطاع المسجّل في الشقيق (تصنيف <span class="chip A">A</span>).</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">سجلّات المحطات إن أظهرت فشل أغشية بسبب الازدهار، فتأطيرنا خاطئ — وسنبلّغ ذلك.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 5 — ليست الخلايا ================= -->
 <section class="slide" data-n="5">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip B">B</span><span class="rail-note">دليل <span class="lt">IOC/UNESCO–IDA No. 78</span>، الفصل 9: «الكلورة تدمّر الخلايا… والخلايا المكسورة تحرّر <span class="lt">AOM</span>… الأهم تأثيرًا هو <span class="lt">AOM</span> لا الخلايا السليمة»</span></div>
-      <div class="rail-item"><span class="chip B">B</span><span class="rail-note">محطة <span class="lt">SWRO</span> كاملة النطاق بسعة <span class="lt">300,000 m³/d</span> في الأدبيات المحكّمة</span></div>
-      <div class="rail-item"><span class="chip M">مُصاغ</span><span class="rail-note">النسب المعروضة منسوخة من الدراسة — ليست قياسًا لنا</span></div>
-    </aside>
-    <div class="main">
+  <div class="wrap">
+    <div class="col">
       <div class="kicker">الادعاء التأسيسي</div>
       <h1>ليست الخلايا هي السبب — بل ما تحرّره عند التحلل</h1>
       <div class="rule"></div>
-      <div class="split">
+      <div class="split" style="margin-top:34px">
         <div>
           <ul class="b">
-            <li>الضرر تُحدثه <span class="lt">AOM</span>/<span class="lt">TEP</span> المحررة عند <b>تحلّل</b> الخلايا — لا الخلايا السليمة التي تُعالج بسهولة.</li>
-            <li class="warn">لذا «اقتل الازدهار» قد يُفاقم الأمر: التحلل (الكلورة، المؤكسدات) يحرّر <span class="lt">TEP</span> إلى خط التغذية.</li>
-            <li>قاعدة عدم التحلل هي إجماع الصناعة، مقتبس من دليل الممارسين نفسه.</li>
+            <li>الضرر تُحدثه <span class="lt">AOM</span>/<span class="lt">TEP</span> المحررة عند <b>تحلّل</b> الخلايا — أي تفتّتها. الخلايا السليمة تُعالج بسهولة.</li>
+            <li><span class="lt">TEP</span> — الجسيمات الهلامية اللاصقة التي تُرسّب الأغشية.</li>
+            <li>دليل الصناعة نفسه، بكلماته: <span style="color:var(--text);font-style:italic">«الكلورة تدمّر خلايا الازدهار… والخلايا المكسورة تحرّر <span class="lt">AOM</span>… الأهم تأثيرًا هو <span class="lt">AOM</span> لا الخلايا السليمة».</span></li>
+            <li class="warn">لذا «اقتل الازدهار» قد يُفاقم الأمر — وقرار <b>متى</b> نتحرك مسألة قيمة متوقعة، لا اجتهاد.</li>
           </ul>
         </div>
         <div class="fig">
           <img src="../figures/fig03_removal_gap.svg" alt="فجوة إزالة TEP مقابل الكلوروفيل">
-          <div class="cap">المعالجة الأولية أزالت نحو <span class="lt">90%</span> من الكلوروفيل و<span class="lt">SDI</span> — لكن نحو <span class="lt">30%</span> فقط من <span class="lt">TEP</span>.</div>
+          <div class="cap">المعالجة الأولية في محطة <span class="lt">SWRO</span> كاملة النطاق بسعة <span class="lt">300,000 m³/d</span> أزالت نحو <span class="lt">90%</span> من الكلوروفيل و<span class="lt">SDI</span> — لكن نحو <span class="lt">30%</span> فقط من <span class="lt">TEP</span>.</div>
         </div>
       </div>
+      <div class="note">الاقتباس والنسب: دليل <span class="lt">IOC/UNESCO–IDA No. 78</span> ودراسة محكّمة على محطة كاملة النطاق.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">فجوة إزالة <span class="lt">TEP</span> هي ما يكلّف المحطة — والاستجابة الصحيحة عادةً عدم قتل الازدهار.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">دليل الصناعة (<span class="chip B">B</span>) + دراسة محكّمة على محطة <span class="lt">300,000 m³/d</span>.</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">إن كانت الخلايا السليمة لا <span class="lt">AOM</span> الذائبة هي ما يحرّك الترسيب، فقاعدة عدم التحلل خاطئة وينهار تثبيت المنتج.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 6 — ما تملكه السعودية (شريحة التنازل) ================= -->
 <section class="slide" data-n="6">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip B">B</span><span class="rail-note"><span class="lt">35</span> عوامة رصد ذكية على نحو <span class="lt">3,500 km</span> — تابعة للمركز الوطني لمرافقة البيئة (<span class="lt">NCEC</span>)</span></div>
-      <div class="rail-item"><span class="chip C">C</span><span class="rail-note">وصول بيانات تلك الشبكة إلى فرق مآخذ المحطات: <b>غير مُثبت</b> — رصد بيئي لا عمليات مآخذ</span></div>
-      <div class="rail-item"><span class="chip B">B</span><span class="rail-note">تقرير <span class="lt">SWA</span> 2025 <span class="lt">"AI Applications in The Desalination Industry"</span>؛ وتجارب <span class="lt">KAUST</span> للذكاء الاصطناعي في التحلية</span></div>
-      <div class="rail-item"><span class="chip C">C</span><span class="rail-note">مصادر مورّدين: <span class="lt">SEAWATCH (Fugro)</span>، <span class="lt">Spectromarine</span></span></div>
-    </aside>
-    <div class="main">
-      <div class="kicker">شريحة التنازل</div>
-      <h1>ما تملكه المملكة العربية السعودية بالفعل</h1>
+  <div class="wrap">
+    <div class="col">
+      <div class="kicker">شريحة التنازل — نُسمّي المنافسين ولا ننكرهم</div>
+      <h1>التنبؤ بالأحداث على مستوى اليوم محلول تجاريًا</h1>
       <div class="rule"></div>
-      <ul class="b">
-        <li><span class="lt">35</span> عوامة رصد ذكية على نحو <span class="lt">3,500 km</span> من الساحل — <span class="warn" style="color:var(--amber)">رصد بيئي (<span class="lt">NCEC</span>)، لا عمليات مآخذ؛ ووصول بياناتها إلى فرق المآخذ غير مُثبت.</span></li>
-        <li>نشرت <span class="lt">SWA</span> تقرير 2025 عن تطبيقات الذكاء الاصطناعي في التحلية، وتُجري <span class="lt">KAUST</span> تجارب — معظمها بين النماذج المخبرية والمشاريع التجريبية للمواقع.</li>
-        <li>الأعمال التجارية السابقة تُسمّى بدل إنكارها: <span class="lt">SEAWATCH (Fugro)</span> تبيع تنبؤات لمآخذ التحلية مع تفعيل <span class="lt">DAF</span>/جرعات قبل الحدث، و<span class="lt">Spectromarine</span> تبيع «ضبط التحلل الحيوي التنبؤي».</li>
-        <li class="hi">الخلاصة: التنبؤ بالأحداث على مستوى اليوم محلول تجاريًا. لا نعرض ذلك — نتوقع خطر الموقع بأنفسنا، ونستهلك أي تنبؤ بالأحداث، ثم نقرر.</li>
+      <ul class="b" style="margin-top:36px">
+        <li class="hi"><span class="lt">SEAWATCH (Fugro)</span> تبيع بالفعل تنبؤات لمآخذ التحلية مع تفعيل <span class="lt">DAF</span>/جرعات قبل الحدث — و<span class="lt">DAF</span> خط الطفو في المحطة. و<span class="lt">Spectromarine</span> تبيع «ضبط التحلل الحيوي التنبؤي». كلاهما من مواد المورّدين، لا اختبارات مستقلة.</li>
+        <li>السعودية تملك بالفعل <span class="lt">35</span> عوامة رصد ذكية على نحو <span class="lt">3,500 km</span> — لكنها <b>رصد بيئي (<span class="lt">NCEC</span>)، لا عمليات مآخذ</b>؛ ووصول بياناتها إلى فرق المآخذ غير مُثبت.</li>
+        <li>الطبقة الإقليمية للتنبؤ مشغولة أكاديميًا أيضًا: تقرير <span class="lt">SWA</span> 2025 عن تطبيقات الذكاء الاصطناعي في التحلية، وتجارب <span class="lt">KAUST</span> — معظمها بين النماذج المخبرية والمشاريع التجريبية للمواقع.</li>
+        <li class="hi">الخلاصة: لا نعرض التنبؤ بالأحداث على مستوى اليوم. <b>نتوقع خطر الموقع بأنفسنا، ونستهلك أي تنبؤ بالأحداث — ثم نقرر.</b></li>
       </ul>
+      <div class="note">الأعمال السابقة مُسمّاة لا منكورة. لا ندّعي جِدّة في التنبؤ ولا حصرية في أي موضع من هذا العرض.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">التنبؤ بالأحداث سلعة موجودة — نحن لا نتنافس معها، بل نبني فوقها.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">شبكة <span class="lt">NCEC</span> (<span class="chip B">B</span>)، تقرير <span class="lt">SWA</span> (<span class="chip B">B</span>)، مواد المورّدين (<span class="chip C">C</span>).</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">إن ظهر أن بيانات <span class="lt">NCEC</span> تصل فعلًا إلى فرق المآخذ بقرارات مكافئة، تتقلص فجوتنا أكثر.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 7 — الفجوة ================= -->
 <section class="slide" data-n="7">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip C">C</span><span class="rail-note"><span class="lt">SEAWATCH</span> تربط بالفعل تنبؤًا بتفعيل قبل الحدث — نعترف بذلك على الشريحة</span></div>
-      <div class="rail-item"><span class="chip B">B</span><span class="rail-note"><span class="lt">Luhede et al. 2025</span>، <span class="lt">J. Environmental Management 373:123288</span> — عتبة التكلفة لقرار «تحرك/انتظر»، منشورة وصحّت مسبقًا</span></div>
-      <div class="rail-item"><span class="chip D">D</span><span class="rail-note">الادعاء الناجي الوحيد: نحويل نطاق (<span class="lt">domain transfer</span>) إلى مأخذ <span class="lt">SWRO</span> — <b>ليس خندقًا</b></span></div>
-    </aside>
-    <div class="main">
-      <div class="kicker">الفجوة — والادعاء الأنضج أنجُو</div>
+  <div class="wrap">
+    <div class="col">
+      <div class="kicker">الفجوة — مُعلنة بصراحة</div>
       <h1>«الازدهار قادم» ليس قرارًا</h1>
       <div class="rule"></div>
-      <ul class="b">
-        <li>كل منافس إما يتنبأ، أو يشغّل <b>مسار معالجة واحدًا ثابتًا</b> بصرف النظر عمّا يزدهر.</li>
-        <li>لا ندّعي أن أحدًا لا يساعد في القرار: <span class="lt">SEAWATCH</span> تربط تنبؤًا بتفعيل قبل الحدث، و<span class="lt">Luhede et al. 2025</span> طبّقوا عتبة التكلفة على صيد المحار.</li>
-        <li class="hi">الادعاء الناجي: نحويل نطاق (<span class="lt">domain transfer</span>) — تطبيق نظرية قرار التكلفة–الخسارة على مأخذ <span class="lt">SWRO</span> بقائمة استجابات مقيّدة بعدم التحلل.</li>
-        <li class="warn">هذا <b>ليس خندقًا</b> — ونقوله بصراحة. نتنافس على التنفيذ وانضباط الأدلة، لا على الجِدَّة.</li>
-      </ul>
+      <div style="display:flex;gap:56px;margin-top:40px;align-items:flex-start">
+        <div style="flex:1.2">
+          <ul class="b">
+            <li>كل منافس إما يتنبأ، أو يشغّل <b>مسار معالجة واحدًا ثابتًا</b> بصرف النظر عمّا يزدهر.</li>
+            <li>لا ندّعي أن أحدًا لا يساعد في القرار: <span class="lt">SEAWATCH</span> تربط تنبؤًا بتفعيل قبل الحدث، و<span class="lt">Luhede et al. 2025</span> (<span class="lt">J. Environmental Management</span>) طبّقوا عتبة التكلفة لقرار «تحرك/انتظر» — على صيد المحار.</li>
+            <li class="hi">ما ينجو لنا: <b>نحويل نطاق</b> (<span class="lt">domain transfer</span>) — تطبيق نظرية قرار التكلفة–الخسارة على مأخذ <span class="lt">SWRO</span> بقائمة استجابات مقيّدة بعدم التحلل — <b>وهو ليس خندقًا</b>.</li>
+          </ul>
+        </div>
+        <div class="panel" style="flex:.8;align-self:stretch;display:flex;flex-direction:column;justify-content:center">
+          <div class="ph">الادعاء الناجي في سطر واحد</div>
+          <div style="font-size:26px;line-height:1.5;color:var(--cyan);font-weight:700">نظرية قرار التكلفة–الخسارة، مطبَّقة على مأخذ <span class="lt">SWRO</span>، مقيّدة بالاستجابات عديمة التحلل، منتقاة حسب النوع.</div>
+          <div style="margin-top:16px;font-size:17px;color:var(--dim)">استدلالنا الخاص — نحويل نطاق، لا خندق.</div>
+        </div>
+      </div>
+      <div class="note">إن كان المشغّلون يختارون الطريقة حسب النوع وبثقة بالفعل، فلا فجوة ولا منتج — بحثنا ولم نجد ذلك، ونُسمّيه ما يُبطل ادعاءنا.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">الفجوة هي اختيار الطريقة حسب النوع وبكلفة معلومة — لا التنبؤ.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">أدبيات منشورة (<span class="chip B">B</span>) تؤطر الحدود؛ استدلالنا (<span class="chip D">D</span>) هو ما نبيعه.</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">إن كان المشغّلون يختارون الطريقة حسب النوع وبثقة بالفعل، فلا فجوة ولا منتج — ونسمّيها ما يُبطل ادعاءنا.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 8 — المنتج: وحدة التحكم ================= -->
 <section class="slide" data-n="8">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip M">مُصاغ</span><span class="rail-note">الإنذار الحي: <span class="lt">~8 h / P = 62%</span> — وسم المصدر: «اتفاق البدائل القياسية — ذاتي الإبلاغ، ليس رقم دقة معايَر»</span></div>
-      <div class="rail-item"><span class="chip B">B</span><span class="rail-note">قائمة الاستجابات مُستمدة من دليل <span class="lt">IOC/UNESCO–IDA No. 78</span></span></div>
-      <div class="rail-item"><span class="chip D">D</span><span class="rail-note">مؤشر الكلفة بالريالات: ناتج نمذجة — يعايَر من سجلات محطة حقيقية</span></div>
-    </aside>
-    <div class="main">
+  <div class="wrap">
+    <div class="col">
       <div class="kicker">المنتج</div>
-      <h1>وحدة التحكم: ثلاثة أجزاء</h1>
+      <h1>وحدة تحكم، لا لوحة عرض</h1>
       <div class="rule"></div>
-      <div class="cards three">
+      <div class="cards three" style="margin-top:44px">
         <div class="card"><div class="t">1 · إنذار تنبؤ</div><div class="d">«ازدهار عند المأخذ في <span class="lt">~8</span> ساعات، <span class="lt">P = 62%</span>» — يحمل وسم مصدر مكتوبًا: «اتفاق البدائل القياسية — ذاتي الإبلاغ، ليس رقم دقة معايَر». <b>لا رقم دقة أبدًا.</b></div></div>
-        <div class="card"><div class="t">2 · طبقة قرار المخاطر والتكلفة</div><div class="d">تحرك أم انتظر — مقارنة كلفة الإنذار الكاذب بكلفة الانتصاب وعتبة القرار لكل إجراء.</div></div>
+        <div class="card"><div class="t">2 · طبقة قرار المخاطر والتكلفة</div><div class="d">تحرك أم انتظر — مقارنة كلفة الإنذار الكاذب بكلفة الانتصاب، وعتبة قرار لكل إجراء (القاعدة في الشريحة التالية).</div></div>
         <div class="card"><div class="t">3 · قائمة الاستجابات عديمة التحلل</div><div class="d">مسعّرة حسب النوع: مؤشر تكلفة بالريالات مع هامش خطأ، من روافع المحطة الخاصة فقط.</div></div>
       </div>
-      <ul class="b" style="margin-top:30px">
+      <ul class="b" style="margin-top:40px;max-width:1450px">
         <li class="hi">تُسجّل <b>قرارًا قابلًا للتدقيق</b> — وهذا ما يجعل الإجراء الوقائي قابلًا للدفاع عنه أمام جهة تنظيمية.</li>
         <li>لا كيماويات مضافة ولا شيء يُضاف إلى مسار المعالجة — المحطة تمتلك كل المعدات.</li>
       </ul>
+      <div class="note">احتمال الإنذار رقم مُصاغ (اتفاق بدائل قياسية) — لا يُعرض أبدًا كدقة مقيسة.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">وحدة تحكم تحوّل احتمال الازدهار إلى قرار منضبط ومسعّر وموثّق.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">قائمة الاستجابات من دليل الصناعة (<span class="chip B">B</span>)؛ المؤشرات نمذجة (<span class="chip M">مُصاغ</span>).</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">إن كان المشغّل يأخذ القرار نفسه بسرعة وبكلفة أقل بلا وسيط، فالمنتج بلا قيمة.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 9 — الشريحة البطلة: قاعدة القرار ================= -->
 <section class="slide" data-n="9">
-  <div class="frame" style="grid-template-columns:352px 1fr">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip M">مُصاغ</span><span class="rail-note">القاعدة نفسها منشورة لأخرى: <span class="lt">Luhede et al. 2025</span> — لا ادعاء جِدَّة على النظرية</span></div>
-      <div class="rail-item"><span class="chip M">مُصاغ</span><span class="rail-note"><span class="lt">R = 10</span> و<span class="lt">p* ≈ 9.1%</span>: افتراض نمذجي، يُعايَر من سجلات محطة حقيقية فقط</span></div>
-      <div class="rail-item"><span class="chip D">D</span><span class="rail-note">حساسية العتبة لتقدير الكلفة معروضة على الشريحة — لا تُعرض كقياس</span></div>
-    </aside>
-    <div class="main">
+  <div class="wrap">
+    <div class="col">
       <div class="kicker">قاعدة القرار — الشريحة البطلة</div>
-      <h1 style="font-size:44px">تحرّك عندما <span class="lt">p > p*</span>، حيث <span class="lt">p* = 1/(1+R)</span> و <span class="lt">R = (C_hit − C_mit)/C_fa</span></h1>
-      <div style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start">
-        <div>
+      <div style="display:flex;gap:64px;align-items:flex-start;flex:1;min-height:0">
+        <div style="flex:1.1;min-width:0">
           <div class="hero-num">9.1%</div>
-          <div class="hero-cond">صحيح فقط طالما <span class="lt">R ≥ 9</span></div>
-          <p style="font-size:24px;color:var(--muted);margin-top:16px;line-height:1.55">
+          <div class="hero-cond">عتبة التحرك <span class="lt">p* ≈ 9.1%</span> — صحيحة <b>فقط طالما <span class="lt">R ≥ 9</span></b> <span class="q">مُصاغ</span></div>
+          <p style="font-size:24px;color:var(--muted);margin-top:20px;line-height:1.55;max-width:820px">
+            <span class="lt">ACT when p &gt; p* = 1/(1+R)</span> حيث <span class="lt">R = (C_hit − C_mit)/C_fa</span>.
             المثال الافتراضي: كلفة تجنّب الإصابة <span class="lt">250,000</span> ريال، الإنذار الكاذب <span class="lt">25,000</span> ريال
-            → <span class="lt">R = 10</span> → <span class="lt">p* ≈ 9.1%</span>. لأن <span class="lt">R</span> نسبة، خطأ متساوٍ في الكلفة يلغى نفسه.
-            عند <span class="lt">R = 2.5</span> تقول القاعدة نفسها «انتظر» أمام إشارة <span class="lt">10%</span> (<span class="lt">p* = 28.6%</span>).
-            <b style="color:var(--amber)">مُقدَّر — افتراض نمذجي.</b></p>
+            → <span class="lt">R = 10</span> → <span class="lt">p* ≈ 9.1%</span>.
+            لأن <span class="lt">R</span> نسبة، خطأ متساوٍ في الكلفة يلغى نفسه — المهم أن النسبة تنطبق.
+            العتبة <b style="color:var(--text)">لكل إجراء</b>: تزويد كواغلانت رخيص قابل للعكس يطلق عند <span class="lt">p</span> منخفض؛
+            خنق صعب العكس يطالب بـ<span class="lt">p</span> مرتفع.</p>
         </div>
-        <div>
-          <svg class="axis" width="560" height="315" viewBox="0 0 640 360" role="img" aria-label="محور عتبة القرار">
-            <line x1="60" y1="290" x2="600" y2="290" stroke="#5b7f96" stroke-width="2"/>
-            <line x1="60" y1="290" x2="60" y2="40" stroke="#5b7f96" stroke-width="2"/>
-            <line x1="150" y1="290" x2="150" y2="60" stroke="#fbbf24" stroke-width="4" stroke-dasharray="8 6"/>
-            <text x="150" y="46" fill="#fbbf24" font-size="26" font-weight="bold" text-anchor="middle">p* ≈ 9.1%</text>
-            <rect x="60" y="290" width="90" height="0" fill="none"/>
-            <text x="104" y="250" fill="#fbbf24" font-size="24" font-weight="bold" text-anchor="middle">انتظر</text>
-            <text x="380" y="250" fill="#5fd4ff" font-size="24" font-weight="bold" text-anchor="middle">جرعة تمهيدية</text>
-            <text x="60" y="326" fill="#5b7f96" font-size="22" text-anchor="middle">0%</text>
-            <text x="600" y="326" fill="#5b7f96" font-size="22" text-anchor="middle">100%</text>
-            <text x="325" y="352" fill="#8fb0c6" font-size="22" text-anchor="middle">احتمال الازدهار p</text>
-          </svg>
-          <table class="dt" style="margin-top:8px;max-width:640px">
+        <div class="panel" style="flex:.9;align-self:stretch;display:flex;flex-direction:column;justify-content:center">
+          <div class="ph">حساسية العتبة — <span class="lt">p* = 1/(1+R)</span></div>
+          <table class="dt">
             <thead><tr><th class="num"><span class="lt">R</span> — نسبة التكلفة</th><th class="num"><span class="lt">p*</span></th><th>القاعدة عند إشارة <span class="lt">10%</span></th></tr></thead>
             <tbody>
               <tr><td class="num">40</td><td class="num">2.4%</td><td>تحرّك <span class="mut">— العتبة بالكاد تتحرك</span></td></tr>
@@ -474,154 +380,123 @@ table.dt{width:100%;border-collapse:collapse;background:var(--panel);border:1px 
               <tr class="amb"><td class="num">2.5</td><td class="num">28.6%</td><td>انتظر — القاعدة نفسها تقول «انتظر» على إشارة <span class="lt">10%</span></td></tr>
             </tbody>
           </table>
-          <div class="barnote"><span class="chip M">مُصاغ</span> كل رقم — صحيح <b>فقط طالما <span class="lt">R ≥ 9</span></b>. العتبة <b>لكل إجراء</b>: تزويد كواغلانت رخيص قابل للعكس يطلق عند <span class="lt">p</span> منخفض؛ خنق صعب العكس يطالب بـ<span class="lt">p</span> مرتفع.</div>
+          <div class="barnote"><span class="q">مُصاغ</span> كل رقم — صحيح <b>فقط طالما <span class="lt">R ≥ 9</span></b>. معايرة <span class="lt">R</span> من سجلات الإنذارات الكاذبة والإصابات لمحطة واحدة هي أول ما تشتريه الأموال.</div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">العتبة منخفضة لأن العائد غير متماثل — نحو واحد من كل <span class="lt">11</span> يبرر جرعة تمهيدية.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">نظرية قرار راسخة؛ الأرقام افتراضات نمذجية (<span class="chip M">مُصاغ</span>) معروضة كذلك.</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">إن كانت سجلات محطة حقيقية تعطي <span class="lt">R < 9</span>، فالقاعدة تقول «انتظر» عند <span class="lt">10%</span> — ونحذف الشريحة.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 10 — الاستجابات الخمس ================= -->
 <section class="slide" data-n="10">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip B">B</span><span class="rail-note">دليل الممارسين <span class="lt">IOC/UNESCO–IDA Guide No. 78</span>، الفصل 9 — دليل توافق، ليس <span class="lt">A</span></span></div>
-      <div class="rail-item"><span class="chip B">B</span><span class="rail-note">الحدود العملية مأخوذة من المصدر نفسه: <span class="lt">DAF</span> مياه بحرية <span class="lt">40–50%</span>؛ <span class="lt">UF</span> يحتاج ترسيبًا في الخط؛ القص (<span class="lt">shear</span>) قد يحرّر <span class="lt">AOM</span></span></div>
-      <div class="rail-item"><span class="chip M">مُصاغ</span><span class="rail-note">لا نضيف جهازًا — كل طرق القائمة روافع المحطة الخاصة</span></div>
-    </aside>
-    <div class="main">
-      <div class="kicker">القائمة</div>
-      <h1>خمس استجابات معيارية في الصناعة — لا أكثر</h1>
+  <div class="wrap">
+    <div class="col">
+      <div class="kicker">القائمة قائمة الصناعة نفسها، لا قائمتنا</div>
+      <h1>خمس استجابات معيارية — مقروءة من دليل الممارسين</h1>
       <div class="rule"></div>
-      <table class="dt" style="margin-top:6px">
-              <thead><tr><th style="width:300px">الاستجابة</th><th>ما تفعله</th><th>الحد الصادق</th></tr></thead>
-              <tbody>
-                <tr><td><b style="color:var(--cyan)">① تجنّب</b> <span class="mut">— مأخذ تحت السطح / بئر ساحلية</span></td><td>معالجة أولية هندسية عند المأخذ نفسه؛ الدليل يتوقع أن أغلب المحطات تعمل بلا انقطاع أثناء الازدهار</td><td>ليس كل موقع يملك الخصائص الجيولوجية؛ الأنواع المتحركة تنتقل في عمود الماء</td></tr>
-                <tr><td><b style="color:var(--cyan)">② فصل لطيف</b> <span class="mut">— ترسيب + <span class="lt">DAF</span></span></td><td>إزالة خلايا منخفضة القص تتجنب التحلل؛ حتى <span class="lt">99%</span> من الخلايا عند التحسين</td><td><b>الإزالة العملية في مياه البحر <span class="lt">40–50%</span> فقط</b> — أرقام المياه العذبة لا تنتقل</td></tr>
-                <tr><td><b style="color:var(--cyan)">③ فصل تقليدي</b> <span class="mut">— ترسيب + ترشيح وسائط حبيبية</span></td><td>أكثر معالجة أولى <span class="lt">SWRO</span> تركيبًا عالميًا</td><td>إزالة الطحالب تتفاوت كثيرًا حسب النوع والحجم</td></tr>
-                <tr><td><b style="color:var(--cyan)">④ تلميع</b> <span class="mut">— ترسيب + <span class="lt">UF/MF</span></span></td><td>إزالة خلايا <span class="lt">&gt;99%</span> عند <span class="lt">0.5–1.5 mg Fe/L</span></td><td>القص/الضغط قد <b>يحرّر</b> <span class="lt">AOM</span>؛ الخلايا الكبيرة تسدّ الألياف؛ يحتاج ترسيبًا في الخط</td></tr>
-                <tr><td><b style="color:var(--cyan)">⑤ احتواء</b> <span class="mut">— خنق/توقف ثم <span class="lt">CIP</span></span></td><td>خنق أو إيقاف <span class="lt">RO</span>، وقف الكلورة، مبيد حيوي غير مؤكسد (<span class="lt">DBNPA</span>)، <span class="lt">CIP</span> بعد — مقترنًا بحاجز السموم، لا بديلًا عنه</td><td>الإنتاج متوقف — هذه هي الكلفة التي تسعّرها طبقة القرار</td></tr>
-                <tr class="bad"><td><b>✕ تحلل مؤكسد</b></td><td>موسوم <b>ضدًّا</b> — تحليل الخلايا يحرّر <span class="lt">AOM</span> الذي يُحدث الضرر</td><td>ليس ضمن قائمتنا؛ لا نضيف جهازًا</td></tr>
-              </tbody>
-            </table>
+      <table class="dt cpt" style="margin-top:24px">
+        <thead><tr><th style="width:300px">الاستجابة</th><th>ما تفعله</th><th>الحد الصادق</th></tr></thead>
+        <tbody>
+          <tr><td><b style="color:var(--cyan)">① تجنّب</b> <span class="mut">— مأخذ تحت السطح / بئر ساحلية</span></td><td>معالجة أولية هندسية عند المأخذ نفسه؛ الدليل يتوقع أن أغلب المحطات تعمل بلا انقطاع أثناء الازدهار</td><td>ليس كل موقع يملك الخصائص الجيولوجية؛ الأنواع المتحركة تنتقل في عمود الماء</td></tr>
+          <tr><td><b style="color:var(--cyan)">② فصل لطيف</b> <span class="mut">— ترسيب + <span class="lt">DAF</span></span></td><td>إزالة خلايا منخفضة القص تتجنب التحلل؛ حتى <span class="lt">99%</span> من الخلايا عند التحسين</td><td><b>الإزالة العملية في مياه البحر <span class="lt">40–50%</span> فقط</b> — أرقام المياه العذبة لا تنتقل</td></tr>
+          <tr><td><b style="color:var(--cyan)">③ فصل تقليدي</b> <span class="mut">— ترسيب + ترشيح وسائط حبيبية</span></td><td>أكثر معالجة أولى <span class="lt">SWRO</span> تركيبًا عالميًا</td><td>إزالة الطحالب تتفاوت كثيرًا حسب النوع والحجم</td></tr>
+          <tr><td><b style="color:var(--cyan)">④ تلميع</b> <span class="mut">— ترسيب + <span class="lt">UF/MF</span></span></td><td>إزالة خلايا <span class="lt">&gt;99%</span> عند <span class="lt">0.5–1.5 mg Fe/L</span></td><td>القص/الضغط قد <b>يحرّر</b> <span class="lt">AOM</span>؛ الخلايا الكبيرة (<span class="lt">Noctiluca</span>) تسدّ الألياف؛ يحتاج ترسيبًا في الخط</td></tr>
+          <tr><td><b style="color:var(--cyan)">⑤ احتواء</b> <span class="mut">— خنق/توقف ثم <span class="lt">CIP</span></span></td><td>خنق أو إيقاف <span class="lt">RO</span>، وقف الكلورة، مبيد حيوي غير مؤكسد (<span class="lt">DBNPA</span>)، <span class="lt">CIP</span> بعد — مقترنًا بحاجز السموم، لا بديلًا عنه</td><td>الإنتاج متوقف — هذه هي الكلفة التي تسعّرها طبقة القرار</td></tr>
+          <tr class="bad"><td><b>✕ تحلل مؤكسد</b></td><td>موسوم <b>ضدًّا</b> — تحليل الخلايا يحرّر <span class="lt">AOM</span> الذي يُحدث الضرر</td><td>ليس ضمن قائمتنا؛ لا نضيف جهازًا</td></tr>
+        </tbody>
+      </table>
+      <div class="note">المصدر: دليل <span class="lt">IOC/UNESCO–IDA Guide No. 78</span> (2017)، الفصل 9 — دليل توافق الممارسين. كل طريقة موجودة أصلًا في المحطة؛ لا نضيف جهازًا ولا شيء إلى مسار المعالجة.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">نختار من القائمة القياسية حسب النوع — لا نضيف شيئًا إلى مسار المعالجة.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">دليل <span class="lt">No. 78</span> (<span class="chip B">B</span>) — حدود كل طريقة منسوخة من المصدر.</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">إن أثبتت الطرق قابلة للتبادل (نفس النتيجة لأي نوع)، فالانتقاء بلا قيمة.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 11 — ما نبيعه + P3 ================= -->
 <section class="slide" data-n="11">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip B">B</span><span class="rail-note">السعودية تملك شبكة <span class="lt">35</span> عوامة (<span class="lt">E25</span>) — مشترٍ سعودي يأخذ البرمجيات وحدها؛ السعودية <b>ليست</b> سوق <span class="lt">P3</span></span></div>
-      <div class="rail-item"><span class="chip C">C</span><span class="rail-note"><span class="lt">Spectromarine</span> تبيع بالفعل استشعار جودة مياه <span class="lt">SWRO</span> بتكامل <span class="lt">SCADA</span> (<span class="lt">E52</span>) — لا ندّعي حساسًا جديدًا</span></div>
-      <div class="rail-item"><span class="chip M">مُصاغ</span><span class="rail-note">تسعير <span class="lt">P3</span> مُقدَّر (<span class="lt">ESTIMATED</span>)، لكل موقع — لا أرقام هامش أو كلفة</span></div>
-    </aside>
-    <div class="main">
-      <div class="kicker">المنتج الكامل</div>
+  <div class="wrap">
+    <div class="col">
+      <div class="kicker">البرمجيات هي الجوهر — والاستشعار فئة مستقلة</div>
       <h1>البرمجيات هي الجوهر (<span class="lt">P0–P2</span>) — والاستشعار (<span class="lt">P3</span>) حيث تغيب التغطية</h1>
       <div class="rule"></div>
-      <div class="cards four">
+      <div class="cards four" style="margin-top:36px">
         <div class="card"><div class="t"><span class="lt">P0</span> · مسح بأثر رجعي</div><div class="d">كلفة الازدهار من سجلات المحطة نفسها — المبيع الأول.</div></div>
         <div class="card"><div class="t"><span class="lt">P1</span> · مساعد الكلفة</div><div class="d">محرّك «كلفة الترسيب» المتكرر فوق طبقة الخطر الموسمية.</div></div>
         <div class="card"><div class="t"><span class="lt">P2</span> · التحكم بالاستجابة</div><div class="d">وحدة القرار وقائمة الاستجابات عديمة التحلل.</div></div>
         <div class="card mid"><div class="t"><span class="lt">P3</span> · استشعار جودة المياه</div><div class="d">حساسات على عوامة العميل، أو عوامة مرصودة كاملة — <b>فقط</b> للمحطات والدول بلا تغطية رصد. الاستشعار يقيس؛ لا يعالج أبدًا.</div></div>
       </div>
-      <ul class="b" style="margin-top:28px">
-        <li class="warn">لا ندّعي حساسًا جديدًا: <span class="lt">Spectromarine</span> موجودة في هذا السوق (<span class="lt">E52</span>) — <span class="lt">P3</span> يُباع حيث تُمكّن الحساسات طبقة التنبؤ، لا كأداة مستقلة.</li>
+      <ul class="b" style="margin-top:32px;max-width:1500px">
+        <li>الاستشعار ليس جهاز معالجة ولا يُضاف شيء إلى مسار المعالجة — يُباع حيث تُمكّن الحساسات طبقة التنبؤ، لا كأداة مستقلة.</li>
+        <li class="warn">السعودية <b>ليست</b> سوق <span class="lt">P3</span>: تملك شبكة <span class="lt">35</span> عوامة — المشتري السعودي يأخذ البرمجيات وحدها. تسعير <span class="lt">P3</span> <span class="q">تقديري</span>، لكل موقع.</li>
       </ul>
+      <div class="note">لا ندّعي حساسًا جديدًا: <span class="lt">Spectromarine</span> تبيع بالفعل استشعار جودة مياه <span class="lt">SWRO</span> بتكامل <span class="lt">SCADA</span>.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">سلّم منتج من المسح المجاني إلى المحرّك المتكرر — والاستشعار مُمكِّن لا بديل.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">شبكة <span class="lt">NCEC</span> (<span class="chip B">B</span>)؛ سوق الاستشعار مشغول (<span class="chip C">C</span>)؛ تسعير <span class="chip M">مُصاغ</span>.</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">إن لم تدفع أي محطة ثمنًا للمسح الأثر الرجعي، فالمبيع الأول فشل والسلّم معه.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 12 — طبقة الكشف بالصورة ================= -->
 <section class="slide" data-n="12">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip D">D</span><span class="rail-note">منطق التكامل لنا وتصنيفه <span class="lt">D</span> — لا نملك أي رقم دقة خاص بنا</span></div>
-      <div class="rail-item"><span class="chip C">C</span><span class="rail-note">أرقام أداء أي مصنِّف تعود لمن نشره، بتصنيفه — استشهاد لا اختلاق (<span class="lt">../research/IMAGE_DETECTION_PRIOR_ART.md</span>)</span></div>
-      <div class="rail-item"><span class="chip X">X</span><span class="rail-note">حكم الصورة <b>ليس</b> تأكيدًا مختبريًا ولا يُغني عن رصد السموم في المحطة</span></div>
-    </aside>
-    <div class="main">
+  <div class="wrap">
+    <div class="col">
       <div class="kicker">طبقة الكشف · مقترح تصميم، لم يُبنَ</div>
       <h1>صورة تسمّي النوع</h1>
       <div class="rule"></div>
-      <ul class="b">
-        <li>القمر الصناعي يعطي <b>تركيز</b> الازدهار؛ العوامة تعطي <b>كيمياء نقطية</b> — لا يعرّفان <span class="hi" style="color:var(--cyan);font-weight:700">النوع</span>، والنوع هو ما يقرر أيّ الاستجابات الخمس صحيح.</li>
-        <li>صورة هاتف + مصنِّف صور → <b>حكم على النوع</b>: ازدهار أم لا؛ وإن كان ازدهارًا: دينوفلاجيل طافي (<span class="lt">Cochlodinium</span>، <span class="lt">Noctiluca</span>)، دياتوم، أو سيانوبكتيريا.</li>
-        <li>يغذي <b>الاختيار الواعي للنوع</b> ويورّد <b>أحداثًا موسومة</b> إلى طبقة المخاطر — رخيص، واسع المساحة، على مستوى النوع.</li>
-        <li class="warn">الحالة على الشريحة: <b>مقترح تصميم، لم يُبنَ</b>. الانتقال من صور مخبرية مضبوطة إلى صورة هاتف غير مضبوطة هو بالضبط حيث يُعرف أن الدقة يتدهور.</li>
-      </ul>
+      <div style="display:flex;gap:56px;margin-top:36px;align-items:flex-start">
+        <ul class="b" style="flex:1.15">
+          <li>القمر الصناعي يعطي <b>تركيز</b> الازدهار؛ العوامة تعطي <b>كيمياء نقطية</b> — لا يعرّفان <b style="color:var(--cyan)">النوع</b>، والنوع هو ما يقرر أيّ الاستجابات الخمس صحيح.</li>
+          <li>صورة هاتف + مصنِّف صور → <b>حكم على النوع</b>: ازدهار أم لا؛ وإن كان ازدهارًا: دينوفلاجيل طافي (<span class="lt">Cochlodinium</span>، <span class="lt">Noctiluca</span>)، دياتوم، أو سيانوبكتيريا.</li>
+          <li class="dim">يغذي <b>الاختيار الواعي للنوع</b> ويورّد <b>أحداثًا موسومة</b> إلى طبقة المخاطر — رخيص، واسع المساحة، على مستوى النوع.</li>
+          <li class="warn">الحالة على الشريحة: <b>مقترح تصميم، لم يُبنَ</b>. الانتقال من صور مخبرية مضبوطة إلى صورة هاتف غير مضبوطة هو بالضبط حيث يُعرف أن الدقة يتدهور.</li>
+        </ul>
+        <div class="panel" style="flex:.85;align-self:stretch;display:flex;flex-direction:column;justify-content:center">
+          <div class="ph">الأعمال السابقة — مُستشهد بها لا مُختلَقًا</div>
+          <div style="font-size:21px;line-height:1.55;color:#c4dcec">أعمال تصنيف الصور المنشورة مُستشهد بها من
+            <span class="lt" style="font-size:.85em">../research/IMAGE_DETECTION_PRIOR_ART.md</span> —
+            أي رقم أداء يُعرض يعود لمن نشره. لا نلمسه كأنه لنا.</div>
+        </div>
+      </div>
+      <div class="note">حكم الصورة <b>ليس</b> تأكيدًا مختبريًا ولا يُغني عن رصد السموم في المحطة.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">تعريف النوع من صورة هاتف يغلق فجوة «التركيز بلا هوية».</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">استدلال تكامل (<span class="chip D">D</span>) + أعمال منشورة مُصنّفة (<span class="chip C">C</span>) — لا رقم دقة منا.</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">إن جاءت الإجابة الصحيحة للنوع من القمر الصناعي أو العوامة بموثوقية كافية، تسقط طبقة الصورة.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 13 — قناة الصيادين ================= -->
 <section class="slide" data-n="13">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip B">B</span><span class="rail-note">بورتوريكو: بؤر التسمم السجاري — خلايا دينوفلاجيلية سامة أعلى <span class="lt">35</span> ضعفًا في المناطق التي سمّاها الصيادون (<span class="lt">21</span> صيادًا، عدّ خلايا)</span></div>
-      <div class="rail-item"><span class="chip B">B</span><span class="rail-note"><span class="lt">Blake et al.</span>، <span class="lt">Marine Policy</span> 2022؛ وأزمة تشيلي 2016 — التعرف على الشذوذ قبل التأكيد الرسمي</span></div>
-      <div class="rail-item"><span class="chip X">X</span><span class="rail-note">لا توجد دراسة تُتحقق من تعريف النوع من صورة حقلية لصياد — مُتحقق منهم في <b>أين ومتى</b>، لا في <b>ماذا</b></span></div>
-      <div class="rail-item"><span class="chip D">D</span><span class="rail-note">الادعاء الناجي: التكامل — نحويل نطاق. القناة نفسها مشغولة: <span class="lt">EPA bloomWatch</span>، <span class="lt">UKCEH Bloomin' Algae</span>، <span class="lt">CyanoTRACKER</span>، تطبيق <span class="lt">CSIC</span> من <span class="lt">Mote Marine</span>، <span class="lt">PICES-MAFF FishGIS</span></span></div>
-    </aside>
-    <div class="main">
-      <div class="kicker">قناة مأخذ الصيادين · نموذج أولي ويب في <span class="lt">app/</span> — لا صيادين مسجّلين</div>
-      <h1>الصيادون يرونه أولًا</h1>
+  <div class="wrap">
+    <div class="col">
+      <div class="kicker">قناة الصيادين · نموذج أولي في <span class="lt">app/</span> — لا صيادين مسجّلين</div>
+      <h1 style="font-size:54px">الصيادون يرونه أولًا — مُتحقق في أين ومتى، لا في ماذا</h1>
       <div class="rule"></div>
-      <ul class="b" style="gap:13px">
-        <li>طاقم صيد يصوّر الماء المُخَلَّور ويرسل البلاغ إلى المحطة: <span class="hi">تطبيق BloomShield للصيادين (نموذج أولي) أساسًا</span> — عربي من اليمين إلى اليسار، كاميرا، موقع تقريبي، إيصال، موجز مجتمعي؛ يعمل محليًا <b>بلا خادم، ولا يغادر أي شيء الجهاز</b>. قنوات احتياطية: بوت تيليجرام، واتساب للأعمال، <span class="lt">SMS/MMS</span>، طابور دون اتصال، <span class="lt">VHF</span> عبر محطة ساحلية.</li>
-        <li>الموقع والوقت تقريبان <b>عمدًا</b> — قرار خصوصية يُقال على أنه كذلك. البلاغ موسوم <span class="lt">UNVALIDATED</span> ويمر عبر <b>بوابة تحصين بوجوه</b>: صورة وحيدة لا تُحرف إلا <span class="warn" style="color:var(--amber)">إجراءً رخيصًا قابلًا للعكس</span> — لا أبدًا خنقًا أو إيقافًا.</li>
-        <li>سُلَّم التحقق: <span class="lt">T0</span> صورة خام → <span class="lt">T1</span> قارب مستقل ثانٍ → <span class="lt">T2</span> رصد قمري/عوامة مطابق → <span class="lt">T3</span> تأكيد بعينة من المحطة.</li>
-        <li>البلاغات المُفرَّزة تهبط في <b>قاعدة بيانات إقليمية للازدهار</b> وتُدفع إلى <b>كل محطات التحلية في المنطقة</b> — بلاغ واحد يخدم كل المآخذ، والخريطة المشتركة جزء مما يحصل عليه الصياد.</li>
-        <li class="warn">الانقسام الصادق: المصنِّف يُصدر الحكم المؤقت والمحطة تؤكد؛ عدس الماء يُخلط روتينيًا بالسيانوبكتيريا. <b>الحالة: مقترح تصميم للقناة فوق طبقة الكشف؛ لا صيادين مسجّلين؛ لا تطبيق منشور؛ لا رقم دقة منا.</b></li>
-      </ul>
+      <div style="display:flex;gap:48px;margin-top:28px;align-items:flex-start;flex:1;min-height:0">
+        <ul class="b" style="flex:1.15;gap:15px">
+          <li>طاقم صيد يصوّر الماء المُخلَّور ويرسل البلاغ: <b>تطبيق BloomShield للصيادين (نموذج أولي) أساسًا</b> — عربي من اليمين إلى اليسار، كاميرا، موقع تقريبي، إيصال، موجز مجتمعي؛ يعمل محليًا <b>بلا خادم، ولا يغادر أي شيء الجهاز</b>. قنوات احتياطية: بوت تيليجرام، واتساب للأعمال، <span class="lt">SMS/MMS</span>، طابور دون اتصال، <span class="lt">VHF</span> عبر محطة ساحلية.</li>
+          <li>الموقع والوقت تقريبان <b>عمدًا</b> — قرار خصوصية يُقال على أنه كذلك. البلاغ موسوم <span class="lt">UNVALIDATED</span>: صورة وحيدة غير مؤكدة لا تُحرف إلا <b>إجراءً رخيصًا قابلًا للعكس</b> — لا أبدًا خنقًا أو إيقافًا.</li>
+          <li class="dim">سُلَّم التحقق: <span class="lt">T0</span> صورة خام → <span class="lt">T1</span> قارب مستقل ثانٍ → <span class="lt">T2</span> رصد قمري/عوامة مطابق → <span class="lt">T3</span> تأكيد بعينة من المحطة.</li>
+          <li class="hi">البلاغات المُفرَّزة تهبط في <b>قاعدة بيانات إقليمية للازدهار</b> وتُدفع إلى <b>كل محطات التحلية في المنطقة</b> — بلاغ واحد يخدم كل المآخذ، والخريطة المشتركة جزء مما يحصل عليه الصياد.</li>
+          <li class="warn">الحالة، لا تُخفّف أبدًا: <b>مقترح تصميم، لم يُبنَ — لا صيادين مسجّلين؛ لا تطبيق منشور؛ لا رقم دقة منا.</b></li>
+        </ul>
+        <div style="flex:.85;display:flex;flex-direction:column;gap:16px">
+          <div style="background:var(--panel);border:1px solid rgba(122,214,168,.4);border-radius:14px;padding:22px 26px">
+            <div style="font-size:16px;letter-spacing:2px;color:var(--green);font-weight:700;margin-bottom:10px">ما يدعمه الدليل فعلًا</div>
+            <div style="font-size:20px;line-height:1.45;color:#c4dcec">معرفة الصيادين المحلية بمواقع الازدهار <b style="color:var(--green)">وتوقيته</b>: خلايا دينوفلاجيلية سامة أعلى <span class="lt">35</span> ضعفًا في البؤر التي سمّاها الصيادون (بورتوريكو، <span class="lt">21</span> صيادًا، عدّ خلايا واختبارات سُمّية)؛ إعادة بناء تاريخ «المد الأحمر» من معرفتهم (<span class="lt">Blake et al.</span>، <span class="lt">Marine Policy</span> 2022)؛ تشيلي 2016 — رصدت المجتمعات الشذوذ قبل التأكيد الرسمي.</div>
+          </div>
+          <div class="panel" style="padding:22px 26px">
+            <div class="ph" style="margin-bottom:10px">حالة النموذج الأولي</div>
+            <div style="font-size:20px;line-height:1.45;color:#c4dcec">نموذج ويب عامل في المستودع (<span class="lt">app/</span>): يعمل محليًا، <b>لا خادم، ولا شيء يغادر الجهاز</b> — عرض حي من هاتف إن سمحت القاعة.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note">الحد الصادق: لا توجد دراسة تُتحقق من تعريف النوع من صورة حقلية لصياد — والقناة مشغولة: <span class="lt">EPA bloomWatch</span>، <span class="lt">UKCEH Bloomin' Algae</span>، <span class="lt">CyanoTRACKER</span>، تطبيق <span class="lt">CSIC</span> من <span class="lt">Mote Marine</span>، <span class="lt">PICES-MAFF FishGIS</span> — لا أحد منها يغذي مأخذ تحلية. تكاملنا نحويل نطاق، وتصميم الحوافز خطر مفتوح نُسمّيه.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">قناة صيادين مُتحصّنة بوجوه تورّد أحداثًا موسومة إلى طبقة المخاطر.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">معرفة محلية موثقة (<span class="chip B">B</span>) في أين ومتى؛ التكامل (<span class="chip D">D</span>)؛ المنافسون مُسمّون.</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">إن ثبت أن الصيادين يعرفون <b>ماذا</b> لا فحسب أين ومتى — أو فشل تصميم الحوافز (غير محلول) — تعاد القناة.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 14 — كيف نُثبت ذلك أو نقتله ================= -->
 <section class="slide" data-n="14">
-  <div class="frame">
-    <aside class="rail">
-      <div class="rail-h">سُلَّم الأدلة · EVIDENCE RAIL</div>
-      <div class="rail-item"><span class="chip M">مُصاغ</span><span class="rail-note">اختبارات <span class="lt">T1–T8</span> و<span class="lt">D1–D3</span> مسجّلة مسبقًا على سجلات محطة واحدة</span></div>
-      <div class="rail-item"><span class="chip D">D</span><span class="rail-note">معايير القتل <span class="lt">K1–K9</span> مكتوبة <b>قبل</b> رؤية أي بيانات</span></div>
-      <div class="rail-item"><span class="chip X">X</span><span class="rail-note">ما لم يُثبت: أن المُنتقِي لدينا يحسّن النتائج — يحتاج تجربة ميدانية، ونقولها</span></div>
-    </aside>
-    <div class="main">
+  <div class="wrap">
+    <div class="col">
       <div class="kicker">التحقق</div>
       <h1>كيف نُثبت ذلك — أو نقتله</h1>
       <div class="rule"></div>
-      <div style="display:flex;gap:28px;margin-top:0;align-items:flex-start">
+      <div style="display:flex;gap:28px;margin-top:22px;align-items:flex-start">
         <div style="flex:1.1;min-width:0">
           <div style="font-size:15px;letter-spacing:2px;color:var(--cyan);font-weight:700;margin-bottom:6px"><span class="lt">T1–T8</span> · سجلات المحطة — مسجّلة مسبقًا</div>
           <table class="dt cpt2">
@@ -662,19 +537,15 @@ table.dt{width:100%;border-collapse:collapse;background:var(--panel);border:1px 
           </table>
         </div>
       </div>
+      <div class="note">ما لم يُثبت: أن المُنتقِي لدينا يحسّن النتائج — يحتاج تجربة ميدانية. إن تحقق معيار قتل، نبلّغ النتيجة الصفرية ونوقف — هذا هو الالتزام.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">المنتج قابل للاختبار والقتل على سجلات محطة واحدة — بمستند مكتوب مسبقًا.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">بروتوكول مسجّل (<span class="chip M">مُصاغ</span>)؛ معايير القتل (<span class="chip D">D</span>).</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">فشل أي من <span class="lt">D1–D3</span> أو تحقق معيار قتل من <span class="lt">K1–K9</span> — ونحن من يبلّغ عنه.</div></div>
   </div>
 </section>
 
 <!-- ================= SLIDE 15 — العرض الحي ثم الأثر والطلب (full-bleed) ================= -->
 <section class="slide divider" data-n="15">
-  <div class="frame" style="grid-template-columns:none;padding:56px 120px 168px">
-    <div>
+  <div class="wrap" style="justify-content:center">
+    <div class="col">
       <div class="kicker">الخاتمة</div>
       <h1 style="font-size:56px">العرض الحي، ثم الأثر والطلب</h1>
       <div class="rule"></div>
@@ -685,12 +556,8 @@ table.dt{width:100%;border-collapse:collapse;background:var(--panel);border:1px 
         <li class="hi">الوعد: إن أظهرت سجلات المحطة لا كلفة للازدهار، سنبلّغ النتيجة الصفرية.</li>
         <li class="warn">الطلب: سجلات محطة واحدة، تحت اتفاقية سرية (<span class="lt">NDA</span>)، ومسح بأثر رجعي مجاني في المقابل.</li>
       </ul>
+      <div class="note">المشترون مشغّلو ومطوّرو المحطات على عقود بناء–تشغيل–تمتيل <span class="lt">25</span> سنة — لا <span class="lt">SWA</span> (جهة تنظيم) ولا <span class="lt">SWPC</span> (بوابة الشراء). لا تُفهم تسمية أي جهة تأييدًا منها.</div>
     </div>
-  </div>
-  <div class="triad">
-    <div><div class="k">الادعاء · CLAIM</div><div class="v">نظام طبقتين: خطر موسمي مقيس + قرار منضبط — قابل للتبني اليوم.</div></div>
-    <div><div class="k">الدليل · EVIDENCE</div><div class="v">سجل <span class="lt">28.8</span> سنة (<span class="chip A">A</span>) + قائمة استجابات موثقة (<span class="chip B">B</span>) — والعرض الحي أمامه.</div></div>
-    <div class="fals"><div class="k">المفنِّد · FALSIFIER</div><div class="v">سجلات المحطة ذاتها: إن لم تظهر كلفة ازدهار، نبلّغ النتيجة الصفرية بأنفسنا.</div></div>
   </div>
 </section>
 
