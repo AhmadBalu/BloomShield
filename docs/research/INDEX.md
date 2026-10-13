@@ -29,6 +29,8 @@ v4/
 ├── research/EVIDENCE_LEDGER.md          ← E1–E54 grades (E53/E54 struck v4.9) + forbidden-claims list
 ├── research/RESPONSE_OPTIONS.md         ← the industry-standard five, mined from the IOC/IDA guide
 ├── research/DECISION_LAYER_PRIOR_ART.md ← prior art for the act/wait decision rule
+├── research/CURRENT_DECISION_LAYER_SAUDI.md ← how the plant side decides today (who/data/actions, graded, 2026-10-13)
+├── research/CURRENT_DECISION_LAYER_GLOBAL.md ← how bloom decisions are made worldwide (WHO/alert levels/SWRO matrices, graded, 2026-10-13)
 ├── research/INDEX.md                    ← (this file)
 ├── architecture/SYSTEM_ARCHITECTURE.md  ← three-tier system, data flow, build/buy boundary
 ├── architecture/FCI_MODEL.md            ← FCI equations, defaults, calibration, error bands
@@ -119,3 +121,12 @@ A second research session forced the product framing to sharpen.
    tests D1–D3** (threshold monotonicity, no churn, reproducibility).
 5. **Operator conversations** (W3.2) — the falsification test for the entire premise (K4), which is
    also where the probability-framing trust risk (R19/K9) is measured.
+
+---
+
+## 6. Change log (dated lines)
+
+- **2026-10-13** — Added `CURRENT_DECISION_LAYER_GLOBAL.md`: operational survey of how bloom decisions
+  are actually made worldwide (desal/water intakes, sensor→alarm→action chains, shellfish closures,
+  commercial products). Verdict: all deployed decision layers run on concentration/statute/judgement;
+  the cost-priced act/wait layer remains unoccupied — confirms, does not upgrade, `DECISION_LAYER_PRIOR_ART.md`.
