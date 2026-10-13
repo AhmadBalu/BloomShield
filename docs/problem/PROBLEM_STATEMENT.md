@@ -10,17 +10,17 @@ _(Body markers `v4.1`/`v4.2` are historical change notes — when each correctio
 ## 0. One-line thesis
 
 > **BloomShield is a forecast-aware adaptive pretreatment controller: it consumes the bloom
-> forecast the plant already receives — it does not forecast — and decides *which* pretreatment
+> risk it predicts from the site's own measured record — sharpened by any forecast the plant already receives — and decides *which* pretreatment
 > response to run, *when*, and *at what confidence*, so the plant acts before the bloom reaches
 > the intake rather than after.**
 >
 > A bloom does not have to destroy your membranes to cost you money. It costs you when the
-> response is **wrong for the species** — or arrives after the load. We don't forecast
+> response is **wrong for the species** — or arrives after the load. We predict the risk from our own measured record, then decide
 > (Saudi already forecasts 24–72 h ahead; see §3.1) and we don't sell treatment hardware (they
 > have DAF and UF). We sell the **decision**: which method, for *this* species, at what
 > confidence and what cost — priced in fouling-$, not in cells removed.
 >
-> **Forecasting is an input we consume, not our claim.** Prediction is already a commodity in
+> **We predict the site's bloom risk ourselves; we also consume any event forecast the plant already gets.** Day-level event forecasting is already a commodity in
 > this market: **SWCC, ACWA Power and TAQA run AI intake-quality models 24–72 h ahead** (E27) —
 > that operator-side forecast is the plant-facing one we consume. Separately, the state runs
 > **35 smart buoys** across ~3,500 km of coast (E25), but these belong to the **National Center
@@ -160,7 +160,7 @@ So the operator's real question is not *"is a bloom coming?"* — they know. It 
 > confidence that it reaches me — and which combination costs me least?"**
 
 That is a **decision problem**, and it is the product. It sits *on top of* the forecast and
-*on top of* the existing treatment hardware; it does not replace either. **We consume the
+*on top of* the existing treatment hardware; it does not replace either. **We predict the risk, and we consume the
 forecast; we do not produce it** — a raw forecast is our input, and the controller's output is a
 response, a timing and a confidence.
 
@@ -226,7 +226,7 @@ sprint. We hold it as a thesis to test, not an asset.
 > accelerated membrane/CIP amortisation attributable to a bloom's load, **given the chosen
 > response** and the plant's own tariff and COGS.
 
-FCI is a **decision number**, not a forecast: it takes a bloom signal (forecast or observed),
+FCI is a **decision number**: it takes a bloom risk (predicted from our measured record, or from an observed/forecast signal),
 prices it against the plant's actual cost structure, and prices **each candidate response** from
 the industry-standard five of §3.3 (subsurface intake / coagulation + DAF / coagulation + GMF /
 coagulation + UF-MF / containment) against it — then returns the cheapest adequate option **for

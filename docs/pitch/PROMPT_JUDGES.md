@@ -140,7 +140,7 @@ Carry a small grade chip on every number in the deck.
    data quality, specialist shortage). **Name the commercial prior art rather than deny it:**
    **SEAWATCH (Fugro)** already sells desalination intake forecasts with pre-event DAF/dosing
    activation, and **Spectromarine** sells "predictive biofouling control" (vendor material, C).
-   **Conclusion: prediction is solved. We do not pitch it and we do not forecast.**
+   **Conclusion: day-level event prediction is solved commercially. We do not pitch that — we predict the site's RISK ourselves and consume any event forecast, then decide.**
 
 7. **The gap — and the narrowest surviving claim.** *"A bloom is coming"* is not a decision. Every
    incumbent either forecasts, or runs **one fixed treatment train** regardless of what is blooming.

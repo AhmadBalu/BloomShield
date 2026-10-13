@@ -426,7 +426,7 @@ traceable to a source above):
 > *"SWCC-scale plants already own the equipment a bloom response needs — Ras Al Khair runs DAF and dual
 > media filtration, and at Al-Zawrah the DAF sits on a bypass line and is brought online only for red
 > tides. That 'bring it online' call is made by operators on judgement today, and it is exactly the
-> decision we put a number against: we consume the bloom forecast the plant already receives — we do not
+> decision we put a number against: we consume the bloom forecast the plant already receives, and we predict the site's risk ourselves — but we do not
 > forecast — and we tell the operator whether to act now or wait, and which of the responses they already
 > own to run for the species in the water. We are not claiming a plant, a partnership, or a forecast, and
 > we have no measured number yet — we are claiming that the switch decision is real, recurring, and

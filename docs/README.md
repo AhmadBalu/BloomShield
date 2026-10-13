@@ -17,7 +17,7 @@
 
 ## 1. What v4 is
 
-**BloomShield is a forecast-aware adaptive pretreatment controller.** It consumes the bloom
+**BloomShield is a predict-then-decide system.** It predicts this site's seasonal bloom risk from its own measured record, consumes the bloom
 forecast a plant already receives — it does **not** forecast — and decides **which** pretreatment
 response to run, **when**, and **at what confidence**. Forecasting is an input, not our claim:
 Saudi Arabia already runs smart buoys and AI intake models 24–72 h ahead (E25–E27).
@@ -117,7 +117,7 @@ v4/
 
 ## 4. The one-line v4 thesis
 
-> **BloomShield is a forecast-aware adaptive pretreatment controller — it consumes the forecast
+> **BloomShield is a predict-then-decide system — it predicts the site's risk, consumes the forecast
 > the plant already has and decides which response, when, and at what confidence.**
 >
 > A bloom does not have to kill your membranes to cost you money. It costs you when the

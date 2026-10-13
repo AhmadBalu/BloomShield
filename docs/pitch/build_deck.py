@@ -311,7 +311,7 @@ slides.append(page(f"""<div class="wrap">
       plant operations. Whether that data reaches intake teams is not established</li>
   </ul>
   <ul class="b" style="margin-top:26px">
-    <li class="hi">So we pitch neither prediction, nor plant-wide AI, nor fouling control —
+    <li class="hi">So we pitch neither the day-level event forecast, nor plant-wide AI, nor fouling control — <b>we predict this site's own bloom risk</b>, then decide
       we sit in the one decision between the forecast and the intake</li>
   </ul>
   <div class="src">Sources: Arab News (14 Sep 2026); KAUST (2026); 2026 EO/ML HAB-forecasting paper; NCEC (2026)</div>
@@ -350,11 +350,11 @@ slides.append(page(f"""<div class="wrap">
   <h1 class="sm">What we do not claim</h1>
   <div class="rule"></div>
   <ul class="b small-ul">
-    <li>We do not forecast. Saudi already does. We consume that forecast.</li>
+    <li>We do not claim day-level event forecasting. Saudi already does it — we consume that forecast, and our own prediction is the measured seasonal risk at this intake</li>
     <li>We do not control, reduce or optimise your fouling load — we cannot measure it online,
       and we will not pretend otherwise</li>
     <li>There is no TEP sensor. We use surrogates and say so</li>
-    <li class="warn">We hold no forecast-accuracy figure — for any marine HAB, anywhere</li>
+    <li class="warn">We hold no day-level event-forecast-accuracy figure — for any marine HAB, anywhere. Our seasonal risk model is measured and reproducible</li>
     <li class="warn">We have no plant data, no pilot, no customer, and no endorsement from any
       Saudi entity</li>
   </ul>

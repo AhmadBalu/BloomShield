@@ -104,7 +104,7 @@ REJECTED COUNTERFACTUAL ── oxidative lysis (chlorination, copper, ferrate)
 | Real-time optical TEP *surrogate* sensor | **Not novel** — fluorescence-EEM + IoT sensors exist (e.g. SpectroMarine; Saudi pilot at Jubail). We USE them. |
 | Direct online TEP measurement | **Does not reliably exist** (salinity corrupts staining; online methods still need field validation). We do NOT claim it. |
 | **Control logic + lysis-avoidance objective + surrogate→action mapping** | **Novel-ish, IP-clean.** This is our actual contribution. |
-| Forecast ingestion (lead time + probability) | **Consumed input, not ours.** Already a Gulf commodity (E25/E27); we consume it and never claim forecast accuracy. |
+| Forecast ingestion (lead time + probability) | **Event forecast: consumed input.** Already a Gulf commodity (E25/E27). Our own prediction is the measured seasonal RISK model; we never claim event-forecast accuracy. |
 | **Risk-and-cost decision layer (ACT/WAIT, `p*` = 1/(1+R))** | **Novel-ish, IP-clean.** Deciding *when* to pre-position vs wait, priced both ways — the response decision, not the prediction. |
 
 **Rule we hold:** we never claim a TEP sensor, and never claim "zero TEP."

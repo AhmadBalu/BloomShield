@@ -176,7 +176,7 @@ The moment you say "9.1%" without "modelled," you have handed the judge Critic 5
 ### Q8. "No operational marine-HAB forecast delivers an 8-hour point-arrival probability at a specific intake — those products are regional and days-to-week. And 8 hours isn't a chemical-resupply timescale; bulk coagulant arrives by tanker in days. Where does '8 h, P = 62%' come from?"
 *Source: Critic 1, objection 5.*
 
-**A.** It is a **SIMULATED** headline, labelled as such, not a forecast we produce — we consume the
+**A.** It is a **SIMULATED** headline, labelled as such — not a headline we produce. It is the incoming event forecast we consume, and our own prediction is the measured seasonal risk
 plant's existing 24–72 h forecast and expose a lead time and a probability as a mapping; we hold **no**
 marine-HAB skill figure and never quote one. On resupply you are right, and we should say "confirm
 on-site stock," not "top up": the 8-hour window buys the actions that are genuinely hours-real —
@@ -478,7 +478,7 @@ stick and in cloud storage.
 
 | # | Time | Shot (screen) | Narration (what must land) |
 |---|---|---|---|
-| 1 | 0:00–0:08 | Title card: "BloomShield — the decision layer on top of the forecast you already get." | "Saudi Arabia already monitors and forecasts blooms. Thirty-five smart buoys, AI intake models 24 to 72 hours ahead. **We don't forecast — we decide what to do about the forecast.**" |
+| 1 | 0:00–0:08 | Title card: "BloomShield — the decision layer on top of the forecast you already get." | "Saudi Arabia already monitors and forecasts blooms. Thirty-five smart buoys, AI intake models 24 to 72 hours ahead. **We predict this site's risk, then we decide what to do about the forecast.**" |
 | 2 | 0:08–0:22 | Forecast alert panel: "BLOOM EXPECTED IN ~8 H", P = 62%, surrogate agreement 71%, chl-a 63.1 µg/L Category IV (the site's own 28.8-yr record event). | "This alert is simulated, and we say so. It shows what a raw forecast stops at: a lead time and a probability. The plant's real forecast is an input we consume — we hold no accuracy figure and never quote one." |
 | 3 | 0:22–0:38 | Decision panel: costs C_fa 25k, C_hit 531,894, C_mit 281,894, R = 10, p* = 9.1%. | "Here's the decision a raw forecast leaves out. Act when the hit is more likely than the false-alarm-to-hit ratio: p* = 1 over 1 plus R. In the default, the avoided hit is worth ten times a false alarm, so the threshold sits at nine percent." |
 | 4 | 0:38–0:54 | Slider dragged from 62% down to 9%: verdict flips ACT → WAIT; drag back to 10%: flips to ACT. | "Watch the verdict flip. Above nine percent the layer says act; below it, wait. That flip point is the product — a rule, not a mood. And note: every cost here is modelled; the headline holds only while R is about nine or more." |

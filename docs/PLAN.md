@@ -10,7 +10,7 @@
 ## 0. The plan in one paragraph
 
 BloomShield v4 is **software**: a **forecast-aware adaptive pretreatment controller**. It consumes
-the incoming bloom forecast (we do not forecast) and decides **which** pretreatment response to
+the bloom risk it predicts from the site's own measured record, plus any incoming forecast, and decides **which** pretreatment response to
 run, **when**, and **at what confidence**, using a fouling-cost (FCI) model plus a risk-and-cost
 decision rule. Three workstreams run in parallel — **DATA (get one plant's records)**, **MODEL
 (forecast alert + decision layer + FCI, built and validated in simulation on public data first)**,
@@ -133,7 +133,7 @@ source or labelled SIMULATED; forbidden-claims list enforced at every review. No
 - No wet-lab bench (v2's Chamber Gate is dead — physics wall documented in v3).
 - No physical device claims; we orchestrate published unit processes.
 - **No forecast product and no forecast-accuracy claim** — forecasting is a commodity the Gulf
-  already has (E25–E27); we consume it and sell the *decision* on top. The forecast alert is a
+  already has (E25–E27); we also predict the site's own seasonal risk and sell the *decision* on top. The forecast alert is a
   translation of the plant's own signal into a lead time + probability, not our own prediction.
 - No membrane-replacement-profit claim from the Sept 2026 event; the observed loss was
   downtime and pretreatment overload (see `README.md` §3, item 1).

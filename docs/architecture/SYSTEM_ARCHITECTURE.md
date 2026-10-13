@@ -40,7 +40,7 @@
 most plants as kit we sequence; where it does not exist, we recommend and integrate — we do not
 manufacture.
 
-**The build/buy boundary, stated plainly.** **Prediction is an input we consume, not a
+**The build/buy boundary, stated plainly.** **Day-level event prediction is an input we consume; the RISK prediction is ours, measured — not a
 capability we sell.** Bloom and intake-quality forecasting is *already a Gulf commodity*:
 Saudi Arabia runs a 35-buoy monitoring network across ~3,500 km of coast (E25) inside a
 satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and TAQA already run AI

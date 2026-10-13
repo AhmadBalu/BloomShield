@@ -27,7 +27,7 @@ semester thereafter, build software that:
 | Data availability (bloom side) | ✅ | Copernicus/CMEMS chlorophyll, SST and operational HAB products are open and free; no gatekeeper |
 | Data availability (plant side) | ❌→🟡 | Everything hinges on **one plant's records**. Not obtainable online. This is the single hard dependency (G1) |
 | Modelling — FCI | 🟡 | The equation is ordinary engineering; the **coefficients** need plant data. Shippable with literature defaults, clearly labelled SIMULATED |
-| Modelling — forecasting | ✅ but not the product | Data-driven bloom forecasting is feasible and already commercial (see §5). We consume forecasts; we do not sell them |
+| Modelling — forecasting | ✅ but not the product | Data-driven bloom forecasting is feasible and already commercial (see §5). We predict the site's seasonal risk ourselves and consume event forecasts; we do not sell an event-forecast product |
 | Control logic | 🟡 | State machine, setpoints, hysteresis and guardrails are pure CS and testable in simulation. Whether a plant *lets* us write to its setpoints is a commercial question, not a technical one |
 | Forecast alert (lead time + probability + confidence) | ✅ | Consumes an existing forecast feed; the alert is a mapping plus a provenance tag — pure software. We hold **no verified marine-HAB skill figure** and never claim one (§4.1) |
 | Decision layer (expected-value rule) | 🟡 | The arithmetic is ordinary; the **costs** `C_fa`, `C_hit`, `C_mit` need one plant's records to calibrate. Shippable with literature defaults, labelled ESTIMATED (§4.3) |
@@ -186,7 +186,7 @@ that **nothing physical has to be true**.
 ---
 
 ## 7. Residual unknowns that a judge will attack
-1. *"Forecasters already exist."* → True. We are not a forecaster; we price the bloom and
+1. *"Forecasters already exist."* → True — at the day level. We are not an event forecaster; we predict the site's risk and price the bloom and
    sequence the response. The forecast is an input we buy for free.
 2. *"Do you have any plant validation?"* → Not yet; that is gate G1, and it is why we ask for
    an introduction, not for a cheque.

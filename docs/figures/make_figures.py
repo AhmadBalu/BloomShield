@@ -438,9 +438,9 @@ def fig08_architecture() -> None:
                 "Three interfaces: forecast in, action out, plant records for validation")
 
     layers = [
-        ("IN — existing, not ours", DIM,
+        ("IN — event forecast: existing, not ours", DIM,
          ["SWCC / national forecasting", "Vendor forecasts (SEAWATCH®)", "Satellite + model products"],
-         "We do NOT forecast"),
+         "Event forecast: consumed\nRisk model: ours, measured"),
         ("DECISION LAYER — ours (software)", CYAN,
          ["Cost-loss rule: p > p* = 1/(1+R)", "Species-aware response selection",
           "Sequence + timing of the five levers"],
@@ -467,7 +467,7 @@ def fig08_architecture() -> None:
             p.append(f'<path d="M{(W)/2 - 7} {y-14} l7 11 l7 -11 z" fill="{MUTED}"/>')
 
     p.append(footer(W, H,
-                    "Fences: we do not forecast · we propose no physical device · no TEP sensor "
+                    "Fences: we do not claim day-level event-forecast skill · no physical device · no TEP sensor "
                     "· we do not claim to control fouling · no forecast-accuracy figure. "
                     "Software-only; the moat is thin and we say so."))
     write("fig08_system_architecture.svg", p)

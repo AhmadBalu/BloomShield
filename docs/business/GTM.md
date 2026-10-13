@@ -9,7 +9,7 @@
 
 **What we are selling:** BloomShield is a **forecast-aware adaptive pretreatment controller** —
 it consumes the forecast the plant already gets and decides **which** response, **when**, and at
-**what confidence**. We are not a forecasting company; the Gulf already forecasts 24–72 h ahead
+**what confidence**. We are a prediction-and-decision layer: we predict the site's seasonal bloom risk and consume the event forecast the Gulf already produces 24–72 h ahead
 (E25–E27), so we sell the decision *downstream* of that forecast, not the forecast itself.
 
 We are four CS students. We have no product reference, no installed base, no sales team, and

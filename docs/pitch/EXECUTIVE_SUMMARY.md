@@ -21,7 +21,7 @@ these belong to the **National Center for Environmental Compliance (NCEC)** and 
 **environmental monitoring, not plant-intake operations**; whether that feed reaches SWCC/SWA
 intake teams is not established. Separately, **SWCC, ACWA Power and TAQA run their own AI
 intake-quality models that predict blooms and high-turbidity events 24–72 hours ahead** — *that*
-is the plant-facing forecast we consume. Treatment hardware is not missing either: DAF was
+is the plant-facing event forecast we consume; our own prediction is the measured seasonal risk.  Treatment hardware is not missing either: DAF was
 designed into Ghallilah specifically for red tides, and UF with in-line coagulation is the
 proven bloom-mode fix at Evides. Pitching prediction or hardware would be wrong.
 

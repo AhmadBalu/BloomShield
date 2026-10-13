@@ -147,7 +147,7 @@ ceiling must be as precise as the engineering.
    catching every costly bloom with few wasted engagements — the decision is already made well, and
    we add nothing.*
 
-10. **What we do not claim** — the fence, before Q&A. We do not forecast (we consume that forecast).
+10. **What we do not claim** — the fence, before Q&A. We do not claim day-level event-forecast skill (we consume that forecast); our own prediction is the measured seasonal risk model.
     We do not **control, reduce or optimise** the fouling load — we cannot measure it online. There
     is **no TEP sensor** — we use surrogates and say so. We hold **no forecast-accuracy figure** for
     any marine HAB. We have **no plant data, no pilot, no customer, and no endorsement** from any

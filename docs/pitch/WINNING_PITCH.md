@@ -68,7 +68,7 @@ hold, and it is the one the hostile process engineer would let stand.
 
 **Support lines**
 - A forecast-aware adaptive pretreatment controller. **Software only** — no hardware, no chemicals, no physical device.
-- We **consume** the bloom forecast your plant already receives. **We do not forecast.**
+- **We predict, then we decide — two layers, both ours.** We predict the site's bloom risk from 28.8 years of our own measured satellite record, then the cost-loss rule turns that risk into act-or-wait. Where a plant already receives an event forecast, we **consume** it to sharpen the prediction. **We do not claim day-level event-forecast skill.**
 - We sell **response timing and avoided production loss.** We do **not** claim to control, reduce or optimise the fouling load.
 - Pillar 2 — desalination / sustainable production. Team of four students, Effat University, Jeddah.
 - Every figure in this deck is graded or labelled **SIMULATED**. Ask us for the source of any number.
@@ -177,7 +177,7 @@ hold, and it is the one the hostile process engineer would let stand.
 - (Context, stated as reported: a Jeddah example cites AI monitoring cutting power **7%**, chemicals **15%**, and raising production **8%** — attribute it, do not adopt it as ours.)
 - **The regional forecast layer is academically occupied:** the 2026 paper "**Earth Observation-Based Machine learning for operational forecasting of harmful algal blooms in the Arabian Gulf and Sea of Oman**" takes that lane. Our own `gulf_oman` data was chosen to mirror its input set. **[B]**
 - **The 35 smart buoys** (~3,500 km, completed July 2026) belong to the **National Center for Environmental Compliance (NCEC)** — **environmental** monitoring, **not plant operations**. **Whether that data reaches SWCC/SWA intake teams is NOT established.** **[B — do not imply it does]**
-- **So we pitch neither prediction, nor plant-wide AI, nor fouling control.** We sit in the one decision between the forecast and the intake.
+- **So we pitch neither the day-level event forecast, nor plant-wide AI, nor fouling control.** We sit in the one decision between the forecast and the intake.
 
 **VISUAL:** a row of concession cards — SWA 2025 report · KAUST pilot · 2026 EO/ML paper · NCEC buoys (labelled "environmental, not operational"). The concession is the design — do not soften it. The closing line in reverse type.
 
@@ -205,10 +205,10 @@ hold, and it is the one the hostile process engineer would let stand.
 **Headline:** **What we do not claim.**
 
 **Support lines**
-- We do not forecast. Saudi already does. We consume that forecast.
+- **We predict, then we decide.**
 - We do not **control, reduce or optimise** your fouling load — we cannot measure it online, and we will not pretend otherwise.
 - There is **no TEP sensor.** We use surrogates and say so.
-- We hold **no forecast-accuracy figure** — for any marine HAB, anywhere.
+- We hold **no event-forecast-accuracy figure** — for any marine HAB, anywhere. Our seasonal risk model is measured and reproducible; a day-level skill claim is not ours to make.
 - We have **no plant data, no pilot, no customer, and no endorsement** from any Saudi entity.
 - **What we do sell is narrower, and real: which response, and when.**
 
@@ -322,7 +322,7 @@ hold, and it is the one the hostile process engineer would let stand.
 "Here is the argument I most want you to hear. **The hardware is already bought and paid for.** Ras Al Khair — SWCC's flagship, the largest seawater RO plant in the world — runs Enflo-DAF with dual media filtration. At Al-Zawrah, in the UAE, the DAF is literally on a **bypass line** — it is 'out of service during normal operation' and gets engaged only during red-tide periods. A 2022 review in *Desalination* confirms DAF and UF adoption climbed after the 2008 Gulf blooms — and the same review names the future direction as 'intelligent monitoring and prediction of HABs.' **So somebody at that plant decides, today, whether to switch the DAF on. That is a human judgement call with no decision support. That decision is our product** — no new hardware, no capex; the same asset, timed better. And I'll tell you what would prove us wrong: **if a plant's logs show its operators already engage the DAF at the right moment — catching every costly bloom with few wasted engagements — then the decision is already made well, and we add nothing.** That is exactly what one plant's records would show."
 
 **SLIDE 10 — WHAT WE DO NOT CLAIM · 5:45–6:20 (35 s)**
-"Before you ask, the fences. **We do not forecast.** **We do not claim we control, reduce or optimise the fouling load.** **There is no TEP sensor** — we ride on surrogates. **We hold no forecast-accuracy figure** — for any marine HAB, anywhere. **No plant data, no pilot, no customer, no endorsement from any Saudi entity.** What we sell is narrower and real: **which response, and when.**"
+"Before you ask, the fences. **We predict the risk — then we decide.** **We do not claim we control, reduce or optimise the fouling load.** **There is no TEP sensor** — we ride on surrogates. **We hold no forecast-accuracy figure** — for any marine HAB, anywhere. **No plant data, no pilot, no customer, no endorsement from any Saudi entity.** What we sell is narrower and real: **which response, and when.**"
 
 **SLIDE 11 — THE PRODUCT AND THE RULE · 6:20–7:15 (55 s)**
 "Here's the money slide. The controller raises an alert an operator can act on: **bloom expected to reach the intake in about eight hours, P equals sixty-two percent** — a lead time and a probability a raw forecast doesn't give. Then it makes the decision: **act when p exceeds p-star, where p-star equals one over one-plus-R, and R is the avoided hit over the cost of a false alarm.** Our default — and I'll say *modelled* — is an avoided hit of two hundred and fifty thousand riyals against a false-alarm cost of twenty-five thousand. That's R equals ten, and **p-star is about nine percent.** Why so low? Because the payoff is lopsided — the hit costs ten times a false alarm. **And here is the honesty condition, on the slide, next to the number: this holds ONLY while R is at least about nine. At R equals two-and-a-half, p-star is twenty-eight-point-six percent — and the same rule says WAIT on a ten percent signal.** We cannot calibrate these costs without one plant's records."
@@ -350,7 +350,7 @@ hold, and it is the one the hostile process engineer would let stand.
 
 We measured the site ourselves: twenty-eight years of daily satellite chlorophyll-a, and **every bloom day falls in November to April, none in May to October** — about three events a year, median one day. In August 2021 a bloom shut down the Shuqaiq RO system on our own Red Sea coast — about twenty-eight percent of daily production lost, and pumping to two regions cut thirty percent. The recorded cause was pretreatment clogging, not membranes. The loss was production and pretreatment overload.
 
-The Kingdom already predicts these blooms — buoys, AI, twenty-four to seventy-two hours ahead. We don't forecast, and we don't pitch hardware. **Here's what we do: the DAF is already installed at Ras Al Khair and at Al-Zawrah, sitting on a bypass line, switched on only when someone judges the bloom is coming. That judgement call is our product.** We take the forecast and make the engage-or-bypass decision, and which of the five industry-standard responses to run, and when.
+The Kingdom already predicts these blooms — buoys, AI, twenty-four to seventy-two hours ahead. We predict the risk at this intake from our own measured record, and we don't pitch hardware. **Here's what we do: the DAF is already installed at Ras Al Khair and at Al-Zawrah, sitting on a bypass line, switched on only when someone judges the bloom is coming. That judgement call is our product.** We take the forecast and make the engage-or-bypass decision, and which of the five industry-standard responses to run, and when.
 
 We're honest: no plant data, no pilot, every cost figure simulated. Our ask is one plant's records under NDA. We'd rather be precise than impressive."
 
@@ -382,7 +382,7 @@ If the laptop dies and every other slide is gone, the team commits **two beats**
 "Before you ask, let me put the fences up myself — because we'd rather you trust the rest of the
 deck than catch us on this.
 
-**We do not claim we forecast.** Prediction is solved here and we consume it.
+**We do not claim day-level event-forecast skill.** The site's risk is ours, measured; the event forecast is a commodity we consume.
 **We do not claim we control, reduce or optimise the fouling load.** We time a response and select
 one, to reduce avoided production loss — nothing more.
 **We do not claim a TEP sensor.** There isn't one; we ride on surrogates.

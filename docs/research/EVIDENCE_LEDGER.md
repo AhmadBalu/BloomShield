@@ -107,7 +107,7 @@ unverified · **D** our own reasoning (hypothesis) · **X** unverified/unknown �
    (E5, E28), with pretreatment clogging, not membrane failure, the recorded cause.
 4. ❌ Never claim plant-scale physical treatment of bloom water. **We propose no device**
    (E15 is a scope rule, not an evidence claim). The method set is the plant's own levers.
-5. ❌ Never claim a forecast accuracy figure we cannot cite. We sell the cost layer, not the model.
+5. ❌ Never claim a **day-level event-forecast accuracy** figure we cannot cite. Our own prediction is the **measured seasonal risk model** (reproducible, E51); the event forecast is a consumed input and its accuracy is not ours to quote. Stating the *seasonal* risk layer as our prediction is correct and required.
 6. ❌ Never claim validated savings, %-removal or $ figures from a plant that has not given us
    data. Label SIMULATED / ESTIMATED, or do not show it.
 7. ❌ Never claim the 0.4–0.8 mg Fe/L dose (E22) or the 45–60% TPR (E23).

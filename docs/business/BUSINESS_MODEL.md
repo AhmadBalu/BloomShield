@@ -8,7 +8,7 @@
 ## 1. Value proposition (one line)
 
 > BloomShield is a **forecast-aware adaptive pretreatment controller**: it consumes the bloom
-> forecast the plant already receives — we do not forecast — and decides **which** pretreatment
+> risk it predicts from the site's own measured record, plus any forecast the plant already receives — and decides **which** pretreatment
 > response to run, **when**, and **at what confidence**. It prices the bloom before it costs you,
 > and sequences a non-lytic response so a plant keeps producing through the event and finance
 > gets a number instead of an incident report.
@@ -33,7 +33,7 @@ compounds in value as the plant's history accumulates inside the model.
 
 ### 2.1 The deliverable is the decision layer (software-only IP)
 
-BloomShield's own claim is **not a forecast** — it consumes the plant's existing 24–72 h forecast
+BloomShield predicts the site's bloom **risk** from its own measured record and also consumes the plant's existing 24–72 h event forecast
 (E27) — and **not a treatment device**. It is the **decision** on top of both: which response,
 when, at what confidence. That decision is priced by the act/wait rule:
 
@@ -136,7 +136,7 @@ not into a vacuum — a harder sale, and a more defensible one.
 - No "market size" number without a source and a grade (`../research/EVIDENCE_LEDGER.md`).
 - No claim that a plant *will* replace membranes because of a bloom — the Sept 2026 event went
   the other way (see v3→v4 change item 1 in `../README.md`).
-- **No forecast-accuracy claim, and no claim to be a forecasting product** — we consume the
+- **No day-level event-forecast-accuracy claim** — the seasonal risk model is measured and reproducible, and we consume the
   plant's existing forecast (E25–E27). We sell the decision on top of it.
 - **No claim that the p* ≈ 9% default is calibrated** — C_hit, C_mit and C_fa stay SIMULATED
   until one real plant's bloom + CIP + chemical + production records arrive (M1/G1).

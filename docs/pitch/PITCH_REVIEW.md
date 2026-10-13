@@ -25,6 +25,8 @@ violation costs more than a false alarm. **Prior audit: CLOSE BUT LEAKING — 6.
 > superseded.
 >
 > Still partially open: the **un-chipped market figures** in `PROMPT_INVESTOR.md` / `EXECUTIVE_SUMMARY.md`.
+>
+> **POSITION CHANGE (v4.6, Oct 12 2026).** The **"never claim we forecast" rule above has been REVERSED by the founder**, and this audit's two "✅ clean" rows for that rule are therefore no longer describing current policy. The project now states a **two-layer predict-then-decide** position: it **predicts the site's seasonal bloom risk itself** (measured from 28.8 years of Copernicus record, reproducible via `data/scripts/bloom_event_stats.py`) and **consumes** any day-level event forecast the plant already receives. The still-forbidden claim is narrowed to a **day-level event-forecast accuracy figure**. Note the supporting test: `data/scripts/forecast_skill.py` shows a persistence forecast does **not** beat a seasonal baseline (BSS negative at every lead time and threshold), which is precisely why the claim is kept at the seasonal-risk layer.
 
 > **CRITICAL TIMING NOTE, stated first because it changes the reading of everything below.** The pitch set
 > was **being rewritten while this audit ran.** At my first read (18:27–18:30 UTC) the subject docs still
