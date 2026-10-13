@@ -1,0 +1,8 @@
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Segoe UI, sans-serif','primaryColor':'#132b3d','primaryBorderColor':'#5fd4ff','lineColor':'#8fb0c6','textColor':'#eaf6ff'}}}%%
+flowchart TD
+    P["Modelled probability p<br/>that a bloom reaches the intake"] --> D{"p > p* ?"}
+    D -->|"yes"| ACT["ACT - sequence pretreatment<br/>from the five responses"]
+    D -->|"no"| WAIT["WAIT - keep monitoring<br/>raise surrogate sampling"]
+    R["R = C_hit minus C_mit over C_fa<br/>default R = 10 - MODELLED"] --> PS["p* = 1/(1+R)<br/>R=10 gives p* approx 9.1%"]
+    PS --> D
+    NOTE["Validity: holds only while R >= 9<br/>R=2.5 makes the same rule WAIT<br/>all figures MODELLED, not measured"] -.-> PS

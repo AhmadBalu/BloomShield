@@ -1,0 +1,9 @@
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Segoe UI, sans-serif','primaryColor':'#132b3d','primaryBorderColor':'#5fd4ff','lineColor':'#8fb0c6','textColor':'#eaf6ff'}}}%%
+flowchart LR
+    A["Satellite record<br/>28.8 yr measured chlorophyll<br/>OUR reproducible asset"] --> L1
+    B["Regional event forecast<br/>already exists in Saudi Arabia<br/>CONSUMED, not claimed"] --> L1
+    C["Intake sensing<br/>buoys / plant instruments<br/>CONSUMED"] --> L1
+    D["Fisher photo reports<br/>design proposal - not built<br/>grade D"] -.-> L1
+    L1["L1 - PREDICT<br/>seasonal bloom risk at this intake<br/>measured climatology"] --> L2
+    L2["L2 - DECIDE<br/>act when p > p* = 1/(1+R)<br/>valid while R >= 9 - MODELLED"] --> R
+    R["Five responses - sequence only<br/>avoid / separate / polish / throttle<br/>nothing added to the treatment path"]

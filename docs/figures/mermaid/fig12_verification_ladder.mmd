@@ -1,0 +1,10 @@
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Segoe UI, sans-serif','primaryColor':'#132b3d','primaryBorderColor':'#5fd4ff','lineColor':'#8fb0c6','textColor':'#eaf6ff'}}}%%
+flowchart TD
+    T0["T0 - raw field photo<br/>one crew, unverified"] -->|"may trigger: logging only"| T1["T1 - second independent vessel<br/>plausible drift + time"]
+    T1 -->|"may trigger: cheap reversible bias"| T2["T2 - matches satellite overpass<br/>or buoy anomaly"]
+    T2 -->|"may trigger: decision-layer input"| T3["T3 - plant sample<br/>the only confirmation"]
+    T3 -->|"full weight - closes the record"| DONE["Feeds the next event's prior"]
+    style T0 stroke:#8fb0c6
+    style T1 stroke:#fbbf24
+    style T2 stroke:#7ab8d6
+    style T3 stroke:#7ad6a8

@@ -1,0 +1,14 @@
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Segoe UI, sans-serif','primaryColor':'#132b3d','primaryBorderColor':'#fbbf24','lineColor':'#8fb0c6','textColor':'#eaf6ff'}}}%%
+flowchart TD
+    F["Fishing crew sees discoloured water<br/>takes a photo at sea"] --> CH
+    CH{"Channel"} --> T["Telegram bot - primary"]
+    CH --> W["WhatsApp Business"]
+    CH --> S["SMS / MMS fallback"]
+    CH --> O["Offline queue - uploads on return"]
+    CH --> V["VHF via shore station<br/>voice only - no photo"]
+    T & W & S & O & V --> Q["Report received<br/>stamped UNVALIDATED<br/>coarse position by design"]
+    Q --> CL["Classifier - provisional taxon call<br/>no accuracy figure of ours"]
+    CL --> G{"Corroboration gate"}
+    G -->|"lone report"| C1["Cheap reversible action only<br/>NEVER throttle or shutdown"]
+    G -->|"second vessel or satellite match"| C2["Feeds the decision layer"]
+    C2 --> P["Plant sample confirms - T3"]
