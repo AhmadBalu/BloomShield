@@ -41,6 +41,20 @@ A working, executed ML prototype (sklearn Pipeline, `bloomshield_poc_v2.ipynb`, 
 - **Isotonic calibration:** shifted the operating point without improving it at this sample size; dropped in favor of the train-only F1 threshold.
 - **Satellite:** VIIRS gap-filled offshore box wired into the pipeline (`sat_chl` feature auto-activates when `data/sat_chl_daily.csv` exists); the NOAA ERDDAP nodes had upstream outages during the run, so reported numbers are **in-situ only** — i.e., the model works with **zero satellite spend**; satellites are upside. Coastal 4-km pixels are land-masked — satellite serves the *regional offshore field*, the shore station serves the *intake* (this mirrors the product architecture: satellite → regional, in-situ → intake, decision layer → the priced call).
 
+## v2.1 — the alert layer (Oct 14, 2026)
+
+**New information streams pulled (SCCOOS, same ERDDAP):** salinity + pressure + sigma-t (100% coverage), dissolved O₂ (68%), pH (42%) at Newport; turbidity/FDOM exist only since Aug 2026 (excluded). Result: **marginal** — AUC 0.879 → 0.888, new variables carry little signal beyond chl memory at this site (permutation importance: salinity 0.005). Honest negative result.
+
+**CUSUM sequential detector on the probability stream (the real gain):**
+Tuned on train only (drift 0.5, h 1.75). Test-period comparison by *episode* (consecutive alert days = one episode; a bloom period is covered if an alert fired ≤7 days before its start):
+
+| Policy | Alert days | Alert episodes | Bloom periods covered | Episode precision |
+|---|---|---|---|---|
+| Plain threshold p≥0.09 | 73 | 25 | **11/11** | 0.44 |
+| CUSUM dispatch | 44 | **11** | 8/11 (73%) | **0.73** |
+
+**Reading:** the model's ranking skill was always there — the *alert rule* was wasting it. CUSUM accumulates moderate-risk days and resets on single-day spikes: false-alarm episodes drop from 14 to 3, alert days halve, at the cost of missing 3 of 11 bloom periods. This is exactly the **two-tier product**: WATCH tier = plain threshold (catches everything, 44% episode precision), DISPATCH tier = CUSUM (73% of dispatches precede a bloom). The theoretical ceiling for per-day precision at AUC 0.89/17% base rate is ~79% at 37% recall — the day-level numbers sit on that frontier; gains past this need new information (plant intake records — P0).
+
 ## Honest limits (say these out loud)
 1. **US waters, not Gulf/Red-Sea waters** — this proves method + skill, not Saudi performance.
 2. In-situ fluorescence ≠ plant intake load; the station's turbidity channel was unusable (all-NaN) and excluded.
