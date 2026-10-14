@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BloomShield POC — Operator Dashboard</title>
+<style>
+  :root{
+    --bg:#0b1116; --panel:#121a22; --panel2:#0f161d; --line:#243140;
+    --fg:#e8eef3; --mut:#8aa0b0; --amber:#ffb648; --green:#3aa76d;
+    --red:#e2604f; --blue:#4aa3df; --mono:ui-monospace,'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:20px 16px 48px}
+  header{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+  .kick{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+  h1{margin:6px 0 2px;font-size:26px}
+  .sub{color:var(--mut);font-size:13px;max-width:560px}
+  .kpis{display:flex;gap:10px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center;min-width:78px}
+  .kpi b{display:block;font-size:22px}
+  .kpi span{font-size:10px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:14px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h2{margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  /* banner */
+  .banner{grid-column:1/-1;display:flex;align-items:center;gap:12px;border-radius:14px;padding:14px 18px;border:1px solid var(--line);background:var(--panel2)}
+  .banner.alert{border-color:var(--amber);background:linear-gradient(90deg,rgba(255,182,72,.12),transparent)}
+  .banner .dot{width:12px;height:12px;border-radius:50%;background:var(--green);flex:none}
+  .banner.alert .dot{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+  .banner b{font-size:17px}
+  .banner small{color:var(--mut)}
+  /* gauge */
+  .gauge{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .gauge svg{width:220px;height:124px}
+  .gauge .num{font-size:34px;font-weight:700}
+  .gauge .lbl{font-size:11px;color:var(--mut);text-align:center}
+  .datepick{width:100%;accent-color:var(--amber);margin-top:6px}
+  .datestr{font:600 13px var(--mono);color:var(--mut)}
+  /* facts */
+  .facts{display:grid;gap:8px;margin-top:4px}
+  .fact{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0;font-size:13px}
+  .fact span{color:var(--mut)}
+  .fact b{font-family:var(--mono)}
+  .verdict{margin-top:10px;font-size:12px;padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
+  .verdict.hit{border-color:var(--green);color:var(--green)}
+  .verdict.false{border-color:var(--amber);color:var(--amber)}
+  .verdict.missed{border-color:var(--red);color:var(--red)}
+  .verdict.quiet{color:var(--mut)}
+  /* chart */
+  .spark{width:100%}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{color:var(--mut);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:7px 8px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px}
+  tr.r-hit td:first-child{color:var(--green)} tr.r-false td:first-child{color:var(--amber)}
+  tr.rd{background:rgba(255,182,72,.05)}
+  tr.today td{background:rgba(74,163,223,.10)}
+  .pill{padding:2px 8px;border-radius:999px;font-size:11px}
+  .p-hit{background:rgba(58,167,109,.16);color:var(--green)} .p-false{background:rgba(255,182,72,.14);color:var(--amber)}
+  footer{margin-top:16px;color:var(--mut);font-size:12px}
+  button.link{background:none;border:none;color:var(--blue);cursor:pointer;font:inherit;font-size:12px;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kick">BloomShield POC · Newport Beach Pier → Carlsbad SWRO · operator view</div>
+      <h1>Before-It-Happens Dashboard</h1>
+      <div class="sub">What a plant operator would have seen each morning of the hold-out period — built only from data available <b>that day</b>. The model never saw these 572 days during training.</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="k-prec">–</b><span>precision</span></div>
+      <div class="kpi"><b id="k-rec">–</b><span>recall</span></div>
+      <div class="kpi"><b id="k-al">–</b><span>alert days</span></div>
+      <div class="kpi"><b id="k-on">–</b><span>real onsets</span></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="banner" style="grid-column:1/-1" id="banner">
+      <div class="dot"></div>
+      <div><b id="banner-title">—</b><br><small id="banner-sub">—</small></div>
+    </div>
+
+    <div class="card">
+      <h2>Onset risk · next 7 days</h2>
+      <div class="gauge">
+        <svg viewBox="0 0 220 124">
+          <path d="M20,110 A90,90 0 0,1 200,110" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
+          <path id="gauge-arc" d="M20,110 A90,90 0 0,1 200,110" fill="none" stroke="var(--amber)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 999"/>
+        </svg>
+        <div class="num" id="prob-num">–</div>
+        <div class="lbl">predicted probability of a bloom day<br>starting within 7 days</div>
+      </div>
+      <input class="datepick" id="scrub" type="range" min="0" max="571" value="0">
+      <div class="datestr" id="datestr">—</div>
+      <div class="facts">
+        <div class="fact"><span>observed chl-a today</span><b id="f-chl">–</b></div>
+        <div class="fact"><span>vs seasonal normal (p50)</span><b id="f-ratio">–</b></div>
+        <div class="fact"><span>7-day trend</span><b id="f-trend">–</b></div>
+        <div class="fact"><span>alert state</span><b id="f-alert">–</b></div>
+      </div>
+      <div class="verdict quiet" id="verdict">—</div>
+      <button class="link" id="jump-next" type="button">→ jump to next alert day</button>
+    </div>
+
+    <div class="card">
+      <h2>Chlorophyll — last 30 days (station observed)</h2>
+      <svg class="spark" id="spark" viewBox="0 0 700 200" preserveAspectRatio="none"></svg>
+      <h2 style="margin-top:16px">Alert log — what the console raised</h2>
+      <div style="max-height:240px;overflow:auto">
+        <table>
+          <thead><tr><th>episode</th><th>days</th><th>peak prob</th><th>outcome</th><th>bloom arrived</th></tr></thead>
+          <tbody id="log-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>Proof of skill on free public data (SCCOOS ERDDAP) — not a transferable accuracy claim. Threshold 6.5% · horizon 7 days · sklearn HistGradientBoosting pipeline.</footer>
+</div>
+
+<script>
+fetch("dashboard_data.json").then(r=>r.json()).then(DATA=>{
+  const R = DATA.rows, LOG = DATA.log, M = DATA.meta, H = 7;
+  const rowsByDate = {}; R.forEach((r,i)=>rowsByDate[r.date]=i);
+  const fmt = s => new Date(s+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  const pct = p => (p*100).toFixed(1)+"%";
+  document.getElementById("k-prec").textContent = Math.round(M.hits/M.alerts*100)+"%";
+  document.getElementById("k-rec").textContent = Math.round(M.hits/M.onsets*100)+"%";
+  document.getElementById("k-al").textContent = M.alerts;
+  document.getElementById("k-on").textContent = M.onsets;
+
+  // alert log table
+  const tb = document.getElementById("log-body");
+  LOG.forEach((e,i)=>{
+    const tr = document.createElement("tr");
+    tr.className = e.hit ? "r-hit" : "r-false";
+    tr.innerHTML = `<td>#${i+1} ${e.start}</td><td>${e.days}d</td><td>${pct(e.max_prob)}</td>
+      <td><span class="pill ${e.hit?'p-hit':'p-false'}">${e.hit?"HIT":"false alarm"}</span></td>
+      <td>${e.hit?`${e.bloom_date} (+${e.days_ahead}d)`:"—"}</td>`;
+    tr.style.cursor="pointer";
+    tr.onclick = ()=>{ document.getElementById("scrub").value = rowsByDate[e.start]; show(rowsByDate[e.start]); };
+    tb.appendChild(tr);
+  });
+
+  // outcome of the alert raised on day i
+  function outcome(i){
+    const win = R.slice(i+1, i+1+H);
+    const fb = win.findIndex(w=>w.actual_bloom===1);
+    return { bloom: fb>=0, at: fb>=0 ? i+1+fb : null };
+  }
+
+  const arc = document.getElementById("gauge-arc");
+  const ARCLEN = Math.PI*90;
+  function show(i){
+    const r = R[i], o = r.alert===1 ? outcome(i) : {bloom:false};
+    document.getElementById("scrub").value = i;
+    document.getElementById("datestr").textContent = fmt(r.date);
+    document.getElementById("prob-num").textContent = pct(r.prob);
+    arc.setAttribute("stroke-dasharray", `${Math.min(r.prob/0.5,1)*ARCLEN} 999`);
+    document.getElementById("f-chl").textContent = r.chl.toFixed(2)+" µg/L";
+    document.getElementById("f-ratio").textContent = (r.chl/0.6).toFixed(1)+"×";
+    const h = r.hist.filter(x=>x!==null);
+    const trend = h.length>7 ? r.chl - h[h.length-8] : null;
+    document.getElementById("f-trend").textContent = trend===null?"—":(trend>=0?"▲ +":"▼ ")+trend.toFixed(2)+" µg/L / wk";
+    const al = document.getElementById("f-alert");
+    al.textContent = r.alert===1 ? "● ACTIVE" : "○ idle";
+    al.style.color = r.alert===1 ? "var(--amber)" : "var(--mut)";
+    // banner
+    const b = document.getElementById("banner");
+    if(r.alert===1){
+      b.classList.add("alert");
+      document.getElementById("banner-title").textContent = "PRE-BLOOM WARNING ACTIVE";
+      document.getElementById("banner-sub").textContent = o.bloom
+        ? `The model raised this alert on ${fmt(r.date)}. A bloom day did arrive ${o.at-i} days later — verify pretreatment readiness.`
+        : `The model raised this alert on ${fmt(r.date)}. No bloom arrived in the 7-day window (false alarm, cheap by design).`;
+    } else {
+      b.classList.remove("alert");
+      document.getElementById("banner-title").textContent = "NO ACTIVE WARNING";
+      document.getElementById("banner-sub").textContent = "Normal operations — risk below the 6.5% action threshold.";
+    }
+    // verdict (post-hoc knowledge)
+    const v = document.getElementById("verdict");
+    if(r.alert===1){ v.className = "verdict "+(o.bloom?"hit":"false");
+      v.textContent = o.bloom ? `✓ HIT — bloom ${o.at-i} day(s) later (${R[o.at].date})` : "△ FALSE ALARM — no bloom in window"; }
+    else if(r.actual_onset===1){ v.className="verdict missed"; v.textContent="✗ MISSED — an onset occurred without an alert"; }
+    else { v.className="verdict quiet"; v.textContent="✓ QUIET — correctly no alert"; }
+    drawSpark(r);
+    // highlight episode row
+    [...tb.rows].forEach((tr,k)=>{
+      const e = LOG[k];
+      tr.classList.toggle("rd", r.date>=e.start && r.date<=e.end);
+    });
+  }
+
+  function drawSpark(r){
+    const svg = document.getElementById("spark");
+    const pts = r.hist.map((v,k)=>({x: 10+k*(680/29), y: v===null?null:190 - Math.min(v/6,1)*170, v}));
+    const pv = pts.filter(p=>p.y!==null);
+    const line = pv.map((p,k)=>`${k?"L":"M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    // p90 reference ~2.33 (station-scale approx: use 4.0 for readability → dashed)
+    svg.innerHTML = `
+      <line x1="10" y1="${190-Math.min(2.33/6,1)*170}" x2="690" y2="${190-Math.min(2.33/6,1)*170}"
+            stroke="var(--red)" stroke-dasharray="5 5" stroke-width="1.5" opacity=".8"/>
+      <text x="12" y="${190-Math.min(2.33/6,1)*170-6}" fill="var(--red)" font-size="10">seasonal bloom threshold (p90)</text>
+      <path d="${line}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+      ${pv.slice(-1).map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--amber)"/>`).join("")}
+      ${pv.map(p=>`<rect x="${p.x-1}" y="192" width="2" height="6" fill="var(--line)"/>`).join("")}`;
+  }
+
+  document.getElementById("scrub").addEventListener("input", e=>show(+e.target.value));
+  document.getElementById("jump-next").onclick = ()=>{
+    const i = +document.getElementById("scrub").value;
+    const nx = R.findIndex((r,k)=>k>i && r.alert===1);
+    if(nx>=0) show(nx);
+  };
+  // start on the first alert day
+  show(Math.max(0, R.findIndex(r=>r.alert===1)));
+});
+</script>
+</body>
+</html>
