@@ -123,8 +123,10 @@
   <footer>Proof of skill on free public data (SCCOOS ERDDAP) — not a transferable accuracy claim. Threshold 6.5% · horizon 7 days · sklearn HistGradientBoosting pipeline.</footer>
 </div>
 
+<script src="data.js"></script>
 <script>
-fetch("dashboard_data.json").then(r=>r.json()).then(DATA=>{
+const BOOT = DASHBOARD_DATA;
+const START = (D) => {
   const R = DATA.rows, LOG = DATA.log, M = DATA.meta, H = 7;
   const rowsByDate = {}; R.forEach((r,i)=>rowsByDate[r.date]=i);
   const fmt = s => new Date(s+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
@@ -220,7 +222,8 @@ fetch("dashboard_data.json").then(r=>r.json()).then(DATA=>{
   };
   // start on the first alert day
   show(Math.max(0, R.findIndex(r=>r.alert===1)));
-});
+};
+START(BOOT);
 </script>
 </body>
 </html>
