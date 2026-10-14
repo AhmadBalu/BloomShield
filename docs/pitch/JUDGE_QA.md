@@ -391,7 +391,7 @@ domain judge will catch the contradiction instantly.
 
 ---
 
-### Q20. "P2 'Response Control' is priced toward control integration — a new layer reading a plant historian, on critical national infrastructure. Where is your segmentation, data residency, and safety case?"
+### Q20. "Your integration tier reads a plant historian — on critical national infrastructure. Where is your segmentation, data residency, and safety case?"
 *Source: Critic 3, objection 5; Critic 4, objection 4.*
 
 **A.** P2 is the last tier and is explicitly gated on the plant's own **safety case, interlocks,

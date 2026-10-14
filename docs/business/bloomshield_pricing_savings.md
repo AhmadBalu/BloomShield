@@ -10,7 +10,7 @@ All prices **ESTIMATED** · all savings **MODELLED** until one plant's own recor
 | Item | SAR | Note |
 |---|---|---|
 | P0 — Bloom-Cost Retrospective (audit of their past bloom losses) | **FREE first plant** (then 60–120k) | the wedge — measures THEIR real C_hit and C_fa |
-| P2 — Response Control integration (optional) | 250,000 – 600,000 | connects the decision layer to their SCADA; optional, later |
+| P2 — Advisory integration (optional) | 100,000 – 300,000 | read-only data connection (API/historian in) + panel embedding; **no write path to plant control**; optional, later |
 | P3 — sensors package for their existing buoy (optional, no-coverage markets only) | ~40,000 – 120,000 | COTS sensors; Saudi excluded — NCEC network exists |
 | P3 — complete monitored buoy (optional) | ~100,000 – 300,000 | hardware only, thin margin, service contract separate |
 
