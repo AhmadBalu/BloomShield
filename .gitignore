@@ -20,4 +20,4 @@ data/raw/nerrs/*.csv
 data/raw/station.json
 
 # POC local datasets (fetched from public APIs; keep out of git)
-tools/poc_bloom_early_warning/data/
+machine learning/bloom-onset-poc/data/
