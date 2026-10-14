@@ -1,0 +1,17 @@
+{
+  "train_site": "Newport Pier (SCCOOS)",
+  "test_site": "Scripps Pier (SCCOOS)",
+  "train_days": 3797,
+  "test_days": 3869,
+  "test_onset_rate": 0.1561,
+  "roc_auc_cross_site": 0.697,
+  "pr_auc_cross_site": 0.325,
+  "alert_days": 230,
+  "hits": 100,
+  "false_alarms": 130,
+  "missed": 504,
+  "precision": 0.435,
+  "recall": 0.166,
+  "alert_enrichment": 2.79,
+  "threshold_from_train_site": 0.44
+}
