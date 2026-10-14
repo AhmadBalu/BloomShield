@@ -113,11 +113,11 @@ with right:
     show["peak prob"] = show["peak prob"].map(lambda p: f"{p:.1%}")
     st.dataframe(show, width="stretch", height=380, hide_index=True)
 
-    if st.button("⏭ Jump to next alert day"):
-        nxt = R.index[(R.index > sel) & (R["alert"] == 1)]
+    def _jump_next():
+        nxt = R.index[(R.index > st.session_state.sel) & (R["alert"] == 1)]
         if len(nxt):
             st.session_state.sel = int(nxt[0])
-            st.rerun()
+    st.button("⏭ Jump to next alert day", on_click=_jump_next)
 
 st.caption("Model: sklearn Pipeline(SimpleImputer → HistGradientBoosting) · threshold 6.5% · horizon 7 days · "
            "data: SCCOOS ERDDAP (free) · not a transferable accuracy claim")
