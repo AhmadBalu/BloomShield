@@ -70,6 +70,22 @@ Tuned on train only (drift 0.5, h 1.75). Test-period comparison by *episode* (co
 
 **Reading:** the transfer collapse was a *distribution-shift* problem, not a model problem. Climatology features recover ~8 points on their own; per-site quantile mapping (mapping each feature's unseen-site marginal onto the training marginal — needs **zero labels** from the new site, only its observed feature values) recovers another ~10 points and lifts alert enrichment to **5.35× — identical to the same-site model's**. CORAL aligns too aggressively at this sample size (precision high, recall collapses). This is the measured P0 story: *"~1–3 months of unlabeled sensor data from your intake recalibrates the model to near-same-site enrichment — no labels, no waiting season."*
 
+## v2.3 — the real fix (Oct 14, 2026): consistent threshold cutoffs
+
+**Bug found in v2's label construction:** the pooled seasonal p90 thresholds mixed inconsistent time cutoffs across the 3 training sites (Santa Monica truncated at 2021, Stearns ran to 2026). Recomputing all thresholds with **one consistent cutoff** (all sites ≤ the same training end) cleaned the labels — same architecture, same features, same data:
+
+| Metric | v2 (inconsistent) | v2.3 (consistent) |
+|---|---|---|
+| ROC AUC | 0.873 | **0.887** |
+| **Precision** (thr 9%) | 61% | **69.4%** |
+| Recall | 60.3% | 55.8% |
+
+**Precision 61% → 69.4%** — essentially the whole "how do we pass 60/70%" question was a label-hygiene bug. The trade-off moved up-frontier (68–70% precision at ~56% recall, against a theoretical ceiling of ~79% @ 37%).
+
+Also tested and **rejected** this round: ±0.15 µg/L boundary-band label cleaning (1 day dropped, slightly worse), OOF stacking (GBM+RF+LR with logistic meta-learner — AUC 0.904 but precision-recall trade strictly worse than plain GBM; a first attempt without the cutoff fix produced AUC 0.979/recall 100% = cross-site temporal leakage, caught and documented).
+
+**Dashboard data regenerated from the v2.3 model** (watch tier = 9% threshold → 21 episodes/12 hits).
+
 ## Honest limits (say these out loud)
 1. **US waters, not Gulf/Red-Sea waters** — this proves method + skill, not Saudi performance.
 2. In-situ fluorescence ≠ plant intake load; the station's turbidity channel was unusable (all-NaN) and excluded.

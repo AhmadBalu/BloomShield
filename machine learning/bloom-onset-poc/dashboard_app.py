@@ -15,7 +15,6 @@ H = 7                      # warning horizon (days)
 WATCH_T = 0.09             # WATCH tier: per-day action threshold
 DISPATCH_DRIFT = 0.5       # CUSUM drift
 DISPATCH_H = 1.75          # CUSUM alarm level
-P_NULL = 0.0953            # train-period mean probability (CUSUM null rate)
 P90 = 2.33                 # seasonal bloom threshold (µg/L) for context
 
 st.set_page_config(page_title="BloomShield POC — Operator Dashboard", page_icon="🌊", layout="wide")
@@ -23,6 +22,7 @@ st.set_page_config(page_title="BloomShield POC — Operator Dashboard", page_ico
 @st.cache_data
 def load():
     d = json.loads((HERE / "dashboard_data.json").read_text())
+    P_NULL = d.get("p_null", 0.0953)
     rows = pd.DataFrame(d["rows"])
     rows["date"] = pd.to_datetime(rows["date"])
     rows = rows.sort_values("date").reset_index(drop=True)
@@ -39,6 +39,7 @@ def load():
 
 DATA, R, HIST = load()
 m = DATA["meta"]
+P_NULL = DATA.get("p_null", 0.0953)   # train-period mean probability (CUSUM null rate)
 
 # =====================================================================
 st.title("🌊 BloomShield — POC Operator Dashboard")
@@ -118,7 +119,7 @@ with tab1:
     wk = row["chl"] - h.iloc[-8] if len(h) >= 8 else 0.0
     colR.metric("Δ chl-a (~7 days)", f"{wk:+.2f} µg/L")
 
-    st.progress(min(prob / 0.5, 1.0), text="gauge capped at 50% · WATCH fires at 9.0%")
+    st.progress(min(prob / 0.5, 1.0), text="gauge capped at 50% · WATCH fires at 9.0% · DISPATCH fires on accumulated CUSUM evidence")
 
     tier = "DISPATCH" if row["dispatch"] == 1 else ("WATCH" if row["alert"] == 1 else "QUIET")
     box = {"DISPATCH": ("error", f"🚨 **DISPATCH — act now.** Risk accumulated over several "
