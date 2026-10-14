@@ -18,3 +18,6 @@ data/raw/gulf_oman/*.nc
 data/raw/satellite/*.nc
 data/raw/nerrs/*.csv
 data/raw/station.json
+
+# POC local datasets (fetched from public APIs; keep out of git)
+tools/poc_bloom_early_warning/data/
