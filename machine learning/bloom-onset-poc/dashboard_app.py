@@ -4,15 +4,19 @@ Run:  streamlit run dashboard_app.py
 Data: dashboard_data.json (exported from the executed notebook predictions).
 """
 import json
-from pathlib import Path
-
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from pathlib import Path
 HERE = Path(__file__).parent
-H = 7
-P90 = 2.33  # station-scale seasonal bloom threshold (µg/L), shown for context
+H = 7                      # warning horizon (days)
+WATCH_T = 0.09             # WATCH tier: per-day action threshold
+DISPATCH_DRIFT = 0.5       # CUSUM drift
+DISPATCH_H = 1.75          # CUSUM alarm level
+P_NULL = 0.0953            # train-period mean probability (CUSUM null rate)
+P90 = 2.33                 # seasonal bloom threshold (µg/L) for context
 
 st.set_page_config(page_title="BloomShield POC — Operator Dashboard", page_icon="🌊", layout="wide")
 
@@ -23,101 +27,211 @@ def load():
     rows["date"] = pd.to_datetime(rows["date"])
     rows = rows.sort_values("date").reset_index(drop=True)
     hist = pd.DataFrame(rows["hist"].tolist(), index=rows["date"])
+    # CUSUM dispatch signal from the stored daily probability stream
+    s = np.log(np.clip(rows["prob"].values, 1e-4, 1) / P_NULL)
+    S = np.zeros(len(s)); disp = np.zeros(len(s), bool)
+    for i in range(len(s)):
+        S[i] = max(0.0, (S[i-1] if i else 0.0) + s[i] - DISPATCH_DRIFT)
+        disp[i] = S[i] > DISPATCH_H
+    rows["S"] = S
+    rows["dispatch"] = disp.astype(int)
     return d, rows, hist
 
 DATA, R, HIST = load()
-
-# ---------- header ----------
 m = DATA["meta"]
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Alert precision", f"{m['hits']/m['alerts']:.0%}")
-c2.metric("Recall", f"{m['hits']/m['onsets']:.0%}")
-c3.metric("Alert days", m["alerts"])
-c4.metric("Real onsets", m["onsets"])
-st.caption("Hold-out period (572 days, unseen in training) · Newport Beach Pier → Carlsbad SWRO · "
-           "onset warning: bloom day within the next 7 days · proof of skill on free public data")
 
-# ---------- day selection ----------
-left, right = st.columns([1, 2], gap="large")
+# =====================================================================
+st.title("🌊 BloomShield — POC Operator Dashboard")
+st.caption("Proof of skill on 100% free public data (SCCOOS ERDDAP) · Newport Beach Pier → Carlsbad SWRO · "
+           "**not** a transferable accuracy claim")
 
-if "sel" not in st.session_state:
-    st.session_state.sel = int(R.index[R["alert"] == 1][0])
-
-with left:
-    sel = st.slider("Scrub the timeline", 0, len(R) - 1, key="sel", format="")
-    row = R.iloc[sel]
-    date_str = row["date"].strftime("%a %d %b %Y")
-
-    st.subheader(date_str)
-    prob = float(row["prob"])
-    st.metric("Predicted onset probability (next 7 days)", f"{prob:.1%}")
-    st.progress(min(prob / 0.5, 1.0), text=f"action threshold 6.5% · gauge capped at 50%")
-
-    st.markdown("### What the console shows")
-    if row["alert"] == 1:
-        win = R.iloc[sel + 1: sel + 1 + H]
-        fb = win.index[win["actual_bloom"] == 1]
-        if len(fb):
-            o = R.loc[fb[0]]
-            st.error(f"⚠️ **PRE-BLOOM WARNING ACTIVE** — raised on {date_str}. "
-                     f"A bloom day did arrive {fb[0] - sel} days later "
-                     f"({o['date'].strftime('%d %b %Y')}). Verify pretreatment readiness.")
+def episode_rows(mask):
+    """merge consecutive flagged days into episodes; hit if a bloom day follows within H days"""
+    out, i = [], 0
+    arr = mask.values
+    while i < len(arr):
+        if arr[i]:
+            j = i
+            while j + 1 < len(arr) and arr[j + 1]:
+                j += 1
+            win = R["actual_bloom"].iloc[i + 1: i + 1 + H].values
+            hit = bool((win >= 1).any())
+            lead = int(np.argmax(win >= 1)) + 1 if hit else None
+            out.append({"start": R["date"].iloc[i], "end": R["date"].iloc[j],
+                        "days": j - i + 1, "hit": hit, "lead": lead})
+            i = j + 1
         else:
-            st.warning("⚠️ **PRE-BLOOM WARNING ACTIVE** — no bloom arrived in the 7-day window "
-                       "(false alarm — cheap by design).")
+            i += 1
+    return pd.DataFrame(out)
+
+ep_watch = episode_rows(R["alert"] == 1)
+ep_disp = episode_rows(R["dispatch"] == 1)
+bl = R["actual_bloom"].values
+bloom_periods, i = [], 0
+while i < len(bl):
+    if bl[i]:
+        gap, j = 0, i
+        while j + 1 < len(bl):
+            if bl[j + 1]:
+                gap, j = 0, j + 1
+            else:
+                gap += 1
+                if gap > 3:
+                    break
+                j += 1
+        bloom_periods.append((R["date"].iloc[i], R["date"].iloc[j - gap])); i = j + 1
     else:
-        st.success("✅ **NO ACTIVE WARNING** — risk below the action threshold. Normal operations.")
+        i += 1
+def coverage(eps):
+    return sum(1 for a, b in bloom_periods
+               if any((a - pd.Timedelta(days=H)) <= s <= (b + pd.Timedelta(days=1)) for s in eps["start"]))
 
-    st.markdown("### Station facts")
-    st.table(pd.DataFrame({
-        "value": [f"{row['chl']:.2f} µg/L",
-                  f"{row['chl']/0.6:.1f}×",
-                  ("▲ +" if row["chl"] - HIST.iloc[sel].dropna().iloc[-8] >= 0 else "▼ ")
-                  + f"{row['chl'] - HIST.iloc[sel].dropna().iloc[-8]:.2f} µg/L / wk",
-                  "● ACTIVE" if row["alert"] == 1 else "○ idle"]},
-        index=["Observed chl-a today", "vs seasonal normal (p50)",
-               "7-day trend", "Alert state"]))
+TIER_STATS = {
+    "WATCH": {"days": int(R["alert"].sum()), "episodes": len(ep_watch),
+              "covered": coverage(ep_watch), "false_ep": int((~ep_watch["hit"]).sum())},
+    "DISPATCH": {"days": int(R["dispatch"].sum()), "episodes": len(ep_disp),
+                 "covered": coverage(ep_disp), "false_ep": int((~ep_disp["hit"]).sum())},
+}
 
-    # post-hoc verdict
-    if row["alert"] == 1:
-        win = R.iloc[sel + 1: sel + 1 + H]
-        v = ("✓ HIT — bloom " + str(win.index[win['actual_bloom'] == 1][0] - sel) + " day(s) later"
-             if (win["actual_bloom"] == 1).any() else "△ FALSE ALARM — no bloom in window")
-        st.info("Post-hoc verdict: " + v)
+# =====================================================================
+tab1, tab2, tab3 = st.tabs(["1️⃣ Day view — what the operator saw", "2️⃣ Two-tier alert system", "3️⃣ Results & how to read them"])
+
+# ---------------------------------------------------------------- tab 1
+with tab1:
+    st.markdown(
+        "Scrub through every day of the **hold-out period** (572 days the model never saw). "
+        "For each morning: the model's risk estimate, built **only from data available that day**, "
+        "and what actually happened next.")
+    if "sel" not in st.session_state:
+        st.session_state.sel = int(R.index[R["alert"] == 1][0])
+    sel = st.slider("Choose a day", 0, len(R) - 1, key="sel", format="%d of 572")
+    row = R.iloc[sel]
+    date_str = row["date"].strftime("%A %d %b %Y")
+    st.subheader(f"📅 {date_str}")
+
+    colL, colM, colR = st.columns(3)
+    prob = float(row["prob"])
+    colM.metric("Risk of a bloom starting in the next 7 days", f"{prob:.1%}",
+                delta=None, delta_color="off")
+    colL.metric("Observed chl-a today", f"{row['chl']:.2f} µg/L")
+    h = HIST.iloc[sel].dropna()
+    wk = row["chl"] - h.iloc[-8] if len(h) >= 8 else 0.0
+    colR.metric("Δ chl-a (~7 days)", f"{wk:+.2f} µg/L")
+
+    st.progress(min(prob / 0.5, 1.0), text="gauge capped at 50% · WATCH fires at 9.0%")
+
+    tier = "DISPATCH" if row["dispatch"] == 1 else ("WATCH" if row["alert"] == 1 else "QUIET")
+    box = {"DISPATCH": ("error", f"🚨 **DISPATCH — act now.** Risk accumulated over several "
+                                    f"risk-carrying days (CUSUM signal {row['S']:.2f} > {DISPATCH_H}). "
+                                    f"Recommended: pretreatment in bloom mode, verify coagulant stock."),
+           "WATCH": ("warning", f"👁 **WATCH — elevated risk.** Today's risk is above the 9% line, "
+                                f"but evidence has not accumulated for dispatch. Free: check the satellite field."),
+           "QUIET": ("success", "✅ **QUIET — normal operations.** Risk below the watch line.")}[tier]
+    (st.error if box[0] == "error" else st.warning if box[0] == "warning" else st.success)(box[1])
+
+    st.markdown("#### What actually happened after this day")
+    win = R.iloc[sel + 1: sel + 1 + H]
+    if (win["actual_bloom"] == 1).any():
+        at = win.index[win["actual_bloom"] == 1][0]
+        v = (f"{'✅' if tier!='QUIET' else '❌'} A bloom day arrived **{at - sel} day(s) later** "
+             f"({R.loc[at,'date'].strftime('%d %b %Y')}), peaking at "
+             f"{win['chl'].max():.1f} µg/L. " +
+             ("The early warning was correct." if tier != "QUIET" else "This one was missed."))
     elif row["actual_onset"] == 1:
-        st.info("Post-hoc verdict: ✗ MISSED — an onset occurred without an alert")
+        v = "❌ An onset occurred in the window but no risk was flagged (missed day)."
     else:
-        st.info("Post-hoc verdict: ✓ QUIET — correctly no alert")
+        v = ("—" + (" False alarm — no bloom followed. (False alarms are priced cheap: ~25k SAR vs "
+                    "250k+ for a missed day.)" if tier != "QUIET" else " Correctly quiet."))
+    st.info("Post-hoc: " + v)
 
-with right:
-    st.markdown("### Chlorophyll — last 30 days (station observed, µg/L)")
-    series = HIST.iloc[sel].dropna()
+    st.markdown("#### Chlorophyll — last 30 days (station observed)")
+    series = h
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=series.index, y=series.values, mode="lines",
                              line=dict(color="#4aa3df", width=3), name="observed chl-a"))
     fig.add_hline(y=P90, line=dict(color="#e2604f", dash="dash"),
-                  annotation_text="seasonal bloom threshold (p90)", annotation_font_color="#e2604f")
-    fig.update_layout(height=280, margin=dict(l=10, r=10, t=10, b=10),
-                      yaxis_title="µg/L", template="plotly_dark",
-                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+                  annotation_text="seasonal bloom level (p90)", annotation_font_color="#e2604f")
+    fig.update_layout(height=260, margin=dict(l=10, r=10, t=10, b=10), yaxis_title="µg/L",
+                      template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(fig, width="stretch")
 
-    st.markdown("### Alert log — every episode the console raised")
-    log = pd.DataFrame(DATA["alert_log"])
-    log["#"] = range(1, len(log) + 1)
-    log["outcome"] = log["hit"].map({True: "✓ HIT", False: "△ false alarm"})
-    log["bloom arrived"] = log.apply(
-        lambda e: f"{e['bloom_date']} (+{e['days_ahead']}d)" if e["hit"] else "—", axis=1)
-    show = log[["#", "start", "days", "max_prob", "outcome", "bloom arrived"]].rename(
-        columns={"start": "first alert day", "days": "length (d)", "max_prob": "peak prob"})
-    show["peak prob"] = show["peak prob"].map(lambda p: f"{p:.1%}")
-    st.dataframe(show, width="stretch", height=380, hide_index=True)
-
     def _jump_next():
-        nxt = R.index[(R.index > st.session_state.sel) & (R["alert"] == 1)]
+        nxt = R.index[(R.index > st.session_state.sel) & (R["dispatch"] == 1)]
         if len(nxt):
             st.session_state.sel = int(nxt[0])
-    st.button("⏭ Jump to next alert day", on_click=_jump_next)
+        else:
+            nxt = R.index[(R.index > st.session_state.sel) & (R["alert"] == 1)]
+            if len(nxt):
+                st.session_state.sel = int(nxt[0])
+    st.button("⏭ Next flagged day (dispatch first, then watch)", on_click=_jump_next)
 
-st.caption("Model: sklearn Pipeline(SimpleImputer → HistGradientBoosting) · threshold 6.5% · horizon 7 days · "
-           "data: SCCOOS ERDDAP (free) · not a transferable accuracy claim")
+# ---------------------------------------------------------------- tab 2
+with tab2:
+    st.markdown(
+        f"The same model produces **two alert tiers** — this is the product, and it is measured "
+        f"on the hold-out period ({m['onsets']} onset days grouped into **{len(bloom_periods)} "
+        f"distinct bloom periods**):")
+    c1, c2 = st.columns(2)
+    with c1:
+        st.subheader("👁 WATCH — day-level")
+        st.markdown(
+            f"Fires on any day with risk ≥ {WATCH_T:.0%}. Catches **every** bloom period "
+            f"({TIER_STATS['WATCH']['covered']}/{len(bloom_periods)}) — but raises "
+            f"**{TIER_STATS['WATCH']['episodes']} watch episodes, {TIER_STATS['WATCH']['false_ep']} of them false**. "
+            f"Cost: zero (no action, just attention). This is the 'frontier' operating point.")
+    with c2:
+        st.subheader("🚨 DISPATCH — accumulated evidence")
+        st.markdown(
+            f"A CUSUM detector accumulates the probability stream and fires only when moderate-risk "
+            f"days *add up* (single-day spikes reset). Result: "
+            f"**{TIER_STATS['DISPATCH']['episodes']} dispatches, {TIER_STATS['DISPATCH']['false_ep']} false** "
+            f"— **{(1-TIER_STATS['DISPATCH']['false_ep']/TIER_STATS['DISPATCH']['episodes']):.0%} of dispatches "
+            f"were real pre-bloom warnings** — covering "
+            f"{TIER_STATS['DISPATCH']['covered']}/{len(bloom_periods)} bloom periods.")
+    st.markdown("#### Every dispatch episode in the hold-out")
+    dd_ = ep_disp.copy()
+    dd_["#"] = range(1, len(dd_) + 1)
+    dd_["outcome"] = dd_["hit"].map({True: "✓ real pre-bloom", False: "△ false dispatch"})
+    dd_["bloom followed"] = dd_.apply(
+        lambda e: f"{e['lead']}d later" if e["hit"] else "—", axis=1)
+    dd_["first alert day"] = dd_["start"].dt.date
+    dd_["length (d)"] = dd_["days"]
+    st.dataframe(dd_[["#", "first alert day", "length (d)", "outcome", "bloom followed"]],
+                 width="stretch", height=300, hide_index=True)
+    st.caption("Episode precision: DISPATCH "
+               f"{1 - TIER_STATS['DISPATCH']['false_ep']/TIER_STATS['DISPATCH']['episodes']:.0%} vs WATCH "
+               f"{1 - TIER_STATS['WATCH']['false_ep']/TIER_STATS['WATCH']['episodes']:.0%}. "
+               "Same model, smarter alert rule — the ranking skill was always there.")
+
+# ---------------------------------------------------------------- tab 3
+with tab3:
+    st.markdown("#### Day-level scores (hold-out, model never saw these days)")
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Alert precision", f"{m['hits']/m['alerts']:.0%}")
+    k2.metric("Recall", f"{m['hits']/m['onsets']:.0%}")
+    k3.metric("Alert days", m["alerts"])
+    k4.metric("Onset events", m["onsets"])
+    st.markdown("#### Honest context")
+    st.markdown(
+        "- **The ceiling:** at this model's ranking skill (AUC 0.89) and bloom rarity (17% of days), "
+        "probability theory caps per-day precision near **79% at 37% recall** — the day-level numbers "
+        "sit on that frontier. Precision past it requires **new information**: the plant's own intake "
+        "records — exactly what the free P0 audit collects.\n"
+        "- **Transfer:** trained on 3 sites, tested on an unseen station (Scripps): 58% precision with "
+        "unsupervised recalibration (quantile mapping of features — needs zero labels), alert "
+        "enrichment restored to same-site level (5.35×).\n"
+        "- **Tested and rejected** (reported, not hidden): wind/upwelling features, isotonic calibration, "
+        "sparse satellite interpolation — none beat the clean in-situ model.\n"
+        "- **Model:** sklearn Pipeline(SimpleImputer → HistGradientBoosting) · onset-only target "
+        "(persistence shortcut defeated by construction) · threshold chosen on TRAIN only · "
+        "horizon 7 days = a risk window, never a day-level forecast.")
+    st.markdown("#### Full watch-episode log")
+    ww = ep_watch.copy()
+    ww["#"] = range(1, len(ww) + 1)
+    ww["outcome"] = ww["hit"].map({True: "✓ HIT", False: "△ false alarm"})
+    ww["first alert day"] = ww["start"].dt.date
+    st.dataframe(ww[["#", "first alert day", "days", "outcome"]], width="stretch",
+                 height=260, hide_index=True)
+
+st.caption("Data: SCCOOS ERDDAP (free) · datasets cached in data/ (gitignored) · "
+           "full study: POC_REPORT.md + bloomshield_poc_v2.ipynb")
