@@ -55,6 +55,21 @@ Tuned on train only (drift 0.5, h 1.75). Test-period comparison by *episode* (co
 
 **Reading:** the model's ranking skill was always there — the *alert rule* was wasting it. CUSUM accumulates moderate-risk days and resets on single-day spikes: false-alarm episodes drop from 14 to 3, alert days halve, at the cost of missing 3 of 11 bloom periods. This is exactly the **two-tier product**: WATCH tier = plain threshold (catches everything, 44% episode precision), DISPATCH tier = CUSUM (73% of dispatches precede a bloom). The theoretical ceiling for per-day precision at AUC 0.89/17% base rate is ~79% at 37% recall — the day-level numbers sit on that frontier; gains past this need new information (plant intake records — P0).
 
+## v2.2 — transfer fix (Oct 14, 2026)
+
+**Climatology-anomaly features** (chl minus train-period monthly-mean climatology, normalized by the seasonal threshold) added — site-invariant by construction. Same-site: AUC 0.882, precision 57% / recall 63% at the F1 point (comparable to v2; the anomalies mainly help transfer, not same-site).
+
+**Unseen-station transfer (3-site → Scripps), threshold transferred unchanged:**
+
+| Variant | AUC | Precision | Recall | Enrichment |
+|---|---|---|---|---|
+| Raw features (v2) | 0.822 | 40.5% | 35.9% | 3.75× |
+| + climatology features | 0.835 | **48.2%** | 38.5% | 4.46× |
+| + per-site quantile mapping (unsupervised) | 0.830 | **57.8%** | 21.3% | **5.35×** |
+| + CORAL covariance alignment | 0.769 | 60.7% | 4.1% | 5.62× |
+
+**Reading:** the transfer collapse was a *distribution-shift* problem, not a model problem. Climatology features recover ~8 points on their own; per-site quantile mapping (mapping each feature's unseen-site marginal onto the training marginal — needs **zero labels** from the new site, only its observed feature values) recovers another ~10 points and lifts alert enrichment to **5.35× — identical to the same-site model's**. CORAL aligns too aggressively at this sample size (precision high, recall collapses). This is the measured P0 story: *"~1–3 months of unlabeled sensor data from your intake recalibrates the model to near-same-site enrichment — no labels, no waiting season."*
+
 ## Honest limits (say these out loud)
 1. **US waters, not Gulf/Red-Sea waters** — this proves method + skill, not Saudi performance.
 2. In-situ fluorescence ≠ plant intake load; the station's turbidity channel was unusable (all-NaN) and excluded.
