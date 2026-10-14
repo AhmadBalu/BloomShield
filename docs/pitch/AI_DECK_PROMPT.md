@@ -1,6 +1,6 @@
 # Prompt: generate the BloomShield pitch deck with an AI
 
-**Doc-set revision:** v4.9 (Oct 13, 2026) — photo-detection/fisher channel removed (founder decision, 2026-10-13) · **Generates:** the 15-slide competition deck (`build_deck.py`).
+**Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13) · **Generates:** the 15-slide competition deck (`build_deck.py`).
 
 Copy everything below the line into Gamma / Copilot / ChatGPT / any deck generator.
 
@@ -71,7 +71,7 @@ ceiling must be as precise as the engineering.
 - The realistic entry point for a student team is **SWIC's Desalination Technology Incubation and
   Acceleration Program**.
 - The commercial universe is about **nine existing IWPs (4.16M m³/d)**, rising with **seven
-  planned** — small, and it matches the honest **single-digit-$M ARR** ceiling.
+  planned** — small, and it matches the honest **≈ $0.5–1.0M ARR** ceiling.
 - **Never imply endorsement or approval** by SWCC, SWA, MEWA, Monsha'at, KAUST or any university.
   Alignment with stated priorities only.
 
@@ -187,10 +187,11 @@ ceiling must be as precise as the engineering.
     (K2: if the records show no bloom cost, we report the null and stop selling avoided cost). What
     is **NOT** proven: that our selector improves outcomes — that needs a pilot, and we say so.
 
-15. **One plant. One dataset. Then we know.** — the ask. P0 Retrospective: **SAR 60–120k (est.)** —
-    what did your last bloom actually cost, on your own records, under NDA, free first. P1 Copilot:
-    **SAR 15–35k / plant / month (est.)** — the recurring decision layer. Ceiling, honestly:
-    **10–20 Gulf plants ≈ a single-digit-$M ARR business.** The ask now: one plant's **12–24 months
+15. **One plant. One dataset. Then we know.** — the ask. P0 Retrospective: **free first plant, then SAR 40–80k (est.)** —
+    what did your last bloom actually cost, on your own records, under NDA. P1 Copilot:
+    **SAR 10–20k / plant / month, tiered by capacity (est.); first pilot season 50% off** — the
+    recurring decision layer. Ceiling, honestly — present it proudly as realism, not apology:
+    **10–20 Gulf plants ≈ a $0.5–1.0M ARR business.** The ask now: one plant's **12–24 months
     of production, dosing, CIP and turbidity records — under NDA.** Money asked at this stage: prize
     / grant funding for **~$150–600 of compute** — not a product sale.
 

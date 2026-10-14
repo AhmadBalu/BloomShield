@@ -5,7 +5,7 @@
 **Authority:** every deck, prompt, demo caption and Q&A note in this repo defers to THIS file.
 If a document contradicts this file, this file wins and the other document is corrected.
 
-**Doc-set revision:** v4.9 (Oct 13, 2026) — the photo-based detection layer and the fisher-intake channel (added v4.7–v4.8) were **removed** from the pitch by founder decision (2026-10-13); this pitch's own content returns to v4.3 content at 15 slides.
+**Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13); earlier, the photo-based detection layer and the fisher-intake channel (added v4.7–v4.8) were **removed** from the pitch by founder decision (2026-10-13); this pitch's own content stays at 15 slides.
 
 **v4.3 changes:** the deck grew to **15 slides** in v4.3 (still **15** after the v4.9 removals — see the
 v4.9 change above), rebuilt to carry two new arguments — the
@@ -279,9 +279,9 @@ hold, and it is the one the hostile process engineer would let stand.
 **Headline:** **One plant. One dataset. Then we know.**
 
 **Support lines**
-- **P0 — Retrospective:** SAR 60–120k *(est.)*. What did your last bloom actually cost, on your own records, under NDA — free first.
-- **P1 — Copilot:** SAR 15–35k / plant / month *(est.)*. The recurring decision layer.
-- **Ceiling, honestly:** 10–20 Gulf plants ≈ a **single-digit-$M ARR** business. Small, real, fundable.
+- **P0 — Retrospective:** free for the first plant, then SAR 40–80k *(est.)*. What did your last bloom actually cost, on your own records, under NDA.
+- **P1 — Copilot:** SAR 10–20k / plant / month, tiered by capacity *(est.)*; first pilot season 50% off. The recurring decision layer.
+- **Ceiling, honestly:** 10–20 Gulf plants ≈ a **$0.5–1.0M ARR** business. Small, real, fundable — present it proudly as realism, not apology.
 - **The ask now:** one plant's **12–24 months of production, dosing, CIP and turbidity records — under NDA**.
 - **Money asked at this stage:** prize/grant funding for **~$150–600 of compute** — **not a product sale.**
 
@@ -338,7 +338,7 @@ hold, and it is the one the hostile process engineer would let stand.
 "We prove it or we kill it. Pre-registered tests on one plant's own records, with the kill criteria written down **before** we see any data. If the records show no bloom cost, we report the null and stop selling avoided cost. What is not proven is that our selector improves outcomes — we say so before anyone asks."
 
 **SLIDE 15 — THE ASK · 8:45–9:15 (30 s)**
-"And the ask. Not money. **One plant's records — twelve to twenty-four months of production, dosing, CIP and turbidity, under NDA.** That is the whole dependency. Our compute is a few hundred dollars, covered by prize or grant funding. And our honest ceiling: ten to twenty Gulf plants is a single-digit-million-dollar business. We'd rather be precise than impressive."
+"And the ask. Not money. **One plant's records — twelve to twenty-four months of production, dosing, CIP and turbidity, under NDA.** That is the whole dependency. Our compute is a few hundred dollars, covered by prize or grant funding. And our honest ceiling: ten to twenty Gulf plants is roughly a half-million to a million-dollar-a-year business — a realistic niche, and the ask is sized to match. We'd rather be precise than impressive."
 
 ---
 

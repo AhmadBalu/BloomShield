@@ -1,7 +1,7 @@
 # BloomShield v4 — Feasibility Study
 ## Can four CS students build and prove a bloom-response control layer?
 
-**Date:** Oct 10, 2026 · **Status:** v4.5 (Oct 12, 2026) · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v4.10 (Oct 13, 2026) · **Author:** Ahmd + Hermes
 **Purpose:** answer honestly, with kill criteria, whether this is buildable — and what
 would prove us wrong.
 
@@ -191,7 +191,8 @@ that **nothing physical has to be true**.
 2. *"Do you have any plant validation?"* → Not yet; that is gate G1, and it is why we ask for
    an introduction, not for a cheque.
 3. *"Is it a real product or a school project?"* → A software-only product with a defined buyer,
-   price and pilot path; the honest ceiling is single-digit-$M ARR.
+   price and pilot path; the honest ceiling is about **$1M ARR** (10 plants ≈ SAR 1.8M, 20 plants
+   ≈ SAR 3.6M — stated before anyone asks).
 4. *"Why hasn't someone done this?"* → We have found no one selling it, which we grade D/X:
    unproven novelty. Possible explanations include "not worth it" — we treat that as a live risk,
    not a compliment.

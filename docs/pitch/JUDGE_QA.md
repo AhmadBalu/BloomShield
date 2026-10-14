@@ -228,17 +228,20 @@ we have no measured downside and no plant records.
 
 ---
 
-### Q11. "Your own ceiling — 10–20 plants × SAR 300k ≈ $0.8–1.6M ARR — is below the size a venture fund needs to return capital. Walk me through, arithmetically, how a 10× return happens."
+### Q11. "Your own ceiling — 10–20 plants × SAR 180k ≈ $0.5–1.0M ARR — is below the size a venture fund needs to return capital. Walk me through, arithmetically, how a 10× return happens."
 *Source: Critic 2, the kill shot and the room question.*
 
-**A.** It doesn't, and we don't pitch it as venture-scale — we pitch a grant- or strategic-funded
-niche tool and we state the ceiling out loud, because candour about a micro-market is a feature to
-plant managers and judges, not a hidden risk. The only honest path to a larger pool is **adjacent
+**A.** It doesn't, and we don't pitch it as venture-scale — **this is a realistic niche business, not
+a venture-scale rocket, and the ask is sized to match (SAR 400k–1M).** We pitch a grant- or
+strategic-funded niche tool and we state the ceiling out loud, because candour about a micro-market
+is a feature to plant managers and judges, not a hidden risk. The v4.10 price cut made the ceiling
+smaller and we present it proudly as realism: a lower, defensible price on the same plant count is
+a more honest number than an inflated one, and a smaller ask is easier to justify against it. The only honest path to a larger pool is **adjacent
 hazards** (turbidity events, oil, brine intrusion) on the same rails, and we have not sized that
 bottom-up — so we don't claim it. If the room needs a venture outcome, the honest answer is that
 this is the wrong shape for it.
 
-**Backing.** BUSINESS_MODEL §4 (ceiling stated, single-digit-$M ARR); Critic 2 kill shot; RISK R13
+**Backing.** BUSINESS_MODEL §4 (ceiling stated, ≈ $0.5–1.0M ARR); Critic 2 kill shot; RISK R13
 (niche ceiling — accepted).
 
 **Mistake to avoid.** Never inflate the TAM or promise venture-scale ARR. Do not dodge the ceiling
@@ -246,18 +249,22 @@ question — answering it plainly is the only move that keeps credibility.
 
 ---
 
-### Q12. "CAC of SAR 150–400k on a SAR 300k ACV is 50–133% of revenue — you never reach self-funding; every plant is bought with investor money."
+### Q12. "Even at the new prices, a referral-plant CAC of ≤ SAR 100–150k on a SAR 180k ACV is 56–83% of revenue — you still don't self-fund; every plant is bought with investor money."
 *Source: Critic 2, objection 2.*
 
-**A.** Agreed at today's high-touch CAC, which is why we call it a plan and not a result. The fix is
-a **signed channel agreement** with an EPC or coagulant vendor that drops CAC below SAR 100k — and
-we have not secured one, so the unit economics remain uneconomic. Payback in revenue is vanity;
-we state the cash-payback problem rather than hiding it.
+**A.** Agreed, which is why we call it a plan and not a result. What the v4.10 repricing changed:
+the **first plant is acquired for free** — its acquisition cost is the team's in-kind time during
+the free-P0 window, so no investor money buys plant one — and the referral-plant CAC target is
+**≤ SAR 100–150k** against an **SAR 180k ACV**, giving a payback of **≈ 8–16 months** on P1 gross
+profit. That is better arithmetic, not self-funding: the fix is still a **signed channel agreement**
+with an EPC or coagulant vendor that pushes CAC further down — and we have not secured one, so the
+unit economics remain a target, not a result. Payback in revenue is vanity; we state the
+cash-payback problem rather than hiding it.
 
 **Backing.** BUSINESS_MODEL §4 (ACV/CAC/gross margin — D, modelled); GTM §6 (channel models);
 Critic 2 objection 2 (arithmetic).
 
-**Mistake to avoid.** Never present the "6–16 month payback" as achieved or as if P0 delivery cost
+**Mistake to avoid.** Never present the "≈ 8–16 month payback" as achieved or as if P0 delivery cost
 is not also a cost — Critic 2's arithmetic already accounts for that and a judge may too.
 
 ---
@@ -450,14 +457,14 @@ genuinely strong (graded ledger, retractions, forbidden-claims list) — but int
 | Sub-criterion | What we bring | Evidence / grade | Honest read |
 |---|---|---|---|
 | **Market & pain** | A named, costly, recurring pain; buyer named (SWCC, ACWA, Veolia, Doosan, Metito) | E6/E7 (B); BUSINESS_MODEL §3 | **Good.** The pain is real and verified; the *ownership* of it by operations is unproven (K4). |
-| **Pricing** | P0 SAR 60–120k → P1 SAR 15–35k/month → P2 → P3 share-of-savings | BUSINESS_MODEL §2 (draft) | **Plausible, unvalidated.** No operator has agreed a price. |
-| **Unit economics** | ACV ~SAR 300k, GM 85–88%, CAC SAR 150–400k | BUSINESS_MODEL §4 (**D**) | **Weakest link.** CAC is 50–133% of revenue; never self-funding at current CAC. |
+| **Pricing** | P0 free first plant, then SAR 40–80k → P1 SAR 10–20k/month → P2 → P3 share-of-savings (15–25%) | BUSINESS_MODEL §2 (draft, cut ~40% v4.10) | **Plausible, unvalidated.** No operator has agreed a price. |
+| **Unit economics** | ACV ~SAR 180k (~$48k), GM 85–90%, referral-plant CAC target ≤ SAR 100–150k | BUSINESS_MODEL §4 (**D**) | **Weakest link.** CAC is still 56–83% of revenue; not self-funding without a signed channel. |
 | **GTM & team** | Staged funnel; P0 wedge; channel options | GTM §2/§6 | **Weak.** No domain co-founder, no sales record, no reference plant, 5-buyer market, 12–24 month cycles. |
 | **Defensibility & risk** | Species→method taxonomy + accumulated plant history; scored risk register | E21 (**RETRACTED v4.4**), C18; RISK_REGISTER | **Weak.** No novelty claim survives (SEAWATCH®/Fugro, Spectromarine occupy the space); the moat is a moat only against someone with no plant relationship. |
 | **Honesty (judge signal)** | Ceiling stated, forbidden-claims list, null-result stories pre-written | BUSINESS_MODEL §4; RISK §5 | **Strong.** Candour reads as competence to judges who punish inflation. |
 
 **Commercial weakest link:** *no signed customer and a CAC that exceeds the ACV* — the business is a
-plan with arithmetic, not a business with a buyer. The VC critic's "$0.8–1.6M ARR, honestly
+plan with arithmetic, not a business with a buyer. The VC critic's "$0.5–1.0M ARR, honestly
 uninvestable for venture" is the number to own, not to argue with.
 
 ### 3c. The one-line verdict to give a judge who asks "how do you score?"

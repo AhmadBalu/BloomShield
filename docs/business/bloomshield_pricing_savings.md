@@ -1,6 +1,7 @@
 # BloomShield — ماذا ستدفع المحطة وماذا ستوفر؟
 **What the plant pays vs what it saves — mid-capacity SWRO plant (100,000 m³/day example)**
 All prices **ESTIMATED** · all savings **MODELLED** until one plant's own records calibrate them (that is what the free retrospective P0 does).
+**Status:** v4.10 (Oct 13, 2026) — pricing ladder reduced (~40% cut, founder decision); savings model unchanged.
 
 ---
 
@@ -9,20 +10,20 @@ All prices **ESTIMATED** · all savings **MODELLED** until one plant's own recor
 ### First time (one-off)
 | Item | SAR | Note |
 |---|---|---|
-| P0 — Bloom-Cost Retrospective (audit of their past bloom losses) | **FREE first plant** (then 60–120k) | the wedge — measures THEIR real C_hit and C_fa |
-| P2 — Advisory integration (optional) | 100,000 – 300,000 | read-only data connection (API/historian in) + panel embedding; **no write path to plant control**; optional, later |
-| P3 — sensors package for their existing buoy (optional, no-coverage markets only) | ~40,000 – 120,000 | COTS sensors; Saudi excluded — NCEC network exists |
+| P0 — Bloom-Cost Retrospective (audit of their past bloom losses) | **FREE first plant** (then 40–80k) | the wedge — measures THEIR real C_hit and C_fa |
+| P2 — Advisory integration (optional) | 50,000 – 150,000 | read-only data connection (API/historian in) + panel out; **no write path to plant control — ever**; optional, later |
+| P3 — sensors package for their existing buoy (optional, no-coverage markets only) | ~40,000 – 105,000 | COTS sensors; Saudi excluded — NCEC network exists |
 | P3 — complete monitored buoy (optional) | ~100,000 – 300,000 | hardware only, thin margin, service contract separate |
 
 ### Monthly (recurring)
 | Item | SAR / month | Note |
 |---|---|---|
-| P1 — Decision layer (the engine) | **15,000 – 35,000** | mid-capacity plant ≈ 25,000/month → **ACV ≈ SAR 300k/yr (~$80k)** |
-| P2 — Response Control licence (optional) | 15,000 | only if they bought the integration |
+| P1 — Decision layer (the engine) | **10,000 – 20,000** | mid-capacity plant ≈ 15,000/month → **ACV ≈ SAR 180k/yr (~$48k)**; first pilot season at 50% off for the reference plant |
+| P2 — Advisory integration licence (optional) | 10,000 | only if they bought the integration |
 | P3 service contract (if buoy sold) | ~2,000 – 5,000 | sensor cleaning 2–4×/season + calibration |
 
 **Typical all-in year 1 (no hardware):**
-P0 free + P1 at 25k/month = **SAR 300,000/year** (~$80k) — nothing added to the treatment path.
+P0 free + P1 at 15k/month = **SAR 180,000/year** (~$48k); first pilot season at 50% off (reference plant) = **SAR 90,000** — nothing added to the treatment path.
 
 ---
 
@@ -52,16 +53,18 @@ Real-world anchor (grade A): Shuqaiq, Red Sea, Aug 2021 — RO suspended, **~28%
 (one badly-timed day avoided + 1–2 unnecessary CIPs avoided, vs a baseline season)
 
 ### The payback line (memorise this)
-> Subscription = SAR 300k/year.
+> Subscription = SAR 180k/year (mid-capacity).
 > Avoiding **one** bad production day (250k) + two unnecessary CIPs (80k) = **330k saved in one season**.
-> **One correct decision per year pays for the product.** Every event after that is upside.
+> **One correct decision per year pays for the product — with room to spare at the reduced price.**
+> The lower the price, the stronger this anchor: the same conservative saving now covers the
+> subscription with ~150k to spare. Every event after that is upside.
 
 | Scenario (2–3 events/season, conservative) | SAR/yr saved | SAR/yr cost (P1 mid) | Net |
 |---|---|---|---|
-| 1 bad day avoided only | 250,000 | 300,000 | −50k (break-even zone) |
-| 1 bad day + 2 CIPs avoided | 330,000 | 300,000 | **+30k** |
-| 2 bad days + 2 CIPs | 580,000 | 300,000 | **+280k** |
-| Prepared vs unprepared across 3 events (modelled) | ~615,000 × 3 × (claimed fraction) | 300,000 | far positive |
+| 1 bad day avoided only | 250,000 | 180,000 | **+70k** |
+| 1 bad day + 2 CIPs avoided | 330,000 | 180,000 | **+150k** |
+| 2 bad days + 2 CIPs | 580,000 | 180,000 | **+400k** |
+| Prepared vs unprepared across 3 events (modelled) | ~615,000 × 3 × (claimed fraction) | 180,000 | far positive |
 
 **And the free audit (P0) is how we prove it:** it reads their own historian records (CIP logs, chemical dosing, downtime) and shows what their past blooms actually cost — before they pay anything. The audit converts every number above from MODELLED to *their* measured.
 
@@ -69,9 +72,9 @@ Real-world anchor (grade A): Shuqaiq, Red Sea, Aug 2021 — RO suspended, **~28%
 
 ## 4) Viability snapshot (for the pitch)
 - Gross margin on software: **85–90%** (COGS 10–15%: cloud + Copernicus + maintenance)
-- CAC: SAR 150–400k → payback **6–16 months**
-- Ceiling (honest): 10 plants → **SAR 3.0M ≈ $0.8M ARR**; 20 → SAR 6.0M ≈ $1.6M
-- Funding ask: **SAR 600k–1.5M (~$160–400k)** — one plant integration + 2 hires
+- CAC: the **free P0 is the first plant's CAC** (paid in analyst time, not cash); target CAC on referral plants **≤ SAR 100–150k** → payback **8–16 months**
+- Ceiling (honest): 10 plants → **SAR 1.8M ≈ $0.5M ARR**; 20 → SAR 3.6M ≈ **$1.0M ARR** — about a $1M ARR ceiling
+- Funding ask: **SAR 400k–1M (~$105–265k)** — lighter build: one plant integration + 2 hires
 - Cost of acting wrongly (false alarm): only **SAR 25,000** (wasted pre-dose) — that asymmetry is the entire decision rule: act when p > 1/(1+R), R=10 → ~9% *(valid while R ≥ 9 — MODELLED)*
 
 ---

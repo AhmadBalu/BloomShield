@@ -1,6 +1,6 @@
 # Prompt: the BloomShield **competition / judges** deck
 
-**Doc-set revision:** v4.9 (Oct 13, 2026) — photo-detection/fisher channel removed (founder decision, 2026-10-13)
+**Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13)
 
 Self-contained. Copy everything below the line into Claude / ChatGPT / Gamma / any deck
 generator. Produces a 13-slide defence for a technical hackathon panel — deliberately a
@@ -74,7 +74,7 @@ shellfish fishery. **Never claim novelty or exclusivity.**
 - The realistic entry point for a student team is **SWIC's Desalination Technology Incubation and
   Acceleration Program**.
 - The commercial universe is about **nine existing IWPs (4.16M m³/d)**, rising with **seven
-  planned** — small, matching the honest **single-digit-$M ARR** ceiling.
+  planned** — small, matching the honest **≈ $0.5–1.0M ARR** ceiling.
 - **Never imply endorsement or approval** by SWCC, SWA, MEWA, Monsha'at, KAUST or any university —
   alignment with stated priorities only.
 

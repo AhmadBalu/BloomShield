@@ -237,7 +237,7 @@ ul.b.sm li{font-size:26px}
         <div class="rule"></div>
         <ul class="b">
           <li class="hi"><b>P0 · Bloom-Cost Retrospective</b> — what did your last bloom actually cost <i>this</i> plant: CIP (cleaning cycles), chemicals, uptime, membrane amortisation. Every assumption listed</li>
-          <li><span class="num" style="color:var(--cyan);font-size:36px">SAR 60–120k</span> one-off, delivered on the plant's own records under NDA</li>
+          <li><span class="num" style="color:var(--cyan);font-size:36px">SAR 40–80k</span> one-off (first plant free), delivered on the plant's own records under NDA</li>
           <li>No integration. No hardware. No behaviour change</li>
           <li class="hi">It is checkable by the buyer — and it converts, because <b>the report is the product demo</b></li>
           <li class="warn">Every cost figure is <span class="tag">MODELLED</span> until that plant's records say otherwise</li>
@@ -265,7 +265,7 @@ ul.b.sm li{font-size:26px}
           <li class="hi">The act/wait recommendation, governed by the rule on the hero slide</li>
           <li>An event log, and a post-event savings report</li>
           <li class="warn">The alert carries its source on its face: <b>"surrogate agreement — self-reported, not a calibrated accuracy figure"</b>. No forecast-accuracy number, ever</li>
-          <li class="hi" style="margin-top:8px"><span class="num" style="font-size:36px">SAR 15–35k</span> per plant per month, recurring — <b>the engine of the business</b></li>
+          <li class="hi" style="margin-top:8px"><span class="num" style="font-size:36px">SAR 10–20k</span> per plant per month, tiered by capacity; first pilot season 50% off — <b>the engine of the business</b></li>
         </ul>
       </div>
       <div class="figbox" style="width:600px;flex-shrink:0">
@@ -358,26 +358,26 @@ ul.b.sm li{font-size:26px}
           <table class="btable">
             <tr><th>Tier</th><th>What it is</th><th style="text-align:right">Price</th><th style="text-align:right">Model</th></tr>
             <tr class="hl"><td><span class="tier">P0</span></td><td>Bloom-Cost Retrospective — the wedge</td>
-              <td class="r">SAR 60–120k<span class="est">one-off</span></td><td class="m">one-time, paid pilot wedge</td></tr>
+              <td class="r">SAR 40–80k<span class="est">one-off · first plant free</span></td><td class="m">one-time, paid pilot wedge</td></tr>
             <tr class="hl"><td><span class="tier">P1</span></td><td>Fouling-$ Copilot — the decision layer<span class="sub">lead-time + probability alert, live FCI, act/wait, event log</span></td>
-              <td class="r">SAR 15–35k<span class="est">per plant / month</span></td><td class="m">recurring — the engine</td></tr>
+              <td class="r">SAR 10–20k<span class="est">per plant / month · tiered</span></td><td class="m">recurring — the engine · first pilot season 50% off</td></tr>
             <tr><td><span class="tier">P2</span></td><td>Response Control<span class="sub">forecast-aware sequencing of the industry's five responses</span></td>
-              <td class="r">SAR 250–600k<span class="est">+ SAR 15k / month</span></td><td class="m">license + SaaS</td></tr>
+              <td class="r">SAR 50–150k<span class="est">+ SAR 10k / month</span></td><td class="m">advisory integration · read-only in, panel out — no write path to plant control</td></tr>
             <tr><td><span class="tier">P3</span></td><td>Monitoring hardware — sensors or a complete buoy</td>
               <td class="r"><span class="est" style="font-size:21px"><span class="tag">ESTIMATED</span> priced per site</span></td><td class="m">hardware + install + service</td></tr>
             <tr><td><span class="tier">P4</span></td><td>Share-of-savings option</td>
-              <td class="r">20–30%<span class="est">of verified avoided cost</span></td><td class="m">alternative to P1</td></tr>
+              <td class="r">15–25%<span class="est">of verified avoided cost</span></td><td class="m">alternative to P1</td></tr>
           </table>
         </div>
         <div style="flex:1">
           <div style="font-size:20px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:10px">UNIT ECONOMICS — P1</div>
           <table class="btable">
             <tr><th>Line</th><th style="text-align:right">Value</th></tr>
-            <tr class="hl"><td>ACV per plant (P1, mid-capacity)</td><td class="r">SAR 300k<span class="est">≈ $80k · SAR 25k/mo</span></td></tr>
+            <tr class="hl"><td>ACV per plant (P1, mid-capacity)</td><td class="r">SAR 180k<span class="est">≈ $48k · SAR 15k/mo</span></td></tr>
             <tr><td>Incremental COGS</td><td class="r">~10–15%<span class="est">cloud + data access + model upkeep</span></td></tr>
             <tr class="hl"><td>Gross margin — software core (P0–P2)</td><td class="r" style="color:var(--green)">85–90%</td></tr>
-            <tr><td>CAC — P0-led, high-touch</td><td class="r">SAR 150–400k<span class="est">one plant per quarter, realistically</span></td></tr>
-            <tr class="hl"><td>Payback on P0 + P1</td><td class="r">6–16 months<span class="est">inside year one</span></td></tr>
+            <tr><td>CAC — first plant paid in the free-P0 window; referral target</td><td class="r">≤ SAR 100–150k<span class="est">via a signed channel</span></td></tr>
+            <tr class="hl"><td>Payback on P0 + P1</td><td class="r">≈ 8–16 months<span class="est">on P1 gross profit</span></td></tr>
             <tr><td>Renewal logic</td><td class="r">&gt;90%<span class="est">gross retention target</span></td></tr>
           </table>
           <div class="foot">Core operating metric: the P0 → P1 conversion — the audit becomes the subscription.
@@ -398,15 +398,15 @@ ul.b.sm li{font-size:26px}
       <div class="stats">
         <div class="stat"><div class="n">9</div><div class="l">existing IWPs (independent water producers) in the Gulf — 4.16M m³/d</div></div>
         <div class="stat"><div class="n">+7</div><div class="l">planned — rising pipeline</div></div>
-        <div class="stat"><div class="n warn">1-digit</div><div class="l">$M ARR over 10–20 plants in 5 years — real, fundable, and small</div></div>
+        <div class="stat"><div class="n warn">$0.5–1.0M</div><div class="l">ARR over 10–20 plants in 5 years — real, fundable, and small; realism, not apology</div></div>
       </div>
       <div style="max-width:1150px;margin-top:30px">
         <table class="btable">
           <tr><th>Scenario</th><th style="text-align:right">Plants on P1 (yr 5)</th><th style="text-align:right">ACV each</th><th style="text-align:right">ARR (SAR)</th><th style="text-align:right">ARR (USD ≈ SAR 3.75)</th></tr>
-          <tr><td>Conservative</td><td class="r">10</td><td class="r">SAR 300k</td><td class="r">SAR 3.0M</td><td class="r">≈ $0.8M</td></tr>
-          <tr><td>Optimistic</td><td class="r">20</td><td class="r">SAR 300k</td><td class="r">SAR 6.0M</td><td class="r">≈ $1.6M</td></tr>
+          <tr><td>Conservative</td><td class="r">10</td><td class="r">SAR 180k</td><td class="r">SAR 1.8M</td><td class="r">≈ $0.5M</td></tr>
+          <tr><td>Optimistic</td><td class="r">20</td><td class="r">SAR 180k</td><td class="r">SAR 3.6M</td><td class="r">≈ $1.0M</td></tr>
         </table>
-        <div class="foot">Single-digit-$M ARR; the top of the range is under $2M. <span class="tag">ESTIMATED</span> — derived entirely from our own stated price and a "one plant per quarter" sales assumption, not from any market report.</div>
+        <div class="foot">≈ $0.5–1.0M ARR; the top of the range is ≈ $1M. <span class="tag">ESTIMATED</span> — derived entirely from our own stated price and a "one plant per quarter" sales assumption, not from any market report.</div>
       </div>
       <ul class="b" style="margin-top:20px">
         <li>Buyers: the <b>operators and developers</b> on 25-year build-own-operate contracts — ACWA Power, TAQA, Marafiq, Engie, Acciona, GS Inima, Marubeni, Aljomaih Energy &amp; Water, Metito</li>
@@ -452,7 +452,7 @@ ul.b.sm li{font-size:26px}
         <h1 class="sm">One retrospective. One copilot. One reference plant.</h1>
         <div class="rule"></div>
         <ul class="b">
-          <li class="hi">Now: a <b>Pre-Seed SAFE of <span class="num" style="font-size:38px">SAR 600k–1.5M</span></b> (≈ $160–400k), to fund one plant integration + two hires — or its non-dilutive equivalent from the national ladder (Monsha'at, KAUST Innovation, Wa'ed-type programmes)</li>
+          <li class="hi">Now: a <b>Pre-Seed SAFE of <span class="num" style="font-size:38px">SAR 400k–1M</span></b> (≈ $105–265k), to fund one plant integration + two hires — or its non-dilutive equivalent from the national ladder (Monsha'at, KAUST Innovation, Wa'ed-type programmes)</li>
           <li>What the money buys: convert <b>one retrospective into one paid copilot</b> and one reference plant</li>
           <li class="hi">What we promise to report: <b>if the plant's records show no bloom cost, we report the null result and return the capital conversation honestly</b> — each rung of the ladder below unlocks on falsifiable milestones</li>
         </ul>
@@ -461,7 +461,7 @@ ul.b.sm li{font-size:26px}
           <table class="btable" style="font-size:24px">
             <tr><th>Stage</th><th>When</th><th style="text-align:right">Money</th><th>Gate</th></tr>
             <tr><td>Senior project</td><td>Semester 2027</td><td class="r">SAR 0–120k</td><td style="font-size:21px;color:var(--muted)">university / partner support — if the retrospective converts to a paid P0</td></tr>
-            <tr class="hl"><td>Pre-seed</td><td>2027</td><td class="r">SAR 600k–1.5M<span class="est">≈ $160–400k</span></td><td style="font-size:21px;color:var(--muted)">this ask — funds one plant integration + 2 hires</td></tr>
+            <tr class="hl"><td>Pre-seed</td><td>2027</td><td class="r">SAR 400k–1M<span class="est">≈ $105–265k</span></td><td style="font-size:21px;color:var(--muted)">this ask — funds one plant integration + 2 hires</td></tr>
             <tr><td>Seed-ready</td><td>Post-pilot</td><td class="r" style="font-size:21px;color:var(--muted)">2–4 plants on P1</td><td style="font-size:21px;color:var(--muted)">only if the pilot shows verified avoided cost</td></tr>
           </table>
         </div>

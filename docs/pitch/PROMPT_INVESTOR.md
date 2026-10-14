@@ -1,6 +1,6 @@
 # Prompt: the BloomShield **investor** deck
 
-**Doc-set revision:** v4.9 (Oct 13, 2026) — photo-detection/fisher channel removed (founder decision, 2026-10-13)
+**Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13)
 
 Self-contained. Copy everything below the line into Claude / ChatGPT / Gamma / any deck
 generator. Produces an 11-slide investment case — deliberately a *different deck* from the
@@ -114,8 +114,8 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 
 4. **The wedge — sell the retrospective, not the software.** P0 is a **Bloom-Cost Retrospective**:
    what did your last bloom actually cost *this* plant — CIP, chemicals, uptime, membrane
-   amortisation — with every assumption listed. **SAR 60–120k, one-off, delivered on the plant's own
-   records under NDA.** No integration, no hardware, no behaviour change. It is checkable by the
+   amortisation — with every assumption listed. **free for the first plant, then SAR 40–80k, one-off,
+   delivered on the plant's own records under NDA.** No integration, no hardware, no behaviour change. It is checkable by the
    buyer, and it converts — because the report *is* the product demo. **This is the sharpest wedge
    in the deck: the first sale is an audit, not a subscription.**
 
@@ -123,8 +123,8 @@ The visual motif is a running ledger of the bet on the right edge of most slides
    lead-time alert ("bloom at intake in ~8 h, P = 62%"), a live cost index in riyals with an error
    band, the act/wait recommendation governed by the rule, an event log, and a post-event savings
    report. The alert carries a provenance tag labelled **"Surrogate agreement — self-reported, not a
-   calibrated accuracy figure"** (never a forecast-accuracy number). **SAR 15–35k per plant per
-   month, recurring.** The engine of the business.
+   calibrated accuracy figure"** (never a forecast-accuracy number). **SAR 10–20k per plant per
+   month, tiered by capacity; first pilot season 50% off. Recurring.** The engine of the business.
 
 6. **The decision rule — show it as a picture, not a paragraph.** A horizontal probability axis with
    the threshold marked at ~9% (**while R ≥ 9**): amber "wait" on the low side, cyan "pre-dose" on
@@ -144,17 +144,19 @@ The visual motif is a running ledger of the bet on the right edge of most slides
    decision record a regulated operator can show a regulator. State plainly what is *not*
    defensible: anyone can build a dashboard, and this is a **switching cost, not a fortress.**
 
-8. **Unit economics.** ACV per plant (P1, mid-capacity) **≈ SAR 300k (~$80k)**. Gross margin
-   **85–90%**, software-only. CAC **SAR 150–400k** P0-led and high-touch — one plant per quarter
-   realistically. Payback inside year one on P0+P1. Show the P0→P1 conversion as the core operating
+8. **Unit economics** *(all ESTIMATED)*. ACV per plant (P1, mid-capacity) **≈ SAR 180k (~$48k)**.
+   Gross margin **85–90%**, software-only. CAC: the **first plant is paid in kind during the
+   free-P0 window**; referral-plant target **≤ SAR 100–150k** via a signed channel. Payback
+   **≈ 8–16 months** on P0+P1. Show the P0→P1 conversion as the core operating
    metric of the company.
 
 9. **The ceiling — say it before they ask.** The market is about **nine existing IWPs in the Gulf
    (4.16M m³/d)**, rising with **seven planned** — a small, precisely bounded universe of
    **operators and developers** (ACWA Power, TAQA, Marafiq, Engie, Acciona, GS Inima, Marubeni,
    Aljomaih Energy & Water, Metito) who run 25-year build-own-operate contracts and decide on
-   pretreatment. 10–20 plants over 5 years ≈ a **single-digit-$M ARR** business — real, fundable,
-   and *small*. Then show the honest expansion axis: **do not widen to "all water" — add adjacent
+   pretreatment. 10–20 plants over 5 years ≈ a **$0.5–1.0M ARR** business — real, fundable,
+   and *small*. Present the smaller ceiling proudly as realism, not apology: the price cut made the
+   honest number smaller and the ask smaller to match. Then show the honest expansion axis: **do not widen to "all water" — add adjacent
    hazards on the same rails** (turbidity events, oil, brine intrusion, seasonal organic load).
    Same plant, same decision layer, more decisions.
 
@@ -170,8 +172,8 @@ The visual motif is a running ledger of the bet on the right edge of most slides
     this profile. **The Kingdom's own hackathon program is where this project came from.** Any
     Vision 2030 statistic must be re-verified against a primary source before it goes on a slide.
 
-11. **The ask — and the terms in plain language.** What we want now: a **SAFE of SAR 600k–1.5M
-    (~$160–400k)** to fund one plant integration and two hires, *or* a non-dilutive equivalent from
+11. **The ask — and the terms in plain language.** What we want now: a **SAFE of SAR 400k–1M
+    (~$105–265k)** to fund one plant integration and two hires, *or* a non-dilutive equivalent from
     the national ladder. What the money buys: convert one retrospective into one paid copilot and one
     reference plant. What we promise to report: **if the plant's records show no bloom cost, we will
     report the null result and return the capital conversation honestly.** Milestones for the next
@@ -185,7 +187,7 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 - **The bet-ledger motif.** A thin right-edge rail on slides 2–9 accumulating the wager
   (downside / upside / confidence). It should look like a position being built, not decoration.
 - **Stat cards, not sentences.** Large numerals for `28.8 years`, `6,714 days`, `2.84%`,
-  `63.1 µg/L`, `28%`, `90% vs 30%`, `SAR 300k ACV`, `85–90% margin`, and **`R = 10 / p* ≈ 9%`
+  `63.1 µg/L`, `28%`, `90% vs 30%`, `SAR 180k ACV (~$48k)`, `85–90% margin`, and **`R = 10 / p* ≈ 9%`
   (R ≥ 9)**. There is no `$15M` card — that figure is retired.
 - **Slide 6 is the hero.** The threshold axis must be the single most striking graphic in the
   deck. If someone photographs one slide, it is that one.
@@ -219,7 +221,7 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 7. **No savings figure from a plant that has not given us data.** Label every modelled number
    SIMULATED or ESTIMATED. Every cost figure is MODELLED.
 8. **No market size without a source.** Do not inflate the ceiling — the honest ceiling is
-   single-digit-$M ARR, matched to ~nine existing IWPs plus seven planned, and stating it builds
+   ≈ $0.5–1.0M ARR, matched to ~nine existing IWPs plus seven planned, and stating it builds
    more trust than hiding it.
 9. **Never imply endorsement** by SWCC, SWA, MEWA, Monsha'at, KAUST or any university. We have
    alignment and, at most, introductions — not approvals. Do not present SWA as the customer:

@@ -1,7 +1,7 @@
 # BloomShield — The Commercial Case
 ## The business half of the MiyahThon pitch. Judge-ready, self-contained, honest about the ceiling.
 
-**Date:** Oct 12, 2026 · **Status:** v4.2 (own content) · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Companion to:** `PROMPT_JUDGES.md` (technical half)
+**Date:** Oct 12, 2026 · **Status:** v4.2 (own content) · **Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13) · **Companion to:** `PROMPT_JUDGES.md` (technical half)
 **Scope of this document:** what we sell, to whom, for how much, why they buy, how big it can get, and what we cannot yet claim.
 
 > **Read this first.** Every cost, price and margin figure below is a **modelled or estimated** number, not a measured one. There is **no plant data, no pilot, no paying customer and no signed LOI**. Where a figure is modelled we label it **SIMULATED** or **ESTIMATED** in the line itself. A judge who finds an inflated number should discount the whole deck; so we do not inflate. The ceiling is small and we state it out loud.
@@ -15,8 +15,8 @@
 | **What is sold** | A **forecast-aware adaptive pretreatment controller** — a software **decision layer** for seawater reverse-osmosis (SWRO) desalination plants. It consumes the bloom forecast the plant **already receives** (we do **not** forecast) and answers the two questions the forecast leaves open: **(1) act now or wait?** and **(2) which of the industry's five standard responses to run?** |
 | **What it is not** | Not just a forecast — a prediction **and** a decision layer. Not a treatment device. Not a chemical. **Software (P0–P2) plus optional water-quality sensing (P3)** — no proprietary treatment equipment, nothing added to the process train. |
 | **To whom** | The operator of a large coastal SWRO plant that (a) already gets a 24–72 h bloom forecast and (b) owns the five-response pretreatment train. In the Gulf: SWCC-operated plants, ACWA Power / Marafiq / PPP SPVs, and the regional IOCs (Veolia Arabia, Doosan, Metito). |
-| **At what price** | **P0 Bloom-Cost Retrospective** — SAR 60–120k, **one-off** (the wedge). **P1 Fouling-$ Copilot** — **SAR 15–35k per plant per month**, recurring (the engine). **P2 Advisory integration** — SAR 100–300k one-time (read-only API/historian connection + panel embedding; no write path to plant control) + SAR 15k/month (optional). **P3** share-of-savings alternative — 20–30% of verified avoided cost. *ESTIMATED.* |
-| **Why they buy** | Because a bloom's damage is done by the organic matter released when cells are **lysed**, and the industry's own reference guide says so — so the right move is usually **not** to kill the bloom. Avoiding the hit saves far more than a false alarm costs, which means even a ~10% bloom probability justifies a cheap, reversible pre-dose. **The forecast gives a colour; we give a number to threshold against the plant's own costs.** *SIMULATED.* |
+| **At what price** | **P0 Bloom-Cost Retrospective** — **free for the first plant**, then SAR 40–80k, **one-off** (the wedge). **P1 Fouling-$ Copilot** — **SAR 10–20k per plant per month, tiered by capacity**, recurring (the engine); **first pilot season 50% off**. **P2 Advisory integration** — SAR 50–150k one-time (read-only API/historian connection + panel embedding; no write path to plant control) + SAR 10k/month (optional). **P3** share-of-savings alternative — 15–25% of verified avoided cost. *ESTIMATED.* |
+| **Why they buy** | Because a bloom's damage is done by the organic matter released when cells are **lysed**, and the industry's own reference guide says so — so the right move is usually **not** to kill the bloom. Avoiding the hit saves far more than a false alarm costs, which means even a ~10% bloom probability justifies a cheap, reversible pre-dose. **The forecast gives a colour; we give a number to threshold against the plant's own costs.** *SIMULATED.* **The anchor:** one correct decision per season (conservative saving **SAR 250–400k**) covers the annual subscription at the new lower price (mid **≈ SAR 180k/yr ≈ $48k**). *SIMULATED.* |
 | **The number that carries it** | **Act when p > p\*, p\* = 1/(1+R), R = (C_hit − C_mit)/C_fa.** Defaults (all **SIMULATED**): C_hit − C_mit = 250,000 SAR, C_fa = 25,000 SAR → **R = 10 → p\* ≈ 9.1%**. **Condition:** the "act at ~10%" headline holds only while **R ≥ ~9**. At R = 2.5, p\* = 28.6% and the same rule says **wait** on a 10% signal. R is a ratio, so equal errors in both costs cancel — but the default is uncalibrated until one plant's records arrive. |
 | **The ask (now)** | **Not a product sale.** Prize/grant funding to cover ~$150–600 of compute plus team travel for the hackathon stage. The real ask is an **introduction**: one plant, one dataset (12–24 months of production, dosing, CIP and turbidity records), under NDA. |
 
@@ -34,12 +34,14 @@ The buyer is a **large coastal SWRO plant that already receives a bloom forecast
 
 | Scenario | Plants on P1 (yr 5) | ACV each | ARR (SAR) | ARR (USD ≈ SAR 3.75) |
 |---|---|---|---|---|
-| Conservative | 10 | SAR 300k | SAR 3.0M | **≈ $0.8M** |
-| Optimistic | 20 | SAR 300k | SAR 6.0M | **≈ $1.6M** |
+| Conservative | 10 | SAR 180k | SAR 1.8M | **≈ $0.5M** |
+| Optimistic | 20 | SAR 180k | SAR 3.6M | **≈ $1.0M** |
 
-**So the ceiling is single-digit-$M ARR, and the top of the range is under $2M.** *ESTIMATED, and derived entirely from our own stated price and a "one plant per quarter" sales assumption — not from any market report.*
+**So the ceiling is ≈ $0.5–1.0M ARR, and the top of the range is ≈ $1M.** *ESTIMATED, and derived entirely from our own stated price and a "one plant per quarter" sales assumption — not from any market report.*
 
 ### 2.3 The obvious judge question: if the ceiling is ~$1M ARR, why is this worth doing?
+
+The ceiling got *smaller* when the founder cut the ladder ~40% for realism (v4.10) — and we present that smaller ceiling plainly, as realism rather than apology: a lower price with the same plant count is a more honest number, and a smaller ask (§8.2) is sized to match it.
 
 Straight answer, no deflection:
 
@@ -58,27 +60,27 @@ Every figure below is **ESTIMATED**. We show the working so a judge can check it
 
 | Line | **P0 — Bloom-Cost Retrospective** | **P1 — Fouling-$ Copilot** |
 |---|---|---|
-| Price | SAR 60–120k **one-off** (mid **SAR 90k**) | SAR 15–35k/plant/month (mid **SAR 25k/mo**) |
-| Annualised revenue | SAR 90k (non-recurring) | **ACV ≈ SAR 300k** |
+| Price | Free first plant, then SAR 40–80k **one-off** (mid **SAR 60k**) | SAR 10–20k/plant/month, tiered by capacity (mid **SAR 15k/mo**); first pilot season 50% off |
+| Annualised revenue | SAR 60k (non-recurring) | **ACV ≈ SAR 180k (~$48k)** |
 | Incremental COGS | Analyst time (services-like) | 10–15%: cloud, model maintenance; Copernicus data = $0 |
 | **Gross margin** | **ESTIMATED 30–50%** on a fully-costed basis (dominated by human analyst time). Cash-basis higher because student labour is in-kind — **do not bank on that.** | **ESTIMATED 85–90%** (software only) |
-| CAC | shared | **SAR 150–400k** (high-touch, P0-led B2B) |
+| CAC | shared | first plant paid in kind during the free-P0 window; **referral-plant target ≤ SAR 100–150k** via a signed channel |
 | Payback (on P1 gross profit alone) | — | see §3.2 |
 | Renewal logic | — | switching cost rises with history depth; target >90% gross retention |
 
 ### 3.2 Payback — worked explicitly
 
-Payback = CAC ÷ (ACV × gross margin). Using ACV = SAR 300k:
+Payback = CAC ÷ (ACV × gross margin). Using ACV = SAR 180k at the referral-plant CAC target:
 
-- **Low CAC, high margin:** 150,000 ÷ (300,000 × 0.90 = 270,000) = **0.56 yr ≈ 7 months**
-- **Mid CAC, mid margin:** 275,000 ÷ (300,000 × 0.875 = 262,500) = **1.05 yr ≈ 12.6 months**
-- **High CAC, low margin:** 400,000 ÷ (300,000 × 0.85 = 255,000) = **1.57 yr ≈ 18.8 months**
+- **Low CAC, high margin:** 100,000 ÷ (180,000 × 0.90 = 162,000) = **0.62 yr ≈ 7.4 months**
+- **Mid CAC, mid margin:** 125,000 ÷ (180,000 × 0.875 = 157,500) = **0.79 yr ≈ 9.5 months**
+- **High CAC, low margin:** 150,000 ÷ (180,000 × 0.85 = 153,000) = **0.98 yr ≈ 11.8 months**
 
-**Payback on P1 gross profit alone: ~7–19 months.** If a paid P0 also lands first (SAR 90k at, say, 40% margin = SAR 36k gross profit), payback shortens by roughly **2 months**. This is not "inside year one" in cash terms at the high end — we state the range, not the best case.
+**Payback on P1 gross profit alone: ≈ 8–16 months.** The 8–12-month end is the referral plant at the CAC target; the band extends toward ~16 months where the first plant's higher-touch onboarding effort is amortised into cash terms. The first plant's acquisition is paid **in kind during the free-P0 window**, not in cash, which is what keeps the cash payback inside the band. We state the range, not the best case.
 
 ### 3.3 The honest read on CAC (this is where the business is fragile)
 
-CAC of SAR 150–400k against an ACV of SAR 300k is **50–133% of first-year revenue**, and **57–153% of first-year gross profit**. At a "one plant per quarter" cadence, the company acquires ~4 plants/year ≈ **SAR 1.2M of new ARR against ~SAR 1.1M of CAC burn** — meaning **at this CAC the company does not self-fund; every plant is bought with investor money.** That is a disclosed problem, not a solved one. The only fix is to **cut CAC 3–5× through a signed channel** (a pretreatment EPC or a coagulant/membrane vendor attaching our decision layer to kit they already sell). Until that channel is *signed*, the CAC figure is the cost of conversations, not of contracts.
+A referral-plant CAC of ≤ SAR 100–150k against an ACV of SAR 180k is **56–83% of first-year revenue** — improved from the pre-v4.10 ladder (where CAC was 50–133% of revenue), but still not self-funding on its own. At a "one plant per quarter" cadence, ~4 plants/year ≈ **SAR 720k of new ARR against ~SAR 400–600k of CAC burn** — the gap narrows but **every plant still costs real money to acquire.** That is a disclosed problem, not a solved one. The structural mitigations are (a) the **first plant acquired for free** — its acquisition cost is the team's in-kind time during the free-P0 window, and (b) cutting referral CAC further through a **signed channel** (a pretreatment EPC or a coagulant/membrane vendor attaching our decision layer to kit they already sell). Until that channel is *signed*, the CAC figure is the cost of conversations, not of contracts.
 
 ### 3.4 The one metric we actually run the business on
 
@@ -180,7 +182,7 @@ The path is deliberately slow-honest: **Gulf water procurement is government-anc
 
 **The funnel that produces stage 3:** 40 named targets → 12 conversations → 3 data conversations → 1 retrospective draft (from public data, on us) → 1 paid/subsidised P0 → 1 pilot LOI.
 
-**Channel (the CAC fix, if it works):** a pretreatment EPC or coagulant/membrane vendor attaches our decision layer to kit they already sell — we get distribution, they get a differentiator. **Do not partner with a vendor whose revenue rises with over-dosing** (their volume fear is our value). **Until a channel is *signed*, CAC stays at SAR 150–400k and the company does not self-fund.**
+**Channel (the CAC fix, if it works):** a pretreatment EPC or coagulant/membrane vendor attaches our decision layer to kit they already sell — we get distribution, they get a differentiator. **Do not partner with a vendor whose revenue rises with over-dosing** (their volume fear is our value). **Until a channel is *signed*, the referral-plant CAC stays at the ≤ SAR 100–150k target only as a target, and the company does not self-fund.**
 
 **Kill criterion (pre-registered):** if, after 10 discovery conversations, **no operator can name a cost they attribute to a bloom season**, the pain is not owned by operations and the product thesis is falsified — not just the pitch. We report it as such.
 
@@ -206,7 +208,7 @@ The real ask at this stage is **non-cash**: an **introduction to one plant** and
 
 | Round | Amount | Buys |
 |---|---|---|
-| **Pre-seed (2027)** | **SAR 600k–1.5M (~$160–400k)**, *or* a non-dilutive equivalent | One plant integration + two hires; convert one retrospective into one paid Copilot and one reference plant |
+| **Pre-seed (2027)** | **SAR 400k–1M (~$105–265k)**, *or* a non-dilutive equivalent | One plant integration + two hires; convert one retrospective into one paid Copilot and one reference plant |
 | **Seed-ready (post-pilot)** | Only if the pilot shows verified avoided cost | 2–4 plants on P1 |
 
 ### 8.3 Non-dilutive Saudi options (alignment, **not** endorsement)
@@ -223,7 +225,7 @@ For a company with this profile, **non-dilutive national capital exists** — **
 
 - **The likely acquirer is the incumbent we already compete with in the analysis (§5.3):** a water-analytics / SCADA vendor, a pretreatment **EPC**, or a **coagulant / membrane supplier** that wants a decision layer as a feature on kit it already sells and plants it already serves.
 - **Why they buy:** to add a **defensible, vendor-neutral decision layer** and the **calibrated cost pair + reference plant** to a product they already sell into these plants — cheaper than building and proving it themselves from scratch.
-- **The honest multiple:** **ESTIMATED 2–4× ARR** *(from our own hostile investor review, not a sourced comparable)*. At $0.8–1.6M ARR that is roughly **$2–6M** — which, for a venture fund, is **likely less than capital raised**, and therefore not a venture exit. For a **grant- or strategic-funded** company it is a fine outcome.
+- **The honest multiple:** **ESTIMATED 2–4× ARR** *(from our own hostile investor review, not a sourced comparable)*. At $0.5–1.0M ARR that is roughly **$1–4M** — which, for a venture fund, is **likely less than capital raised**, and therefore not a venture exit. For a **grant- or strategic-funded** company it is a fine outcome.
 - **The utility-alternative:** a national operator could build it in-house. That is a real substitute and we treat it as one.
 
 **Why it matters regardless of exit:** Saudi Arabia is among the world's largest producers of desalinated water, and a bloom-induced outage is a **water-security event, not an OPEX line**. A cheap software layer that turns a forecast into a **documented, defensible decision** during an abnormal event is resilience infrastructure for the Kingdom — and it produces the audit trail that regulators and insurers ask for after the fact. That is the reason to build it; the exit is secondary.

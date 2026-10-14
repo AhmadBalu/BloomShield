@@ -5,7 +5,7 @@ Why: python-pptx's default template renders plain white bullet walls.
 Rendering designed HTML through headless chromium and placing full-bleed
 images gives real typography, colour and layout control.
 
-Doc-set revision: v4.9 (Oct 13, 2026) — 15 slides. The photo-based detection layer (v4.7) and the fisher-intake channel (v4.8) were REMOVED by founder decision (2026-10-13); the deck is back to the pre-feature 15-slide structure.
+Doc-set revision: v4.10 (Oct 13, 2026) — 15 slides. Pricing ladder cut ~40% by founder decision (2026-10-13): P0 free first plant then SAR 40–80k; P1 SAR 10–20k/plant/month tiered (first pilot season 50% off); P2 SAR 50–150k + 10k/mo; P4 15–25%; ask SAR 400k–1M. Ceiling ≈ $0.5–1.0M ARR, presented as realism. The photo-based detection layer (v4.7) and the fisher-intake channel (v4.8) were REMOVED by founder decision (2026-10-13); the deck is back to the pre-feature 15-slide structure.
 
 v4.7 (Oct 13, 2026) — 16 slides (SUPERSEDED, removed in v4.9). Added the photo-based bloom identification
   slide (14), the detection layer: a phone photo plus an image classifier returns a taxon call
@@ -454,12 +454,12 @@ slides.append(page(f"""<div class="wrap">
   <div class="rule"></div>
   <div class="mrow">
     <div class="mcard ok"><div class="t">P0 · Retrospective</div>
-      <div class="d">SAR 60–120k <i>(est.)</i><br>What did your last bloom actually cost?
-      On your own records, under NDA, free first.</div></div>
+      <div class="d">Free first plant, then <b>SAR 40–80k</b> <i>(est.)</i><br>What did your last bloom actually cost?
+      On your own records, under NDA.</div></div>
     <div class="mcard ok"><div class="t">P1 · Copilot</div>
-      <div class="d">SAR 15–35k / plant / month <i>(est.)</i><br>The recurring decision layer</div></div>
+      <div class="d"><b>SAR 10–20k</b> / plant / month, tiered <i>(est.)</i><br>First pilot season 50% off — the recurring decision layer</div></div>
     <div class="mcard mid"><div class="t">Ceiling, honestly</div>
-      <div class="d">10–20 Gulf plants ≈ a single-digit-$M ARR business. Small, real, fundable.</div></div>
+      <div class="d">10–20 Gulf plants ≈ a $0.5–1.0M ARR business. Small, real, fundable — realism, not apology.</div></div>
   </div>
   <ul class="b" style="margin-top:34px">
     <li class="hi">Ask now: one plant's 12–24 months of production, dosing, CIP and turbidity records — under NDA</li>

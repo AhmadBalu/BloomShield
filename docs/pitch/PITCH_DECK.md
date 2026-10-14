@@ -1,7 +1,7 @@
 # BloomShield v4 — Pitch Deck Plan & Hostile Q&A
 ## Slide-by-slide, with the source of every number
 
-**Date:** Oct 10, 2026 · **Status:** v4.1 (own content) · **Doc-set revision:** v4.9 (Oct 13, 2026) — photo-detection/fisher channel removed (founder decision, 2026-10-13) · **Format:** 3-minute pitch + live demo + Q&A
+**Date:** Oct 10, 2026 · **Status:** v4.1 (own content) · **Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13) · **Format:** 3-minute pitch + live demo + Q&A
 **Hard rule:** any slide number that is not in `../research/EVIDENCE_LEDGER.md` is deleted or
 tagged **SIMULATED** before rehearsal.
 
@@ -30,7 +30,7 @@ tagged **SIMULATED** before rehearsal.
 | 9 | **The decision rule (the money slide)** | Act when the hit is more likely than the false-alarm/hit ratio: **p\* = 1/(1+R)**, **R = (C_hit − C_mit)/C_fa**. Worked default: 250,000 / 25,000 SAR ⇒ **R = 10, p\* ≈ 9%** (holds while R ≥ 9) — avoiding the hit saves far more than a false alarm costs, so even a fairly unlikely forecast justifies pre-dosing | our model (**ESTIMATED**); `../feasibility/FEASIBILITY.md` §4.3 |
 | 10 | **The menu is the industry's own five** | avoid (subsurface intake) · separate gently (coag + DAF) · separate conventionally (coag + GMF) · polish (coag + UF) · contain (throttle + suspend chlorination + DBNPA + CIP). The guide's no-lysis rule rules out oxidant; we add no device. *Suspending chlorination is paired with the plant's toxin barrier and monitoring — never a substitute for them (ledger #11)* | IOC/UNESCO–IDA Guide No. 78 Ch. 9 (B, E30–E35); `../research/RESPONSE_OPTIONS.md` |
 | 12 | **How we prove it** | Pre-registered tests (T1–T8) on one plant's records; we beat the naive baseline or report the null; the decision threshold is calibrated from the plant's own false-alarm vs hit costs | `../feasibility/FEASIBILITY.md` §3; `../feasibility/RETROSPECTIVE_PROTOCOL.md` §4b |
-| 13 | **Business** | P0 retrospective (SAR 60–120k) → P1 Copilot (SAR 15–35k/plant/month) → P2 control integration; share-of-savings alternative; honest niche ceiling | `../business/BUSINESS_MODEL.md` |
+| 13 | **Business** | P0 retrospective (free first plant, then SAR 40–80k) → P1 Copilot (SAR 10–20k/plant/month, tiered; first pilot season 50% off) → P2 advisory integration; share-of-savings alternative (15–25%); honest niche ceiling | `../business/BUSINESS_MODEL.md` |
 | 14 | **The ask** | One plant's records under NDA + a mentor introduction. That is the whole ask. | — |
 
 **Backup slides:** FCI equations; controller state machine + species→method table; the decision rule's
@@ -90,7 +90,7 @@ claim" list.
 | *"Membranes are the real cost, not uptime."* | "The plant-level record says otherwise. At Shuqaiq 2021 the RO system was suspended and ~28% of daily production was lost, and the recorded cause was pretreatment clogging and feedwater quality — not membrane failure. The 2008–09 Gulf shutdowns were attributed the same way. It is a production event, not a membrane event." |
 | *"Can four students build this?"* | "It's ingestion, an arithmetic cost model, a species→method selector with tests, and a dashboard we've already built. No lab, no hardware, ~$150–600 of compute. The hard part isn't the build; it's the data." |
 | *"What's your IP?"* | "Software and a metric: the FCI model plus species-aware response selection. We deliberately avoid patented physics — we don't touch patented treatment methods at all, which is why we propose no device." |
-| *"Why is your market so small?"* | "Because we're telling the truth: a handful of Gulf plants at SAR 15–35k per month per plant. It's a fundable niche, not a unicorn, and we'd rather be believed." |
+| *"Why is your market so small?"* | "Because we're telling the truth: a handful of Gulf plants at SAR 10–20k per month per plant. It's a fundable niche, not a unicorn, and we'd rather be believed." |
 | *"What if the plant's records show no bloom cost?"* | "Then we report the null result and stop selling avoided cost. That test is written into our kill criteria as K2, and we can run it in weeks." |
 | *"Aren't you just adding another dashboard?"* | "A dashboard trends data. Ours converts a bloom into a cost with an error band and a **ranked list of methods for the species in the water**, and it logs the decision so it can be audited after an event." |
 

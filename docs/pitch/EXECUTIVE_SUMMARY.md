@@ -2,7 +2,7 @@
 ## One page. Everything else in this directory is the evidence behind it.
 
 **For:** a desalination plant manager, an operator's innovation team, or a MiyahThon judge.
-**Date:** Oct 10, 2026 · **Doc-set revision:** v4.9 (Oct 13, 2026) — photo-detection/fisher channel removed (founder decision, 2026-10-13) · **Team:** 4 CS students, Effat University, Jeddah.
+**Date:** Oct 10, 2026 · **Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13) · **Team:** 4 CS students, Effat University, Jeddah.
 
 ---
 
@@ -99,8 +99,10 @@ records. We will return a retrospective on what their last bloom actually cost, 
 and only then discuss a paid pilot. Money asked for at this stage: prize/grant funding to cover
 ~$150–600 of compute and the team's travel, not a product sale.
 
-**The honest ceiling.** A handful of Gulf plants at SAR 15–35k/plant/month is a single-digit-$M
-ARR business — real, fundable, and small. We would rather be precise than impressive.
+**The honest ceiling.** A handful of Gulf plants at SAR 10–20k/plant/month *(ESTIMATED)* is a
+≈ $0.5–1.0M ARR business — real, fundable, and small; the founder cut the ladder ~40% for realism
+and we present the smaller ceiling proudly, not apologetically. We would rather be precise than
+impressive.
 
 **Why this team can do it.** Everything is software on open satellite data plus the plant's own
 exports: ingestion, an explainable cost model, a deterministic controller with tests, a dashboard

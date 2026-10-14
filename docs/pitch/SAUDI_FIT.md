@@ -1,7 +1,7 @@
 # BloomShield v4.2 — Saudi National Fit & Vision 2030 Positioning
 ## The document a Saudi judging panel and a national programme scorer will read against
 
-**Date:** Oct 12, 2026 · **Status:** v4.2 (own content) · **Doc-set revision:** v4.8 (Oct 13, 2026) · **Companion to:** `../problem/PROBLEM_STATEMENT.md`,
+**Date:** Oct 12, 2026 · **Status:** v4.2 (own content) · **Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13) · **Companion to:** `../problem/PROBLEM_STATEMENT.md`,
 `../research/EVIDENCE_LEDGER.md`, `../regulatory/REGULATORY.md`, `../business/GTM.md`,
 `../competition/MIYAHTHON_PLAN.md`, `PROMPT_JUDGES.md`
 
@@ -231,7 +231,7 @@ We do **not** have a procurement vehicle, pre-qualification, an in-Kingdom servi
 a reference plant. That is exactly why the path is **data-first, not contract-first**:
 
 1. **Do not sell a product. Sell a cheap, checkable artefact.** The **P0 Bloom-Cost Retrospective**
-   (SAR 60–120k; `BUSINESS_MODEL.md` §2) is a one-off audit on the plant's *own* records. It can
+   (free for the first plant, then SAR 40–80k; `BUSINESS_MODEL.md` §2) is a one-off audit on the plant's *own* records. It can
    start as a **free/subsidised** deliverable under an NDA, or as a small consultancy/PO that does
    not require a framework — because it is not a capital item and not control-system software.
 2. **Route around the framework, not through it.** A student team does not get onto a framework.

@@ -1,6 +1,6 @@
 # The Full Price & Savings Sheet — every tier, everything itemized
 
-**Doc-set revision:** v4.9 (Oct 13, 2026) · **Status:** prices **ESTIMATED** (grade C) · savings **MODELLED** (grade D) until one plant's own records calibrate them (P0's job). Product ladder: **P0–P4**.
+**Doc-set revision:** v4.10 (Oct 13, 2026) · **Status:** prices **ESTIMATED** (grade C) · savings **MODELLED** (grade D) until one plant's own records calibrate them (P0's job). Product ladder: **P0–P4**. v4.10: software/service ladder reduced ~40% (founder decision); P3 hardware unchanged — market-priced.
 
 ---
 
@@ -8,11 +8,11 @@
 
 | Tier | What they pay (first time) | What they pay (recurring) | What it costs us to deliver | What they save / gain | How the saving happens |
 |---|---|---|---|---|---|
-| **P0** Retrospective | **FREE first plant** (then 60–120k SAR one-off) | — | ~2–4 weeks of analyst time (our largest CAC item) | **The number they never had:** their real bloom-event cost, per event, from their own records; finds past unnecessary CIPs and over-dosing in hindsight | Reconstruct their last 3 bloom seasons from CIP logs, chemical dosing, downtime → the measured C_hit / C_fa pair that calibrates every other tier |
-| **P1** Decision layer | nothing (software only) | **15–35k SAR/month** (mid ≈ 300k/yr) | ~10–15% of revenue (cloud, Copernicus, model upkeep) → **85–90% margin** | **250–400k SAR/season conservative** (400–725k modelled per event — §2) | Forecast → probability at their intake → priced act/wait verdict → response sequencing (mechanisms itemized in §2) |
-| **P2** Advisory integration | **100–300k SAR** one-off (read-only API/historian connection + panel embedding) | **15k SAR/month** | weeks of read-only integration — the switching cost is their data history living in our model | recommendations executed consistently, every decision logged — the audit trail management and regulators ask for | advisory out, read-only in; **no write path to plant control — ever**; plant SOP still governs every conflict |
+| **P0** Retrospective | **FREE first plant** (then 40–80k SAR one-off) | — | ~2–4 weeks of analyst time — **the free P0 IS the first plant's CAC, paid in time not cash** | **The number they never had:** their real bloom-event cost, per event, from their own records; finds past unnecessary CIPs and over-dosing in hindsight | Reconstruct their last 3 bloom seasons from CIP logs, chemical dosing, downtime → the measured C_hit / C_fa pair that calibrates every other tier |
+| **P1** Decision layer | nothing (software only) | **10–20k SAR/month, tiered by capacity** (mid ≈ 180k/yr ≈ $48k ACV); **first pilot season at 50% off** for the reference plant | ~10–15% of revenue (cloud, Copernicus, model upkeep) → **85–90% margin** | **250–400k SAR/season conservative** (400–725k modelled per event — §2) | Forecast → probability at their intake → priced act/wait verdict → response sequencing (mechanisms itemized in §2) |
+| **P2** Advisory integration | **50–150k SAR** one-off (read-only API/historian in, panel out) | **10k SAR/month** | weeks of read-only integration — the switching cost is their data history living in our model | recommendations executed consistently, every decision logged — the audit trail management and regulators ask for | advisory out, read-only in; **no write path to plant control — ever**; plant SOP still governs every conflict |
 | **P3** Sensors / buoy (no-coverage markets only — Saudi excluded, E25) | **sensor package 40–105k SAR** or **complete buoy 100–300k SAR** + install | service contract ≈ **15–30% of hardware value/yr** | hardware resold at 10–20% margin; our real cost is the service visits | closes the satellite's three measured gaps (clouds 48% valid days, 4 km pixels, 1–2 day latency) with continuous local data → sharper p at that intake | component pricing in §1 |
-| **P4** Share-of-savings (alternative to P1) | nothing | **20–30% of verified avoided cost, year 1** | same as P1 + a measurement & verification process | the objection "no saving, no pay" disappears | same engine as P1; fees tied to what their own records confirm was avoided |
+| **P4** Share-of-savings (alternative to P1) | nothing | **15–25% of verified avoided cost, year 1** | same as P1 + a measurement & verification process | the objection "no saving, no pay" disappears | same engine as P1; fees tied to what their own records confirm was avoided |
 
 ---
 
@@ -49,7 +49,7 @@ Modelled worked example (FCI_MODEL §6): plant 100,000 m³/d, tariff 2.5 SAR/m³
 
 **Claimed line (conservative):** **250–400k SAR per season** = one badly-timed production day avoided + 1–2 unnecessary CIPs avoided, across a season with 2–3 events. The modelled per-event total (400–725k) is shown for transparency; the model itself flags the 69% avoidable fraction as "would be over-claiming" and we obey it. The claimed range survives even if only half the mechanisms work.
 
-**Payback:** subscription ≈ 300k SAR/yr → one correct decision (a saved day 250k + a saved CIP 40–60k) = **330k in one season** — **one correct decision per season pays for the year.**
+**Payback:** subscription ≈ 180k SAR/yr (mid-capacity) → one correct decision (a saved day 250k + a saved CIP 40–60k) = **330k in one season** — **one correct decision per season pays for the year, with margin to spare; the anchor got STRONGER at the reduced price.**
 
 ---
 
@@ -58,7 +58,7 @@ Modelled worked example (FCI_MODEL §6): plant 100,000 m³/d, tariff 2.5 SAR/m³
 - **"On what, exactly, are we losing?"** → the table in §2, line by line — production days and CIP cycles are the two big items, not vague "fouling."
 - **"So your system just turns on the DAF we'd turn on anyway?"** → "The equipment is identical; the product is the 48-hour head start. Day-0 switch-on costs a low extra dose; day-3 discovery costs emergency dosing, collapsed filter runs, extra CIPs — and possibly a forced shutdown a prepared plant rides through."
 - **"We barely shut down — why pay?"** → "You don't pay to stop shutdowns — you pay to stop the invisible losses: shortened filter runs, extra CIPs, season-long over-dosing. The free audit proves it first: if your records show no bloom cost, we say so and walk away."
-- **"Prove the savings."** → "P4: we take 20–30% of what your own records confirm was avoided. No verified saving, no fee."
+- **"Prove the savings."** → "P4: we take 15–25% of what your own records confirm was avoided. No verified saving, no fee."
 - **"What's your probability's accuracy?"** → "We hold no accuracy figure and won't invent one — the audit's deliverable is the calibrated threshold on your measured costs."
 
 ---

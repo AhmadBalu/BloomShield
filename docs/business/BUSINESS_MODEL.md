@@ -1,7 +1,15 @@
 # BloomShield v4 — Business Model
 ## Selling avoided bloom cost to SWRO operators
 
-**Date:** Oct 10, 2026 · **Status:** v4.9 (Oct 13, 2026) · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v4.10 (Oct 13, 2026) · **Author:** Ahmd + Hermes
+
+> **v4.10 note (2026-10-13) — pricing ladder reduced (~40% cut).** Founder decision: the v4.9
+> ladder was too aggressive for an unvalidated team. P0 paid tier **SAR 40–80k** (was 60–120k);
+> P1 **SAR 10–20k/plant/month tiered by capacity** (was 15–35k), mid-capacity ACV ≈ **SAR 180k/yr
+> (~$48k)** (was ≈ 300k/$80k), **first pilot season at 50% off for the reference plant**; P2
+> **SAR 50–150k one-off + SAR 10k/month** (was 100–300k + 15k/mo); P4 **15–25%** of verified
+> avoided cost (was 20–30%). P3 unchanged (market-priced hardware). Funding ask **SAR 400k–1M
+> (~$105–265k)** (was 600k–1.5M). Unit economics in §4 recomputed accordingly.
 
 > **v4.9 note (2026-10-13) — P5 removed.** By founder decision, the photo-based bloom
 > identification / fisher-reporting feature (tier **P5**) is **removed from the project** — it is
@@ -25,11 +33,11 @@
 
 | # | Product | What the operator gets | Price (draft) | Type |
 |---|---|---|---|---|
-| **P0** | **Bloom-Cost Retrospective** | One-off audit: what past bloom events cost *this* plant (CIP, chemicals, uptime, membrane amortisation), with assumptions listed | **SAR 60–120k** ($16–32k) | one-time, paid pilot wedge |
-| **P1** | **Fouling-$ Copilot** (forecast-aware decision layer) | **Lead-time + probability alert** (e.g. "bloom at intake in ~8 h, P = 62%"), live FCI, response recommendation governed by the act/wait rule (§2.1), event log, post-event savings report | **SAR 15–35k/plant/month**, tiered by capacity | **recurring — the engine** |
-| **P2** | **Advisory integration** | Read-only data connection (API/historian feed in) + the decision panel embedded in the operator's environment (API/dashboard out). No write path to plant control — ever; plant SOP governs every conflict. Audit trail for regulators | **SAR 100–300k** one-time integration + SAR 15k/month | license + SaaS |
+| **P0** | **Bloom-Cost Retrospective** | One-off audit: what past bloom events cost *this* plant (CIP, chemicals, uptime, membrane amortisation), with assumptions listed | **SAR 40–80k** ($11–21k) | one-time, paid pilot wedge |
+| **P1** | **Fouling-$ Copilot** (forecast-aware decision layer) | **Lead-time + probability alert** (e.g. "bloom at intake in ~8 h, P = 62%"), live FCI, response recommendation governed by the act/wait rule (§2.1), event log, post-event savings report | **SAR 10–20k/plant/month, tiered by capacity** (first pilot season at 50% off for the reference plant) | **recurring — the engine** |
+| **P2** | **Advisory integration** | Read-only data connection (API/historian feed in) + the decision panel embedded in the operator's environment (API/dashboard out). No write path to plant control — ever; plant SOP governs every conflict. Audit trail for regulators | **SAR 50–150k** one-time integration + SAR 10k/month | license + SaaS |
 | **P3** | **Monitoring hardware — sensors or a complete buoy** | Water-quality sensing (chlorophyll-a, phycocyanin, turbidity, TOC) supplied as a **sensor package the customer fits to their own buoy**, or as a **complete monitored buoy**. Feeds the prediction model with local data **where no monitoring network exists** | **ESTIMATED** — sensor package and full-buoy tiers; priced per site. See §2.2 | hardware + installation + service |
-| **P4** | **Share-of-savings option** | Same as P1 with fees tied to verified avoided cost | 20–30% of verified avoided cost, year 1 | alternative to P1 |
+| **P4** | **Share-of-savings option** | Same as P1 with fees tied to verified avoided cost | 15–25% of verified avoided cost, year 1 | alternative to P1 |
 
 **Why P0 first:** operators do not buy metrics they cannot check. A retrospective on *their own*
 records is the cheapest way to make the number credible — and it is the same work as the M2
@@ -93,14 +101,21 @@ this a resilience story for Saudi regulators, not just an efficiency story for a
 
 | Line | Value | Note |
 |---|---|---|
-| ACV per plant (P1, mid-capacity) | SAR 300k (~$80k) | SAR 25k/month |
+| ACV per plant (P1, mid-capacity) | SAR 180k (~$48k) | SAR 15k/month mid-capacity (tiered 10–20k); first pilot season at 50% off for the reference plant |
 | Incremental COGS | ~10–15% | cloud + Copernicus access + model maintenance |
-| **Gross margin** | **~85–88% on software (P0–P2)** | hardware (P3) carries materially lower margin and is quoted per site |
-| CAC (P0-led, high-touch B2B) | SAR 150–400k | 3–6 months of selling, one plant per quarter realistically |
-| Payback | 6–16 months | improving as the reference plant shortens the cycle |
+| **Gross margin** | **~85–90% on software (P0–P2)** | hardware (P3) carries materially lower margin and is quoted per site |
+| CAC — first plant | **The free P0 is the first plant's CAC** | paid in analyst time, not cash — this is why P0 stays free: it is both the wedge and the acquisition cost |
+| CAC — referral plants (target) | **≤ SAR 100–150k** | the reference plant carries the proof burden; subsequent plants sell on its verified avoided cost |
+| Payback | **8–16 months** | improving as the reference plant shortens the cycle |
 | Renewal logic | Switching cost rises with history depth (their hydrography + fouling history lives in our model) | target >90% gross retention |
 
-**Ceiling, stated honestly:** 10–20 plants in the Gulf over 5 years ≈ **single-digit-$M ARR**.
+**Anchor line (stronger at the lower price):** one correct decision per season — a saved
+production day (250k) + avoided CIPs — is **SAR 250–400k conservative**; that still covers the
+annual subscription (mid ≈ 180k/yr) with margin. At the reduced price the anchor got **stronger**,
+not weaker.
+
+**Ceiling, stated honestly:** 10 plants ≈ **SAR 1.8M ARR (≈ $0.5M)**; 20 plants ≈ **SAR 3.6M
+(≈ $1.0M ARR)** — the ceiling is **about $1M ARR**.
 That is a real, fundable, niche B2B software business — not a venture-scale unicorn. Saying this
 out loud is a feature: judges and plant managers both punish inflation.
 
@@ -129,8 +144,8 @@ not into a vacuum — a harder sale, and a more defensible one.
 | Milestone | Date | Honest revenue | Ask |
 |---|---|---|---|
 | MiyahThon final | Dec 14–16, 2026 | **SAR 0** — concept + working demo + one LOI | Prize (non-dilutive) + mentor intros |
-| Senior project | Semester 2027 | **SAR 0–120k** if the retrospective converts to a paid P0 | University/partner support |
-| Pre-seed | 2027 | **SAR 0 recurring; 1 paid pilot** | SAR 600k–1.5M (~$160–400k) to fund one plant integration + 2 hires |
+| Senior project | Semester 2027 | **SAR 0–80k** if the retrospective converts to a paid P0 | University/partner support |
+| Pre-seed | 2027 | **SAR 0 recurring; 1 paid pilot** | SAR 400k–1M (~$105–265k) — lighter build: one plant integration + 2 hires |
 | Seed-ready | post-pilot | 2–4 plants on P1 | Only if the pilot shows verified avoided cost |
 
 ---
@@ -139,7 +154,7 @@ not into a vacuum — a harder sale, and a more defensible one.
 
 | Risk | Severity | Mitigation |
 |---|---|---|
-| Long B2B cycle; water procurement is slow | High | Mentor intros; P0 wedge is cheap and fast; share-of-savings (P3) removes budget friction |
+| Long B2B cycle; water procurement is slow | High | Mentor intros; P0 wedge is cheap and fast; share-of-savings (P4) removes budget friction |
 | Operator does not believe a new metric | High | P0 on their own records before any subscription talk; publish model error openly |
 | Data governance blocks access | High | Design for on-premise/aggregated ingestion; NDA-first; never request raw operational dumps |
 | Niche ceiling | Medium | Accept and state it; grow by adding hazards (turbidity events, oil, brine intrusion), not by pretending to be bigger |
