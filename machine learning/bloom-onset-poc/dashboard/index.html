@@ -126,7 +126,7 @@
 <script src="data.js"></script>
 <script>
 const BOOT = DASHBOARD_DATA;
-const START = (D) => {
+const START = (DATA) => {
   const R = DATA.rows, LOG = DATA.log, M = DATA.meta, H = 7;
   const rowsByDate = {}; R.forEach((r,i)=>rowsByDate[r.date]=i);
   const fmt = s => new Date(s+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
