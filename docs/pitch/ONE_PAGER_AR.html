@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>BloomShield — صفحة واحدة</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, system-ui, sans-serif; color: #1c1c1e; margin: 0; line-height: 1.6; }
+  .sheet { max-width: 780px; margin: 0 auto; padding: 18px 20px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #0f766e; padding-bottom: 10px; }
+  h1 { font-size: 26px; margin: 0; color: #0f766e; letter-spacing: -.5px; }
+  .sub { font-size: 12.5px; color: #4b5563; margin-top: 3px; }
+  .kicker { font-size: 11.5px; color: #6b7280; text-align: left; direction: ltr; }
+  h2 { font-size: 14px; margin: 16px 0 6px; color: #0f766e; }
+  p { font-size: 12.5px; margin: 0 0 8px; }
+  .lead { font-size: 13px; background: #f0fdfa; border-right: 4px solid #0f766e; padding: 9px 11px; border-radius: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 6px; }
+  .cell { border: 1px solid #e5e7eb; border-radius: 6px; padding: 7px 9px; }
+  .cell b { font-size: 16px; color: #0f766e; display: block; }
+  .cell span { font-size: 11.5px; color: #374151; }
+  .grade { font-size: 10px; color: #6b7280; }
+  ul { margin: 4px 0 0; padding-right: 18px; font-size: 12.5px; }
+  li { margin-bottom: 3px; }
+  .no { color: #9a3412; }
+  .ask { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 6px; padding: 10px 12px; margin-top: 10px; }
+  footer { border-top: 1px solid #e5e7eb; margin-top: 14px; padding-top: 8px; font-size: 11px; color: #6b7280; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div>
+    <h1>BloomShield</h1>
+    <div class="sub">طبقة قرار قبل أن يصل الازدهار — لتحلية المياه</div>
+  </div>
+  <div class="kicker">
+    فريق ٤ طلاب علوم حاسب<br>جامعة عفت — جدة<br>MiyahThon 2026
+  </div>
+</header>
+
+<h2>المشكلة</h2>
+<p class="lead">
+أغسطس ٢٠٢١: ازدهار طحالب ضرب مأخذ <b>الشعيبة</b> وتوقف نظام التناضح العكسي بالكامل —
+خسارة <b>~٢٨٪ من الإنتاج اليومي</b>. السبب المسجّل: <b>انسداد المعالجة الأولية وارتفاع SDI</b>،
+لا موت الأغشية. الخسارة الحقيقية = <b>وقت تشغيل وكيماويات</b>، وعامل الضغط هو <b>سرعة الاستجابة</b>.
+<span class="grade">(مقاس — مصدر منشور)</span>
+</p>
+
+<h2>ما نبنيه — ودقّة الادعاء</h2>
+<p>
+التنبؤ موجود ولله الحمد: المحطات الكبرى عندها نماذج تنبّه قبل ٢٤–٧٢ ساعة.
+<b>نحن لا نبيع تنبؤًا.</b> نحن <b>طبقة القرار</b> فوقه: نقرر <b>نتحرك الآن أم ننتظر</b>،
+و<b>نختار أي طريقة</b> من الطرق القياسية نشغّل حسب <b>نوع الطحلب</b>.
+</p>
+<p>
+القرار عتبة اقتصادية: مع خسارة حدث غير مستعد <b>≈ ٨٩٧ ألف ريال</b> وإنذار كاذب <b>≈ ٢٥ ألف ريال</b>،
+فإن <b>p* ≈ ٩٪</b> — أي احتمال منخفض نسبيًا يكفي للتحرك.
+<span class="grade">(تقديري · محاكاة صحيحة فقط عندما R ≥ ٩)</span>
+</p>
+
+<h2>ما أثبتناه فعليًا (بيانات حقيقية، مفتوحة)</h2>
+<div class="grid">
+  <div class="cell"><b>٠٫٨٨٧</b><span>دقة التصنيف AUC على ٥٧٢ يومًا لم يرها النموذج</span> <span class="grade">مقاس</span></div>
+  <div class="cell"><b>٦٩٫٤٪ @ ٥٥٫٨٪</b><span>دقة / تغطية عند عتبة ٩٪</span> <span class="grade">مقاس</span></div>
+  <div class="cell"><b>٧–١٢ يوم</b><span>مهلة التحذير الأول (٦ من ٨ أحداث كبيرة)</span> <span class="grade">مقاس</span></div>
+  <div class="cell"><b>٦٨ حدثًا</b><span>سجل ازدهارات موثّق (٤ أرصفة، ٢٠١٣–٢٠٢٦)</span> <span class="grade">مقاس</span></div>
+</div>
+
+<h2>الحد الأدنى من الحساسات</h2>
+<ul>
+  <li><b>~٥–٩ آلاف دولار</b> مرة واحدة: فلوروميتر كلوروفيل عند المأخذ + مضاد ترسّب.</li>
+  <li>العكارة من <b>SCADA الموجود</b> = صفر. ودرجة الحرارة: <b>الأقمار تكفي</b> (تحققنا: ارتباط ٠٫٩٩٩).</li>
+  <li>قنوات إضافية (مغذيات، pH) أعطت <b>+٠٫٠٠٩ AUC</b> فقط — لا نطلب شراءها.
+  <span class="grade">(كل الأرقام المالية تقديرية، ليست عرض سعر)</span></li>
+</ul>
+
+<h2>ما لا ندّعيه (بصراحة)</h2>
+<ul class="no">
+  <li>لا نتنبأ بالازدهار، ولا نتحكم بحمل الترسّب، ولا نكشف السموم.</li>
+  <li>الأرقام أعلاه من كاليفورنيا — <b>لا نملك أي قياس على مياه الخليج بعد</b>.</li>
+  <li>لا يوجد أي مسار تحكم في النظام: <b>يوصي فقط، والمحطة تقرر</b>.</li>
+</ul>
+
+<div class="ask">
+  <b>ما نطلبه:</b> محطة واحدة، وبياناتها — ١٢–٢٤ شهرًا من الإنتاج والجرعات والـCIP والعكارة.
+  مقابل ذلك نرجع لكم <b>تحليلًا بأثر رجعي لما كلّفه آخر ازدهار فعليًا — مجانًا وتحت NDA</b>.
+  لا نطلب مالًا اليوم؛ نطلب <b>بيانات</b>.
+</div>
+
+<footer>
+  <span>نموذج بحثي — ليس نظام تشغيل.</span>
+  <span>بيانات: SCCOOS/CALOOS · Sentinel-3A OLCI · Open-Meteo (SST) · NOAA C-HARM</span>
+</footer>
+
+</div>
+</body>
+</html>
