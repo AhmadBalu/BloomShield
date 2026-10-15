@@ -51,6 +51,19 @@ Parity check: JSON-tree inference vs scikit-learn max abs difference **1.6e-09**
 - **Bloom history** — 68 bloom periods at Newport (and 76 / 31 / 51 at Scripps, Stearns Wharf, Santa Monica) from 2005–2026: filterable event table with per-event peak/duration/tier, events-per-year and seasonality bars, and the monthly p90 thresholds behind the definition
 - **Plant view** — the calm, client-facing wording: one status, one recommendation, what the tiers mean, and the single ask (intake instrument + operating log)
 
+## Projected paths (per pass)
+
+After every satellite pass the map draws, for each detected patch, a **72 h projected drift path**:
+
+- Advection = CMEMS surface current (Open-Meteo marine, keyless) + windage at 1% of the 10 m wind rotated 25° right
+  (northern-hemisphere Ekman deflection), 1-hour Euler steps
+- The shaded band spans **current-only → 2% / 30°** — the honest spread, ≈±15–20 km at 24 h
+- Table columns: detected date · position · peak · bearing · speed (km/day) · distance to intake now / +24 h / +72 h ·
+  ETA if the path closes within 10 km · verdict (approaching / holding / diverging)
+- **Validation status:** tested against pass-to-pass movement on this record — only 6 patch pairs matched and observed
+  displacement spanned 0.9–43 km/day with scattered bearings, so it is labelled a planning aid, not a certified forecast.
+  No path output feeds the onset model (the transport→pier correlation was null).
+
 ## Tiers shown
 
 - `QUIET` — no signal

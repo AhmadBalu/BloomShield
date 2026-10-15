@@ -4,6 +4,10 @@ const UA = { "User-Agent": "BloomShield/1.0 (research; contact: ahmd@effat.edu.s
 
 /** tiny in-process TTL cache — the station CSV is ~10 MB, don't refetch on every page load */
 const CACHE = new Map<string, { at: number; val: unknown }>();
+export function cachedField<T>(key: string, ttlMs: number, fn: () => Promise<T>): Promise<T> {
+  return cached(key, ttlMs, fn);
+}
+
 function cached<T>(key: string, ttlMs: number, fn: () => Promise<T>): Promise<T> {
   const hit = CACHE.get(key);
   if (hit && Date.now() - hit.at < ttlMs) return Promise.resolve(hit.val as T);

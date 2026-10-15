@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { fetchStation, fetchSST, fetchSatellite, fetchHarm, fetchSatelliteMap } from "@/lib/sources";
+import { buildDriftPaths } from "@/lib/drift";
 import bloomHistory from "../../../../public/bloom_history.json";
 import fallback from "../../../../public/fallback_station.json";
 import { predict } from "@/lib/predict";
@@ -45,6 +46,14 @@ export async function GET(req: Request) {
   let map: Awaited<ReturnType<typeof fetchSatelliteMap>> = { hotspots: [], passes: [], blooms: [], region: { latMin: 32.85, latMax: 33.75, lonMin: -118.15, lonMax: -116.95 } };
   try { map = await fetchSatelliteMap(21); } catch (e: any) { errors.push(`map: ${e.message}`); }
 
+  // ---- drift projections: where every bloom patch on the most recent passes is heading ----
+  let drift: Awaited<ReturnType<typeof buildDriftPaths>> = [];
+  try {
+    const latest = [...new Set(map.blooms.map((b) => b.date))].sort().slice(-3);   // latest 3 passes
+    const targets = map.blooms.filter((b) => latest.includes(b.date)).slice(0, 24);
+    drift = await buildDriftPaths(targets.map((b) => ({ id: b.id, lat: b.lat, lon: b.lon, date: b.date })));
+  } catch (e: any) { errors.push(`drift: ${e.message}`); }
+
   const last30 = stationFilled.slice(-30).map((d) => ({ date: d.date, chl: d.chl, temp: d.temp }));
 
   return NextResponse.json({
@@ -64,6 +73,7 @@ export async function GET(req: Request) {
     satellite,
     harm,
     map,
+    drift,
     history: bloomHistory,
     model: MODEL.metrics,
     thresholds: MODEL.thresholds,

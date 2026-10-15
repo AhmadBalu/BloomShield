@@ -8,6 +8,13 @@ export type BloomPatch = {
   pixels: number; radiusKm: number; distanceToIntakeKm: number; trend: "closing" | "opening" | "steady";
 };
 export type Region = { latMin: number; latMax: number; lonMin: number; lonMax: number };
+export type Waypoint = { hours: number; lat: number; lon: number; distanceToIntakeKm: number };
+export type DriftPath = {
+  patchId: string; startLat: number; startLon: number; bearingDeg: number; speedKmDay: number;
+  path: Waypoint[]; envelope: { hours: number; low: [number, number]; high: [number, number] }[];
+  distanceNowKm: number; distance24Km: number; distance72Km: number;
+  approaching: boolean; etaHours: number | null; note: string;
+};
 
 const COAST: [number, number][] = [
   [34.55, -120.65], [34.45, -120.30], [34.42, -119.90], [34.38, -119.60], [34.35, -119.45],
@@ -33,13 +40,23 @@ const SITES = [
   { key: "carlsbad", name: "Carlsbad SWRO intake", role: "plant", lat: 33.140, lon: -117.340 },
 ];
 
+function shownBloomsSafe(id: string, blooms: BloomPatch[], highlightDate?: string | null): boolean {
+  const b = blooms.find((x) => x.id === id);
+  if (!b) return false;
+  return highlightDate ? b.date === highlightDate : true;
+}
+
 export function CoastMap({
-  hotspots = [], blooms = [], region, highlightDate,
+  hotspots = [], blooms = [], drift = [], region, highlightDate,
 }: {
-  hotspots?: Hotspot[]; blooms?: BloomPatch[]; region?: Region; highlightDate?: string | null;
+  hotspots?: Hotspot[]; blooms?: BloomPatch[]; drift?: DriftPath[]; region?: Region; highlightDate?: string | null;
 }) {
   const [hover, setHover] = useState<{ x: number; y: number; text: string } | null>(null);
   const [layer, setLayer] = useState<"patches" | "pixels">("patches");
+  const [showPaths, setShowPaths] = useState(true);
+
+  const shownDrift = (highlightDate ? drift.filter((d) => blooms.find((b) => b.id === d.patchId)?.date === highlightDate) : drift)
+    .filter((d) => shownBloomsSafe(d.patchId, blooms, highlightDate));
 
   const shownPixels = highlightDate ? hotspots.filter((h) => h.date === highlightDate) : hotspots;
   const shownBlooms = highlightDate ? blooms.filter((b) => b.date === highlightDate) : blooms;
@@ -63,6 +80,9 @@ export function CoastMap({
         <button className="tab"
                 style={{ borderBottomColor: layer === "pixels" ? "var(--accent)" : "transparent", color: layer === "pixels" ? "var(--text)" : "var(--muted)" }}
                 onClick={() => setLayer("pixels")}>Raw chlorophyll pixels</button>
+        <button className="tab"
+                style={{ borderBottomColor: showPaths ? "var(--accent)" : "transparent", color: showPaths ? "var(--text)" : "var(--muted)" }}
+                onClick={() => setShowPaths(!showPaths)}>{showPaths ? "✓" : ""} 72 h projected paths</button>
       </div>
 
       <div className="mapwrap">
@@ -113,6 +133,31 @@ export function CoastMap({
             );
           })}
 
+          {/* projected drift paths for the shown patches */}
+          {showPaths && shownDrift.map((d) => {
+            const pts = d.path.map((w) => xy(w.lat, w.lon));
+            const line = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+            const env = d.envelope.map((e) => xy(e.high[0], e.high[1]));
+            const envBack = [...d.envelope].reverse().map((e) => xy(e.low[0], e.low[1]));
+            const conePts = [...env, ...envBack].map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+            const end = pts[pts.length - 1];
+            const col = d.approaching ? "#a8443a" : "#6b6a63";
+            return (
+              <g key={`drift-${d.patchId}`} opacity="0.95"
+                 onMouseEnter={() => setHover({
+                   x: end[0], y: end[1],
+                   text: `projected path · bearing ${d.bearingDeg}° · ${d.speedKmDay} km/day · intake ${d.distanceNowKm} → ${d.distance24Km} km (24 h) → ${d.distance72Km} km (72 h)${d.etaHours ? ` · ETA ≈ ${d.etaHours} h` : ""}`,
+                 })}>
+                <polygon points={conePts} fill={`${col}18`} stroke="none" />
+                <polyline points={line} fill="none" stroke={col} strokeWidth="1.6" strokeDasharray="4 3" />
+                {pts.filter((_, i) => i > 0 && i % 4 === 0).map(([x, y], i) => (
+                  <circle key={i} cx={x} cy={y} r="2" fill={col} />
+                ))}
+                <circle cx={end[0]} cy={end[1]} r="4.5" fill="none" stroke={col} strokeWidth="1.6" />
+              </g>
+            );
+          })}
+
           {SITES.map((s) => {
             const [x, y] = xy(s.lat, s.lon);
             const isPlant = s.role === "plant";
@@ -147,6 +192,7 @@ export function CoastMap({
         <span><i style={{ background: "rgba(217,138,79,0.8)" }} />detected bloom patch (circle ≈ extent)</span>
         <span><i style={{ background: "#b3472f" }} />strong patch (peak ≥ 10 µg/L)</span>
         <span>dashed = monitored region · 5–10 km coastal land-mask applies</span>
+        <span><i style={{ background: "#6b6a63" }} />72 h projected drift path (shaded = spread between current-only and 2% windage)</span>
       </div>
     </div>
   );

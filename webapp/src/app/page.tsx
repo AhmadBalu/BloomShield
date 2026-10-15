@@ -74,6 +74,14 @@ export default function Home() {
   const hotspots = (data.map?.hotspots ?? []) as { lat: number; lon: number; chl: number; date: string }[];
   const blooms = (data.map?.blooms ?? []) as { id: string; date: string; lat: number; lon: number; peak: number; mean: number; pixels: number; radiusKm: number; distanceToIntakeKm: number; trend: "closing" | "opening" | "steady" }[];
   const region = data.map?.region as { latMin: number; latMax: number; lonMin: number; lonMax: number } | undefined;
+  const drift = (data.drift ?? []) as {
+    patchId: string; startLat: number; startLon: number; bearingDeg: number; speedKmDay: number;
+    path: { hours: number; lat: number; lon: number; distanceToIntakeKm: number }[];
+    envelope: { hours: number; low: [number, number]; high: [number, number] }[];
+    distanceNowKm: number; distance24Km: number; distance72Km: number;
+    approaching: boolean; etaHours: number | null; note: string;
+  }[];
+  const patchById = Object.fromEntries(blooms.map((b) => [b.id, b]));
   const sites = (data.history?.sites ?? {}) as Record<string, SiteHistory>;
 
   const kpis = [
@@ -200,7 +208,7 @@ export default function Home() {
                         onClick={() => setMapDate(ps.date)}>{ps.date.slice(5)}</button>
               ))}
             </div>
-            <CoastMap hotspots={hotspots} blooms={blooms} region={region} highlightDate={mapDate} />
+            <CoastMap hotspots={hotspots} blooms={blooms} drift={drift} region={region} highlightDate={mapDate} />
             <p className="small" style={{ marginTop: 12 }}>
               Sentinel-3A OLCI chlorophyll (300 m – 1 km). Detected patches = contiguous pixels ≥ 3 µg/L (8-connected on
               the product grid, 0.0375° ≈ 3.5–4 km), minimum 4 pixels; circle radius is the patch&apos;s effective extent, and patches
@@ -210,6 +218,53 @@ export default function Home() {
               leaves the last 5–10 km invisible. Individual nearshore values can also be inflated by land-adjacency and
               glint effects (values above 100 µg/L are discarded as artifacts) — read patch presence and movement, not
               the exact number.
+            </p>
+          </div>
+          <div className="card" style={{ marginTop: 18 }}>
+            <h3>Where each bloom is heading — projected paths (latest passes)</h3>
+            {drift.length === 0 ? (
+              <p className="small">No patch in the latest passes to project.</p>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th>detected</th><th>position</th><th>peak</th><th>bearing</th><th>speed</th>
+                    <th>intake now</th><th>+24 h</th><th>+72 h</th><th>ETA</th><th>verdict</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...drift].sort((a, b) => a.distance72Km - b.distance72Km).map((d) => {
+                    const b = patchById[d.patchId];
+                    return (
+                      <tr key={d.patchId}>
+                        <td className="mono">{b?.date ?? "—"}</td>
+                        <td className="mono">{d.startLat.toFixed(2)}N {Math.abs(d.startLon).toFixed(2)}W</td>
+                        <td>{b ? b.peak.toFixed(1) : "—"}</td>
+                        <td>{d.bearingDeg}°</td>
+                        <td>{d.speedKmDay} km/day</td>
+                        <td>{d.distanceNowKm} km</td>
+                        <td>{d.distance24Km} km</td>
+                        <td><b>{d.distance72Km} km</b></td>
+                        <td>{d.etaHours ? `${d.etaHours} h` : "—"}</td>
+                        <td style={{ color: d.approaching ? "var(--red)" : "var(--muted)", fontWeight: d.approaching ? 600 : 400 }}>
+                          {d.approaching ? "approaching intake" : d.distance72Km > d.distanceNowKm + 2 ? "diverging" : "holding"}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+            <p className="small" style={{ marginTop: 10 }}>
+              Paths integrate the CMEMS surface current with windage at 1% of the 10 m wind rotated 25° right (northern-hemisphere
+              Ekman deflection), 1-hour steps over 72 h. The shaded band on the map spans current-only to 2% / 30° — the honest
+              spread, roughly ±15–20 km at 24 h, with directional skill expected around 70–75%.
+              <br /><br />
+              <b>Validation status:</b> we tested the paths against real pass-to-pass movement on this record. Only 6 patch pairs
+              matched across consecutive passes, and observed displacement ranged 0.9–43 km/day with bearings scattered across all
+              quadrants — at this patch density the matching is ambiguous and the sample is too small to certify the model. Treat
+              the projected path as a planning aid (where the water is going), not as a validated forecast of this specific patch.
+              The transport→pier correlation was also tested and found null, so no path output feeds the onset model.
             </p>
           </div>
           <div className="card" style={{ marginTop: 18 }}>
