@@ -65,8 +65,26 @@ than leaving a tempting one-site number in the record.
 |---|---|
 | Sentinel-3A OLCI chlorophyll | in the stack for tracking; **never a model feature** (satellite-only = no skill) |
 | VIIRS chlorophyll (SNPP/NOAA-20, SQ 4km) | available free; equivalent class to S3A; the earlier partial-VIIRS feature test was ≈neutral |
-| **Kd490 gap-filled (DINEOF), SPM 2km gap-filled** | **exist free** (CoastWatch: `noaacwNPPN20S3AkdSCIDINEOFDaily`, `noaacwNPPN20S3AspmSCIDINEOF2kmDaily`) — a free turbidity/clarity proxy with cloud gaps filled. **We could not fetch long series**: ERDDAP requests over ~20 s die behind this network's proxy (verified: 10-day windows work, 3-month+ windows 502). Untested, not rejected. Fetch path: Copernicus Marine (free registration) or many small chunks |
+| **Gap-filled Kd490 + SPM — tested, do not expect help** | see the dedicated result below |
+| **Kd490 gap-filled (DINEOF), SPM 2km gap-filled** | **exist free** (CoastWatch: `noaacwNPPN20S3AkdSCIDINEOFDaily`, `noaacwNPPN20S3AspmSCIDINEOF2kmDaily`) — a free turbidity/clarity proxy with cloud gaps filled. **Fetchable, but flaky**: this network's proxy 502s roughly half of all attempts; quarterly chunks *do* return (~90 rows in 5–10 s) once retried with backoff (verified: 15 chunks in 90 s after fixing the retry logic). The first attempt failed only because it retried 3× with a 3 s fixed delay — an access-path fix, not a data wall. Feature value: tested below |
 | **SMOS sea-surface salinity** | **unusable at coastal sites** — fetched the full 2013–2026 series successfully and every value at 33.6 N, −118.1 W is NaN/flagged (coastal contamination in a 0.25°/3-day product). Salinity stays an in-situ channel if it matters |
+
+### Gap-filled satellite products — fetched and tested (the last open question)
+
+Both were fully fetched in the end (quarterly chunks + retry/backoff; the earlier failure was my retry
+logic, not an access wall) and tested on the 2019+ record, 11 sliding holdouts, feature = level + 7-day
+mean + 7-day diff + 30-day anomaly:
+
+| product | coverage | ΔAUC | windows improved | p |
+|---|---|---|---|---|
+| Kd490 gap-filled (DINEOF, 9km) | **100%** of days 2019-01→2026-06 | +0.0054 | 7/11 | 0.702 |
+| SPM gap-filled (DINEOF, 2km suspended particulate) | 98% | +0.0031 | 5/11 | 0.647 |
+| both together | — | +0.0058 | 6/11 | 0.532 |
+
+**Verdict: noise.** Even a 100%-coverage, cloud-gap-filled clarity/turbidity product adds nothing to
+onset prediction. Two practical notes for anyone reusing these: (1) the SPM product carries **unphysical
+fill values** (raw max 9.9e33) that must be masked before use; (2) gap-filled means continuous, which is
+genuinely useful for *monitoring*, just not for this model.
 
 ### What this means (plainly)
 
