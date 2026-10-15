@@ -39,6 +39,16 @@ Everything in Version A, plus the layers that buy lead time, heading, ETA and sp
 
 **Expected performance:** 73–78% episode-level dispatch precision; heading correct >85% (24 h) where radar coverage exists; lead time of days-to-weeks at the intake.
 
+## Expected performance numbers (estimates, with basis)
+
+| Version | Alert precision | Recall | Episode (DISPATCH) precision | Basis |
+|---|---|---|---|---|
+| Free satellite+SCADA only (no purchase) | 55–65% | 45–60% | 60–70% | satellite-proxy labels cost skill (dust, masking, 4-km pixels); anchored on Carlsbad measured drop when features degrade |
+| **Version A (good enough)** | **70–75%** | 50–60% | **73–78%** | Carlsbad measured 69.4% with pier-at-35-km data; intake-local data removes the distance tax (+2–5 pts); CUSUM adds ~4 pts at episode level (measured there) |
+| **Version B (best)** | **73–78%** | 55–65% | **78–85%** | A + species/TEP labels cleaning the target (+1–3 pts) + true local lead-time features (+1–2 pts); ceiling arithmetic caps per-day precision near 79% at AUC 0.89 — episode-level is where B's gain shows |
+
+These are ESTIMATES anchored on measured results (69.4% same-site, 73% dispatch, 58% transfer with zero-label recalibration, +0.009 AUC from extra physical channels = the negative that justifies not buying more channels). Per the no-invented-numbers rule: every figure traces to either a measured run or a published anchor; nothing above has been measured on Saudi data yet — the free audit is what converts these estimates into plant-specific numbers.
+
 ## The decision rule (what we tell the plant)
 
 - Start with the **15k audit** of their SCADA history (free for us to run — P0). It tells everyone which version they actually need.
