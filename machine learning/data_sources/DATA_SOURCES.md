@@ -33,6 +33,12 @@
 | Copernicus forecast `GLOBAL_ANALYSISFORECAST_BGC_001_028` | 0.25° daily chl forecast | FREE-REG | same | coarse, useful context |
 | OC-CCI | 4km, 1997→ merged multi-sensor | FREE | oceancolour.org THREDDS | ⚠️ endpoint intermittently broken; use Copernicus mirror |
 
+**Land mask is mandatory.** The S3A OLCI product does not reliably mask land: inland water and
+land-adjacent pixels return valid-looking chlorophyll (measured in the CA box: land pixels averaged
+21.9 µg/L and peaked at 99.9, while genuine ocean pixels averaged 0.21 µg/L with max 2.9). Any
+detection or box-mean computed on this product must first be masked seaward of a coastline polyline,
+or it will report 100 µg/L "blooms" over reservoirs. Gulf box: 31% of pixels were land.
+
 **Satellite physics limits (know before claiming anything):** near-shore 5–10 km land-masked; ~40% no-data days (cloud/dust); chl algorithm biased in optically-complex Case-2 waters; Red Sea needs the Brewin 2015 regional correction; slicks read LOW ×4 (Omand 2012).
 
 ## 3. Currents & drift (the trajectory layer)

@@ -57,6 +57,32 @@ Verdict unchanged: satellite-only daily onset is not deployable. But SST is conf
 a free, high-quality feature family, and it upgrades the Saudi feature spec: **satellite SST
 (free) + satellite climatology (free) + intake chlorophyll probe (the one paid sensor that matters).**
 
+## 3c. Land-mask correction (2026-10-15, after the CA dashboard land bug)
+
+The CA map exposed that the S3A OLCI product leaves land-adjacent and inland pixels carrying
+valid-looking chlorophyll. The Gulf box (26.5–28.0°N, 48.5–50.5°E) was measured: **31% of its
+daily pixels were on land** (mean 896 px/day unmasked vs 616 px/day seaward), inflating the box
+mean from 2.35 to 4.12 µg/L.
+
+Re-ran the whole Gulf experiment with an ocean mask:
+
+| variant | holdout | model AUC | persistence AUC |
+|---|---|---|---|
+| unmasked (original) | 221 d | 0.551 | 0.534 |
+| **ocean-masked, chl only** | 217 d | **0.545** | 0.614 |
+| ocean-masked + SST features | 105 d | **0.244** | 0.666 |
+
+**The verdict is unchanged: no skill either way** — masking the land did not rescue the
+satellite-only onset model, and in fact the persistence baseline beats it outright once land
+pixels are gone. The data-quality conclusion in §3 stands on its own.
+
+**One earlier claim is retracted:** §3b reported that adding SST features lifted the Gulf model to
+AUC 0.683. On the masked series that does not reproduce (0.244 on 105 holdout days, below chance).
+The 0.683 was measured on the unmasked joint series with a different holdout size — it was
+sample-unstable, not a real gain. Satellite SST remains a *clean signal* (autocorr 0.999) and a
+defensible in-situ substitute on that evidence alone, but it is **not** established as a
+Gulf onset-model improvement.
+
 ## 4. What still works from this experiment
 
 1. **Climatology is solid:** monthly means, the May peak (6.3 mg/m³ vs 2.8 winter low), bloom seasonality — computed from 6+ years of data, immediately useful for the seasonal risk calendar
