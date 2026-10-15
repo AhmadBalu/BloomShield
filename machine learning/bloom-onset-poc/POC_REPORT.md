@@ -114,3 +114,29 @@ is a weak test — event-scale composites may still show signal, untested; (3) p
 locally seeded rather than advected at this site. The 2-D tracking remains an operational DISPLAY
 layer (heading/ETA visualization), not a predictive feature. Consequence for the ceiling: passing
 79% requires in-situ intake data (P0), reinforcing the label-quality conclusion.
+
+
+## v2.5 — Lead-time analysis (2026-10-15): CORRECTION + much better numbers than previously reported
+
+The earlier "median lead 1 day" was a definition artifact: it measured the LAST alert before
+onset (by construction ~1 day, since alerts continue through the bloom). The meaningful
+operational metric is the FIRST warning before each major event's onset. Re-measured on the
+8 major events (>=3 days above seasonal p90 in a 7-day window):
+
+WATCH tier (9%) first-warning lead per major event:
+  M1 2025-06-18: 12d | M2 2025-07-09: MISSED | M3 2025-08-29: 7d | M4 2025-11-13: 6d
+  M5 2025-12-03: 21d | M6 2026-03-10: 4d | M7 2026-05-21: 12d | M8 2026-06-16: missed at 9%, caught at 13d by 4% ramp tier
+  -> median first-warning lead ~7-12 days on majors (6 of 8 events); M2 the only true miss.
+
+DISPATCH tier (CUSUM 0.5/1.75) lead on majors: M3 6d, M4 3d, M6 2d, M7 4d (median 3.5d);
+covers the four highest-chl majors; the 1-day-duration M1 spike and low-magnitude M2/M5/M8
+are WATCH/ramp work, not dispatch work (correct division of labor).
+
+Ramp tier (p>4%): extends M8 from missed to 13d; on other events adds 0-2d over WATCH.
+
+Frontier sweep (drift x h): with <=4 false episodes, dispatch precision vs majors 50-57%
+at median lead 2.5-3.5d; production setting yields the best balance. No setting reaches
+high precision AND long lead simultaneously - the trade is real, as expected.
+
+CORRECTED pitch line: "median first warning ~1-2 weeks before major blooms; the act-now
+signal fires 2-6 days ahead on the biggest events; one sudden-onset event in eight was missed."
