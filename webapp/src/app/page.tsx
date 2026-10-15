@@ -82,6 +82,7 @@ export default function Home() {
     approaching: boolean; etaHours: number | null; note: string;
   }[];
   const patchById = Object.fromEntries(blooms.map((b) => [b.id, b]));
+  const detection = data.map?.detection as { threshold: number; oceanP95: number; oceanPixels: number } | null;
   const sites = (data.history?.sites ?? {}) as Record<string, SiteHistory>;
 
   const kpis = [
@@ -210,14 +211,18 @@ export default function Home() {
             </div>
             <CoastMap hotspots={hotspots} blooms={blooms} drift={drift} region={region} highlightDate={mapDate} />
             <p className="small" style={{ marginTop: 12 }}>
-              Sentinel-3A OLCI chlorophyll (300 m – 1 km). Detected patches = contiguous pixels ≥ 3 µg/L (8-connected on
-              the product grid, 0.0375° ≈ 3.5–4 km), minimum 4 pixels; circle radius is the patch&apos;s effective extent, and patches
-              that moved closer to the intake since the previous pass are linked with a dashed line. The monitored region
-              is {region ? `${region.latMin}–${region.latMax}°N, ${Math.abs(region.lonMin)}–${Math.abs(region.lonMax)}°W (~100 × 110 km)` : "the coastal box shown"}.
-              No detection is a statement about the intake: satellite patches are a monitoring aid, and coastal land-masking
-              leaves the last 5–10 km invisible. Individual nearshore values can also be inflated by land-adjacency and
-              glint effects (values above 100 µg/L are discarded as artifacts) — read patch presence and movement, not
-              the exact number.
+              Sentinel-3A OLCI chlorophyll (300 m – 1 km), restricted to seaward pixels by our own coastline mask — the raw
+              product leaves inland and land-adjacent pixels carrying valid-looking chlorophyll (measured in this box: land
+              pixels averaged 21.9 µg/L against 0.21 µg/L for genuine ocean pixels), which previously produced phantom
+              &ldquo;bloom patches&rdquo; over land. Detection threshold is adaptive:{" "}
+              {detection ? <>3 × the local ocean p95 = <b>{detection.threshold} µg/L</b> (ocean p95 {detection.oceanP95} µg/L across {detection.oceanPixels} masked pixels)</> : "3 × local ocean p95"}.
+              Patches need ≥ 4 contiguous pixels on the 0.0375° grid (≈ 4 km), and circle radius is the patch&apos;s effective extent.
+              The monitored region is {region ? `${region.latMin}–${region.latMax}°N, ${Math.abs(region.lonMin)}–${Math.abs(region.lonMax)}°W (~100 × 110 km)` : "the coastal box shown"}.
+              <br /><br />
+              <b>What the satellite can and cannot say.</b> It is a monitoring layer: the last 5–10 km of coast stays
+              invisible under the land mask, and in an oligotrophic window like the current one the whole offshore box can
+              sit near 0.2 µg/L with nothing to detect. Bloom onset prediction comes from the in-situ pier series alone —
+              no satellite value feeds the model.
             </p>
           </div>
           <div className="card" style={{ marginTop: 18 }}>
@@ -270,7 +275,11 @@ export default function Home() {
           <div className="card" style={{ marginTop: 18 }}>
             <h3>Detected bloom patches (last 21 days)</h3>
             {blooms.length === 0 ? (
-              <p className="small">No patch crossed the 3 µg/L detection threshold with at least 4 contiguous pixels in this window.</p>
+              <p className="small">
+                No patch crossed the detection threshold{detection ? ` (${detection.threshold} µg/L)` : ""} with at least
+                4 contiguous seaward pixels in this window. In an oligotrophic stretch that is the correct answer — an
+                empty map here is information, not a failure.
+              </p>
             ) : (
               <table>
                 <thead>

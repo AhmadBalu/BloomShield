@@ -43,7 +43,7 @@ export async function GET(req: Request) {
   let harm: Awaited<ReturnType<typeof fetchHarm>> = { value: null, date: null };
   try { harm = await fetchHarm(); } catch (e: any) { errors.push(`harm: ${e.message}`); }
 
-  let map: Awaited<ReturnType<typeof fetchSatelliteMap>> = { hotspots: [], passes: [], blooms: [], region: { latMin: 32.85, latMax: 33.75, lonMin: -118.15, lonMax: -116.95 } };
+  let map: Awaited<ReturnType<typeof fetchSatelliteMap>> = { hotspots: [], passes: [], blooms: [], region: { latMin: 32.85, latMax: 33.75, lonMin: -118.15, lonMax: -116.95 }, detection: null };
   try { map = await fetchSatelliteMap(21); } catch (e: any) { errors.push(`map: ${e.message}`); }
 
   // ---- drift projections: where every bloom patch on the most recent passes is heading ----

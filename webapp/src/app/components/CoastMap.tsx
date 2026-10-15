@@ -104,13 +104,14 @@ export function CoastMap({
 
     const shownPixels = highlightDate ? hotspots.filter((h) => h.date === highlightDate) : hotspots;
     const shownBlooms = highlightDate ? blooms.filter((b) => b.date === highlightDate) : blooms;
-    const maxChl = Math.max(1, ...shownPixels.map((p) => p.chl));
+    const maxChl = Math.max(0.5, ...shownPixels.map((p) => p.chl));
 
     if (layer === "pixels") {
       shownPixels.forEach((h) => {
-        const t = Math.min(1, h.chl / maxChl);
+        // sqrt scaling so the low oligotrophic range is still readable
+        const t = Math.sqrt(Math.min(1, h.chl / maxChl));
         L.circleMarker([h.lat, h.lon], {
-          radius: 2.5 + 7 * t, color: "rgba(140,110,80,0.35)", weight: 0.5,
+          radius: 2.2 + 6 * t, color: "rgba(140,110,80,0.3)", weight: 0.4,
           fillColor: `rgb(${Math.round(205 + 50 * t)},${Math.round(165 - 85 * t)},${Math.round(115 - 55 * t)})`,
           fillOpacity: 0.35 + 0.45 * t,
         }).bindTooltip(`pixel · ${h.date} · ${h.chl.toFixed(2)} µg/L`, { sticky: true }).addTo(group);

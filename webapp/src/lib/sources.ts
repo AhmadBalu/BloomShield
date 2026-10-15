@@ -1,4 +1,5 @@
 import type { Day } from "./features";
+import { isOcean } from "./geo";
 
 const UA = { "User-Agent": "BloomShield/1.0 (research; contact: ahmd@effat.edu.sa)" };
 
@@ -175,9 +176,9 @@ export type BloomPatch = {
 export const REGION = { latMin: 32.85, latMax: 33.75, lonMin: -118.15, lonMax: -116.95 };
 export const INTAKE = { lat: 33.14, lon: -117.34 };
 
-const PATCH_THRESHOLD = 3.0;      // ug/L — flagged as a bloom patch
+const PATCH_MIN = 2.0;            // ug/L floor for a patch candidate (ocean p95 in this box is ~0.45)
 const GRID = 0.0375;              // the S3A product grid spacing (degrees) — must match for 8-connectivity
-const VALUE_CEILING = 100;        // ug/L — above this the retrieval is usually an artifact (glint/land edge)
+const VALUE_CEILING = 20;         // ug/L — above this in masked ocean data it is an artifact (glint/adjacency)
 
 export function haversineKm(aLat: number, aLon: number, bLat: number, bLon: number): number {
   const R = 6371, dLat = ((bLat - aLat) * Math.PI) / 180, dLon = ((bLon - aLon) * Math.PI) / 180;
@@ -186,7 +187,10 @@ export function haversineKm(aLat: number, aLon: number, bLat: number, bLon: numb
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-export async function fetchSatelliteMap(days = 21): Promise<{ hotspots: Hotspot[]; passes: Pass[]; blooms: BloomPatch[]; region: typeof REGION }> {
+export async function fetchSatelliteMap(days = 21): Promise<{
+  hotspots: Hotspot[]; passes: Pass[]; blooms: BloomPatch[]; region: typeof REGION;
+  detection: { threshold: number; oceanP95: number; oceanPixels: number } | null;
+}> {
   return cached(`satmap:${days}`, 60 * 60_000, () => fetchSatelliteMapUncached(days));
 }
 
@@ -196,11 +200,11 @@ async function fetchSatelliteMapUncached(days: number) {
     `?chlor_a%5B(${start}):1:(last)%5D%5B(0.0)%5D%5B(${REGION.latMin}):1:(${REGION.latMax})%5D%5B(${REGION.lonMin}):1:(${REGION.lonMax})%5D`;
   try {
     const res = await fetch(url, { headers: UA, cache: "no-store" });
-    if (!res.ok) return { hotspots: [], passes: [], blooms: [], region: REGION };
+    if (!res.ok) return { hotspots: [], passes: [], blooms: [], region: REGION, detection: null };
     const text = await res.text();
     const lines = text.trim().split("\n");
     const hi = lines.findIndex((l) => l.startsWith("time"));
-    if (hi < 0) return { hotspots: [], passes: [], blooms: [], region: REGION };
+    if (hi < 0) return { hotspots: [], passes: [], blooms: [], region: REGION, detection: null };
 
     const byDay = new Map<string, Hotspot[]>();
     for (const l of lines.slice(hi + 1)) {
@@ -208,10 +212,16 @@ async function fetchSatelliteMapUncached(days: number) {
       if (!/^\d{4}-\d{2}-\d{2}/.test(c[0] ?? "")) continue;
       const lat = Number(c[2]), lon = Number(c[3]), chl = Number(c[4]);
       if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(chl)) continue;
+      if (!isOcean(lat, lon)) continue;               // land mask — the product leaves inland/land-adjacent pixels
       if (chl > VALUE_CEILING) continue;              // drop likely retrieval artifacts
       const d = c[0].slice(0, 10);
       byDay.set(d, [...(byDay.get(d) ?? []), { lat, lon, chl, date: d }]);
     }
+
+    // detection threshold = 3x the local ocean-window p95, floored at PATCH_MIN
+    const allOcean = [...byDay.values()].flat().map((p) => p.chl).sort((a, b) => a - b);
+    const p95 = allOcean.length ? allOcean[Math.floor(allOcean.length * 0.95)] : 0;
+    const threshold = Math.max(PATCH_MIN, 3 * p95);
 
     const passes: Pass[] = [];
     const hotspots: Hotspot[] = [];
@@ -228,10 +238,12 @@ async function fetchSatelliteMapUncached(days: number) {
         centroidLat: pts.reduce((a, x) => a + x.lat * x.chl, 0) / w,
         centroidLon: pts.reduce((a, x) => a + x.lon * x.chl, 0) / w,
       });
-      hotspots.push(...pts.filter((x) => x.chl >= 1.0).sort((a, b) => b.chl - a.chl).slice(0, 120));
+      // display layer: the whole seaward field (down to the window median), capped for payload size
+      const dispFloor = p95 * 0.5;   // roughly the ocean median in this box
+      hotspots.push(...pts.filter((x) => x.chl >= dispFloor).sort((a, b) => b.chl - a.chl).slice(0, 900));
 
       // ---- patch detection: 8-connected clustering of pixels above the threshold ----
-      const flagged = pts.filter((x) => x.chl >= PATCH_THRESHOLD);
+      const flagged = pts.filter((x) => x.chl >= threshold);
       if (!flagged.length) continue;
       const key = (x: Hotspot) => `${Math.round(x.lat / GRID)}:${Math.round(x.lon / GRID)}`;
       const index = new Map(flagged.map((x) => [key(x), x]));
@@ -291,8 +303,8 @@ async function fetchSatelliteMapUncached(days: number) {
       }
     });
 
-    return { hotspots, passes, blooms, region: REGION };
+    return { hotspots, passes, blooms, region: REGION, detection: { threshold: Number(threshold.toFixed(3)), oceanP95: Number(p95.toFixed(3)), oceanPixels: allOcean.length } };
   } catch {
-    return { hotspots: [], passes: [], blooms: [], region: REGION };
+    return { hotspots: [], passes: [], blooms: [], region: REGION, detection: null };
   }
 }
