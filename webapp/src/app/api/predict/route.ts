@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { fetchStation, fetchSST, fetchSatellite, fetchHarm, fetchSatelliteHotspots } from "@/lib/sources";
+import { fetchStation, fetchSST, fetchSatellite, fetchHarm, fetchSatelliteMap } from "@/lib/sources";
 import bloomHistory from "../../../../public/bloom_history.json";
 import fallback from "../../../../public/fallback_station.json";
 import { predict } from "@/lib/predict";
@@ -42,8 +42,8 @@ export async function GET(req: Request) {
   let harm: Awaited<ReturnType<typeof fetchHarm>> = { value: null, date: null };
   try { harm = await fetchHarm(); } catch (e: any) { errors.push(`harm: ${e.message}`); }
 
-  let map: Awaited<ReturnType<typeof fetchSatelliteHotspots>> = { hotspots: [], passes: [] };
-  try { map = await fetchSatelliteHotspots(21); } catch (e: any) { errors.push(`map: ${e.message}`); }
+  let map: Awaited<ReturnType<typeof fetchSatelliteMap>> = { hotspots: [], passes: [], blooms: [], region: { latMin: 32.85, latMax: 33.75, lonMin: -118.15, lonMax: -116.95 } };
+  try { map = await fetchSatelliteMap(21); } catch (e: any) { errors.push(`map: ${e.message}`); }
 
   const last30 = stationFilled.slice(-30).map((d) => ({ date: d.date, chl: d.chl, temp: d.temp }));
 

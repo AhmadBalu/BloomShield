@@ -72,6 +72,8 @@ export default function Home() {
   const sat = (data.satellite ?? []) as { date: string; mean: number | null; max: number | null; n: number }[];
   const passes = (data.map?.passes ?? []) as { date: string; n: number; mean: number; max: number }[];
   const hotspots = (data.map?.hotspots ?? []) as { lat: number; lon: number; chl: number; date: string }[];
+  const blooms = (data.map?.blooms ?? []) as { id: string; date: string; lat: number; lon: number; peak: number; mean: number; pixels: number; radiusKm: number; distanceToIntakeKm: number; trend: "closing" | "opening" | "steady" }[];
+  const region = data.map?.region as { latMin: number; latMax: number; lonMin: number; lonMax: number } | undefined;
   const sites = (data.history?.sites ?? {}) as Record<string, SiteHistory>;
 
   const kpis = [
@@ -198,10 +200,46 @@ export default function Home() {
                         onClick={() => setMapDate(ps.date)}>{ps.date.slice(5)}</button>
               ))}
             </div>
-            <CoastMap hotspots={hotspots} passes={passes} highlightDate={mapDate} />
+            <CoastMap hotspots={hotspots} blooms={blooms} region={region} highlightDate={mapDate} />
             <p className="small" style={{ marginTop: 12 }}>
-              Sentinel-3A OLCI chlorophyll (300 m – 1 km), pixels ≥ 1 µg/L drawn; circle size and warmth scale with
-              concentration. The dashed line marks the 35 km separation between the primary pier and the intake.
+              Sentinel-3A OLCI chlorophyll (300 m – 1 km). Detected patches = contiguous pixels ≥ 3 µg/L (8-connected on
+              the product grid, 0.0375° ≈ 3.5–4 km), minimum 4 pixels; circle radius is the patch&apos;s effective extent, and patches
+              that moved closer to the intake since the previous pass are linked with a dashed line. The monitored region
+              is {region ? `${region.latMin}–${region.latMax}°N, ${Math.abs(region.lonMin)}–${Math.abs(region.lonMax)}°W (~100 × 110 km)` : "the coastal box shown"}.
+              No detection is a statement about the intake: satellite patches are a monitoring aid, and coastal land-masking
+              leaves the last 5–10 km invisible. Individual nearshore values can also be inflated by land-adjacency and
+              glint effects (values above 100 µg/L are discarded as artifacts) — read patch presence and movement, not
+              the exact number.
+            </p>
+          </div>
+          <div className="card" style={{ marginTop: 18 }}>
+            <h3>Detected bloom patches (last 21 days)</h3>
+            {blooms.length === 0 ? (
+              <p className="small">No patch crossed the 3 µg/L detection threshold with at least 4 contiguous pixels in this window.</p>
+            ) : (
+              <table>
+                <thead>
+                  <tr><th>date</th><th>peak µg/L</th><th>mean</th><th>pixels</th><th>≈radius</th><th>distance to intake</th><th>trend</th></tr>
+                </thead>
+                <tbody>
+                  {[...blooms].sort((a, b) => b.date.localeCompare(a.date) || b.peak - a.peak).slice(0, 25).map((b) => (
+                    <tr key={b.id}>
+                      <td className="mono">{b.date}</td>
+                      <td style={{ fontWeight: 600 }}>{b.peak.toFixed(2)}</td>
+                      <td>{b.mean.toFixed(2)}</td>
+                      <td>{b.pixels}</td>
+                      <td>{b.radiusKm} km</td>
+                      <td>{b.distanceToIntakeKm} km</td>
+                      <td style={{ color: b.trend === "closing" ? "var(--red)" : b.trend === "opening" ? "var(--green)" : "var(--muted)" }}>{b.trend}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            <p className="small" style={{ marginTop: 10 }}>
+              &ldquo;Trend&rdquo; compares each patch&apos;s distance to the intake with the nearest patch on the previous
+              pass (40 km matching radius). It is a display heuristic — the transport linkage to the pier was tested and
+              found null, so this is never used as a model feature.
             </p>
           </div>
           {passes.length > 0 && (

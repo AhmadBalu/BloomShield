@@ -28,6 +28,10 @@ Bound to **127.0.0.1 only** by design (never `0.0.0.0`). To look at it from your
 
 All keyless. Responses are cached in-process (30–60 min) because the station CSV is ~10 MB.
 
+**Satellite region:** `32.85–33.75°N, 118.15–116.95°W` — the Newport→Carlsbad corridor plus margin
+(~100 km × 110 km). Product grid 0.0375° (≈ 3.5 km zonal, 4.2 km meridional). Values above 100 µg/L are
+discarded as retrieval artifacts (glint / land adjacency), and the last 5–10 km of coast is land-masked.
+
 ## Model
 
 `public/model.json` — GradientBoosting exported to JSON (trees + imputer medians + monthly
@@ -43,7 +47,7 @@ Parity check: JSON-tree inference vs scikit-learn max abs difference **1.6e-09**
 ## Views
 
 - **Overview** — status banner, four KPIs, pier chlorophyll (log scale, with the seasonal p90 line) and model probability chart, C-HARM toxicity, model quality, recent satellite passes
-- **Map** — geographic SVG map of the Southern California coast (real lat/lon projection): five SCCOOS piers, the Carlsbad intake, the 35 km separation line, and live Sentinel-3A chlorophyll hotspots (selectable by pass date), plus a pass log
+- **Map** — geographic SVG map of the Southern California coast (real lat/lon projection): five SCCOOS piers, the Carlsbad intake, the 35 km separation line, and the **monitored region box** (`32.85–33.75°N, 118.15–116.95°W`, ~100 × 110 km). Two layers: **detected bloom patches** (contiguous pixels ≥ 3 µg/L, 8-connected on the 0.0375° product grid, ≥ 4 pixels; circle radius = effective patch extent; patches that moved closer to the intake since the previous pass are linked) and **raw chlorophyll pixels**. Below: a table of every detected patch (peak, mean, pixels, radius, distance to intake, trend) and the pass log
 - **Bloom history** — 68 bloom periods at Newport (and 76 / 31 / 51 at Scripps, Stearns Wharf, Santa Monica) from 2005–2026: filterable event table with per-event peak/duration/tier, events-per-year and seasonality bars, and the monthly p90 thresholds behind the definition
 - **Plant view** — the calm, client-facing wording: one status, one recommendation, what the tiers mean, and the single ask (intake instrument + operating log)
 
