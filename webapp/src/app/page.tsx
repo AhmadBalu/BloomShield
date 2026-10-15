@@ -5,6 +5,7 @@ import { LineChart } from "./components/LineChart";
 import { CoastMap } from "./components/CoastMap";
 import { BloomHistory, type SiteHistory } from "./components/BloomHistory";
 import climatology from "../../public/box_climatology.json";
+import { HistorySlider, SLIDER_STOPS, LIVE_INDEX } from "./components/HistorySlider";
 
 type Api = any;
 type TabKey = "overview" | "map" | "history" | "plant";
@@ -19,6 +20,10 @@ export default function Home() {
   const [err, setErr] = useState<string | null>(null);
   const [tab, setTab] = useState<TabKey>("overview");
   const [mapDate, setMapDate] = useState<string | null>(null);
+  const [histIdx, setHistIdx] = useState<number>(LIVE_INDEX);      // LIVE_INDEX = "past 90 d"
+  const [yearBundle, setYearBundle] = useState<any | null>(null);
+  const [yearDay, setYearDay] = useState<string | null>(null);
+  const [yearLoading, setYearLoading] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true); setErr(null);
@@ -31,6 +36,17 @@ export default function Home() {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+
+  useEffect(() => {
+    if (histIdx === LIVE_INDEX) { setYearBundle(null); setYearDay(null); return; }
+    const year = SLIDER_STOPS[histIdx];
+    setYearLoading(true);
+    fetch(`/sat_years/${year}.json`, { cache: "force-cache" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`no bundle for ${year}`))))
+      .then((j) => { setYearBundle(j); setYearDay(null); })
+      .catch(() => setYearBundle(null))
+      .finally(() => setYearLoading(false));
+  }, [histIdx]);
 
   if (loading && !data) {
     return (
@@ -74,6 +90,40 @@ export default function Home() {
   const passes = (data.map?.passes ?? []) as { date: string; n: number; mean: number; max: number }[];
   const hotspots = (data.map?.hotspots ?? []) as { lat: number; lon: number; chl: number; date: string }[];
   const blooms = (data.map?.blooms ?? []) as { id: string; date: string; lat: number; lon: number; peak: number; mean: number; pixels: number; radiusKm: number; distanceToIntakeKm: number; trend: "closing" | "opening" | "steady"; seasonalRatio: number }[];
+  // ---------- satellite history slider: live 90-day window OR an archived year ----------
+  const liveView = histIdx === LIVE_INDEX;
+  const km = (a: number, b: number, c: number, d: number) => {
+    const R = 6371, dLat = ((c - a) * Math.PI) / 180, dLon = ((d - b) * Math.PI) / 180;
+    const la1 = (a * Math.PI) / 180, la2 = (c * Math.PI) / 180;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  const INTAKE = { lat: 33.14, lon: -117.34 };
+  const yb = yearBundle as any | null;
+  const busyDays: any[] = yb ? [...yb.days].sort((a, b) => b.max - a.max).slice(0, 12) : [];
+  const selDay: any = yb ? (yearDay ? yb.days.find((d: any) => d.d === yearDay) ?? busyDays[0] : busyDays[0]) : null;
+  const yRegion = yb?.region ?? (data.map?.region as any);
+  const yHotspots = selDay
+    ? (selDay.hot ?? []).map((h: number[]) => ({ lat: h[0], lon: h[1], chl: h[2], date: selDay.d }))
+    : [];
+  const yBlooms = selDay
+    ? (selDay.patches ?? []).map((pt: any, i: number) => ({
+        id: `${selDay.d}-${i}`, date: selDay.d, lat: pt.lat, lon: pt.lon, peak: pt.peak, mean: pt.mean,
+        pixels: pt.pixels, radiusKm: pt.radiusKm, trend: "steady" as const,
+        distanceToIntakeKm: Number(km(pt.lat, pt.lon, INTAKE.lat, INTAKE.lon).toFixed(1)),
+      }))
+    : [];
+  const yearPatches: any[] = yb
+    ? yb.days.flatMap((d: any) => (d.patches ?? []).map((pt: any) => ({ ...pt, date: d.d })))
+        .sort((a: any, b: any) => b.peak - a.peak)
+    : [];
+  const yearMonthMeans: Record<string, number> = yb?.monthMean ?? {};
+  const monthBars = liveView
+    ? Object.entries(climatology.monthly as Record<string, { mean: number; max: number; n: number }>)
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(([m, v]) => ({ m, mean: v.mean, title: `${m}: mean ${v.mean} µg/L · max ${v.max} · ${v.n} pixels` }))
+    : Object.keys(yearMonthMeans).sort().map((m) => ({ m, mean: yearMonthMeans[m], title: `${m}: mean ${yearMonthMeans[m]} µg/L` }));
+
   const spikes = (data.map?.spikes ?? []) as { date: string; lat: number; lon: number; chl: number; seasonalRatio: number; distanceToIntakeKm: number }[];
   const region = data.map?.region as { latMin: number; latMax: number; lonMin: number; lonMax: number } | undefined;
   const drift = (data.drift ?? []) as {
@@ -204,41 +254,69 @@ export default function Home() {
         <>
           <div className="card">
             <h3>Carlsbad corridor — satellite chlorophyll and the station network</h3>
-            <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", marginBottom: 14 }}>
-              <span className="small" style={{ marginRight: 6 }}>Pass:</span>
-              <button className="tab" style={{ borderBottomColor: mapDate === null ? "var(--accent)" : "transparent", color: mapDate === null ? "var(--text)" : "var(--muted)" }}
-                      onClick={() => setMapDate(null)}>all passes ({windowDays} d)</button>
-              {passes.slice(-6).map((ps) => (
-                <button key={ps.date} className="tab"
-                        style={{ borderBottomColor: mapDate === ps.date ? "var(--accent)" : "transparent", color: mapDate === ps.date ? "var(--text)" : "var(--muted)" }}
-                        onClick={() => setMapDate(ps.date)}>{ps.date.slice(5)}</button>
-              ))}
-            </div>
-            <CoastMap hotspots={hotspots} blooms={blooms} drift={drift} region={region} highlightDate={mapDate} />
+            <HistorySlider value={histIdx} onChange={setHistIdx} busy={yearLoading} />
+
+            {liveView ? (
+              <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", marginBottom: 14 }}>
+                <span className="small" style={{ marginRight: 6 }}>Pass:</span>
+                <button className="tab" style={{ borderBottomColor: mapDate === null ? "var(--accent)" : "transparent", color: mapDate === null ? "var(--text)" : "var(--muted)" }}
+                        onClick={() => setMapDate(null)}>past 90 d — all passes</button>
+                {passes.slice(-6).map((ps) => (
+                  <button key={ps.date} className="tab"
+                          style={{ borderBottomColor: mapDate === ps.date ? "var(--accent)" : "transparent", color: mapDate === ps.date ? "var(--text)" : "var(--muted)" }}
+                          onClick={() => setMapDate(ps.date)}>{ps.date.slice(5)}</button>
+                ))}
+              </div>
+            ) : yb ? (
+              <div style={{ marginBottom: 14 }}>
+                <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                  <span className="small" style={{ marginRight: 6 }}>Busiest days of {yb.year}:</span>
+                  {busyDays.map((d: any) => (
+                    <button key={d.d} className="tab"
+                            style={{ borderBottomColor: selDay?.d === d.d ? "var(--accent)" : "transparent", color: selDay?.d === d.d ? "var(--text)" : "var(--muted)" }}
+                            onClick={() => setYearDay(d.d)}>{d.d.slice(5)}</button>
+                  ))}
+                </div>
+                <p className="small" style={{ marginTop: 8 }}>
+                  {yb.days.length} passes in {yb.year} · {yearPatches.length} patches detected · detection
+                  threshold {yb.detection.threshold} µg/L (3× that year&apos;s box p95 of {yb.detection.oceanP95}, floored at 2).
+                  {selDay ? ` Showing ${selDay.d}: ${selDay.n} seaward pixels, mean ${selDay.mean} µg/L, max ${selDay.max}.` : ""}
+                </p>
+              </div>
+            ) : (
+              <p className="small" style={{ marginBottom: 14 }}>No archive bundle for this year.</p>
+            )}
+
+            {liveView ? (
+              <CoastMap hotspots={hotspots} blooms={blooms} drift={drift} region={region} highlightDate={mapDate} />
+            ) : (
+              <CoastMap hotspots={yHotspots} blooms={yBlooms} drift={[]} region={yRegion} highlightDate={selDay?.d ?? null} />
+            )}
 
             <div style={{ marginTop: 18, borderTop: "1px solid var(--line)", paddingTop: 14 }}>
-              <h3 style={{ marginBottom: 10 }}>Seasonal context — mean chlorophyll in this box, by month</h3>
+              <h3 style={{ marginBottom: 10 }}>
+                {liveView ? "Seasonal context — mean chlorophyll in this box, by month"
+                          : `Seasonal context — mean chlorophyll in ${yb?.year ?? ""}, by month`}
+              </h3>
               <div className="bars">
-                {Object.entries(climatology.monthly as Record<string, { mean: number; max: number; n: number }>)
-                  .sort((a, b) => a[0].localeCompare(b[0]))
-                  .map(([m, v]) => {
-                    const peak = Math.max(...Object.values(climatology.monthly as Record<string, { mean: number }>).map((x) => x.mean));
-                    const now = String(new Date().getUTCMonth() + 1).padStart(2, "0");
-                    return (
-                      <div key={m} style={{ height: `${Math.max(3, (v.mean / peak) * 100)}%`, background: m === now ? "var(--accent)" : undefined }}
-                           title={`${m}: mean ${v.mean} µg/L · max ${v.max} · ${v.n} pixels`}>
-                        <span>{m}</span>
-                      </div>
-                    );
-                  })}
+                {monthBars.map((b) => {
+                  const peak = Math.max(...monthBars.map((x) => x.mean));
+                  const now = String(new Date().getUTCMonth() + 1).padStart(2, "0");
+                  return (
+                    <div key={b.m} style={{ height: `${Math.max(3, (b.mean / (peak || 1)) * 100)}%`, background: liveView && b.m === now ? "var(--accent)" : undefined }}
+                         title={b.title}>
+                      <span>{b.m}</span>
+                    </div>
+                  );
+                })}
               </div>
               <div style={{ height: 20 }} />
               <p className="small">
-                Measured from the same masked satellite box over {climatology.period} — <b>March–April is the bloom season</b>
+                {liveView ? <>Measured from the same masked satellite box over {climatology.period} — <b>March–April is the bloom season</b>
                 (mean 1.1–1.4 µg/L, individual pixels to ~20), while <b>September–October is the annual minimum</b>
                 (mean 0.25–0.29). The current month is highlighted. So an empty detection map in October is the season,
                 not a broken pipeline: switch the pass buttons to a spring date to see real events, or check the bloom
-                history tab for the pier record, which runs all year on the in-situ sensor.
+                history tab for the pier record, which runs all year on the in-situ sensor.</> : <>Measured from the frozen {yb?.year} bundle for this box, same land mask and same detector. Compare it with the multi-year strip (push the slider forward to <b>past 90 d</b>) to see where the year sat inside the longer record.</>}
               </p>
             </div>
             <p className="small" style={{ marginTop: 12 }}>
@@ -256,6 +334,7 @@ export default function Home() {
               no satellite value feeds the model.
             </p>
           </div>
+          {liveView && (
           <div className="card" style={{ marginTop: 18 }}>
             <h3>Where each bloom is heading — projected paths (latest passes)</h3>
             {drift.length === 0 ? (
@@ -303,6 +382,8 @@ export default function Home() {
               The transport→pier correlation was also tested and found null, so no path output feeds the onset model.
             </p>
           </div>
+          )}
+          {liveView && (
           <div className="card" style={{ marginTop: 18 }}>
             <h3>Detected bloom patches (last {windowDays} days)</h3>
             {blooms.length === 0 ? (
@@ -338,6 +419,8 @@ export default function Home() {
               found null, so this is never used as a model feature.
             </p>
           </div>
+          )}
+          {liveView && (
           <div className="card" style={{ marginTop: 18 }}>
             <h3>Isolated spikes — high pixels that did not form a patch ({spikes.length})</h3>
             {spikes.length === 0 ? (
@@ -368,8 +451,38 @@ export default function Home() {
               threshold in a quiet month but obvious as a seasonal anomaly.
             </p>
           </div>
-          {passes.length > 0 && (
+          )}
+          {!liveView && yb && (
             <div className="card" style={{ marginTop: 18 }}>
+              <h3>Patches detected in {yb.year} ({yearPatches.length})</h3>
+              {yearPatches.length === 0 ? (
+                <p className="small">No cluster reached 4 contiguous pixels above that year&apos;s threshold.</p>
+              ) : (
+                <table>
+                  <thead><tr><th>date</th><th>peak µg/L</th><th>mean</th><th>pixels</th><th>≈radius</th><th>position</th></tr></thead>
+                  <tbody>
+                    {yearPatches.slice(0, 25).map((pt: any, i: number) => (
+                      <tr key={`${pt.date}-${i}`}>
+                        <td className="mono">{pt.date}</td>
+                        <td style={{ fontWeight: 600 }}>{pt.peak.toFixed(2)}</td>
+                        <td>{pt.mean.toFixed(2)}</td>
+                        <td>{pt.pixels}</td>
+                        <td>{pt.radiusKm} km</td>
+                        <td className="mono">{pt.lat.toFixed(2)}N {Math.abs(pt.lon).toFixed(2)}W</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              <p className="small" style={{ marginTop: 10 }}>
+                Same detector as the live panel: land-masked seaward pixels only, 8-connected clustering on the
+                0.0375° product grid, clusters of ≥4 pixels, threshold = 3× that year&apos;s box p95 (floored at 2 µg/L).
+                These come from a frozen per-year bundle, so this view works with no network.
+              </p>
+            </div>
+          )}
+          {liveView && passes.length > 0 && (
+          <div className="card" style={{ marginTop: 18 }}>
               <h3>Pass log (last {windowDays} days)</h3>
               <table>
                 <thead><tr><th>date</th><th>pixels</th><th>mean µg/L</th><th>max µg/L</th></tr></thead>
