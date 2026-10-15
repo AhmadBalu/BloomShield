@@ -108,3 +108,67 @@ Every idea got a pre-registered kill-criterion BEFORE the test. Results so far:
 3. One model, many operating points — never retrain to change alert policy.
 4. Label hygiene > architecture (every measured gain so far came from labels or new information, never from model complexity).
 5. Free data first; sensors buy *earlier* warnings and cleaner labels, not higher precision per se.
+
+
+---
+
+## How many stations do we actually need?
+
+Measured 2026-10-15 across the four SCCOOS piers we hold (Newport 3,887 d, Scripps 3,959 d,
+Santa Monica 5,582 d, Stearns 1,911 d). These are directional runs on a simplified copy of the
+champion feature set (single holdout, ~570 days) — read the *relative* differences, not the
+absolute values, which differ slightly from the frozen v2.3 champion (AUC 0.887).
+
+**1. Adding piers as features buys nothing.**
+
+| target Newport | AUC |
+|---|---|
+| Newport only (production) | 0.907 |
+| + Scripps Pier | 0.890 |
+| + all three other piers | 0.900 |
+
+Three extra stations, 31 features instead of 19, and the score goes *down* slightly. The bloom
+onset signal is local: what the pier 35 km away is doing does not inform this intake.
+
+**2. Each site needs its own baseline; history length matters more than station count.**
+
+| training history (single pier) | AUC |
+|---|---|
+| last 2 years | 1.000 (unstable — too few seasonal cycles, ignore) |
+| last 3 years | 0.833 |
+| last 5 years | 0.879 |
+| last 8 years | 0.952 |
+| last 11 years | 0.920 |
+
+Below ~3 years the monthly p90 baselines are underfit and results swing wildly. **5–8 years is
+the comfortable zone; beyond that it saturates.** Practical minimum: **2–3 full seasons**.
+
+**3. A model does not move between sites for free** (train Newport → test another site):
+
+| test site | AUC | precision | site base rate |
+|---|---|---|---|
+| Scripps Pier | 0.798 | 0.615 | 0.194 |
+| Santa Monica | 0.824 | 0.282 | 0.066 |
+| Stearns Wharf | 0.454 | 0.000 | 0.019 |
+
+Similar, event-rich sites transfer acceptably (Scripps 0.798). Sites with few events fail
+(Stearns: 1.9% base rate, AUC 0.454 = no skill). With the full recipe, local calibration recovers
+most of the gap: raw transfer **40.5%** precision → **+ climatology 48.2%** → **+ quantile mapping
+57.8%**, against **69.4%** same-site.
+
+### Verdict
+
+- **To predict at a plant: ONE instrument at that plant.** A single chl+temp package (exactly what
+  the piers carry) reproduces the whole pipeline. More piers do not improve prediction.
+- **Second sensor: optional, for false-alarm control** — a reference station (offshore, or an
+  unaffected intake) separates "the whole coast is up" from "my intake is up". This is the one
+  place where a second location plausibly pays, because the operational failure mode is a false
+  alarm, not a miss.
+- **What you cannot skip is local history**: ≥2–3 seasons at the target site to fit the seasonal
+  baselines, 5–8 years to be comfortable.
+- **Saudi spec therefore:** 1 intake fluorometer + thermistor (mandatory), 1 reference station
+  (recommended), local history accruing from day one. Extra piers are for validation and
+  redundancy — our 68-episode catalogue uses 4 — never for the prediction itself.
+- **Redundancy is not theoretical:** Newport's chlorophyll channel has been returning blank since
+  2026-08-11 while its thermistor reports normally (359 samples/day today). A channel can die
+  silently and leave the plant blind.
