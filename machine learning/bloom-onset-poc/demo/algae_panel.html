@@ -170,7 +170,7 @@ function drawPatch(t){
   return {st,s,inbound};
 }
 
-function drawUI(st,s,inbound){
+function drawUI(st,s,inbound,t){
   const b=document.getElementById('banner');
   b.className=st==="QUIET"?"":(st==="WATCH"?"watch":"dispatch");
   document.getElementById('state').textContent=st;
@@ -181,7 +181,8 @@ function drawUI(st,s,inbound){
     DISPATCH:"Significant biomass closing on the intake: pretreatment bloom mode NOW, verify chemical stock, pre-position lab sampling."}[st];
   document.getElementById('clock').textContent=fmt(s.date);
   document.getElementById('dist').textContent=s.d.toFixed(0)+" km";
-  const rate=Math.abs(PTS[Math.min(Math.round(t)+1,N)].d-PTS[Math.min(Math.round(t),N)].d);
+  const t2=Math.min(t,N);
+  const rate=Math.abs(PTS[Math.min(Math.round(t2)+1,N)].d-PTS[Math.min(Math.round(t2),N)].d);
   document.getElementById('etad').textContent=inbound?`≈ ${(s.d/Math.max(rate,.5)).toFixed(1)} days at ${(rate).toFixed(0)} km/day`:"not closing";
   document.getElementById('anom').textContent="+"+s.a.toFixed(1)+" µg/L";
   document.getElementById('area').textContent=s.ar+" idx";
@@ -215,7 +216,7 @@ function frame(now){
   const t=Math.min(dayT,N);
   drawSea();
   const r=drawPatch(t);
-  drawUI(r.st,r.s,r.inbound);
+  drawUI(r.st,r.s,r.inbound,t);
   drawTimeline(t);
   document.getElementById('scrub').value=t/N*1000;
   requestAnimationFrame(frame);
