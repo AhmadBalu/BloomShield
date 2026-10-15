@@ -44,7 +44,7 @@ export function LineChart({
       {threshold !== undefined && (
         <g>
           <line x1={P.l} x2={W - P.r} y1={ty(threshold)} y2={ty(threshold)} stroke="#e67e22" strokeDasharray="6 5" strokeWidth="1.4" />
-          <text x={W - P.r - 170} y={ty(threshold) - 5} fill="#e67e22" fontSize="11">{thresholdLabel}</text>
+          <text x={P.l + 8} y={Math.max(12, ty(threshold) - 6)} fill="#e67e22" fontSize="11">{thresholdLabel}</text>
         </g>
       )}
       <path d={d} fill="none" stroke={color} strokeWidth="1.9" />
