@@ -40,7 +40,7 @@ export function HistorySlider({
         style={{ width: "100%", accentColor: "var(--accent)", cursor: "pointer" }}
       />
 
-      <div style={{ display: "flex", justifyContent: "space-between", marginTop: 2 }}>
+      <div className="sliderstops" style={{ display: "flex", justifyContent: "space-between", marginTop: 2 }}>
         {SLIDER_STOPS.map((s, i) => (
           <button
             key={s}

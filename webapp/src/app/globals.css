@@ -185,3 +185,60 @@ button.refresh:disabled { opacity: .55; cursor: default; }
 .ask h2 { font-size: 24px; margin: 0 0 10px; letter-spacing: -.4px; }
 .ask p { margin: 0; color: var(--text-soft); max-width: 560px; font-size: 14.5px; }
 .land .foot { margin-top: 56px; }
+
+/* ---------- phone / small screens ---------- */
+.tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; min-width: 0; max-width: 100%; }
+.tablewrap table { min-width: 520px; }
+/* grid/flex children default to min-width:auto, which lets a wide child push the
+   whole page wider than the phone. Neutralise it everywhere. */
+.grid > *, .split > *, .card, .banner, .ask > *, .metrics > *, .steps li > * { min-width: 0; }
+.wrap { overflow-x: clip; }
+td, th, .small, .mono { overflow-wrap: anywhere; }
+.mapwrap { position: relative; }
+.mapwrap .leaflet-container { height: clamp(300px, 54vh, 520px); }
+
+@media (max-width: 700px) {
+  body { font-size: 14.5px; }
+  .wrap { padding: 22px 16px 64px; }
+  .title { font-size: 24px; }
+
+  /* tabs scroll sideways instead of wrapping into a ragged block */
+  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 22px 0 20px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { padding: 12px 14px; white-space: nowrap; min-height: 44px; }
+
+  .card { padding: 16px 16px; }
+  .banner { padding: 18px 16px; }
+  .banner h2 { font-size: 21px; }
+  .big { font-size: 26px; }
+  th, td { padding: 8px 8px; }
+  th { font-size: 10px; }
+  .bars { height: 70px; }
+  .bars div span { font-size: 9px; bottom: -18px; }
+
+  /* history slider: keep every stop reachable without cramming */
+  input[type=range] { height: 28px; }
+
+  .hero { padding: 40px 0 18px; }
+  .hero h1 { font-size: 30px; letter-spacing: -.8px; }
+  .lede { font-size: 16px; }
+  .scope { font-size: 14px; }
+  .section { padding: 38px 0 4px; margin-top: 32px; }
+  .section h2 { font-size: 24px; }
+  .sectionlede { font-size: 14.5px; margin-bottom: 24px; }
+  .metric { grid-template-columns: 1fr; gap: 4px; padding: 15px 0; }
+  .metricv { font-size: 23px; }
+  .btn { width: 100%; text-align: center; padding: 14px 18px; }
+  .ask { padding: 22px 18px; gap: 18px; }
+  .ask h2 { font-size: 21px; }
+  .nav { padding-bottom: 14px; }
+  .navlinks { gap: 12px; font-size: 13px; }
+  .navcta { padding: 9px 13px; }
+}
+
+.sliderstops button { min-height: 32px; }
+@media (max-width: 700px) {
+  .sliderstops { overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 10px; justify-content: flex-start !important; }
+  .sliderstops button { font-size: 11px; min-height: 40px; padding: 0 2px; }
+  .sliderstops::-webkit-scrollbar { display: none; }
+}

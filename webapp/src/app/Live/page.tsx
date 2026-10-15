@@ -225,24 +225,28 @@ export default function Home() {
             </div>
             <div className="card">
               <h3>Model quality (blind holdout)</h3>
-              <table><tbody>
+              <div className="tablewrap">
+<table><tbody>
                 <tr><td>onset AUC</td><td className="mono">{data.model.onset_auc}</td></tr>
                 <tr><td>precision @ watch</td><td className="mono">{data.model.onset_precision_at_9}</td></tr>
                 <tr><td>recall @ watch</td><td className="mono">{data.model.onset_recall_at_9}</td></tr>
                 <tr><td>severity R² (log)</td><td className="mono">{data.model.severity_r2_log}</td></tr>
                 <tr><td>severity rank corr.</td><td className="mono">{data.model.severity_spearman}</td></tr>
               </tbody></table>
+              </div>
               <div className="small" style={{ marginTop: 8 }}>Champion HistGB scores AUC 0.887; this app runs an equivalent exported GBM.</div>
             </div>
             <div className="card">
               <h3>Recent satellite passes</h3>
               {sat.length === 0 ? <div className="small">No recent passes (cloud or coverage).</div> : (
-                <table>
+                <div className="tablewrap">
+<table>
                   <thead><tr><th>date</th><th>mean</th><th>max</th><th>px</th></tr></thead>
                   <tbody>{sat.slice(-5).reverse().map((s) => (
                     <tr key={s.date}><td className="mono">{s.date}</td><td>{s.mean?.toFixed(2)}</td><td>{s.max?.toFixed(2)}</td><td>{s.n}</td></tr>
                   ))}</tbody>
                 </table>
+                </div>
               )}
               <div className="small" style={{ marginTop: 8 }}>Monitoring layer only — satellite-only data cannot carry the daily onset forecast (measured).</div>
             </div>
@@ -340,7 +344,8 @@ export default function Home() {
             {drift.length === 0 ? (
               <p className="small">No patch in the latest passes to project.</p>
             ) : (
-              <table>
+              <div className="tablewrap">
+<table>
                 <thead>
                   <tr>
                     <th>detected</th><th>position</th><th>peak</th><th>bearing</th><th>speed</th>
@@ -369,6 +374,7 @@ export default function Home() {
                   })}
                 </tbody>
               </table>
+              </div>
             )}
             <p className="small" style={{ marginTop: 10 }}>
               Paths integrate the CMEMS surface current with windage at 1% of the 10 m wind rotated 25° right (northern-hemisphere
@@ -393,7 +399,8 @@ export default function Home() {
                 empty map here is information, not a failure.
               </p>
             ) : (
-              <table>
+              <div className="tablewrap">
+<table>
                 <thead>
                   <tr><th>date</th><th>peak µg/L</th><th>× seasonal mean</th><th>mean</th><th>pixels</th><th>≈radius</th><th>distance to intake</th><th>trend</th></tr>
                 </thead>
@@ -412,6 +419,7 @@ export default function Home() {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
             <p className="small" style={{ marginTop: 10 }}>
               &ldquo;Trend&rdquo; compares each patch&apos;s distance to the intake with the nearest patch on the previous
@@ -426,7 +434,8 @@ export default function Home() {
             {spikes.length === 0 ? (
               <p className="small">No isolated spikes in this window.</p>
             ) : (
-              <table>
+              <div className="tablewrap">
+<table>
                 <thead><tr><th>date</th><th>µg/L</th><th>× seasonal mean</th><th>position</th><th>distance to intake</th><th>reading</th></tr></thead>
                 <tbody>
                   {spikes.slice(0, 12).map((s2, i) => (
@@ -441,6 +450,7 @@ export default function Home() {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
             <p className="small" style={{ marginTop: 10 }}>
               These are individually high pixels that never reached 4 contiguous neighbours. In ocean colour a lone bright
@@ -458,7 +468,8 @@ export default function Home() {
               {yearPatches.length === 0 ? (
                 <p className="small">No cluster reached 4 contiguous pixels above that year&apos;s threshold.</p>
               ) : (
-                <table>
+                <div className="tablewrap">
+<table>
                   <thead><tr><th>date</th><th>peak µg/L</th><th>mean</th><th>pixels</th><th>≈radius</th><th>position</th></tr></thead>
                   <tbody>
                     {yearPatches.slice(0, 25).map((pt: any, i: number) => (
@@ -473,6 +484,7 @@ export default function Home() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
               <p className="small" style={{ marginTop: 10 }}>
                 Same detector as the live panel: land-masked seaward pixels only, 8-connected clustering on the
@@ -484,12 +496,14 @@ export default function Home() {
           {liveView && passes.length > 0 && (
           <div className="card" style={{ marginTop: 18 }}>
               <h3>Pass log (last {windowDays} days)</h3>
-              <table>
+              <div className="tablewrap">
+<table>
                 <thead><tr><th>date</th><th>pixels</th><th>mean µg/L</th><th>max µg/L</th></tr></thead>
                 <tbody>{[...passes].reverse().map((ps) => (
                   <tr key={ps.date}><td className="mono">{ps.date}</td><td>{ps.n}</td><td>{ps.mean.toFixed(2)}</td><td>{ps.max.toFixed(2)}</td></tr>
                 ))}</tbody>
               </table>
+              </div>
             </div>
           )}
         </>

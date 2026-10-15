@@ -191,7 +191,7 @@ export function CoastMap({
       </div>
 
       <div className="mapwrap" style={{ position: "relative" }}>
-        <div ref={ref} style={{ height: 520, width: "100%", background: "#dbe6ee" }} />
+        <div ref={ref} style={{ height: "clamp(300px, 54vh, 520px)", width: "100%", background: "#dbe6ee" }} />
         {!ready && (
           <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", color: "#6f6d66", fontSize: 13 }}>
             loading basemap…

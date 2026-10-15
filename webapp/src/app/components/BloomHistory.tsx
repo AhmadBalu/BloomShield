@@ -65,7 +65,8 @@ export function BloomHistory({ sites, defaultSite = "newport" }: { sites: Record
         <div className="card" style={{ overflow: "hidden" }}>
           <h3>Events ({events.length})</h3>
           <div style={{ maxHeight: 460, overflowY: "auto" }}>
-            <table>
+            <div className="tablewrap">
+<table>
               <thead>
                 <tr><th>Start</th><th>End</th><th>Days</th><th>Peak µg/L</th><th>Mean</th><th>×p90</th><th>Tier</th></tr>
               </thead>
@@ -83,6 +84,7 @@ export function BloomHistory({ sites, defaultSite = "newport" }: { sites: Record
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
           {events.length > limit && (
             <button className="refresh" style={{ marginTop: 14 }} onClick={() => setLimit(limit + 25)}>
