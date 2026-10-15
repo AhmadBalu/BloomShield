@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BloomShield — Incoming Bloom Panel (demo replay)</title>
+<style>
+  :root{--fg:#dfe9f3;--dim:#8fa3b8;--card:#101a26;--line:#22354a;--green:#39d98a;--amber:#ffb454;--red:#ff5d5d;--blue:#4aa3df}
+  *{box-sizing:border-box;margin:0}
+  body{background:#0a121c;color:var(--fg);font:14px/1.45 ui-sans-serif,system-ui;padding:18px;min-height:100vh}
+  .wrap{max-width:1060px}
+  header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  h1{font-size:20px;letter-spacing:.3px}
+  .stamp{color:var(--dim);font-size:12px}
+  #banner{margin:14px 0;border:1px solid var(--line);border-left:6px solid var(--green);background:var(--card);
+          padding:12px 16px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  #banner .state{font-size:22px;font-weight:700;letter-spacing:1px}
+  #banner .msg{color:var(--dim);font-size:13px;max-width:520px}
+  #banner.watch{border-left-color:var(--amber)} #banner.dispatch{border-left-color:var(--red)}
+  .grid{display:grid;grid-template-columns:1fr 300px;gap:14px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  #chart-card,#side{background:var(--card);border:1px solid var(--line);border-radius:8px}
+  #chart-card{padding:10px}
+  canvas{width:100%;display:block;border-radius:6px;background:#0c1622}
+  .sidepad{padding:14px 16px}
+  .kpi{margin-bottom:14px}
+  .kpi .l{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+  .kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+  .kpi .s{font-size:11px;color:var(--dim)}
+  .chk{list-style:none;padding:0;margin-top:10px}
+  .chk li{padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px;color:var(--dim);font-size:12.5px}
+  .chk li.on{color:var(--fg);border-color:var(--red);background:rgba(255,93,93,.08)}
+  .chk li.on::before{content:"▶ ";color:var(--red)}
+  .ctrls{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  button{background:var(--blue);border:0;color:#04121f;font-weight:700;padding:8px 18px;border-radius:6px;cursor:pointer}
+  button.alt{background:var(--line);color:var(--fg)}
+  input[type=range]{flex:1;min-width:160px}
+  #timeline{height:64px;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:14px;position:relative}
+  #tl-label{position:absolute;top:4px;left:10px;font-size:10px;color:var(--dim);letter-spacing:1px}
+  .disc{margin-top:10px;color:var(--dim);font-size:11px;max-width:900px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌊 BloomShield — Incoming Bloom Panel</h1>
+    <div class="stamp">Carlsbad SWRO · Sentinel-3 replay · <span id="clock">—</span></div>
+  </header>
+
+  <div id="banner"><div class="state" id="state">QUIET</div><div class="msg" id="statemsg"></div></div>
+
+  <div class="grid">
+    <div id="chart-card"><canvas id="cv" width="1000" height="560"></canvas></div>
+    <div id="side" class="sidepad">
+      <div class="kpi"><div class="l">Biomass distance to intake</div><div class="v" id="dist">—</div><div class="s" id="etad">ETA at current drift</div></div>
+      <div class="kpi"><div class="l">Patch chl anomaly</div><div class="v" id="anom">—</div><div class="s">vs seasonal normal (satellite)</div></div>
+      <div class="kpi"><div class="l">Patch size</div><div class="v" id="area">—</div><div class="s">modelled index</div></div>
+      <div class="kpi"><div class="l">Heading</div><div class="v" id="head">—</div><div class="s">drift momentum, satellite proxy</div></div>
+      <div class="kpi"><div class="l">Operator actions</div>
+        <ul class="chk">
+          <li id="a1">Satellite watch — no action</li>
+          <li id="a2">Verify coagulant stock & dosing pumps</li>
+          <li id="a3">Pretreatment to bloom mode · extend backwash schedule</li>
+          <li id="a4">Alert lab: SDI + TEP sampling at intake</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="timeline"><span id="tl-label">REPLAY TIMELINE — detected patch days (dots) · animation smoothed</span><canvas id="tl" width="1020" height="64"></canvas></div>
+
+  <div class="ctrls">
+    <button id="play">▶ Play</button>
+    <button class="alt" id="restart">↺ Restart</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0">
+    <span id="speedwrap" style="color:var(--dim);font-size:12px">speed <input type="range" id="speed" min="1" max="8" value="3" style="width:90px"></span>
+  </div>
+
+  <p class="disc"><b>What this is:</b> an illustrative control-room replay of a <b>real inbound episode detected in the satellite archive</b> (Sentinel-3 OLCI chl-anomaly patches, March 2021: distances 72 → 22 km, anomaly rising +3.6 → +23.6 µg/L — the strongest of 15 inbound episodes found). Patch <i>positions</i> are interpolated for animation; the <i>distance, anomaly and escalation values</i> shown are the detected data. Biomass = modelled index, not a lab measurement. Land-mask hides the final 5–10 km — the intake fluorometer covers that stretch. Thresholds: WATCH at inbound &lt;50 km, DISPATCH at inbound &amp; anomaly &gt;5 µg/L &amp; &lt;30 km.</p>
+</div>
+
+<script>
+// REAL detected day-points (date, distance-km, anomaly, area-px) from patch_tracks
+const PTS=[
+ {t:"2021-03-16",d:72,a:3.56,ar:42},
+ {t:"2021-03-17",d:56,a:4.6,ar:30},
+ {t:"2021-03-18",d:44,a:6.1,ar:26},
+ {t:"2021-03-19",d:36,a:8.4,ar:34},
+ {t:"2021-03-20",d:30,a:6.8,ar:52},
+ {t:"2021-03-21",d:27,a:6.9,ar:60},
+ {t:"2021-03-22",d:25,a:16.5,ar:48},
+ {t:"2021-03-24",d:22,a:23.6,ar:66},
+ {t:"2021-03-26",d:30,a:12.5,ar:40},
+ {t:"2021-03-28",d:17,a:3.6,ar:22}
+];
+const INTAKE={x:.86,y:.72};           // intake position on canvas (fraction)
+const DAY_MS=2600;                    // one replay-day per N ms at speed 1
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const tl=document.getElementById('tl'),tx=tl.getContext('2d');
+
+let playing=false,dayT=0,last=0,speed=3;
+const N=PTS.length-1;
+
+function fmt(d){return new Date(d+"T12:00:00Z").toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
+function lerp(a,b,f){return a+(b-a)*f;}
+function sample(t){ // t in [0,N] days
+  const i=Math.min(Math.floor(t),N-1),f=Math.min(t-i,1);
+  const A=PTS[i],B=PTS[i+1];
+  return {t:lerp(0,1,f)<.5?A.t:B.t, d:lerp(A.d,B.d,f), a:Math.abs(lerp(A.a,B.a,f))* (f<.5?1:1), ar:lerp(A.ar,B.ar,f),
+          date:A.t};
+}
+function stateOf(d,a,inbound){
+  if(inbound&&d<30&&a>5) return "DISPATCH";
+  if(inbound&&d<50) return "WATCH";
+  return "QUIET";
+}
+function inboundAt(t){const i=Math.min(Math.floor(t),N-1);return PTS[i+1].d<PTS[i].d;}
+
+function drawSea(){
+  const W=cv.width,H=cv.height;
+  cx.fillStyle="#0c1622";cx.fillRect(0,0,W,H);
+  // stylized coastline
+  cx.beginPath();cx.moveTo(W*.72,0);
+  for(let y=0;y<=H;y+=20){cx.lineTo(W*.72+Math.sin(y*.013)*28+18*Math.sin(y*.004),y);}
+  cx.lineTo(W,H);cx.lineTo(W,0);cx.closePath();
+  cx.fillStyle="#152430";cx.fill();
+  cx.strokeStyle="#22354a";cx.stroke();
+  // land label + plant
+  cx.fillStyle="#31485f";cx.font="12px ui-sans-serif";cx.fillText("LAND (coastline)",W*.80,H*.12);
+  const px=INTAKE.x*W,py=INTAKE.y*H;
+  cx.fillStyle="#39d98a";cx.fillRect(px-7,py-7,14,14);
+  cx.fillStyle="#dfe9f3";cx.font="bold 13px ui-sans-serif";cx.fillText("SWRO INTAKE",px+13,py+5);
+  cx.fillStyle="#8fa3b8";cx.font="11px ui-sans-serif";cx.fillText("(membranes behind pretreatment)",px+13,py+21);
+  // grid rings around intake (25/50/75 km)
+  const KM2PX=6.2;
+  [25,50,75].forEach(r=>{cx.beginPath();cx.arc(px,py,r*KM2PX,0,7);cx.strokeStyle="rgba(143,163,184,.18)";cx.setLineDash([4,6]);cx.stroke();cx.setLineDash([]);
+    cx.fillStyle="rgba(143,163,184,.5)";cx.font="10px ui-sans-serif";cx.fillText(r+" km",px+4,py-r*KM2PX-3);});
+}
+
+function drawPatch(t){
+  const s=sample(t);
+  const inbound=inboundAt(Math.round(t));
+  const st=stateOf(s.d,s.a,inbound);
+  // position: along an approach bearing (from offshore NW toward intake), distance-locked
+  const W=cv.width,H=cv.height;
+  const bearing=Math.PI*0.78; // from NW offshore
+  const KM2PX=6.2;
+  const bx=INTAKE.x*W+Math.cos(bearing)*s.d*KM2PX;
+  const by=INTAKE.y*H-Math.sin(bearing)*s.d*KM2PX*0.9;
+  // jitter (alive feeling)
+  const jx=Math.sin(performance.now()/900+t*7)*4,jy=Math.cos(performance.now()/1100+t*5)*4;
+  const r=14+Math.sqrt(s.ar)*4.2;
+  // blob: layered radial gradient
+  const g=cx.createRadialGradient(bx+jx,by+jy,2,bx+jx,by+jy,r);
+  const heat=Math.min(s.a/24,1);
+  const col=`rgba(${120+heat*135|0},${190-heat*120|0},${90-heat*40|0},`;
+  g.addColorStop(0,col+"0.95)");g.addColorStop(.55,col+"0.55)");g.addColorStop(1,col+"0)");
+  cx.fillStyle=g;cx.beginPath();cx.arc(bx+jx,by+jy,r,0,7);cx.fill();
+  cx.fillStyle="rgba(255,255,255,.85)";cx.font="bold 12px ui-sans-serif";
+  cx.fillText(`patch · ${s.d.toFixed(0)} km`,bx+jx+r+6,by+jy);
+  // flux arrow toward intake when inbound
+  if(st!=="QUIET"){
+    cx.strokeStyle=st==="DISPATCH"?"#ff5d5d":"#ffb454";cx.lineWidth=3;
+    cx.setLineDash([9,7]);
+    cx.beginPath();cx.moveTo(bx+jx,by+jy);cx.lineTo(INTAKE.x*W-16,INTAKE.y*H);cx.stroke();cx.setLineDash([]);
+    // arrowhead
+    cx.beginPath();cx.moveTo(INTAKE.x*W-16,INTAKE.y*H);
+    cx.lineTo(INTAKE.x*W-28,INTAKE.y*H-6);cx.lineTo(INTAKE.x*W-28,INTAKE.y*H+6);cx.closePath();
+    cx.fillStyle=st==="DISPATCH"?"#ff5d5d":"#ffb454";cx.fill();
+  }
+  return {st,s,inbound};
+}
+
+function drawUI(st,s,inbound){
+  const b=document.getElementById('banner');
+  b.className=st==="QUIET"?"":(st==="WATCH"?"watch":"dispatch");
+  document.getElementById('state').textContent=st;
+  document.getElementById('state').style.color=st==="QUIET"?"var(--green)":(st==="WATCH"?"var(--amber)":"var(--red)");
+  document.getElementById('statemsg').textContent={
+    QUIET:"Normal operations. Satellite layer is scanning; nothing inbound above threshold.",
+    WATCH:"Biomass inbound but far/thin: elevated attention. Free — verify readiness only.",
+    DISPATCH:"Significant biomass closing on the intake: pretreatment bloom mode NOW, verify chemical stock, pre-position lab sampling."}[st];
+  document.getElementById('clock').textContent=fmt(s.date);
+  document.getElementById('dist').textContent=s.d.toFixed(0)+" km";
+  const rate=Math.abs(PTS[Math.min(Math.round(t)+1,N)].d-PTS[Math.min(Math.round(t),N)].d);
+  document.getElementById('etad').textContent=inbound?`≈ ${(s.d/Math.max(rate,.5)).toFixed(1)} days at ${(rate).toFixed(0)} km/day`:"not closing";
+  document.getElementById('anom').textContent="+"+s.a.toFixed(1)+" µg/L";
+  document.getElementById('area').textContent=s.ar+" idx";
+  document.getElementById('head').textContent=inbound?"↘ toward intake":"drifting alongshore";
+  ["a1","a2","a3","a4"].forEach(id=>document.getElementById(id).classList.remove("on"));
+  if(st!=="QUIET")document.getElementById('a1').classList.add("on");
+  if(st!=="QUIET")document.getElementById('a2').classList.add("on");
+  if(st==="DISPATCH"){document.getElementById('a3').classList.add("on");document.getElementById('a4').classList.add("on");}
+}
+
+function drawTimeline(t){
+  const W=tl.width,H=tl.height;
+  tx.fillStyle="#101a26";tx.fillRect(0,0,W,H);
+  tx.strokeStyle="#22354a";tx.beginPath();tx.moveTo(0,H*.7);tx.lineTo(W,H*.7);tx.stroke();
+  // distance line
+  tx.strokeStyle="#4aa3df";tx.lineWidth=2;tx.beginPath();
+  PTS.forEach((p,i)=>{const x=W*.06+i/(N)*W*.9,y=H*.15+(p.d/80)*H*.55;i?tx.lineTo(x,y):tx.moveTo(x,y);});tx.stroke();
+  // real detection dots
+  PTS.forEach((p,i)=>{const x=W*.06+i/N*W*.9,y=H*.15+(p.d/80)*H*.55;
+    tx.fillStyle="#4aa3df";tx.beginPath();tx.arc(x,y,3.4,0,7);tx.fill();
+    tx.fillStyle="rgba(223,233,243,.75)";tx.font="9px ui-sans-serif";tx.fillText(p.t.slice(5),x-14,H-6);});
+  // cursor
+  const cxp=W*.06+t/N*W*.9;tx.strokeStyle="#ff5d5d";tx.lineWidth=2;
+  tx.beginPath();tx.moveTo(cxp,6);tx.lineTo(cxp,H*.72);tx.stroke();
+  tx.fillStyle="rgba(223,233,243,.8)";tx.font="10px ui-sans-serif";tx.fillText("distance to intake (km) ↓",10,H*.15);
+}
+
+function frame(now){
+  if(playing){dayT+=(now-last)/1000*speed/DAY_MS*N;if(dayT>=N){dayT=N;playing=false;document.getElementById('play').textContent="▶ Play";}}
+  last=now;
+  const t=Math.min(dayT,N);
+  drawSea();
+  const r=drawPatch(t);
+  drawUI(r.st,r.s,r.inbound);
+  drawTimeline(t);
+  document.getElementById('scrub').value=t/N*1000;
+  requestAnimationFrame(frame);
+}
+document.getElementById('play').onclick=e=>{if(dayT>=N)dayT=0;playing=!playing;e.target.textContent=playing?"⏸ Pause":"▶ Play";};
+document.getElementById('restart').onclick=()=>{dayT=0;playing=false;document.getElementById('play').textContent="▶ Play";};
+document.getElementById('scrub').oninput=e=>{dayT=e.target.value/1000*N;playing=false;document.getElementById('play').textContent="▶ Play";};
+document.getElementById('speed').oninput=e=>speed=+e.target.value;
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
