@@ -12,7 +12,7 @@ machine learning/
 │   └── PRESENTATION_TALK_TRACK.md       how to say the numbers to plant managers
 ├── case_studies/        ← proof on real waters
 │   ├── CASE_STUDY_CALIFORNIA.md         the complete CA POC story (all measured numbers)
-│   └── CASE_STUDY_SAUDI_GULF.md         (in progress — satellite-only replication)
+│   └── CASE_STUDY_SAUDI_GULF.md         v1 done: honest NO-SKILL result + root cause + paths forward
 ├── data_sources/        ← where the data comes from
 │   └── DATA_SOURCES.md                  every source: free/price, access, traps, validation anchors
 ├── sensing/             ← the hardware layer
@@ -40,4 +40,4 @@ machine learning/
 
 ## One-paragraph status
 
-Champion: HistGradientBoosting on one pier's daily chlorophyll + temperature — **69.4% precision, 55.8% recall, AUC 0.887, 8/8 majors caught, ~7–12-day first-warning lead, dispatch 73%** — all on a 572-day unseen holdout. Every "obvious" improvement attempt (more channels, deeper models, satellite merges, physics, offshore-transport features) was tested and honestly rejected. Running now: Saudi Gulf satellite-only replication (the transfer claim) and the event-composite transport retry.
+Champion: HistGradientBoosting on one pier's daily chlorophyll + temperature — **69.4% precision, 55.8% recall, AUC 0.887, 8/8 majors caught, ~7–12-day first-warning lead, dispatch 73%** — all on a 572-day unseen holdout. Every "obvious" improvement attempt (more channels, deeper models, satellite merges, physics, offshore-transport features) was tested and honestly rejected. Saudi satellite-only replication: DONE — honest no-skill result (data-quality finding: satellite daily chl is noise-dominated; in-situ is load-bearing). Next: Copernicus reanalysis test + event-composite transport retry.
