@@ -104,9 +104,10 @@ export default function Home() {
             <span className="tag">{data.dataMode === "fallback" ? "snapshot data" : "live feed"}</span>
           </div>
           <p className="sub">
-            Harmful algal bloom onset forecast for the Newport Beach Pier → Carlsbad SWRO corridor. Live SCCOOS/CALOOS
-            pier fluorometer, Sentinel-3A satellite chlorophyll, CMEMS sea-surface temperature and NOAA C-HARM toxicity
-            nowcast — model inferred in-app.
+            Bloom onset forecast <b>issued at Newport Beach Pier</b> — the measurement point — for the Carlsbad SWRO
+            corridor. The intake itself has no sensor: this is a pier-level prediction, and transfer to the intake is
+            partial (see limits). Live SCCOOS/CALOOS fluorometer, Sentinel-3A satellite chlorophyll, CMEMS sea-surface
+            temperature and NOAA C-HARM toxicity nowcast — model inferred in-app.
           </p>
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
@@ -128,6 +129,7 @@ export default function Home() {
             <p>{narr[tier]}</p>
             <div className="pills">
               <span className="pill">model date {p.date}</span>
+              <span className="pill" style={{ borderColor: "var(--warn, #b8860b)" }}>prediction point: Newport Beach Pier (35 km from intake)</span>
               {p.lastReading && (
                 <span className={`pill ${p.staleDays > 3 ? "warn" : ""}`}>
                   latest pier reading {p.lastReading.date}{p.staleDays > 3 ? ` · feed ${p.staleDays} days behind` : ""}
@@ -430,8 +432,15 @@ export default function Home() {
         Pseudo-nitzschia nowcast, computes the documented feature set and runs the exported model inside this app.
         <br /><br />
         <b>Honest limits.</b> Research prototype, not a control system. The model forecasts bloom <i>onset</i>, not toxicity.
-        Satellite is a monitoring layer only (falsified for daily onset). The pier sits 35 km from the intake. Bloom
-        history uses a chlorophyll-threshold definition, not plant impact. Every figure traces to a measured holdout.
+        Satellite is a monitoring layer only (falsified for daily onset).
+        <br /><br />
+        <b>Where this prediction applies.</b> It is a <b>pier-level</b> forecast: labels and features come from the Newport
+        Beach Pier fluorometer, and the quoted scores (AUC 0.887, 69.4% precision) are <b>same-site</b> figures. The Carlsbad
+        SWRO intake has <b>no public sensor and therefore no ground truth</b>, so no intake-level accuracy is claimed here.
+        A Newport-trained model transferred to another pier scores 0.80 at Scripps but 0.45 where events are rare; with
+        climatology + quantile-mapping recalibration (zero labels) transfer precision is ~58% against 69.4% same-site.
+        One to three months of unlabeled intake data restores full skill; two to three seasons of labelled history makes it
+        a same-site model outright. Bloom history uses a chlorophyll-threshold definition, not plant impact.
         <br /><br />
         Sources: CALOOS/SCCOOS ERDDAP · NOAA CoastWatch (S3A OLCI, C-HARM v3.1) · Open-Meteo marine (CMEMS SST).
       </div>
