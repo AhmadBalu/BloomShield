@@ -75,11 +75,17 @@ Both were fully fetched in the end (quarterly chunks + retry/backoff; the earlie
 logic, not an access wall) and tested on the 2019+ record, 11 sliding holdouts, feature = level + 7-day
 mean + 7-day diff + 30-day anomaly:
 
-| product | coverage | ΔAUC | windows improved | p |
+| product | coverage of the tested span | ΔAUC | windows improved | p |
 |---|---|---|---|---|
-| Kd490 gap-filled (DINEOF, 9km) | **100%** of days 2019-01→2026-06 | +0.0054 | 7/11 | 0.702 |
-| SPM gap-filled (DINEOF, 2km suspended particulate) | 98% | +0.0031 | 5/11 | 0.647 |
+| Kd490 gap-filled (DINEOF, 9km) | **100%** of days, 2019-01-01→2026-06-30 | +0.0054 | 7/11 | 0.702 |
+| SPM gap-filled (DINEOF, 2km suspended particulate) | 98%, same span | +0.0031 | 5/11 | 0.647 |
 | both together | — | +0.0058 | 6/11 | 0.532 |
+
+**Span caveat (honest):** the tested series covers **2019-01-01 → 2026-06-30**. The products themselves
+extend to **2026-09-27**, but the last two quarters resisted repeated fetching (the same proxy 502s;
+older quarters return in 5–10 s, the newest ones do not). That missing ~3 months is ~3% of the 7.5-year training
+span and does not move a p≈0.70 result — but the coverage is 100% *of the span fetched*, not of the
+archive.
 
 **Verdict: noise.** Even a 100%-coverage, cloud-gap-filled clarity/turbidity product adds nothing to
 onset prediction. Two practical notes for anyone reusing these: (1) the SPM product carries **unphysical
