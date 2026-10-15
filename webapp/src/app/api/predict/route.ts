@@ -74,6 +74,7 @@ export async function GET(req: Request) {
     satellite,
     harm,
     map,
+    windowDays: mapDays,
     drift,
     history: bloomHistory,
     model: MODEL.metrics,

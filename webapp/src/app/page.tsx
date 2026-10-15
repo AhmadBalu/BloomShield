@@ -84,6 +84,7 @@ export default function Home() {
   }[];
   const patchById = Object.fromEntries(blooms.map((b) => [b.id, b]));
   const detection = data.map?.detection as { threshold: number; oceanP95: number; oceanPixels: number } | null;
+  const windowDays = (data.windowDays as number) ?? 90;
   const sites = (data.history?.sites ?? {}) as Record<string, SiteHistory>;
 
   const kpis = [
@@ -203,7 +204,7 @@ export default function Home() {
             <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", marginBottom: 14 }}>
               <span className="small" style={{ marginRight: 6 }}>Pass:</span>
               <button className="tab" style={{ borderBottomColor: mapDate === null ? "var(--accent)" : "transparent", color: mapDate === null ? "var(--text)" : "var(--muted)" }}
-                      onClick={() => setMapDate(null)}>all 21 days</button>
+                      onClick={() => setMapDate(null)}>all passes ({windowDays} d)</button>
               {passes.slice(-6).map((ps) => (
                 <button key={ps.date} className="tab"
                         style={{ borderBottomColor: mapDate === ps.date ? "var(--accent)" : "transparent", color: mapDate === ps.date ? "var(--text)" : "var(--muted)" }}
@@ -300,7 +301,7 @@ export default function Home() {
             </p>
           </div>
           <div className="card" style={{ marginTop: 18 }}>
-            <h3>Detected bloom patches (last 21 days)</h3>
+            <h3>Detected bloom patches (last {windowDays} days)</h3>
             {blooms.length === 0 ? (
               <p className="small">
                 No patch crossed the detection threshold{detection ? ` (${detection.threshold} µg/L)` : ""} with at least
@@ -335,7 +336,7 @@ export default function Home() {
           </div>
           {passes.length > 0 && (
             <div className="card" style={{ marginTop: 18 }}>
-              <h3>Pass log (last 21 days)</h3>
+              <h3>Pass log (last {windowDays} days)</h3>
               <table>
                 <thead><tr><th>date</th><th>pixels</th><th>mean µg/L</th><th>max µg/L</th></tr></thead>
                 <tbody>{[...passes].reverse().map((ps) => (

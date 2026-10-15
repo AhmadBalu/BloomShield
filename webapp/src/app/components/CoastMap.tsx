@@ -74,6 +74,7 @@ export function CoastMap({
         attribution: BASEMAPS.imagery.attribution, maxZoom: 18,
       }).addTo(map);
       groupRef.current = L.layerGroup().addTo(map);
+      L.control.scale({ metric: true, imperial: false, position: "bottomleft" }).addTo(map);
       mapRef.current = map;
       setTimeout(() => map.invalidateSize(), 250);
       if (!cancelled) setReady(true);
@@ -130,7 +131,7 @@ export function CoastMap({
 
     if (showPaths) {
       drift.filter((d) => shownBlooms.some((b) => b.id === d.patchId)).forEach((d) => {
-        const col = d.approaching ? "#a8443a" : "#6b6a63";
+        const col = d.approaching ? "#a8443a" : "#2f3b4a";
         const line: [number, number][] = d.path.map((w) => [w.lat, w.lon]);
         if (line.length > 1) {
           const cone: [number, number][] = [
@@ -203,8 +204,9 @@ export function CoastMap({
         <span><i style={{ background: "#a8443a" }} />desalination intake</span>
         <span><i style={{ background: "rgba(217,138,79,0.8)" }} />detected bloom patch (radius ≈ extent)</span>
         <span><i style={{ background: "#b3472f" }} />strong patch (peak ≥ 10 µg/L)</span>
-        <span><i style={{ background: "#6b6a63" }} />72 h projected path (shaded = uncertainty band)</span>
-        <span>click any patch or path for details · 5–10 km coastal land-mask applies</span>
+        <span><i style={{ background: "#4b4a45" }} />secondary pier station</span>
+        <span><i style={{ background: "#2f3b4a" }} />72 h projected path (dark dashed line; shaded = uncertainty band)</span>
+        <span>click any patch, path or station for details · 5–10 km coastal land-mask applies</span>
       </div>
     </div>
   );
