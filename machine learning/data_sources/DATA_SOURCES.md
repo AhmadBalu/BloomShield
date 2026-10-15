@@ -49,6 +49,7 @@
 | Source | Data | Cost | Access | Status |
 |---|---|---|---|---|
 | **Open-Meteo** | ERA5 hourly wind, waves, marine | FREE, no key | marine-api.open-meteo.com | ✅ verified at Carlsbad, Shuqaiq, Ras Al Khair |
+| **Open-Meteo SST** | hourly sea-surface temp 2019→ (Copernicus-based), one call covers 7 years | FREE, no key | `marine-api.open-meteo.com/v1/marine?...hourly=sea_surface_temperature` | ✅ Gulf: autocorr 0.999, range 18.6–34.1 °C — satellite SST CONFIRMED as in-situ-thermistor substitute |
 | NOAA ERA5 direct | same, full archive | FREE | cds.climate.copernicus.eu (reg) | for bulk pulls |
 
 ## 5. Sensors (the hardware layer) — quick costs, details in `sensing/`

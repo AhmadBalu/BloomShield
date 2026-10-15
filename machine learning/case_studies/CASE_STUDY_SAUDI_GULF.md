@@ -42,6 +42,21 @@ The Gulf satellite series is **noise-dominated at daily resolution**: ~40% pixel
 
 **Conclusion: this is a DATA-QUALITY finding, not a geography finding.** The same pipeline scores 0.887 on a clean in-situ series and 0.55 on a noisy satellite series. In-situ station data is not a nice-to-have — it is the load-bearing input.
 
+## 3b. SST experiment (2026-10-15, later the same day)
+
+Hypothesis: satellite SST substitutes the in-situ thermistor (temperature is smooth,
+physics-blessed). Measured on the same holdout:
+
+- Copernicus-based SST (open-meteo, hourly 2019→2026, one keyless call): **autocorrelation lag-1 = 0.999** — vs pier 0.83. As predicted, SST is clean where chl is not
+- Seasonal range 18.6–34.1 °C at Ras Al Khair; raw chl–SST correlation only 0.088 (blooms are not simply "warm water")
+- **Adding SST features to the satellite-only model: holdout AUC 0.555 → 0.683** (+0.13 — real, not noise-level)
+- SST-only model (zero chlorophyll): 0.335 — SST *context* helps, SST *alone* does not flag onsets
+- **BUT operating points still fail:** at every useful threshold, precision ≤ base rate on the 221-day holdout (n too small; boundary artifacts). The ranking improves; the deployable alerting does not
+
+Verdict unchanged: satellite-only daily onset is not deployable. But SST is confirmed as
+a free, high-quality feature family, and it upgrades the Saudi feature spec: **satellite SST
+(free) + satellite climatology (free) + intake chlorophyll probe (the one paid sensor that matters).**
+
 ## 4. What still works from this experiment
 
 1. **Climatology is solid:** monthly means, the May peak (6.3 mg/m³ vs 2.8 winter low), bloom seasonality — computed from 6+ years of data, immediately useful for the seasonal risk calendar
