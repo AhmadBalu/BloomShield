@@ -94,8 +94,18 @@ TIER_STATS = {
                  "covered": coverage(ep_disp), "false_ep": int((~ep_disp["hit"]).sum())},
 }
 
+MAP_FILE = HERE / "satellite_tracks.json"
+
+@st.cache_data
+def load_map():
+    if not MAP_FILE.exists():
+        return None
+    return json.loads(MAP_FILE.read_text())
+
+MDATA = load_map()
+
 # =====================================================================
-tab1, tab2, tab3 = st.tabs(["1️⃣ Day view — what the operator saw", "2️⃣ Two-tier alert system", "3️⃣ Results & how to read them"])
+tab1, tab2, tab3, tab4 = st.tabs(["1️⃣ Day view — what the operator saw", "2️⃣ Two-tier alert system", "3️⃣ Results & how to read them", "4️⃣ Satellite map — where the bloom is"])
 
 # ---------------------------------------------------------------- tab 1
 with tab1:
@@ -234,5 +244,54 @@ with tab3:
     st.dataframe(ww[["#", "first alert day", "days", "outcome"]], width="stretch",
                  height=260, hide_index=True)
 
-st.caption("Data: SCCOOS ERDDAP (free) · datasets cached in data/ (gitignored) · "
+# ---------------------------------------------------------------- tab 4
+with tab4:
+    if MDATA is None:
+        st.info("Satellite tracks not exported yet — run export_map_data.py after the backfill completes.")
+    else:
+        st.markdown(
+            "**Layer 2 — where is the bloom, and is it coming toward the intake?** "
+            f"Satellite chlorophyll patches (Sentinel-3 OLCI, 2-D field, {MDATA['n_days']} days "
+            f"{MDATA['first']} → {MDATA['last']}), detected as chl anomaly vs the pixel's own "
+            "climatology and tracked by connected-component centroid. "
+            "This is a biomass **index** (modelled), not a lab measurement.")
+        mx, my = st.columns([2.2, 1])
+        t = MDATA["tracks"]
+        dates = [r["date"] for r in t]
+        sel_i = my.slider("Show track up to", 1, len(t), len(t), key="mapsel")
+        upto = t[:sel_i]
+        last = upto[-1]
+        fig = go.Figure()
+        fig.add_trace(go.Scattermap(
+            mode="lines", lon=[r["lon"] for r in upto], lat=[r["lat"] for r in upto],
+            line=dict(color="#4aa3df", width=2), name="patch trajectory",
+            hovertext=[f"{r['date']} · dist {r['dist_km']:.0f} km · area {r['area']} px · Δchl +{r['anom']:.2f}"
+                       for r in upto], hoverinfo="text"))
+        fig.add_trace(go.Scattermap(
+            mode="markers", lon=[r["lon"] for r in upto], lat=[r["lat"] for r in upto],
+            marker=dict(size=[max(6, min(26, r["area"]/8)) for r in upto],
+                        color=[r["anom"] for r in upto], colorscale="YlOrRd", showscale=True,
+                        colorbar=dict(title="Δchl<br>µg/L")),
+            name="daily patch centroid", hoverinfo="skip"))
+        fig.add_trace(go.Scattermap(
+            mode="markers+text", lon=[MDATA["intake"]["lon"]], lat=[MDATA["intake"]["lat"]],
+            marker=dict(size=14, color="#39d98a", symbol="harbor"),
+            text=["INTAKE"], textposition="top center", textfont=dict(color="#39d98a"),
+            name="intake"))
+        fig.update_layout(
+            map=dict(style="open-street-map",
+                     center=dict(lat=33.35, lon=-117.7), zoom=8.2),
+            height=520, margin=dict(l=0, r=0, t=0, b=0))
+        st.plotly_chart(fig, width="stretch", key="mapfig")
+        with my:
+            st.metric("Day shown", last["date"])
+            st.metric("Distance to coast", f"{last['dist_km']:.0f} km")
+            st.metric("Patch area", f"{last['area']} px (~{last['area']*16} km²)")
+            st.metric("Chl anomaly", f"+{last['anom']:.2f} µg/L")
+            st.caption("Each dot = one detected patch per day. Dot size = patch area; "
+                       "color = chl anomaly above that pixel's seasonal normal. "
+                       "Trail shows alongshore/onshore drift. Land-masked band hides "
+                       "the last 5–10 km — the intake sensor covers that final stretch.")
+
+st.caption("Data: SCCOOS ERDDAP (free) + Sentinel-3 OLCI 2-D patches (free) · " 
            "full study: POC_REPORT.md + bloomshield_poc_v2.ipynb")
