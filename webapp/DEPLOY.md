@@ -11,6 +11,7 @@
 | App process | systemd unit **`bloomshield`** → `next start` on **127.0.0.1:3000** |
 | App directory | `/root/bloomshield Latest/webapp` (note the space in the path) |
 | App log | `/var/log/bloomshield-app.log` |
+| Cache warmer | systemd timer **`bloomshield-warm.timer`** — pings `/api/predict` every 15 min |
 | Access / error log | `/var/log/apache2/bloomshield-{access,error}.log` |
 | TLS | Let's Encrypt (`/etc/letsencrypt/live/bloom-shield.com/`), auto-renew via certbot's timer, ACME over HTTP-01 through webroot `/var/www/html` |
 | Neighbour site | `taqyimat.net` (WordPress) on the same Apache instance — **must stay untouched** |
@@ -54,6 +55,9 @@ curl -s -o /dev/null -w "%{http_code}\n" https://bloom-shield.com/Live
   exemption breaks automatic certificate renewal. Verify with `certbot renew --dry-run`.
 - **Renewal is real:** certbot's `--dry-run` passes for both `bloom-shield.com` and `taqyimat.net`.
 - **Adding a new route** needs no Apache change — the proxy forwards the whole path tree.
+- **The cache warmer is not optional.** `/api/predict` is expensive on a cache miss (multi-megabyte upstream
+  fetches). `bloomshield-warm.timer` keeps it hot, so a visitor sees the panel in ~0.2 s instead of waiting
+  ~15 s. Check it with `systemctl list-timers bloomshield-warm.timer`.
 - **Public traffic costs upstream calls.** `/api/predict` fetches live pier and satellite data on a cache miss
   (in-process TTL: station 30 min, satellite map 60 min) and falls back to a bundled snapshot. If the site ever
   takes real traffic, add rate limiting at Cloudflare before anything else.
