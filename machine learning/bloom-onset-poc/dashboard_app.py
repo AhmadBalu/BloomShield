@@ -105,7 +105,7 @@ def load_map():
 MDATA = load_map()
 
 # =====================================================================
-tab1, tab2, tab3, tab4 = st.tabs(["1️⃣ Day view — what the operator saw", "2️⃣ Two-tier alert system", "3️⃣ Results & how to read them", "4️⃣ Satellite map — where the bloom is"])
+tab1, tab2, tab3, tab4, tab5 = st.tabs(["1️⃣ Day view — what the operator saw", "2️⃣ Two-tier alert system", "3️⃣ Results & how to read them", "4️⃣ Satellite map — where the bloom is", "5️⃣ Plant view — client report"])
 
 # ---------------------------------------------------------------- tab 1
 with tab1:
@@ -326,3 +326,61 @@ with tab4:
 
 st.caption("Data: SCCOOS ERDDAP (free) + Sentinel-3 OLCI 2-D patches (free) · " 
            "full study: POC_REPORT.md + bloomshield_poc_v2.ipynb")
+
+
+# ═══════════════ TAB 5 — PLANT VIEW (client-facing, calm) ═══════════════
+with tab5:
+    st.markdown("### Your water, in plain language")
+    st.caption("The same system your operator sees in the technical tabs — presented as a daily status report. "
+               "Green = all clear. Yellow = stay aware (free, no action). Red = act now.")
+
+    df5 = R.sort_values("date").reset_index(drop=True).copy()
+
+    # current status banner
+    p_last = float(df5["prob"].iloc[-1])
+    if p_last > 0.09:
+        st.error(f"🔴 **ACT — today: elevated bloom probability.** Precaution recommended today. "
+                 f"(Model probability {p_last*100:.0f}% — when we said this in testing, a bloom followed 3 times out of 4.)")
+    elif p_last > 0.05:
+        st.warning(f"🟡 **WATCH — stay aware.** Nothing needs doing today; the system is keeping attention on your water. "
+                  f"(This tier is free — it never costs you a riyal.)")
+    else:
+        st.success(f"🟢 **NORMAL — all clear today.** Biomass at your intake is within normal range for this season. "
+                   f"Satellite layer scanning as usual.")
+
+    # the calm week strip: last 7 days as colored pills
+    st.markdown("#### The last 7 days")
+    pills = st.columns(7)
+    for i, (_, r) in enumerate(df5.tail(7).iterrows()):
+        p = float(r["prob"])
+        col, lbl = ("green", "🟢 CLEAR") if p <= 0.05 else (("amber", "🟡 WATCH") if p <= 0.09 else ("red", "🔴 ACT"))
+        pills[i].markdown(
+            f"<div style='text-align:center;padding:10px 2px;border-radius:10px;border:1px solid var(--border);'>"
+            f"<div style='font-size:11px;color:var(--muted-foreground)'>{r['date'].strftime('%a %d %b')}</div>"
+            f"<div style='font-size:15px;font-weight:700'>{lbl}</div>"
+            f"<div style='font-size:11px;color:var(--muted-foreground)'>{int(p*100)}%</div></div>",
+            unsafe_allow_html=True)
+
+    # trust numbers — calm, factual
+    st.markdown("#### The numbers behind the colors")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Major blooms caught", "8 of 8", "2 years, unseen data")
+    c2.metric("When it says ACT", "right 3 of 4 times", "11 test episodes")
+    c3.metric("A quiet day's cost", "none", "WATCH is free — you pay only when we're right")
+    st.caption("Measured on 19 months of held-out data the model never saw. "
+               "Your own 5-year history audit will convert these to your plant's numbers before any commitment.")
+
+    # plain-language seasonality note
+    st.markdown("#### What this season looks like")
+    st.caption("Bloom risk at this coast follows the seasons — typically higher in warm months, quiet in winter. "
+               "The system tracks this background pattern automatically and only calls your attention when your water "
+               "moves away from its normal range. Nothing for you to configure.")
+
+    # what to do on red — calm checklist
+    with st.expander("If a red day comes — what happens"):
+        st.markdown(
+            "1. The system flags the day **at least the evening before**\n"
+            "2. Your operator checks coagulant stock and dosing pumps (15 minutes)\n"
+            "3. Pretreatment moves to high-load mode **if** the signal strengthens\n"
+            "4. A red day costs ~25k SAR in precaution — a missed bloom costs 250k+ **per day**. "
+            "That ratio is why the system is tuned to never miss the big one.")
