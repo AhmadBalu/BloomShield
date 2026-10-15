@@ -1,6 +1,7 @@
 # The Best Sensing Stack: What We'd Build If We Could
 ### The ideal sensor + satellite combination for bloom early warning at a desalination intake
 *Companion to HOW_TO_PREDICT_BLOOMS_BEFORE_THEY_REACH_YOU.md — Oct 2026*
+*Revised 2026-10-15 after an empirical sweep of every free/cheap input we could obtain (see §"What we tested").*
 
 ---
 
@@ -11,66 +12,150 @@ Every layer of the stack has a documented weakness, and the layers exist to cove
 | Weakness | Who covers it |
 |---|---|
 | Satellite: land-masked near shore (last 5–10 km blind) | in-situ sensors |
-| Satellite: ~40% no-data days (clouds) | in-situ continuity |
+| Satellite: ~40% no-data days (clouds) | in-situ continuity (or gap-filled products — free) |
 | Satellite: sees position, not subsurface biomass | intake fluorometer |
 | In-situ: no lead time (sees bloom on arrival) | offshore buoy + satellite |
 | In-situ: cannot say where the bloom is going | satellite tracking + HF radar |
 | ML model: ceiling ~79% precision on public data (arithmetic) | species-level ground truth |
-| Everything: chlorophyll is a proxy, not toxicity | lab tows / FlowCam |
+| Everything: chlorophyll is a proxy, not toxicity | lab tows / cell counts |
 
 The best single sensor cannot see the whole problem. The best *combination* makes every member cheaper because it does less alone.
 
-## The stack, ranked by value per riyal
+---
 
-### 1. Intake fluorometer (~$15–30k) — THE item
+## What we tested (2026-10-15) — every free/cheap input we could obtain
+
+Method: the documented onset recipe (Newport Beach Pier, pooled monthly-p90 label, 7-day risk window),
+**11 sliding 20%-holdout windows**, identical model settings. A feature is added as three columns
+(same-day level, 7-day mean, 7-day diff) unless noted. "Improved" = windows where AUC rose.
+
+### Free atmospheric + marine products (Open-Meteo, keyless — all 5,035 days, full coverage)
+
+| Candidate input | ΔAUC (mean of 11 folds) | windows improved | verdict |
+|---|---|---|---|
+| precipitation sum | **−0.005** | 2/5 (5-window test) | **harmful — do not use** |
+| shortwave radiation | +0.003 | 3/5 | noise |
+| air temperature (2 m) | −0.000 | 3/5 | noise |
+| relative humidity | −0.004 | — | noise |
+| wave height max | −0.011 | — | harmful (only 1,840 valid days: marine coverage starts 2021-10) |
+| wave period max | +0.006 | — | noise, poor coverage |
+| sea-surface temperature | −0.002 | — | noise |
+
+### Wind — retested, rejected, and now with a replication test
+
+The single-site result looked real (Newport +0.020, 4/5 windows), and it *appeared* to reverse our
+earlier "wind rejected" note. It does not survive replication:
+
+| site | baseline AUC | + alongshore-wind anomaly | delta | windows improved | p |
+|---|---|---|---|---|---|
+| Newport | 0.8096 | 0.8235 | **+0.0139** | 9/11 | 0.019 |
+| Scripps | 0.7540 | 0.7456 | −0.0084 | 2/11 | 0.057 |
+| Santa Monica | 0.6605 | 0.6563 | −0.0042 | 2/11 | 0.103 |
+| Stearns Wharf | 0.8402 | 0.8488 | +0.0086 | 8/11 | 0.104 |
+| **mean** | | | **+0.0025** | **2 of 4 sites** | |
+
+**Verdict: wind is rejected. Again, and now on stronger evidence.** A single-site +0.014 with p=0.065
+is exactly what noise looks like; two sites improve, two get worse, mean effect ≈ 0. The earlier
+documented rejection **stands** — this section exists to record that we re-tested it properly rather
+than leaving a tempting one-site number in the record.
+
+### Satellite products
+
+| Product | status |
+|---|---|
+| Sentinel-3A OLCI chlorophyll | in the stack for tracking; **never a model feature** (satellite-only = no skill) |
+| VIIRS chlorophyll (SNPP/NOAA-20, SQ 4km) | available free; equivalent class to S3A; the earlier partial-VIIRS feature test was ≈neutral |
+| **Kd490 gap-filled (DINEOF), SPM 2km gap-filled** | **exist free** (CoastWatch: `noaacwNPPN20S3AkdSCIDINEOFDaily`, `noaacwNPPN20S3AspmSCIDINEOF2kmDaily`) — a free turbidity/clarity proxy with cloud gaps filled. **We could not fetch long series**: ERDDAP requests over ~20 s die behind this network's proxy (verified: 10-day windows work, 3-month+ windows 502). Untested, not rejected. Fetch path: Copernicus Marine (free registration) or many small chunks |
+| **SMOS sea-surface salinity** | **unusable at coastal sites** — fetched the full 2013–2026 series successfully and every value at 33.6 N, −118.1 W is NaN/flagged (coastal contamination in a 0.25°/3-day product). Salinity stays an in-situ channel if it matters |
+
+### What this means (plainly)
+
+On the atmospheric/marine side, **nothing free adds replicable skill.** The water column's own memory
+is where the signal is. That is why the model sits at AUC 0.887 with 19 features from one fluorometer
+and why the documented "+0.009 AUC from extra physical channels" negative keeps holding.
+
+---
+
+## The stack, ranked by value per riyal (revised)
+
+### 1. Intake fluorometer (~$15–30k, or ~$5–9k minimum) — THE item
 Chl-a + turbidity + FDOM at 1-minute sampling, mounted at the plant's own intake.
 - Kills the distance problem (35 km → 0 m) and the resolution problem (4 km pixels → in-pipe)
-- This is also BloomShield P0's data: training on the plant's own history restores full model strength after 1–3 months (proven by our quantile-mapping transfer result: zero labels needed)
+- Training on the plant's own history restores full model strength after 1–3 months (quantile-mapping
+  transfer result: zero labels needed)
 - **Biggest accuracy jump per riyal. If you buy one thing, buy this.**
 
-### 2. HF radar surface-current station (~$150–250k) — the trajectory multiplier
-One 25-MHz CODAR site + processing gives measured hourly surface currents over ~40 km of coast.
-- Converts the advection layer from model-based (HYCOM ±30%) to observation-based (±10–15 cm/s, published)
-- 24 h patch position ±8 km, direction >85% correct, ETA ±3–6 h at 24 h horizon
-- SWCC/ACWA already run HF radar in the Red Sea for other programs — **consume, don't buy**
+### 2. Species-level ground truth — now measured, and cheaper than we thought
+**Free where it exists:** CalHABMAP publishes weekly cell counts + domoic acid at Newport Beach Pier
+on the same ERDDAP we already use — from **2008-06-30, 886 samples, 40 variables** (Pseudo-nitzschia both
+groups, Alexandrium, Dinophysis, Lingulodinium, Akashiwo, Cochlodinium, Gymnodinium, other diatoms/dinos,
+total phytoplankton, particulate domoic acid, nutrients). First join against our 68 episodes:
+94% have a sample within ±7 days; 64% are confirmed algal; 36% show no species/toxin signal.
+- **Cheap alternative to a $150k Imaging FlowCytobot: PlanktoScope** — open-source, flow-through imaging
+  microscope for quantitative plankton imaging (open hardware/software, low-cost build). Same purpose,
+  roughly two orders of magnitude cheaper.
+- This is the lever that turns "chlorophyll will rise" into "Lingulodinium will foul your membranes",
+  and it is the only one that pushes past the statistical-label ceiling.
 
-### 3. Offshore buoy 2–5 km out (~$50–80k) — the lead-time sensor
-Same suite as #1 + nutrient analyzer (nitrate/phosphate — phosphate pulses precede dinoflagellate blooms) + current meter + pH/DO.
-- Sees the bloom BEFORE the intake does; true lead time, not forecast lead time
-- Its pH/DO pair also catches bloom respiration at night — a channel satellites are structurally blind to
+### 3. HF radar surface currents (~$150–250k new; $0 by consuming an existing network)
+One 25-MHz CODAR site gives measured hourly surface currents over ~40 km of coast.
+- Converts the advection layer from model-based to observation-based (±8 km @ 24 h, direction >85%)
+- SWCC/ACWA already run HF radar in the Red Sea — **consume, don't buy**
 
-### 4. Sentinel-3 OLCI (free) — already in the stack
-300 m, near-daily, our tracking workhorse. Zero cost, already proven in our pipeline.
+### 4. Offshore buoy 2–5 km out (~$50–80k) — lead-time *display*, not accuracy
+Same suite as #1 + nutrients + current meter + pH/DO.
+- Sees the bloom before the intake does; true lead time rather than forecast lead time
+- **Honest status: unproven for day-level onset accuracy.** Nutrients/phosphate as onset features are
+  the exact class our +0.009 AUC negative covers, and our own sweep found no free input that helps.
+  Buy it for *lead time and trajectory*, not for a precision claim
 
-### 5. Species-level ground truth ($0–150k) — the 80% unlock
-Weekly plankton tows + toxin samples; automate with an Imaging FlowCytobot (~$150k, autonomous species ID by trained CNN).
-- Every number today is defined against a proxy (chl > seasonal p90). Species labels turn "chlorophyll will rise" into "Lingulodinium will foul your membranes"
-- The ONLY lever that pushes past the statistical-label ceiling we measured
+### 5. Sentinel-3 OLCI + gap-filled products (free) — the monitoring layer
+300 m near-daily S3A, plus free gap-filled Kd490/SPM for cloud-gap continuity. Zero cost, tracking only.
 
-### Optional premium: Planet SuperDove daily 3-m imagery (~$100k/yr)
-Daily UNMASKED near-shore pixels — the only satellite gap money can fix (closes the 5–10 km blind band). Geostationary ocean color (GOCI-II class, free from Korea) adds hourly cadence: catches diel-migration blooms and gives within-day patch velocity.
+### Cheap/open in-situ options worth knowing (added 2026-10-15)
+
+| Option | Rough cost | What it buys | Status |
+|---|---|---|---|
+| **OpenCTD** (open-source CTD) | ~hundreds of $ (open hardware) | conductivity/temp/depth baseline | alternative to multi-thousand-$ commercial CTDs; not a bloom sensor |
+| **OpenOBS-328** (open-source optical backscatter) | ~hundreds of $ | turbidity/suspended sediment | the DIY equivalent of the SCADA turbidity channel |
+| **fDOM/CDOM fluorometer** | from ~**$2,035** (In-Situ class) | dissolved organic matter / TEP-adjacent signal | cheap add-on channel; usually bundled in a fluorometer package |
+| **Nitrate ISE** (Hach N-ISE sc / In-Situ Aqua TROLL) | low-cost relative to full nutrient analyzers | nitrate trending | nutrient *precursor* hypothesis is untested here — our measured negatives say do not lead with it |
+| **Optical DO** (RBRcoda T.ODO class) | mid-price | bloom respiration, night-time signal | satellites structurally blind to it; untested as a feature |
+
+### Optional premium (unchanged): Planet SuperDove daily 3-m imagery (~$100k/yr)
+Daily UNMASKED near-shore pixels — the only satellite gap money can fix (the 5–10 km blind band).
+Geostationary ocean colour adds hourly cadence, but coverage is regional (GOCI-II: East Asia) — it does
+**not** cover California or the Arabian Gulf, so it is not an option for either project site.
+
+---
 
 ## If budget forces choices — the priority order
 
 ```
-1. Intake fluorometer      $15–30k    trains the model on YOUR water (P0)
-2. HF radar                $0 (consume existing)  makes trajectory real
-3. Offshore buoy           $50–80k    true lead time + nutrient precursor
-4. Sentinel-3              free       already working
-5. IFCB ground truth       $0–150k    species labels = the 80% unlock
+1. Intake fluorometer      $5–30k     trains the model on YOUR water (P0)
+2. Species ground truth    $0–1.5k    free at CA piers (CalHABMAP); PlanktoScope is the cheap build
+3. HF radar                $0 (consume existing)  makes trajectory real
+4. Offshore buoy           $50–80k    lead time + trajectory; NOT a precision claim
+5. Sentinel-3 OLCI + gap-filled (free)  monitoring layer, never a model feature
 ```
 
 ## The economics (why "expensive" is the wrong frame)
 
-- One unprepared bloom event ≈ **250k+ SAR/day lost** (committed conservative figure; modelled unprepared event ≈ 897k total)
+- One unprepared bloom event ≈ **250k+ SAR/day lost** (committed conservative figure; modelled
+  unprepared event ≈ 897k total)
 - Every item above pays for itself in **a single avoided day**
-- BloomShield's service pricing (180k/yr, v4.10) is set BELOW one avoided day — the sensors are the customer's capital decision, priced per avoided event, not ours
-- And the free-data prototype at 69% precision is the credibility proof: we reached the documented ceiling of public data before asking anyone to buy anything
+- The free-data prototype at 69% precision is the credibility proof: we reached the documented ceiling
+  of public data before asking anyone to buy anything
 
 ## The pitch line
 
-> "Our free-data prototype sits at the mathematical ceiling of public data (69% precision). Each sensor above buys a documented increment — and the free audit of your intake history tells you exactly which one your plant needs first."
+> "Our free-data prototype sits at the mathematical ceiling of public data (69% precision). Each sensor
+> above buys a documented increment — and the free audit of your intake history tells you exactly which
+> one your plant needs first."
 
 ## The one-line honest disclaimer
 
-Every dollar figure here is a market ESTIMATE from public instrument pricing, not a quote; every accuracy number is either measured (model: AUC 0.887, 69%) or literature-anchored (radar advection ±8 km/24 h) — never invented.
+Every dollar figure here is a market ESTIMATE from public instrument pricing, not a quote. Every accuracy
+number is either measured (model AUC 0.887 / 69.4% precision; the feature sweeps in §"What we tested") or
+literature-anchored (radar advection ±8 km/24 h) — never invented. Items marked **untested** are exactly
+that: untested, not rejected.
