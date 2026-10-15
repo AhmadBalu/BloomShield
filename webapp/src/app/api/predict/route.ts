@@ -43,7 +43,7 @@ export async function GET(req: Request) {
   let harm: Awaited<ReturnType<typeof fetchHarm>> = { value: null, date: null };
   try { harm = await fetchHarm(); } catch (e: any) { errors.push(`harm: ${e.message}`); }
 
-  let map: Awaited<ReturnType<typeof fetchSatelliteMap>> = { hotspots: [], passes: [], blooms: [], region: { latMin: 32.85, latMax: 33.75, lonMin: -118.15, lonMax: -116.95 }, detection: null };
+  let map: Awaited<ReturnType<typeof fetchSatelliteMap>> = { hotspots: [], passes: [], blooms: [], spikes: [], region: { latMin: 32.85, latMax: 33.75, lonMin: -118.15, lonMax: -116.95 }, detection: null };
   const mapDays = Math.min(Math.max(Number(url.searchParams.get("mapdays") ?? 90), 14), 180);
   try { map = await fetchSatelliteMap(mapDays); } catch (e: any) { errors.push(`map: ${e.message}`); }
 

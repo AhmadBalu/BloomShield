@@ -1,5 +1,6 @@
 import type { Day } from "./features";
 import { isOcean } from "./geo";
+import climatology from "../../public/box_climatology.json";
 
 const UA = { "User-Agent": "BloomShield/1.0 (research; contact: ahmd@effat.edu.sa)" };
 
@@ -167,9 +168,14 @@ async function fetchHarmUncached(): Promise<{ value: number | null; date: string
 /** ---------- Map layer: the monitored region, raw pixels, and detected bloom patches ---------- */
 export type Hotspot = { lat: number; lon: number; chl: number; date: string };
 export type Pass = { date: string; n: number; mean: number; max: number; centroidLat: number; centroidLon: number };
+export type Spike = {
+  date: string; lat: number; lon: number; chl: number;
+  seasonalRatio: number; distanceToIntakeKm: number;
+};
 export type BloomPatch = {
   id: string; date: string; lat: number; lon: number; peak: number; mean: number;
   pixels: number; radiusKm: number; distanceToIntakeKm: number; trend: "closing" | "opening" | "steady";
+  seasonalRatio: number;   // peak / that month's box mean (seasonal anomaly strength)
 };
 
 /** Monitored region — covers the Newport→Carlsbad corridor */
@@ -188,8 +194,8 @@ export function haversineKm(aLat: number, aLon: number, bLat: number, bLon: numb
 }
 
 export async function fetchSatelliteMap(days = 90): Promise<{
-  hotspots: Hotspot[]; passes: Pass[]; blooms: BloomPatch[]; region: typeof REGION;
-  detection: { threshold: number; oceanP95: number; oceanPixels: number } | null;
+  hotspots: Hotspot[]; passes: Pass[]; blooms: BloomPatch[]; spikes: Spike[]; region: typeof REGION;
+  detection: { threshold: number; oceanP95: number; oceanPixels: number; monthMean: number | null } | null;
 }> {
   return cached(`satmap:${days}`, 60 * 60_000, () => fetchSatelliteMapUncached(days));
 }
@@ -200,11 +206,11 @@ async function fetchSatelliteMapUncached(days: number) {
     `?chlor_a%5B(${start}):1:(last)%5D%5B(0.0)%5D%5B(${REGION.latMin}):1:(${REGION.latMax})%5D%5B(${REGION.lonMin}):1:(${REGION.lonMax})%5D`;
   try {
     const res = await fetch(url, { headers: UA, cache: "no-store" });
-    if (!res.ok) return { hotspots: [], passes: [], blooms: [], region: REGION, detection: null };
+    if (!res.ok) return { hotspots: [], passes: [], blooms: [], spikes: [], region: REGION, detection: null };
     const text = await res.text();
     const lines = text.trim().split("\n");
     const hi = lines.findIndex((l) => l.startsWith("time"));
-    if (hi < 0) return { hotspots: [], passes: [], blooms: [], region: REGION, detection: null };
+    if (hi < 0) return { hotspots: [], passes: [], blooms: [], spikes: [], region: REGION, detection: null };
 
     const byDay = new Map<string, Hotspot[]>();
     for (const l of lines.slice(hi + 1)) {
@@ -226,6 +232,7 @@ async function fetchSatelliteMapUncached(days: number) {
     const passes: Pass[] = [];
     const hotspots: Hotspot[] = [];
     const blooms: BloomPatch[] = [];
+    const spikes: Spike[] = [];
     const ordered = [...byDay.entries()].sort((a, b) => a[0].localeCompare(b[0]));
     const recentForDisplay = new Set(ordered.slice(-30).map(([d]) => d));
 
@@ -246,8 +253,10 @@ async function fetchSatelliteMapUncached(days: number) {
       }
 
       // ---- patch detection: 8-connected clustering of pixels above the threshold ----
+      const monthlyMean = (climatology.monthly as Record<string, { mean: number }>)[date.slice(5, 7)]?.mean ?? null;
       const flagged = pts.filter((x) => x.chl >= threshold);
       if (!flagged.length) continue;
+      const clustered = new Set<number>();   // indices of pixels accepted into a patch
       const key = (x: Hotspot) => `${Math.round(x.lat / GRID)}:${Math.round(x.lon / GRID)}`;
       const index = new Map(flagged.map((x) => [key(x), x]));
       const seen = new Set<string>();
@@ -273,8 +282,10 @@ async function fetchSatelliteMapUncached(days: number) {
         const lon = cluster.reduce((a, x) => a + x.lon * x.chl, 0) / cw;
         const peak = Math.max(...cluster.map((x) => x.chl));
         const areaKm2 = cluster.length * (GRID * 111) * (GRID * 111 * Math.cos((lat * Math.PI) / 180));
+        for (const c of cluster) clustered.add(cluster.indexOf(c));
         blooms.push({
           id: `${date}-${blooms.length}`,
+          seasonalRatio: monthlyMean ? Number((peak / monthlyMean).toFixed(1)) : 1,
           date, lat: Number(lat.toFixed(4)), lon: Number(lon.toFixed(4)),
           peak: Number(peak.toFixed(2)),
           mean: Number((cluster.reduce((a, x) => a + x.chl, 0) / cluster.length).toFixed(2)),
@@ -285,6 +296,22 @@ async function fetchSatelliteMapUncached(days: number) {
         });
       }
     }
+
+    // ---- isolated spikes: high pixels that never formed a patch (usually retrieval artifacts) ----
+    for (const [date, pts] of ordered) {
+      const monthlyMean = (climatology.monthly as Record<string, { mean: number }>)[date.slice(5, 7)]?.mean ?? null;
+      for (const x of pts) {
+        if (x.chl < Math.max(2.5, threshold)) continue;
+        const inPatch = blooms.some((b) => b.date === date && haversineKm(b.lat, b.lon, x.lat, x.lon) < 5);
+        if (inPatch) continue;
+        spikes.push({
+          date, lat: Number(x.lat.toFixed(4)), lon: Number(x.lon.toFixed(4)), chl: Number(x.chl.toFixed(2)),
+          seasonalRatio: monthlyMean ? Number((x.chl / monthlyMean).toFixed(1)) : 1,
+          distanceToIntakeKm: Number(haversineKm(x.lat, x.lon, INTAKE.lat, INTAKE.lon).toFixed(1)),
+        });
+      }
+    }
+    spikes.sort((a, b) => b.chl - a.chl);
 
     // ---- trend: compare each patch with the nearest patch on the previous pass ----
     const byDate = new Map<string, BloomPatch[]>();
@@ -306,8 +333,13 @@ async function fetchSatelliteMapUncached(days: number) {
       }
     });
 
-    return { hotspots, passes, blooms, region: REGION, detection: { threshold: Number(threshold.toFixed(3)), oceanP95: Number(p95.toFixed(3)), oceanPixels: allOcean.length } };
+    const currentMonth = new Date().toISOString().slice(5, 7);
+    const monthMean = (climatology.monthly as Record<string, { mean: number }>)[currentMonth]?.mean ?? null;
+    return {
+      hotspots, passes, blooms, spikes: spikes.slice(0, 25), region: REGION,
+      detection: { threshold: Number(threshold.toFixed(3)), oceanP95: Number(p95.toFixed(3)), oceanPixels: allOcean.length, monthMean },
+    };
   } catch {
-    return { hotspots: [], passes: [], blooms: [], region: REGION, detection: null };
+    return { hotspots: [], passes: [], blooms: [], spikes: [], region: REGION, detection: null };
   }
 }

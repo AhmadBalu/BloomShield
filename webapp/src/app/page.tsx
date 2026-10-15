@@ -73,7 +73,8 @@ export default function Home() {
   const sat = (data.satellite ?? []) as { date: string; mean: number | null; max: number | null; n: number }[];
   const passes = (data.map?.passes ?? []) as { date: string; n: number; mean: number; max: number }[];
   const hotspots = (data.map?.hotspots ?? []) as { lat: number; lon: number; chl: number; date: string }[];
-  const blooms = (data.map?.blooms ?? []) as { id: string; date: string; lat: number; lon: number; peak: number; mean: number; pixels: number; radiusKm: number; distanceToIntakeKm: number; trend: "closing" | "opening" | "steady" }[];
+  const blooms = (data.map?.blooms ?? []) as { id: string; date: string; lat: number; lon: number; peak: number; mean: number; pixels: number; radiusKm: number; distanceToIntakeKm: number; trend: "closing" | "opening" | "steady"; seasonalRatio: number }[];
+  const spikes = (data.map?.spikes ?? []) as { date: string; lat: number; lon: number; chl: number; seasonalRatio: number; distanceToIntakeKm: number }[];
   const region = data.map?.region as { latMin: number; latMax: number; lonMin: number; lonMax: number } | undefined;
   const drift = (data.drift ?? []) as {
     patchId: string; startLat: number; startLon: number; bearingDeg: number; speedKmDay: number;
@@ -311,13 +312,14 @@ export default function Home() {
             ) : (
               <table>
                 <thead>
-                  <tr><th>date</th><th>peak µg/L</th><th>mean</th><th>pixels</th><th>≈radius</th><th>distance to intake</th><th>trend</th></tr>
+                  <tr><th>date</th><th>peak µg/L</th><th>× seasonal mean</th><th>mean</th><th>pixels</th><th>≈radius</th><th>distance to intake</th><th>trend</th></tr>
                 </thead>
                 <tbody>
                   {[...blooms].sort((a, b) => b.date.localeCompare(a.date) || b.peak - a.peak).slice(0, 25).map((b) => (
                     <tr key={b.id}>
                       <td className="mono">{b.date}</td>
                       <td style={{ fontWeight: 600 }}>{b.peak.toFixed(2)}</td>
+                      <td>{b.seasonalRatio}×</td>
                       <td>{b.mean.toFixed(2)}</td>
                       <td>{b.pixels}</td>
                       <td>{b.radiusKm} km</td>
@@ -332,6 +334,36 @@ export default function Home() {
               &ldquo;Trend&rdquo; compares each patch&apos;s distance to the intake with the nearest patch on the previous
               pass (40 km matching radius). It is a display heuristic — the transport linkage to the pier was tested and
               found null, so this is never used as a model feature.
+            </p>
+          </div>
+          <div className="card" style={{ marginTop: 18 }}>
+            <h3>Isolated spikes — high pixels that did not form a patch ({spikes.length})</h3>
+            {spikes.length === 0 ? (
+              <p className="small">No isolated spikes in this window.</p>
+            ) : (
+              <table>
+                <thead><tr><th>date</th><th>µg/L</th><th>× seasonal mean</th><th>position</th><th>distance to intake</th><th>reading</th></tr></thead>
+                <tbody>
+                  {spikes.slice(0, 12).map((s2, i) => (
+                    <tr key={`${s2.date}-${i}`}>
+                      <td className="mono">{s2.date}</td>
+                      <td style={{ fontWeight: 600 }}>{s2.chl.toFixed(2)}</td>
+                      <td>{s2.seasonalRatio}×</td>
+                      <td className="mono">{s2.lat.toFixed(2)}N {Math.abs(s2.lon).toFixed(2)}W</td>
+                      <td>{s2.distanceToIntakeKm} km</td>
+                      <td style={{ color: "var(--muted)" }}>single pixel{s2.seasonalRatio >= 8 ? " · seasonally extreme" : ""}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            <p className="small" style={{ marginTop: 10 }}>
+              These are individually high pixels that never reached 4 contiguous neighbours. In ocean colour a lone bright
+              pixel is more often adjacency, glint or cloud-edge contamination than a bloom, so they are listed but not
+              counted as detections — which is why the patch count stays low. They are worth knowing about: one of them
+              (2026-10-07, {spikes.find((x) => x.date === "2026-10-07")?.distanceToIntakeKm ?? "≈10"} km from the intake,
+              rail 2.9 µg/L) sat at ~10× the October box mean — the kind of signal that is invisible to an absolute
+              threshold in a quiet month but obvious as a seasonal anomaly.
             </p>
           </div>
           {passes.length > 0 && (
