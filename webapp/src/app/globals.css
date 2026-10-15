@@ -90,3 +90,11 @@ button.refresh:disabled { opacity: .55; cursor: default; }
 .bars { display: flex; align-items: flex-end; gap: 4px; height: 90px; margin-top: 8px; }
 .bars div { flex: 1; background: var(--accent-soft); border-radius: 3px 3px 0 0; position: relative; }
 .bars div span { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-size: 10px; color: var(--muted); }
+/* leaflet overlays */
+.leaflet-container { font-family: inherit; background: #dbe6ee; }
+.map-label { background: rgba(255,255,255,0.92) !important; border: 1px solid var(--line-strong) !important;
+  color: var(--text) !important; font-size: 11.5px !important; font-weight: 600; padding: 2px 6px !important;
+  box-shadow: none !important; border-radius: 6px !important; }
+.map-label::before { display: none !important; }
+.leaflet-tooltip { font-size: 12px; }
+.leaflet-popup-content { font-size: 12.5px; line-height: 1.5; }
