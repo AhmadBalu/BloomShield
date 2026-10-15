@@ -40,6 +40,13 @@ documented POC:
 
 Parity check: JSON-tree inference vs scikit-learn max abs difference **1.6e-09**.
 
+## Views
+
+- **Overview** — status banner, four KPIs, pier chlorophyll (log scale, with the seasonal p90 line) and model probability chart, C-HARM toxicity, model quality, recent satellite passes
+- **Map** — geographic SVG map of the Southern California coast (real lat/lon projection): five SCCOOS piers, the Carlsbad intake, the 35 km separation line, and live Sentinel-3A chlorophyll hotspots (selectable by pass date), plus a pass log
+- **Bloom history** — 68 bloom periods at Newport (and 76 / 31 / 51 at Scripps, Stearns Wharf, Santa Monica) from 2005–2026: filterable event table with per-event peak/duration/tier, events-per-year and seasonality bars, and the monthly p90 thresholds behind the definition
+- **Plant view** — the calm, client-facing wording: one status, one recommendation, what the tiers mean, and the single ask (intake instrument + operating log)
+
 ## Tiers shown
 
 - `QUIET` — no signal

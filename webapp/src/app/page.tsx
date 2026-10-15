@@ -2,18 +2,27 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { LineChart } from "./components/LineChart";
+import { CoastMap } from "./components/CoastMap";
+import { BloomHistory, type SiteHistory } from "./components/BloomHistory";
 
 type Api = any;
+type TabKey = "overview" | "map" | "history" | "plant";
+
+const TIER_COLOR: Record<string, string> = {
+  QUIET: "#4a7a5c", WATCH: "#b07d2b", PREPARE: "#c96442", ACT: "#a8443a",
+};
 
 export default function Home() {
   const [data, setData] = useState<Api | null>(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState<string | null>(null);
+  const [tab, setTab] = useState<TabKey>("overview");
+  const [mapDate, setMapDate] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true); setErr(null);
     try {
-      const r = await fetch("/api/predict?days=400", { cache: "no-store" });
+      const r = await fetch("/api/predict?days=300", { cache: "no-store" });
       const j = await r.json();
       if (!j.ok) throw new Error(j.errors?.join("; ") || `HTTP ${r.status}`);
       setData(j);
@@ -22,180 +31,245 @@ export default function Home() {
 
   useEffect(() => { load(); }, [load]);
 
-  if (loading && !data) return <div className="wrap"><p className="small">Fetching live station + satellite data…</p></div>;
-  if (err && !data) return (
-    <div className="wrap">
-      <div className="card err"><h3>Live data unavailable</h3><p className="small">{err}</p>
-      <button className="refresh" onClick={load}>Retry</button></div>
-    </div>
-  );
+  if (loading && !data) {
+    return (
+      <div className="wrap">
+        <div className="card">
+          <h4>Loading</h4>
+          <p className="small">Fetching the live pier series (SCCOOS/CALOOS), satellite passes, sea-surface temperature and the NOAA C-HARM toxicity nowcast…</p>
+        </div>
+      </div>
+    );
+  }
+  if (err && !data) {
+    return (
+      <div className="wrap">
+        <div className="card err"><h4>Live data unavailable</h4>
+          <p className="small">{err}</p>
+          <button className="refresh" onClick={load}>Retry</button>
+        </div>
+      </div>
+    );
+  }
 
   const p = data.prediction;
-  const tier = p.tier as "QUIET" | "WATCH" | "PREPARE" | "ACT";
-  const tierColor = { QUIET: "#27ae60", WATCH: "#f1c40f", PREPARE: "#e67e22", ACT: "#c0392b" }[tier];
-  const tierHeadline = {
-    QUIET: "NORMAL", WATCH: "WATCH — conditions building", PREPARE: "PREPARE — elevated severity profile", ACT: "ACT NOW",
-  }[tier];
+  const tier = p.tier as string;
+  const color = TIER_COLOR[tier] ?? "#4a7a5c";
+  const headline: Record<string, string> = {
+    QUIET: "Normal", WATCH: "Watch — conditions building",
+    PREPARE: "Prepare — major-bloom profile", ACT: "Act now",
+  };
+  const narr: Record<string, string> = {
+    QUIET: "No bloom signal inside the 7-day forecast window. Routine monitoring.",
+    WATCH: `Bloom conditions are developing. Predicted peak ${p.severityPeak.toFixed(0)} µg/L — below the major-event profile. Monitor; no action yet.`,
+    PREPARE: `A bloom is building with the profile that preceded major events. Predicted peak ${p.severityPeak.toFixed(0)} µg/L — historically this profile became a major event 77% of the time. Begin pretreatment checks.`,
+    ACT: `The action threshold has been crossed. Predicted peak ${p.severityPeak.toFixed(0)} µg/L. Historically correct 3 of 4 times, with 2–6 days of lead on the largest events.`,
+  };
 
-  const hist = data.prediction.history as { date: string; chl: number | null; prob: number }[];
+  const hist = p.history as { date: string; chl: number | null; prob: number }[];
   const chlSeries = hist.map((h) => ({ x: h.date, y: h.chl }));
   const probSeries = hist.map((h) => ({ x: h.date, y: h.prob }));
   const sat = (data.satellite ?? []) as { date: string; mean: number | null; max: number | null; n: number }[];
+  const passes = (data.map?.passes ?? []) as { date: string; n: number; mean: number; max: number }[];
+  const hotspots = (data.map?.hotspots ?? []) as { lat: number; lon: number; chl: number; date: string }[];
+  const sites = (data.history?.sites ?? {}) as Record<string, SiteHistory>;
+
+  const kpis = [
+    { label: "Onset probability (7-day)", value: `${(p.probability * 100).toFixed(1)}%`, note: `watch threshold ${(data.thresholds.watch * 100).toFixed(0)}% · base rate ≈17%`, hot: p.probability > data.thresholds.watch },
+    { label: "Predicted peak (10 days)", value: `${p.severityPeak.toFixed(0)} µg/L`, note: "major ≥35 · medium 15–35 · prepare ≥20", hot: p.severityPeak >= data.thresholds.prepare_severity_peak },
+    { label: "Latest pier reading", value: p.lastReading?.chl != null ? `${Number(p.lastReading.chl).toFixed(2)} µg/L` : "—", note: `${p.lastReading?.date ?? ""} · seasonal p90 ${p.p90Today.toFixed(1)} · water ${p.lastReading?.temp != null ? `${Number(p.lastReading.temp).toFixed(1)}°C` : "—"}` },
+    { label: "Action statistic (CUSUM)", value: p.cusum.toFixed(2), note: `fires above ${data.thresholds.act_cusum_h} · drift ${data.thresholds.act_cusum_drift}`, hot: p.cusum > data.thresholds.act_cusum_h },
+  ];
 
   return (
     <div className="wrap">
-      <div className="header">
+      <div className="top">
         <div>
-          <h1 className="title">BloomShield</h1>
-          <div className="sub">
-            Harmful algal bloom onset forecast · Newport Beach Pier (live SCCOOS/CALOOS) → Carlsbad SWRO corridor (35 km)
+          <div className="brand">
+            <h1 className="title">BloomShield</h1>
+            <span className="tag">{data.dataMode === "fallback" ? "snapshot data" : "live feed"}</span>
           </div>
+          <p className="sub">
+            Harmful algal bloom onset forecast for the Newport Beach Pier → Carlsbad SWRO corridor. Live SCCOOS/CALOOS
+            pier fluorometer, Sentinel-3A satellite chlorophyll, CMEMS sea-surface temperature and NOAA C-HARM toxicity
+            nowcast — model inferred in-app.
+          </p>
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <span className="badge">research prototype</span>
-          {data.dataMode === "fallback" && (
-            <span className="badge" style={{ color: "#e67e22", borderColor: "#e67e22" }}>snapshot data</span>
+          <span className="tag" style={{ color, borderColor: color }}>{tier}</span>
+          <button className="refresh" onClick={load} disabled={loading}>{loading ? "Refreshing…" : "Refresh"}</button>
+        </div>
+      </div>
+
+      <div className="tabs">
+        {([["overview", "Overview"], ["map", "Map"], ["history", "Bloom history"], ["plant", "Plant view"]] as [TabKey, string][]).map(([k, label]) => (
+          <button key={k} className={`tab ${tab === k ? "on" : ""}`} onClick={() => setTab(k)}>{label}</button>
+        ))}
+      </div>
+
+      {tab === "overview" && (
+        <>
+          <div className="banner" style={{ borderLeft: `4px solid ${color}` }}>
+            <h2 style={{ color }}><span className="dot" style={{ background: color }} />{headline[tier]}</h2>
+            <p>{narr[tier]}</p>
+            <div className="pills">
+              <span className="pill">model date {p.date}</span>
+              {p.lastReading && (
+                <span className={`pill ${p.staleDays > 3 ? "warn" : ""}`}>
+                  latest pier reading {p.lastReading.date}{p.staleDays > 3 ? ` · feed ${p.staleDays} days behind` : ""}
+                </span>
+              )}
+              <span className="pill">{data.stationDays} station-days · {(data.stationCoverage * 100).toFixed(0)}% coverage</span>
+              <span className="pill">{p.watchDays}/7 days above watch</span>
+              <span className="pill">generated {new Date(data.generatedAt).toISOString().slice(11, 16)} UTC</span>
+            </div>
+          </div>
+
+          <div className="grid g4" style={{ marginTop: 18 }}>
+            {kpis.map((k) => (
+              <div className="card" key={k.label}>
+                <h3>{k.label}</h3>
+                <div className="big" style={k.hot ? { color: "var(--accent)" } : undefined}>{k.value}</div>
+                <div className="small" style={{ marginTop: 6 }}>{k.note}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid g2" style={{ marginTop: 18 }}>
+            <div className="card">
+              <h3>Chlorophyll at the pier</h3>
+              <LineChart series={chlSeries} threshold={p.p90Today} thresholdLabel={`seasonal p90 = ${p.p90Today.toFixed(1)} µg/L`} color="#4a7a5c" logScale />
+              <div className="small">Log scale. Daily medians from the live fluorometer (QC ≤ 2, ≥ 12 samples/day).</div>
+            </div>
+            <div className="card">
+              <h3>Onset probability</h3>
+              <LineChart series={probSeries} threshold={data.thresholds.watch} thresholdLabel={`watch ${(data.thresholds.watch * 100).toFixed(0)}%`} color="#3f6d9e" />
+              <div className="small">Model output — in-app inference from the exported tree ensemble.</div>
+            </div>
+          </div>
+
+          <div className="grid g3" style={{ marginTop: 18 }}>
+            <div className="card">
+              <h3>NOAA C-HARM — toxicity context</h3>
+              <div className="big">{data.harm?.value != null ? `${(Number(data.harm.value) * 100).toFixed(0)}%` : "—"}</div>
+              <div className="small" style={{ marginTop: 6 }}>
+                Pseudo-nitzschia probability{data.harm?.date ? `, ${data.harm.date}` : ""} (NOAA C-HARM v3.1 nowcast).
+                Size ≠ harm: this is the layer that turns a magnitude forecast into a shutdown forecast.
+              </div>
+            </div>
+            <div className="card">
+              <h3>Model quality (blind holdout)</h3>
+              <table><tbody>
+                <tr><td>onset AUC</td><td className="mono">{data.model.onset_auc}</td></tr>
+                <tr><td>precision @ watch</td><td className="mono">{data.model.onset_precision_at_9}</td></tr>
+                <tr><td>recall @ watch</td><td className="mono">{data.model.onset_recall_at_9}</td></tr>
+                <tr><td>severity R² (log)</td><td className="mono">{data.model.severity_r2_log}</td></tr>
+                <tr><td>severity rank corr.</td><td className="mono">{data.model.severity_spearman}</td></tr>
+              </tbody></table>
+              <div className="small" style={{ marginTop: 8 }}>Champion HistGB scores AUC 0.887; this app runs an equivalent exported GBM.</div>
+            </div>
+            <div className="card">
+              <h3>Recent satellite passes</h3>
+              {sat.length === 0 ? <div className="small">No recent passes (cloud or coverage).</div> : (
+                <table>
+                  <thead><tr><th>date</th><th>mean</th><th>max</th><th>px</th></tr></thead>
+                  <tbody>{sat.slice(-5).reverse().map((s) => (
+                    <tr key={s.date}><td className="mono">{s.date}</td><td>{s.mean?.toFixed(2)}</td><td>{s.max?.toFixed(2)}</td><td>{s.n}</td></tr>
+                  ))}</tbody>
+                </table>
+              )}
+              <div className="small" style={{ marginTop: 8 }}>Monitoring layer only — satellite-only data cannot carry the daily onset forecast (measured).</div>
+            </div>
+          </div>
+        </>
+      )}
+
+      {tab === "map" && (
+        <>
+          <div className="card">
+            <h3>Carlsbad corridor — satellite chlorophyll and the station network</h3>
+            <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", marginBottom: 14 }}>
+              <span className="small" style={{ marginRight: 6 }}>Pass:</span>
+              <button className="tab" style={{ borderBottomColor: mapDate === null ? "var(--accent)" : "transparent", color: mapDate === null ? "var(--text)" : "var(--muted)" }}
+                      onClick={() => setMapDate(null)}>all 21 days</button>
+              {passes.slice(-6).map((ps) => (
+                <button key={ps.date} className="tab"
+                        style={{ borderBottomColor: mapDate === ps.date ? "var(--accent)" : "transparent", color: mapDate === ps.date ? "var(--text)" : "var(--muted)" }}
+                        onClick={() => setMapDate(ps.date)}>{ps.date.slice(5)}</button>
+              ))}
+            </div>
+            <CoastMap hotspots={hotspots} passes={passes} highlightDate={mapDate} />
+            <p className="small" style={{ marginTop: 12 }}>
+              Sentinel-3A OLCI chlorophyll (300 m – 1 km), pixels ≥ 1 µg/L drawn; circle size and warmth scale with
+              concentration. The dashed line marks the 35 km separation between the primary pier and the intake.
+            </p>
+          </div>
+          {passes.length > 0 && (
+            <div className="card" style={{ marginTop: 18 }}>
+              <h3>Pass log (last 21 days)</h3>
+              <table>
+                <thead><tr><th>date</th><th>pixels</th><th>mean µg/L</th><th>max µg/L</th></tr></thead>
+                <tbody>{[...passes].reverse().map((ps) => (
+                  <tr key={ps.date}><td className="mono">{ps.date}</td><td>{ps.n}</td><td>{ps.mean.toFixed(2)}</td><td>{ps.max.toFixed(2)}</td></tr>
+                ))}</tbody>
+              </table>
+            </div>
           )}
-          <span className="badge" style={{ color: tierColor, borderColor: tierColor }}>{tier}</span>
-          <button className="refresh" onClick={load}>{loading ? "Refreshing…" : "Refresh"}</button>
-        </div>
-      </div>
+        </>
+      )}
 
-      {/* status banner */}
-      <div className="banner" style={{ background: `linear-gradient(90deg, ${tierColor}22, transparent)`, borderColor: `${tierColor}66`, marginTop: 18 }}>
-        <h2 style={{ color: tierColor }}>{tierHeadline}</h2>
-        <p className="small" style={{ fontSize: 14, color: "#cfd9e8", maxWidth: 900 }}>
-          {tier === "QUIET" && "No bloom signal inside the 7-day window. Routine monitoring."}
-          {tier === "WATCH" && `Bloom conditions developing. Predicted peak ${p.severityPeak.toFixed(0)} µg/L — below the major-event profile. Monitor; no action yet.`}
-          {tier === "PREPARE" && `Bloom building with a major-event profile. Predicted peak ${p.severityPeak.toFixed(0)} µg/L. In blind testing this profile became a major event 77% of the time — start pretreatment checks.`}
-          {tier === "ACT" && `Action threshold crossed (CUSUM ${p.cusum.toFixed(2)}). Predicted peak ${p.severityPeak.toFixed(0)} µg/L. This signal was correct 3 of 4 times historically, 2–6 days ahead of the largest events.`}
-        </p>
-        <div className="pillrow">
-          <span className="pill">model date {p.date}</span>
-          {p.lastReading && (
-            <span className="pill" style={p.staleDays && p.staleDays > 3 ? { color: "#e67e22", borderColor: "#e67e22" } : {}}>
-              latest pier reading {p.lastReading.date}
-              {p.staleDays !== null && p.staleDays > 3 ? ` · feed ${p.staleDays} days behind` : ""}
-            </span>
-          )}
-          <span className="pill">station days {data.stationDays}</span>
-          <span className="pill">station coverage {(data.stationCoverage * 100).toFixed(0)}%</span>
-          <span className="pill">{p.watchDays}/7 days above watch</span>
-          <span className="pill">generated {new Date(data.generatedAt).toUTCString().slice(17, 22)} UTC</span>
-        </div>
-      </div>
+      {tab === "history" && Object.keys(sites).length > 0 && <BloomHistory sites={sites} />}
 
-      {/* KPIs */}
-      <div className="grid g4" style={{ marginTop: 16 }}>
-        <div className="card">
-          <h3>Onset probability (7-day)</h3>
-          <div className="big" style={{ color: p.probability > 0.09 ? "#f1c40f" : "#e8eef7" }}>
-            {(p.probability * 100).toFixed(1)}%
+      {tab === "plant" && (
+        <>
+          <div className="banner" style={{ borderLeft: `4px solid ${color}` }}>
+            <h2 style={{ color }}><span className="dot" style={{ background: color }} />{headline[tier]}</h2>
+            <p style={{ fontSize: 16 }}>
+              {tier === "QUIET" && "Intake conditions are normal. No bloom is expected in the coming week."}
+              {tier === "WATCH" && "A bloom is developing offshore but is not on a major-event track. Keep routine monitoring."}
+              {tier === "PREPARE" && "A bloom with a major-event profile is building. We recommend confirming chemical stock and reviewing pretreatment settings."}
+              {tier === "ACT" && "Bloom conditions have crossed the action threshold. We recommend starting pretreatment adjustments and intake monitoring now."}
+            </p>
+            <div className="pills">
+              <span className="pill">forecast window 7 days</span>
+              <span className="pill">expected peak {p.severityPeak.toFixed(0)} µg/L</span>
+              <span className="pill">
+                confidence: {tier === "ACT" ? "acted correctly 3 of 4 times" : tier === "PREPARE" ? "major profile 77% of past cases" : "watch tier never missed a major event"}
+              </span>
+            </div>
           </div>
-          <div className="small">watch threshold {(data.thresholds.watch * 100).toFixed(0)}% · base rate ~17%</div>
-        </div>
-        <div className="card">
-          <h3>Predicted peak (10 days)</h3>
-          <div className="big">{p.severityPeak.toFixed(0)} <span style={{ fontSize: 15, color: "#93a4bd" }}>µg/L</span></div>
-          <div className="small">major ≥35 · medium 15–35 · prepare tier ≥20</div>
-        </div>
-        <div className="card">
-          <h3>Latest pier reading</h3>
-          <div className="big">
-            {p.lastReading?.chl !== null && p.lastReading?.chl !== undefined ? `${Number(p.lastReading.chl).toFixed(2)}` : "—"}{" "}
-            <span style={{ fontSize: 15, color: "#93a4bd" }}>µg/L chl</span>
+          <div className="grid g3" style={{ marginTop: 18 }}>
+            <div className="card">
+              <h3>What the watch tier means</h3>
+              <p className="small">Across two years of blind testing every major bloom was flagged before arrival — 10 of 10 majors, first warning typically days to weeks ahead. The tier is deliberately sensitive, so expect quiet alarms.</p>
+            </div>
+            <div className="card">
+              <h3>What the act tier means</h3>
+              <p className="small">The action signal fires only once the evidence accumulates. Historically right 3 of 4 times, with 2–6 days of lead on the largest events. The cost of a false alarm is roughly a day of mild precaution.</p>
+            </div>
+            <div className="card">
+              <h3>What we still need</h3>
+              <p className="small">Your intake instrument and your operating log (SDI, filter run-times, coagulant dose). That converts the forecast from “chlorophyll rose” into “the plant was affected” — the single largest accuracy gain available.</p>
+            </div>
           </div>
-          <div className="small">
-            {p.lastReading ? `${p.lastReading.date} · ` : ""}seasonal p90 {p.p90Today.toFixed(1)} · water{" "}
-            {p.lastReading?.temp !== null && p.lastReading?.temp !== undefined ? `${Number(p.lastReading.temp).toFixed(1)}°C` : "—"}
-          </div>
-        </div>
-        <div className="card">
-          <h3>Action statistic (CUSUM)</h3>
-          <div className="big" style={{ color: p.cusum > data.thresholds.act_cusum_h ? "#c0392b" : "#e8eef7" }}>
-            {p.cusum.toFixed(2)}
-          </div>
-          <div className="small">fires above {data.thresholds.act_cusum_h} (drift {data.thresholds.act_cusum_drift})</div>
-        </div>
-      </div>
-
-      {/* charts */}
-      <div className="grid g2" style={{ marginTop: 16 }}>
-        <div className="card">
-          <h3>Chlorophyll at the pier — with the bloom threshold</h3>
-          <LineChart series={chlSeries} threshold={p.p90Today} thresholdLabel={`seasonal p90 = ${p.p90Today.toFixed(1)}`} color="#4dd4ac" logScale />
-          <div className="small">log scale · daily median fluorometer readings (≥12 samples/day), live from CALOOS ERDDAP</div>
-        </div>
-        <div className="card">
-          <h3>Onset probability (model output)</h3>
-          <LineChart series={probSeries} threshold={data.thresholds.watch} thresholdLabel={`watch ${(data.thresholds.watch * 100).toFixed(0)}%`} color="#4da3ff" />
-          <div className="small">same model as the documented POC · GBM exported to JSON, running in this app (JS)</div>
-        </div>
-      </div>
-
-      {/* satellite + toxicity */}
-      <div className="grid g3" style={{ marginTop: 16 }}>
-        <div className="card">
-          <h3>Satellite (Sentinel-3A OLCI) — monitoring layer</h3>
-          {sat.length === 0 ? <div className="small">no recent passes (cloud/coverage)</div> : (
-            <table>
-              <thead><tr><th>date</th><th>mean</th><th>max</th><th>px</th></tr></thead>
-              <tbody>
-                {sat.slice(-6).reverse().map((s) => (
-                  <tr key={s.date}><td className="mono">{s.date}</td><td>{s.mean?.toFixed(2)}</td><td>{s.max?.toFixed(2)}</td><td>{s.n}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-          <div className="small" style={{ marginTop: 8 }}>
-            Display + climatology only — we measured that satellite-only data cannot carry the daily onset forecast.
-          </div>
-        </div>
-        <div className="card">
-          <h3>NOAA C-HARM — toxicity context</h3>
-          <div className="big">
-            {data.harm?.value !== null && data.harm?.value !== undefined
-              ? `${(Number(data.harm.value) * 100).toFixed(0)}%`
-              : "—"}
-          </div>
-          <div className="small">
-            Pseudo-nitzschia probability (NOAA C-HARM nowcast{data.harm?.date ? `, ${data.harm.date}` : ""}).
-            Magnitude ≠ harm: toxicity is the layer that converts a size forecast into a shutdown forecast.
-          </div>
-        </div>
-        <div className="card">
-          <h3>Model quality (blind holdout)</h3>
-          <table>
-            <tbody>
-              <tr><td>onset AUC</td><td className="mono">{data.model.onset_auc}</td></tr>
-              <tr><td>precision @ watch</td><td className="mono">{data.model.onset_precision_at_9}</td></tr>
-              <tr><td>recall @ watch</td><td className="mono">{data.model.onset_recall_at_9}</td></tr>
-              <tr><td>severity R² (log)</td><td className="mono">{data.model.severity_r2_log}</td></tr>
-              <tr><td>severity rank corr</td><td className="mono">{data.model.severity_spearman}</td></tr>
-            </tbody>
-          </table>
-          <div className="small" style={{ marginTop: 8 }}>
-            Trained on 2013–2024 pier history; holdout never touched. Full champion model (HistGB) scores AUC 0.887 —
-            this app runs an equivalent GBM exported to JSON for in-app inference.
-          </div>
-        </div>
-      </div>
+        </>
+      )}
 
       {data.errors?.length > 0 && (
-        <div className="card err" style={{ marginTop: 16 }}>
-          <h3>Partial data</h3>
+        <div className="card err" style={{ marginTop: 18 }}>
+          <h4>Partial data</h4>
           <div className="small">{data.errors.join(" · ")}</div>
         </div>
       )}
 
       <div className="foot">
-        <b>What this is.</b> A live research prototype of the plant-facing dashboard: it pulls the real SCCOOS/CALOOS pier
-        fluorometer, satellite chlorophyll (Sentinel-3A OLCI) and CMEMS-based sea-surface temperature, computes the same
-        features the documented California model uses, and runs the exported model <i>inside this app</i> (no Python service).
+        <b>What this is.</b> A live research prototype of the plant-facing dashboard. It pulls the real SCCOOS/CALOOS pier
+        fluorometer, Sentinel-3A satellite chlorophyll, CMEMS-based sea-surface temperature and the NOAA C-HARM
+        Pseudo-nitzschia nowcast, computes the documented feature set and runs the exported model inside this app.
         <br /><br />
-        <b>Honest limits.</b> Research prototype, not a control system. The model predicts bloom <i>onset</i>, not toxicity;
-        satellite data is a monitoring layer only (we falsified its use for daily onset); the pier is 35 km from the plant
-        intake; local pilot data will shift these numbers. Every figure on this page traces to a measured holdout.
+        <b>Honest limits.</b> Research prototype, not a control system. The model forecasts bloom <i>onset</i>, not toxicity.
+        Satellite is a monitoring layer only (falsified for daily onset). The pier sits 35 km from the intake. Bloom
+        history uses a chlorophyll-threshold definition, not plant impact. Every figure traces to a measured holdout.
         <br /><br />
         Sources: CALOOS/SCCOOS ERDDAP · NOAA CoastWatch (S3A OLCI, C-HARM v3.1) · Open-Meteo marine (CMEMS SST).
       </div>

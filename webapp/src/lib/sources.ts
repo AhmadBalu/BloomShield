@@ -157,3 +157,52 @@ async function fetchHarmUncached(): Promise<{ value: number | null; date: string
     return { value: vals.reduce((a, b) => a + b, 0) / vals.length, date };
   } catch { return { value: null, date: null }; }
 }
+
+
+/** ---------- Map layer: per-pixel hotspots + per-pass summaries for recent passes ---------- */
+export type Hotspot = { lat: number; lon: number; chl: number; date: string };
+export type Pass = { date: string; n: number; mean: number; max: number; centroidLat: number; centroidLon: number };
+
+export async function fetchSatelliteHotspots(days = 21): Promise<{ hotspots: Hotspot[]; passes: Pass[] }> {
+  return cached(`satmap:${days}`, 60 * 60_000, () => fetchSatelliteHotspotsUncached(days));
+}
+
+async function fetchSatelliteHotspotsUncached(days: number): Promise<{ hotspots: Hotspot[]; passes: Pass[] }> {
+  const start = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+  const url = "https://coastwatch.noaa.gov/erddap/griddap/noaacwS3AOLCIchlaDaily.csv" +
+    `?chlor_a%5B(${start}):1:(last)%5D%5B(0.0)%5D%5B(32.9):1:(33.4)%5D%5B(-117.7):1:(-117.0)%5D`;
+  try {
+    const res = await fetch(url, { headers: UA, cache: "no-store" });
+    if (!res.ok) return { hotspots: [], passes: [] };
+    const text = await res.text();
+    const lines = text.trim().split("\n");
+    const hi = lines.findIndex((l) => l.startsWith("time"));
+    if (hi < 0) return { hotspots: [], passes: [] };
+    const byDay = new Map<string, Hotspot[]>();
+    for (const l of lines.slice(hi + 1)) {
+      const p = l.split(",");
+      if (!/^\d{4}-\d{2}-\d{2}/.test(p[0] ?? "")) continue;
+      const lat = Number(p[2]), lon = Number(p[3]), chl = Number(p[4]);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(chl)) continue;
+      const d = p[0].slice(0, 10);
+      byDay.set(d, [...(byDay.get(d) ?? []), { lat, lon, chl, date: d }]);
+    }
+    const passes: Pass[] = [];
+    const hotspots: Hotspot[] = [];
+    for (const [date, pts] of [...byDay.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+      const vals = pts.map((p) => p.chl);
+      const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const max = Math.max(...vals);
+      const w = vals.reduce((a, b) => a + b, 0) || 1;
+      passes.push({
+        date, n: pts.length, mean, max,
+        centroidLat: pts.reduce((a, p) => a + p.lat * p.chl, 0) / w,
+        centroidLon: pts.reduce((a, p) => a + p.lon * p.chl, 0) / w,
+      });
+      // keep only the informative pixels, capped, for drawing
+      const keep = pts.filter((p) => p.chl >= 1.0).sort((a, b) => b.chl - a.chl).slice(0, 60);
+      hotspots.push(...keep);
+    }
+    return { hotspots, passes };
+  } catch { return { hotspots: [], passes: [] }; }
+}
