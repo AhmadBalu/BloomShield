@@ -94,3 +94,23 @@ Also tested and **rejected** this round: ±0.15 µg/L boundary-band label cleani
 
 ## Run it
 Open `bloomshield_poc_v2.ipynb` (data cached in `data/`, refetches live if deleted; executed outputs are stored in the notebook).
+
+
+## v2.4 — Transport-layer falsification test (2026-10-15): NULL RESULT
+
+Full 5.8-yr S3A OLCI patch archive (1,038 valid days, 2021-01→2026-10, 100x100 km box) tracked to
+daily patch centroids (anomaly >0.5 ug/L & chl>1.0, largest 8-connected blob). Falsification tests
+for the offshore→pier transport thesis:
+
+- T1 lag correlation (patch onshore-distance vs pier chl, lags -30..+30 d): peak |r| = 0.069 (null)
+- T2 spike lift: P(pier spike within 7d | near-coast patch day) = 14.9% vs 14.8% without = 1.01x lift (null)
+- T3 phase-shifted control (±7..30 d): lifts 0.90–1.12, no decay structure (consistent with noise)
+
+VERDICT: on this data/linkage, offshore patch approach does NOT precede pier chl spikes.
+The trajectory layer is therefore NOT adopted as a precision feature. Honest negative recorded.
+Plausible causes: (1) our detection box sits offshore while S. California pier blooms are largely
+nearshore-band/local (land mask hides the coastal band); (2) daily centroid-to-pier correlation
+is a weak test — event-scale composites may still show signal, untested; (3) pier blooms may be
+locally seeded rather than advected at this site. The 2-D tracking remains an operational DISPLAY
+layer (heading/ETA visualization), not a predictive feature. Consequence for the ceiling: passing
+79% requires in-situ intake data (P0), reinforcing the label-quality conclusion.
