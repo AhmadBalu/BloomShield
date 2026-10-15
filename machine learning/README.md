@@ -13,6 +13,7 @@
 | [`SAUDI_SENSING_STACK.md`](SAUDI_SENSING_STACK.md) | Saudi-specific tiers: free / ~$15–30k / ideal; SAKMEO radar, TEP/MFI-UF, Brewin correction |
 | [`HOW_TO_PREDICT_BLOOMS_BEFORE_THEY_REACH_YOU.md`](HOW_TO_PREDICT_BLOOMS_BEFORE_THEY_REACH_YOU.md) | Methods deep-dive: the 4 sub-problems, what works at each, 6 traps we hit and fixed |
 | [`PRESENTATION_TALK_TRACK.md`](PRESENTATION_TALK_TRACK.md) | How to present the numbers to plant managers (calm, honest, defensible) |
+| [`CASE_STUDY_CALIFORNIA.md`](CASE_STUDY_CALIFORNIA.md) | The complete California story: why this site, the data, all measured numbers, all dead ends |
 
 ## Working code — `bloom-onset-poc/`
 
