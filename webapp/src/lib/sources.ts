@@ -187,7 +187,7 @@ export function haversineKm(aLat: number, aLon: number, bLat: number, bLon: numb
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-export async function fetchSatelliteMap(days = 21): Promise<{
+export async function fetchSatelliteMap(days = 90): Promise<{
   hotspots: Hotspot[]; passes: Pass[]; blooms: BloomPatch[]; region: typeof REGION;
   detection: { threshold: number; oceanP95: number; oceanPixels: number } | null;
 }> {
@@ -227,6 +227,7 @@ async function fetchSatelliteMapUncached(days: number) {
     const hotspots: Hotspot[] = [];
     const blooms: BloomPatch[] = [];
     const ordered = [...byDay.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    const recentForDisplay = new Set(ordered.slice(-30).map(([d]) => d));
 
     for (const [date, pts] of ordered) {
       const vals = pts.map((x) => x.chl);
@@ -238,9 +239,11 @@ async function fetchSatelliteMapUncached(days: number) {
         centroidLat: pts.reduce((a, x) => a + x.lat * x.chl, 0) / w,
         centroidLon: pts.reduce((a, x) => a + x.lon * x.chl, 0) / w,
       });
-      // display layer: the whole seaward field (down to the window median), capped for payload size
-      const dispFloor = p95 * 0.5;   // roughly the ocean median in this box
-      hotspots.push(...pts.filter((x) => x.chl >= dispFloor).sort((a, b) => b.chl - a.chl).slice(0, 900));
+      // display layer: recent passes only (detection still covers the whole window), down to the window median
+      if (recentForDisplay.has(date)) {
+        const dispFloor = Math.max(0.15, p95 * 0.5);
+        hotspots.push(...pts.filter((x) => x.chl >= dispFloor).sort((a, b) => b.chl - a.chl).slice(0, 500));
+      }
 
       // ---- patch detection: 8-connected clustering of pixels above the threshold ----
       const flagged = pts.filter((x) => x.chl >= threshold);

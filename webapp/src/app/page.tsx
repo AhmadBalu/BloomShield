@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { LineChart } from "./components/LineChart";
 import { CoastMap } from "./components/CoastMap";
 import { BloomHistory, type SiteHistory } from "./components/BloomHistory";
+import climatology from "../../public/box_climatology.json";
 
 type Api = any;
 type TabKey = "overview" | "map" | "history" | "plant";
@@ -22,7 +23,7 @@ export default function Home() {
   const load = useCallback(async () => {
     setLoading(true); setErr(null);
     try {
-      const r = await fetch("/api/predict?days=300", { cache: "no-store" });
+      const r = await fetch("/api/predict?days=300&mapdays=90", { cache: "no-store" });
       const j = await r.json();
       if (!j.ok) throw new Error(j.errors?.join("; ") || `HTTP ${r.status}`);
       setData(j);
@@ -210,6 +211,32 @@ export default function Home() {
               ))}
             </div>
             <CoastMap hotspots={hotspots} blooms={blooms} drift={drift} region={region} highlightDate={mapDate} />
+
+            <div style={{ marginTop: 18, borderTop: "1px solid var(--line)", paddingTop: 14 }}>
+              <h3 style={{ marginBottom: 10 }}>Seasonal context — mean chlorophyll in this box, by month</h3>
+              <div className="bars">
+                {Object.entries(climatology.monthly as Record<string, { mean: number; max: number; n: number }>)
+                  .sort((a, b) => a[0].localeCompare(b[0]))
+                  .map(([m, v]) => {
+                    const peak = Math.max(...Object.values(climatology.monthly as Record<string, { mean: number }>).map((x) => x.mean));
+                    const now = String(new Date().getUTCMonth() + 1).padStart(2, "0");
+                    return (
+                      <div key={m} style={{ height: `${Math.max(3, (v.mean / peak) * 100)}%`, background: m === now ? "var(--accent)" : undefined }}
+                           title={`${m}: mean ${v.mean} µg/L · max ${v.max} · ${v.n} pixels`}>
+                        <span>{m}</span>
+                      </div>
+                    );
+                  })}
+              </div>
+              <div style={{ height: 20 }} />
+              <p className="small">
+                Measured from the same masked satellite box over {climatology.period} — <b>March–April is the bloom season</b>
+                (mean 1.1–1.4 µg/L, individual pixels to ~20), while <b>September–October is the annual minimum</b>
+                (mean 0.25–0.29). The current month is highlighted. So an empty detection map in October is the season,
+                not a broken pipeline: switch the pass buttons to a spring date to see real events, or check the bloom
+                history tab for the pier record, which runs all year on the in-situ sensor.
+              </p>
+            </div>
             <p className="small" style={{ marginTop: 12 }}>
               Sentinel-3A OLCI chlorophyll (300 m – 1 km), restricted to seaward pixels by our own coastline mask — the raw
               product leaves inland and land-adjacent pixels carrying valid-looking chlorophyll (measured in this box: land

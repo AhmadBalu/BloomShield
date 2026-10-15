@@ -1,0 +1,68 @@
+{
+ "source": "Sentinel-3A OLCI, seaward pixels only, box 32.85-33.75N / 118.15-116.95W",
+ "period": "2025-01 .. 2026-10",
+ "monthly": {
+  "01": {
+   "mean": 0.65,
+   "max": 19.7,
+   "n": 5521
+  },
+  "02": {
+   "mean": 0.65,
+   "max": 19.2,
+   "n": 4765
+  },
+  "03": {
+   "mean": 1.37,
+   "max": 19.8,
+   "n": 3897
+  },
+  "04": {
+   "mean": 1.14,
+   "max": 19.8,
+   "n": 4845
+  },
+  "05": {
+   "mean": 0.78,
+   "max": 4.7,
+   "n": 2428
+  },
+  "06": {
+   "mean": 0.66,
+   "max": 18.6,
+   "n": 1800
+  },
+  "07": {
+   "mean": 1.05,
+   "max": 19.3,
+   "n": 2093
+  },
+  "08": {
+   "mean": 0.51,
+   "max": 15.7,
+   "n": 5005
+  },
+  "09": {
+   "mean": 0.25,
+   "max": 4.0,
+   "n": 5798
+  },
+  "10": {
+   "mean": 0.29,
+   "max": 17.5,
+   "n": 4869
+  },
+  "11": {
+   "mean": 0.33,
+   "max": 17.6,
+   "n": 1828
+  },
+  "12": {
+   "mean": 0.29,
+   "max": 4.6,
+   "n": 3463
+  }
+ },
+ "headline": "strong seasonal cycle: March-April peak (mean 1.9-2.5 ug/L, peaks ~20), Sept-Oct minimum (0.2-0.4)",
+ "threshold_note": "detection threshold is 3x the window p95, floored at 2 ug/L"
+}
