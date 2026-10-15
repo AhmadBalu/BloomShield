@@ -255,18 +255,28 @@ with tab4:
             f"{MDATA['first']} → {MDATA['last']}), detected as chl anomaly vs the pixel's own "
             "climatology and tracked by connected-component centroid. "
             "This is a biomass **index** (modelled), not a lab measurement.")
+        mode = st.radio("What to show",
+                        ["🎯 Predicted inbound — heading toward the intake",
+                         "All detected patches"],
+                        horizontal=True, key="mapmode")
+        inbound_only = mode.startswith("🎯")
         mx, my = st.columns([2.2, 1])
         t = MDATA["tracks"]
-        dates = [r["date"] for r in t]
-        sel_i = my.slider("Show track up to", 1, len(t), len(t), key="mapsel")
+        if inbound_only:
+            t = [r for r in t if r.get("inbound")]
+            if not t:
+                st.info("No inbound days detected in the shown window.")
+        sel_i = my.slider("Show track up to", 1, len(t), len(t), key="mapsel",
+                          disabled=not t)
         upto = t[:sel_i]
         last = upto[-1]
         fig = go.Figure()
-        fig.add_trace(go.Scattermap(
-            mode="lines", lon=[r["lon"] for r in upto], lat=[r["lat"] for r in upto],
-            line=dict(color="#4aa3df", width=2), name="patch trajectory",
-            hovertext=[f"{r['date']} · dist {r['dist_km']:.0f} km · area {r['area']} px · Δchl +{r['anom']:.2f}"
-                       for r in upto], hoverinfo="text"))
+        if not inbound_only:
+            fig.add_trace(go.Scattermap(
+                mode="lines", lon=[r["lon"] for r in upto], lat=[r["lat"] for r in upto],
+                line=dict(color="#4aa3df", width=2), name="patch trajectory",
+                hovertext=[f"{r['date']} · dist {r['dist_km']:.0f} km · area {r['area']} px · Δchl +{r['anom']:.2f}"
+                           for r in upto], hoverinfo="text"))
         fig.add_trace(go.Scattermap(
             mode="markers", lon=[r["lon"] for r in upto], lat=[r["lat"] for r in upto],
             marker=dict(size=[max(6, min(26, r["area"]/8)) for r in upto],
@@ -284,14 +294,35 @@ with tab4:
             height=520, margin=dict(l=0, r=0, t=0, b=0))
         st.plotly_chart(fig, width="stretch", key="mapfig")
         with my:
+            drift = last.get("drift")
             st.metric("Day shown", last["date"])
             st.metric("Distance to coast", f"{last['dist_km']:.0f} km")
+            st.metric("Approach rate", (f"{drift:+.0f} km/day" if drift is not None else "—"),
+                      delta=("closing in" if drift is not None and drift < 0 else None),
+                      delta_color="inverse")
             st.metric("Patch area", f"{last['area']} px (~{last['area']*16} km²)")
             st.metric("Chl anomaly", f"+{last['anom']:.2f} µg/L")
-            st.caption("Each dot = one detected patch per day. Dot size = patch area; "
-                       "color = chl anomaly above that pixel's seasonal normal. "
-                       "Trail shows alongshore/onshore drift. Land-masked band hides "
-                       "the last 5–10 km — the intake sensor covers that final stretch.")
+            st.caption(("🧭 Heading is MODELLED from the patch's own drift momentum "
+                        "(satellite-only proxy). The HF-radar advection layer replaces "
+                        "this with measured currents. Land-mask hides the last 5–10 km "
+                        "— the intake sensor covers that final stretch.")
+                       if inbound_only else
+                       ("Each dot = one detected patch per day. Dot size = patch area; "
+                        "color = chl anomaly above that pixel's seasonal normal."))
+        if inbound_only and MDATA.get("inbound_episodes"):
+            st.markdown("#### Inbound episodes — biomass that was heading toward the site")
+            import pandas as _pd
+            eps = _pd.DataFrame(MDATA["inbound_episodes"])
+            eps["window"] = eps["start"] + " → " + eps["end"]
+            eps["days heading in"] = eps["days"]
+            eps["closest approach"] = eps["min_dist_km"].map(lambda d: f"{d:.0f} km")
+            eps["approach speed"] = eps["approach_rate_kmd"].map(lambda r: f"{abs(r):.0f} km/day")
+            eps["mean Δchl"] = eps["mean_anom"].map(lambda a: f"+{a:.1f} µg/L")
+            st.dataframe(eps[["window", "days heading in", "closest approach",
+                              "approach speed", "mean Δchl"]],
+                         width="stretch", height=280, hide_index=True)
+            st.caption(f"{len(eps)} inbound episodes in the archive. This table is the "
+                       "layer-2 evidence list for the transport validation running now.")
 
 st.caption("Data: SCCOOS ERDDAP (free) + Sentinel-3 OLCI 2-D patches (free) · " 
            "full study: POC_REPORT.md + bloomshield_poc_v2.ipynb")
