@@ -195,6 +195,7 @@
           <div class="card"><div class="n gr">63.1</div><div class="l">µg/L أقصى حدث — <span class="tok">2003-03-06</span> (بكسل مفرد؛ المتوسط المكاني 24.0)</div></div>
         </div>
         <ul class="b tight">
+          <li class="hi">نموذجنا المقيس (onset): دقة <bdi>69.4%</bdi> عند استدعاء 55.8%، ROC-AUC <bdi>0.887</bdi>، و<bdi>8 من 8</bdi> أحداث كبرى على فترة اختبار كاليفورنيا المحجوزة من <bdi>572</bdi> يومًا (نسخة الأقمار للخليج = بلا مهارة)</li>
           <li class="hi">وسيط الحدث <b><bdi>1</bdi> يوم</b>، وأطوله 13 يومًا — نافذة القرار بالأيام</li>
           <li>كل يوم ازدهار يقع في <b>نوفمبر–أبريل</b></li>
           <li class="warn">مقيَّد بالعتبة لا مطلق: مايو–أكتوبر صفر <b>عند عتبة 5 µg/L فقط</b> —
@@ -232,7 +233,7 @@
     <ul class="b">
       <li class="hi"><b><span class="tok">P0</span> · مسح كلفة الازدهار بأثر رجعي</b> — ماذا كلّف ازدهاركم الأخير
         هذه المحطة فعلًا: دورات التنظيف (<span class="tok">CIP</span>)، كيماويات، زمن التشغيل، استهلاك الأغشية — مع سرد كل افتراض.</li>
-      <li><b><span class="tok">SAR 40–80k</span></b> دفعة واحدة (المحطة الأولى مجانًا)، يُسلَّم على سجلات المحطة نفسها تحت اتفاقية سرية (<span class="tok">NDA</span>).</li>
+      <li><b>مجانية — نقطة الدخول</b> (المسوح اللاحقة تُسعَّر)، يُسلَّم على سجلات المحطة نفسها تحت اتفاقية سرية (<span class="tok">NDA</span>).</li>
       <li>لا تكامل. لا عتاد. لا تغيير في السلوك.</li>
       <li class="hi">يمكن للمشتري التحقق منه، وهو يتحول — لأن التقرير <b>هو</b> عرض المنتج.</li>
       <li class="warn">كل رقم كلفة نموذجي <span class="tag">MODELLED</span> حتى تقول سجلات هذه المحطة غير ذلك.</li>
@@ -254,8 +255,7 @@
       <li><b>مؤشر تكلفة حي بالريالات</b> مع هامش خطأ.</li>
       <li class="hi"><b>توصية التحرك/الانتظار</b> المحكومة بقاعدة القرار (الشريحة 8).</li>
       <li><b>سجل أحداث + تقرير وفر بعد الحدث.</b></li>
-      <li class="warn">الإنذار يحمل مصدره على وجهه: <b>«اتفاق البدائل القياسية — ذاتي الإبلاغ، ليس رقم دقة معايَر»</b>.
-        لا رقم دقة تنبؤ، أبدًا.</li>
+      <li class="warn">الإنذار يحمل مصدره على وجهه: <b>«اتفاق البدائل القياسية — ذاتي الإبلاغ، ليس رقم دقة معايَر»</b> — لا رقم دقة لتنبؤ *الأحداث* على مستوى اليوم؛ ونموذج البداية المقيس لدينا (69.4% / AUC 0.887 / 8 من 8 على فترة اختبار كاليفورنيا من 572 يومًا) يُقتبس منفصلًا مع موقعه وفترة اختباره.</li>
       <li class="hi"><b><span class="tok">SAR 10–20k</span> لكل محطة شهريًا، مدرّجة حسب القدرة؛ موسم التجربة الأول بخصم 50% — <b>محرك العمل.</b></li>
     </ul>
   </div></div>
@@ -360,16 +360,19 @@
         <table class="cmp" style="margin-top:0">
           <tr><th>الطبقة</th><th>ما هي</th><th style="text-align:left">السعر</th><th style="text-align:left">النموذج</th></tr>
           <tr class="hot"><td><span class="tier">P0</span></td><td>مسح كلفة الازدهار الرجعي — الوتيدة</td>
-            <td class="pr">SAR 40–80k<small>دفعة واحدة · المحطة الأولى مجانًا</small></td><td style="color:var(--muted);font-size:23px">دفع أولي، تجربة مدفوعة</td></tr>
-          <tr class="hot"><td><span class="tier">P1</span></td><td>مساعد كوبيلوت فحص التكلفة — طبقة القرار</td>
+            <td class="pr">مجاني<small>نقطة الدخول · المسوح اللاحقة تُسعَّر</small></td><td style="color:var(--muted);font-size:23px">مسح مجاني — الوتيدة</td></tr>
+          <tr class="hot"><td><span class="tier">P1</span></td><td>اشتراك المراقبة (Monitor) — طبقة القرار</td>
             <td class="pr">SAR 10–20k<small>لكل محطة / شهريًا · مدرّجة</small></td><td style="color:var(--muted);font-size:23px">متكرر — المحرك</td></tr>
           <tr><td><span class="tier">P2</span></td><td>ضبط الاستجابة — تسلسل وضع/جرعة/توقيت واعٍ بالتنبؤ</td>
             <td class="pr">SAR 50–150k<small>+ SAR 10k / شهر</small></td><td style="color:var(--muted);font-size:23px">رخصة + SaaS</td></tr>
-          <tr><td><span class="tier">P3</span></td><td>استشعار — حزمة حساسات أو عوامة كاملة</td>
+          <tr><td><span class="tier">P3</span></td><td>استشعار — حزمة حساسات أو عوامة كاملة<small>قرار رأسمالي اختياري للعميل، لا طبقة منتج</small></td>
             <td class="pr est"><span class="tag">ESTIMATED</span> لكل موقع</td><td style="color:var(--muted);font-size:23px">عتاد + تركيب + خدمة</td></tr>
-          <tr><td><span class="tier">P4</span></td><td>خيار حصة الوفر — بدل <span class="tok">P1</span></td>
-            <td class="pr">15–25%<small>من الوفر المتحقق</small></td><td style="color:var(--muted);font-size:23px">بديل لـ P1</td></tr>
+          <tr><td><span class="tier">P4</span></td><td>رسم نجاح لكل التقاط مُتحقق — بدل <span class="tok">P1</span></td>
+            <td class="pr">15–25%<small>من الوفر المتحقق</small></td><td style="color:var(--muted);font-size:23px">بديل لـ P1 — «لا وفر، لا دفع»</td></tr>
+          <tr><td><span class="tier">—</span></td><td>رخصة أسطول<small>الدرجة الأعلى من P1 للتشغيل متعدد المحطات</small></td>
+            <td class="pr est"><span class="tag">ESTIMATED</span> لكل أسطول</td><td style="color:var(--muted);font-size:23px">متكرر</td></tr>
         </table>
+        <div class="tnote">المرتكز: <b>إنفاق الكواغلانت لدى المحطة</b> (1–2% من ميزانيتها الكيميائية) مقابل <b>حدث غير مُستعد له نمذجي عند ≈ 897 ألف ريال سعودي</b>.</div>
       </div>
       <div style="flex:1">
         <div style="font-size:20px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:10px">اقتصاديات الوحدة — P1</div>

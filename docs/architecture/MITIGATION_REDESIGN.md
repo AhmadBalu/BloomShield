@@ -51,6 +51,16 @@ cancels — the ~2–9% early-fire figure holds **only while R ≥ 9** (at R = 2
 plant data exists to calibrate `R`. The layer is **advisory** (human-in-the-loop) and does not
 control the fouling load.
 
+**What feeds it, measured (added v4.10).** The `sense` inputs are led by the **intake
+chlorophyll-a probe + thermistor** — the one-pier daily package on which the champion onset model
+was measured (572-day unseen holdout: **69.4% precision @ 55.8% recall, ROC-AUC 0.887**; 6 of 8 major blooms at the never-miss tier
+majors caught, first warning ~7–12 days, one sudden-onset major missed; `machine learning/`).
+Satellite is the **display/context** layer with a **mandatory land mask** — it never enters the
+model. The **free-sensor sweep is closed**: wind, precipitation, Kd490, SPM and SMOS salinity were
+each tested and rejected, so no input list here may add them. Sensors fail **channel-by-channel and
+silently** (Newport's chlorophyll channel has been blank since 2026-08-11 while its thermistor
+reports normally) — hence the sensor-redundancy and channel-monitoring requirement.
+
 ```
 1. AVOID      ── subsurface / beach-well intake  (STRONG FORM)          [grade A]
    draw seawater THROUGH sand/alluvium: intake AND first pretreatment.

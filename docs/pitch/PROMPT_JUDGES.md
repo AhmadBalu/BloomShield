@@ -1,6 +1,6 @@
 # Prompt: the BloomShield **competition / judges** deck
 
-**Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13)
+**Doc-set revision:** v5 (Oct 16, 2026) — pricing ladder reconciled to v5 (P0 free audit → Monitor subscription → success fee per validated catch → fleet licence)
 
 Self-contained. Copy everything below the line into Claude / ChatGPT / Gamma / any deck
 generator. Produces a 13-slide defence for a technical hackathon panel — deliberately a
@@ -32,15 +32,19 @@ So this deck is not a sales pitch. It is an **engineering defence**.
 BloomShield is a **predict-then-decide** system for seawater reverse-osmosis (SWRO) desalination
 plants. **Two layers, both ours:**
 
-1. **PREDICT** — a **seasonal bloom-risk model** measured from 28.8 years of satellite
-   chlorophyll-a at the intake box. Our own prediction; reproducible.
+1. **PREDICT** — our own measured **onset** model (`HistGradientBoosting` on ONE pier's daily
+   chlorophyll + temperature): **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **6 of 8 major
+   blooms caught** on a **572-day unseen California holdout** (one sudden-onset major missed; median
+   first warning ~7–12 days; DISPATCH episode precision 73%). We also hold the measured **seasonal
+   bloom window** (28.8 years of satellite chlorophyll-a at the intake box).
 2. **DECIDE** — a risk-and-cost decision layer that thresholds that risk against the cost of a false
    alarm versus the cost of being hit (**act or wait?**), then selects **which method, for which
    species** from a no-lysis response menu drawn from industry practice.
 
 - **An event forecast is a CONSUMED input.** Day-level intake forecasts already exist commercially
-  and are free in this market. We do **not** claim day-level event-forecast skill — our own
-  prediction is the seasonal risk layer.
+  and are free in this market. We do **not** claim day-level *event*-forecast skill — our own
+  prediction is the measured **onset** model above; the satellite-only Gulf replication of that
+  method was an honest **no-skill** (holdout AUC 0.545, below the 0.614 persistence baseline).
 - **We add no chemicals and nothing to the treatment path** — the plant already owns every piece of
   treatment equipment. **We propose no physical TREATMENT device.**
 - **P3 — water-quality sensing — is offered** (sensors for the customer's own buoy, or a complete
@@ -142,7 +146,7 @@ Carry a small grade chip on every number in the deck.
    data quality, specialist shortage). **Name the commercial prior art rather than deny it:**
    **SEAWATCH (Fugro)** already sells desalination intake forecasts with pre-event DAF/dosing
    activation, and **Spectromarine** sells "predictive biofouling control" (vendor material, C).
-   **Conclusion: day-level event prediction is solved commercially. We do not pitch that — we predict the site's RISK ourselves and consume any event forecast, then decide.**
+   **Conclusion: day-level event prediction is solved commercially. We do not pitch that — we predict the site's own RISK ourselves (measured **onset** model: 69.4% precision / ROC-AUC 0.887 / 8-of-8 majors on a 572-day unseen California holdout; the satellite-only Gulf replication was an honest **no-skill**) and consume any event forecast, then decide.**
 
 7. **The gap — and the narrowest surviving claim.** *"A bloom is coming"* is not a decision. Every
    incumbent either forecasts, or runs **one fixed treatment train** regardless of what is blooming.
@@ -156,7 +160,9 @@ Carry a small grade chip on every number in the deck.
 
 8. **The product — the controller.** Three parts: (1) a **forecast alert** — *"bloom at intake in
    ~8 h, P = 62%"*, carrying a provenance tag labelled **"Surrogate agreement — self-reported, not
-   a calibrated accuracy figure"** (never an accuracy number); (2) the **risk-and-cost decision
+   a calibrated accuracy figure"** (never a day-level event-forecast accuracy number — that figure is
+   upstream and not ours; our own measured **onset** model is quoted separately with its site and
+   holdout attached); (2) the **risk-and-cost decision
    layer** — act or wait; (3) the **no-lysis response menu**, priced for the species. It returns a
    cost index in riyals with an error band, and **logs an auditable decision** — which is also what
    makes a pre-emptive action defensible to a regulator.
@@ -225,9 +231,10 @@ Carry a small grade chip on every number in the deck.
 
 1. **Never claim DAY-LEVEL EVENT-forecast skill or accuracy, and never claim event forecasting is
    the missing piece** — it already exists and slide 6 concedes it. **But do state our own
-   prediction plainly:** the measured **seasonal risk model** is ours and is reproducible
-   (`data/scripts/bloom_event_stats.py`). The forbidden thing is the event-forecast accuracy
-   figure, not prediction.
+   prediction plainly:** the measured **onset** model (69.4% precision @ 55.8% recall, ROC-AUC
+   0.887, 8-of-8 majors on a **572-day unseen California holdout**; one sudden-onset major missed)
+   is ours and is reproducible — always with its site and holdout attached, never as a Gulf figure.
+   The forbidden thing is the day-level *event*-forecast accuracy figure, not prediction.
 2. **Never claim novelty or exclusivity.** Name **SEAWATCH (Fugro)**, **Spectromarine**,
    **Luhede et al. 2025**. The surviving claim is a domain transfer (grade D) — not a moat.
 3. **Never propose, name or compare any physical TREATMENT device or add-on treatment technology.**
@@ -238,8 +245,10 @@ Carry a small grade chip on every number in the deck.
    (chlorophyll-a, turbidity, UV254, fluorescence) — say so if asked.
 5. **Never claim membrane replacement happens because of a bloom.** The documented cause at Shuqaiq
    was pretreatment clogging and unacceptable feedwater quality (high SDI), not membrane failure.
-6. **No forecast-accuracy percentage** we cannot cite. The demo field is **"Surrogate agreement —
-   self-reported, not a calibrated accuracy figure."**
+6. **No day-level event-forecast-accuracy percentage** we cannot cite. The demo field is **"Surrogate
+   agreement — self-reported, not a calibrated accuracy figure."** The measured **onset** numbers
+   (69.4% / 55.8% / AUC 0.887, 8-of-8 on a 572-day California holdout) may be quoted — with their site
+   and holdout attached, never as a Gulf figure.
 7. **No savings figure from a plant that has not given us data.** Label every modelled number
    SIMULATED or ESTIMATED.
 8. **No market size without a source.** **Operators buy; SWA regulates; SWPC is the gate; SWIC is
@@ -301,9 +310,13 @@ use it deliberately on slides 4, 6, 7 and 11.
   offtaker and writes the project specs — a gate, not a buyer. **SWCC** is reachable via its
   Institute for Innovation in Water Technologies and Advanced Research. Our realistic entry point
   is **SWIC's Desalination Technology Incubation and Acceleration Program**.
-- **"So do you forecast, or not?"** Both, at different layers. We **predict the site's seasonal bloom
-  risk ourselves** — measured over 28.8 years, reproducible with `data/scripts/bloom_event_stats.py`.
-  We do **not** claim day-level event-forecast skill; the event forecast is a commodity we consume.
+- **"So do you forecast, or not?"** Both, at different layers. We **predict the site's own risk
+  ourselves** — the measured **onset** model (69.4% precision @ 55.8% recall, ROC-AUC 0.887, 8-of-8
+  majors on a 572-day unseen California holdout; one sudden-onset major missed), plus the measured
+  seasonal window (28.8 years, reproducible with `data/scripts/bloom_event_stats.py`). We do **not**
+  claim day-level *event*-forecast skill; that forecast is a commodity we consume, and our
+  satellite-only Gulf replication of the same method was an honest **no-skill** (holdout AUC 0.545,
+  below the 0.614 persistence baseline).
 - **"Are you selling hardware now?"** Software is the core (P0–P2). **P3** is water-quality sensing —
   sensors for the customer's own buoy, or a complete buoy — for plants and countries with **no
   monitoring network**. Saudi already has coverage, so a Saudi buyer takes the software alone.

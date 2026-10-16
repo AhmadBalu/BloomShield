@@ -65,7 +65,7 @@ TEP (Villacorte 2013) and LC-OCD biopolymers (Salinas Rodríguez / IHE Delft) le
 ## 4. The three build tiers
 
 ### TIER A — FREE (what BloomShield ships at zero hardware cost)
-29-yr OC-CCI climatology + Sentinel-3/VIIRS/MODIS daily chl (Brewin-corrected) + CMEMS PHY currents + ERA5 winds + **the plant's own existing SCADA channels** (turbidity, SDI, temperature — the plant logs these anyway). This is our California POC, transplanted: model trained on the plant's own historical SCADA + satellite features. 69%-class precision is reachable *if* the plant has ≥2–3 yr of intake history. Every source verified keyless today.
+**the plant's own existing SCADA channels** (turbidity, SDI, temperature — the plant logs these anyway) are the model's input. Satellites, currents and ERA5 winds are **monitoring and context only**: the 2026-10-15 sweep measured every free add-on as noise (wind rejected on a 4-pier replication; Kd490 +0.0054 p=0.70; SPM +0.0031 p=0.65), and the Gulf satellite-only replication returned no skill (holdout AUC 0.545 vs persistence 0.614). 69%-class precision is reachable *if* the plant has ≥2–3 yr of intake history. Climatology, patch tracking and the satellite stack remain free and verified — they map and explain, they do not predict onset.
 
 ### TIER B — BUDGET (~$15–30k capital, the recommendation)
 Tier A **plus**: one Cyclops-6K-class fluorometer + existing turbidity + OpenCTD on a **shore-cable mooring** (~$10–15k hardware), weekly lab nutrient sampling (~$3k/yr), microscopy species program ($5–10k/yr). This covers the land-mask blind band, gives true lead time, and starts the species-label record. SAKMEO radar via agreement where footprint reaches.
@@ -79,7 +79,7 @@ SWCC became the **Saudi Water Authority** (Cabinet Resolution 918, May 2024): re
 
 ## 6. Bottom line
 
-- **Free stack is real and Saudi-complete** (satellite + models + winds, all verified live today) — with the Brewin correction mandatory.
+- **Free stack is real and Saudi-complete** (satellite + models + winds, all verified live today) — with the Brewin correction mandatory. It serves the monitoring/climatology layer; the measured negatives above mean none of it belongs in the onset model.
 - **The one thing money must buy is an intake fluorometer** ($4–7k street; $59–150 DIY exists as a demonstration-scale fallback) because Saudi has no public pier data and the satellite cannot see the last 5 km.
 - **TEP/biopolymers + MFI-UF are the earliest actionable warnings** — chlorophyll is the earliest *available* one; the pitch must say both.
 - **Nobody has ever run this chain continuously at a Saudi/GCC SWRO intake** — one pilot plant makes BloomShield the first, and that pilot is the validation asset no competitor can shortcut.

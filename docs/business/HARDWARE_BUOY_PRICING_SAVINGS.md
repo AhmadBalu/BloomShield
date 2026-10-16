@@ -1,6 +1,16 @@
 # The Full Price & Savings Sheet — every tier, everything itemized
 
-**Doc-set revision:** v4.10 (Oct 13, 2026) · **Status:** prices **ESTIMATED** (grade C) · savings **MODELLED** (grade D) until one plant's own records calibrate them (P0's job). Product ladder: **P0–P4**. v4.10: software/service ladder reduced ~40% (founder decision); P3 hardware unchanged — market-priced.
+**Doc-set revision:** v5 (Oct 16, 2026) · **Status:** prices **ESTIMATED** (grade C) · savings **MODELLED** (grade D) until one plant's own records calibrate them (P0's job).
+
+> **v5 note (2026-10-16) — the sensing hardware is no longer the product.** The product is the
+> **decision layer**, sold on the ladder **free retrospective audit (P0) → Monitor subscription
+> (P1) → success fee per validated catch (P4) → fleet licence**. **P3 sensing is the customer's
+> OPTIONAL capital decision**, kept in this annex only so the numbers are honest: the model runs
+> with **no new hardware** (free public data + the plant's own records). The official ML sensor
+> tiers are good-enough ≈ **$10–19k** (70–75% precision / 50–60% recall) and best ≈ **$45–120k**
+> (73–78% / 55–65%); free-public-data-only ≈ **55–65% / 45–60%**
+> (`../machine learning/planning/SENSOR_BUDGET_TWO_VERSIONS.md`). **Coagulant spend is the
+> anchor** (1–2% of the chemical budget) — *ESTIMATED*.
 
 ---
 
@@ -8,15 +18,18 @@
 
 | Tier | What they pay (first time) | What they pay (recurring) | What it costs us to deliver | What they save / gain | How the saving happens |
 |---|---|---|---|---|---|
-| **P0** Retrospective | **FREE first plant** (then 40–80k SAR one-off) | — | ~2–4 weeks of analyst time — **the free P0 IS the first plant's CAC, paid in time not cash** | **The number they never had:** their real bloom-event cost, per event, from their own records; finds past unnecessary CIPs and over-dosing in hindsight | Reconstruct their last 3 bloom seasons from CIP logs, chemical dosing, downtime → the measured C_hit / C_fa pair that calibrates every other tier |
-| **P1** Decision layer | nothing (software only) | **10–20k SAR/month, tiered by capacity** (mid ≈ 180k/yr ≈ $48k ACV); **first pilot season at 50% off** for the reference plant | ~10–15% of revenue (cloud, Copernicus, model upkeep) → **85–90% margin** | **250–400k SAR/season conservative** (400–725k modelled per event — §2) | Forecast → probability at their intake → priced act/wait verdict → response sequencing (mechanisms itemized in §2) |
+| **P0** Retrospective (FREE entry point) | **FREE** (one plant, 12–24 months of records, under NDA) | — | ~2–4 weeks of analyst time — **the free P0 IS the first plant's CAC, paid in time not cash** | **The number they never had:** their real bloom-event cost, per event, from their own records; finds past unnecessary CIPs and over-dosing in hindsight | Reconstruct their last 3 bloom seasons from CIP logs, chemical dosing, downtime → the measured C_hit / C_fa pair that calibrates every other tier |
+| **P1** Monitor subscription | nothing (software only) | **10–20k SAR/month, tiered by capacity** (mid ≈ 180k/yr ≈ $48k ACV); **first pilot season at 50% off** for the reference plant | ~10–15% of revenue (cloud, Copernicus, model upkeep) → **85–90% margin** | **250–400k SAR/season conservative** (400–725k modelled per event — §2) | Forecast → probability at their intake → priced act/wait verdict → response sequencing (mechanisms itemized in §2) |
 | **P2** Advisory integration | **50–150k SAR** one-off (read-only API/historian in, panel out) | **10k SAR/month** | weeks of read-only integration — the switching cost is their data history living in our model | recommendations executed consistently, every decision logged — the audit trail management and regulators ask for | advisory out, read-only in; **no write path to plant control — ever**; plant SOP still governs every conflict |
-| **P3** Sensors / buoy (no-coverage markets only — Saudi excluded, E25) | **sensor package 40–105k SAR** or **complete buoy 100–300k SAR** + install | service contract ≈ **15–30% of hardware value/yr** | hardware resold at 10–20% margin; our real cost is the service visits | closes the satellite's three measured gaps (clouds 48% valid days, 4 km pixels, 1–2 day latency) with continuous local data → sharper p at that intake | component pricing in §1 |
-| **P4** Share-of-savings (alternative to P1) | nothing | **15–25% of verified avoided cost, year 1** | same as P1 + a measurement & verification process | the objection "no saving, no pay" disappears | same engine as P1; fees tied to what their own records confirm was avoided |
+| **P3** Optional sensing — sensors/buoy (no-coverage markets only — Saudi excluded, E25; **NOT a ladder rung, NOT the product**) | **good-enough ≈ $10–19k** or **best ≈ $45–120k** + install | service contract ≈ **15–30% of hardware value/yr** | hardware resold at 10–20% margin; our real cost is the service visits | closes the satellite's three measured gaps (~40% no-data days, 4 km pixels, 1–2 day latency) with continuous local data → sharper p at that intake | component pricing in §1 |
+| **P4** Success fee per validated catch (alternative to P1) | nothing | **15–25% of verified avoided cost, year 1** (*ESTIMATED*) | same as P1 + a measurement & verification process | the objection "no saving, no pay" disappears | same engine as P1; fees tied to what their own records confirm was avoided |
+| **—** Fleet licence (multi-plant) | nothing | priced per fleet (*ESTIMATED*) | same as P1 scaled across a fleet | one contract for several plants | extends P1 across an operator's portfolio; the rung above P1 |
 
 ---
 
-## 1. P3 hardware — component pricing (COTS — we build nothing, claim no novel sensor)
+## 1. P3 sensing (optional, the customer's capital decision) — component pricing (COTS — we build nothing, claim no novel sensor)
+
+*Reminder per the v5 note: the model needs **no new hardware**. This section exists so a customer who chooses to buy sensing gets honest component ESTIMATES — it is not the product. The official ML tiers are good-enough ≈ **$10–19k** and best ≈ **$45–120k** (`../machine learning/planning/SENSOR_BUDGET_TWO_VERSIONS.md`); the component build-up below is the ESTIMATED composition.*
 
 | Component | What it is | Market range (USD) | SAR ≈ (×3.75) | Reference vendors |
 |---|---|---|---|---|
@@ -28,6 +41,8 @@
 | Installation | vessel day, mooring deployment, commissioning | $3,000 – 10,000 | 11k – 38k | local marine contractor |
 | **TOTAL — complete monitored buoy** | | **$26,000 – 81,000** | **≈ 100k – 300k SAR** | |
 | **TOTAL — sensor package only** (customer's existing buoy/structure) | sonde + chlorophyll (+phycocyanin optional) | **$11,000 – 28,000** | **≈ 40k – 105k SAR** | |
+
+**How these component sums map to the official ML tiers** (`../machine learning/planning/SENSOR_BUDGET_TWO_VERSIONS.md`): the **good-enough** tier ≈ **$10–19k** (intake fluorometer + shore-cable mooring + antifouling + the plant's own SCADA turbidity — no buoy); the **best** tier ≈ **$45–120k** (= good-enough **plus** an offshore buoy, an MFI-UF fouling loop and upgraded lab sampling). So the *sensor-package* sum above is the buoy-free build, and the *complete-buoy* sum is the offshore-buoy line item inside the best tier — **not** the best tier itself.
 
 **Maintenance (صيانة) — the honest recurring line:** biofouling in warm seas forces sensor cleaning every **2–4 weeks during bloom season** (premium 90-day anti-fouling degrades in high-biomass water); calibration 1–2×/year; battery/telemetry upkeep. Realistic service cost: **15–30% of hardware value per year** (≈ 15–60k SAR/yr on a mid buoy) — priced into the service contract, not hidden. **How we sell it (P3):** hardware margin ~10–20%; the profit is the service contract and the P1 subscription the local data pulls in.
 
@@ -60,6 +75,7 @@ Modelled worked example (FCI_MODEL §6): plant 100,000 m³/d, tariff 2.5 SAR/m³
 - **"We barely shut down — why pay?"** → "You don't pay to stop shutdowns — you pay to stop the invisible losses: shortened filter runs, extra CIPs, season-long over-dosing. The free audit proves it first: if your records show no bloom cost, we say so and walk away."
 - **"Prove the savings."** → "P4: we take 15–25% of what your own records confirm was avoided. No verified saving, no fee."
 - **"What's your probability's accuracy?"** → "We hold no accuracy figure and won't invent one — the audit's deliverable is the calibrated threshold on your measured costs."
+- **"Is the onset model real, or a slide?"** → "Measured on California, on data it never saw: **69.4% precision @ 55.8% recall, ROC-AUC 0.887, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier)** on a 572-day unseen holdout (`../machine learning/bloom-onset-poc/POC_REPORT.md`). It is **not** validated on your water yet — our satellite-only Gulf test failed honestly (NO-SKILL), which is exactly why your own **12–24 months of records is the test**."
 
 ---
 

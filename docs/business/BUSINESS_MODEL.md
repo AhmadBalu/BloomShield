@@ -1,9 +1,28 @@
-# BloomShield v4 — Business Model
+# BloomShield v5 — Business Model
 ## Selling avoided bloom cost to SWRO operators
 
-**Date:** Oct 10, 2026 · **Status:** v4.10 (Oct 13, 2026) · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v5 (Oct 16, 2026) · **Author:** Ahmd + Hermes
 
-> **v4.10 note (2026-10-13) — pricing ladder reduced (~40% cut).** Founder decision: the v4.9
+> **v5 note (2026-10-16) — ladder is now audit → subscription → success fee → fleet licence,
+> and the sensing hardware is no longer the product.** Corrections reconciled against the
+> measured ML set (`machine learning/`):
+> - **P0 (Bloom-Cost Retrospective) is the FREE entry point** — one plant, 12–24 months of
+>   records, under NDA.
+> - **P1 = the Monitor subscription** (the recurring decision layer).
+> - **P4 = a success fee per validated catch** (was "share-of-savings").
+> - **Fleet licence** = the multi-plant rung above P1.
+> - **P3 sensing is the customer's OPTIONAL capital decision, not a product tier** — the model
+>   runs with **no new hardware** (free public data + the plant's own records). Good-enough
+>   sensor tier ≈ **$10–19k** (70–75% precision / 50–60% recall); best tier ≈ **$45–120k**
+>   (73–78% / 55–65%) (`machine learning/planning/SENSOR_BUDGET_TWO_VERSIONS.md`).
+> - **Coagulant spend is the anchor** (1–2% of the chemical budget) — *ESTIMATED*.
+> - **Measured model, stated plainly:** 69.4% precision at 55.8% recall, ROC-AUC 0.887,
+>   572-day unseen holdout, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier). **Nothing is validated on Saudi water
+>   yet** — a station's own 12–24 months of records is the test.
+
+> **v4.10 note (2026-10-13) — pricing ladder reduced (~40% cut).** *(SUPERSEDED by the v5 ladder above:
+> at v5 the entry step is **free**, so the P0 prices quoted in this historical note are no longer current.)*
+> Founder decision: the v4.9
 > ladder was too aggressive for an unvalidated team. P0 paid tier **SAR 40–80k** (was 60–120k);
 > P1 **SAR 10–20k/plant/month tiered by capacity** (was 15–35k), mid-capacity ACV ≈ **SAR 180k/yr
 > (~$48k)** (was ≈ 300k/$80k), **first pilot season at 50% off for the reference plant**; P2
@@ -33,11 +52,12 @@
 
 | # | Product | What the operator gets | Price (draft) | Type |
 |---|---|---|---|---|
-| **P0** | **Bloom-Cost Retrospective** | One-off audit: what past bloom events cost *this* plant (CIP, chemicals, uptime, membrane amortisation), with assumptions listed | **SAR 40–80k** ($11–21k) | one-time, paid pilot wedge |
-| **P1** | **Fouling-$ Copilot** (forecast-aware decision layer) | **Lead-time + probability alert** (e.g. "bloom at intake in ~8 h, P = 62%"), live FCI, response recommendation governed by the act/wait rule (§2.1), event log, post-event savings report | **SAR 10–20k/plant/month, tiered by capacity** (first pilot season at 50% off for the reference plant) | **recurring — the engine** |
+| **P0** | **Bloom-Cost Retrospective** | One-off audit: what past bloom events cost *this* plant (CIP, chemicals, uptime, membrane amortisation), with assumptions listed — **the FREE entry point** (one plant, 12–24 months of records, under NDA) | **FREE** (later audits quoted — *ESTIMATED*) | one-time audit — the wedge |
+| **P1** | **Monitor subscription** — the Fouling-$ Copilot (forecast-aware decision layer) | **Lead-time + probability alert** (e.g. "bloom at intake in ~8 h, P = 62%"), live FCI, response recommendation governed by the act/wait rule (§2.1), event log, post-event savings report | **SAR 10–20k/plant/month, tiered by capacity** (first pilot season at 50% off for the reference plant) | **recurring — the engine** |
 | **P2** | **Advisory integration** | Read-only data connection (API/historian feed in) + the decision panel embedded in the operator's environment (API/dashboard out). No write path to plant control — ever; plant SOP governs every conflict. Audit trail for regulators | **SAR 50–150k** one-time integration + SAR 10k/month | license + SaaS |
-| **P3** | **Monitoring hardware — sensors or a complete buoy** | Water-quality sensing (chlorophyll-a, phycocyanin, turbidity, TOC) supplied as a **sensor package the customer fits to their own buoy**, or as a **complete monitored buoy**. Feeds the prediction model with local data **where no monitoring network exists** | **ESTIMATED** — sensor package and full-buoy tiers; priced per site. See §2.2 | hardware + installation + service |
-| **P4** | **Share-of-savings option** | Same as P1 with fees tied to verified avoided cost | 15–25% of verified avoided cost, year 1 | alternative to P1 |
+| **P3** | **Optional sensing — sensors or a complete buoy** | Water-quality sensing (chlorophyll-a, phycocyanin, turbidity, TOC) supplied as a **sensor package the customer fits to their own buoy**, or as a **complete monitored buoy**. **This is NOT a rung of the ladder and NOT the product:** the model runs with no new hardware (free public data + the plant's own records); sensing is the **customer's optional capital decision** where no monitoring network exists | **ESTIMATED** — good-enough tier ≈ **$10–19k**, best tier ≈ **$45–120k**; priced per site. See §2.2 | optional hardware + installation + service |
+| **P4** | **Success fee per validated catch** | Same as P1 with fees tied to verified avoided cost | 15–25% of verified avoided cost, year 1 (*ESTIMATED*) | alternative to P1 |
+| **—** | **Fleet licence** | The multi-plant rung above P1: one subscription covering several plants under a single operator | priced per fleet (*ESTIMATED*) | recurring |
 
 **Why P0 first:** operators do not buy metrics they cannot check. A retrospective on *their own*
 records is the cheapest way to make the number credible — and it is the same work as the M2
@@ -46,8 +66,11 @@ demo, so the marketing asset and the product asset are one artifact.
 **Why P1 is the engine:** pure software, 85–90% gross margin, recurring, and it
 compounds in value as the plant's history accumulates inside the model.
 
-**Why P3 exists, and who it is for.** A plant cannot run a prediction layer on data it does not
-have. **Saudi Arabia already has coverage** — a 35-buoy network across ~3,500 km (E25) inside a
+**Why sensing is offered (P3), and who it is for — and why it is the customer's decision,
+not ours.** A plant cannot run a prediction layer on data it does not have, but the model
+itself needs **no new hardware**: it runs on free public data plus the plant's own records.
+Sensing is therefore the **customer's optional capital decision** — the decision layer is the
+product. **Saudi Arabia already has coverage** — a 35-buoy network across ~3,500 km (E25) inside a
 satellite→drone→buoy→lab stack (E26) — so Saudi buyers generally need **P1 alone**. The P3 market is
 **everywhere that coverage does not exist**: plants and countries with no monitoring network, and
 plants whose intake is far from any national buoy. For those buyers the sensor *is* the enabling
@@ -144,8 +167,8 @@ not into a vacuum — a harder sale, and a more defensible one.
 | Milestone | Date | Honest revenue | Ask |
 |---|---|---|---|
 | MiyahThon final | Dec 14–16, 2026 | **SAR 0** — concept + working demo + one LOI | Prize (non-dilutive) + mentor intros |
-| Senior project | Semester 2027 | **SAR 0–80k** if the retrospective converts to a paid P0 | University/partner support |
-| Pre-seed | 2027 | **SAR 0 recurring; 1 paid pilot** | SAR 400k–1M (~$105–265k) — lighter build: one plant integration + 2 hires |
+| Senior project | Semester 2027 | **SAR 0** for the free P0 retrospective; converts to a paid P1 (Monitor) | University/partner support |
+| Pre-seed | 2027 | **SAR 0 for P0 (free audit); first recurring revenue from the paid Monitor tier** | SAR 400k–1M (~$105–265k) — lighter build: one plant integration + 2 hires |
 | Seed-ready | post-pilot | 2–4 plants on P1 | Only if the pilot shows verified avoided cost |
 
 ---
@@ -154,7 +177,7 @@ not into a vacuum — a harder sale, and a more defensible one.
 
 | Risk | Severity | Mitigation |
 |---|---|---|
-| Long B2B cycle; water procurement is slow | High | Mentor intros; P0 wedge is cheap and fast; share-of-savings (P4) removes budget friction |
+| Long B2B cycle; water procurement is slow | High | Mentor intros; P0 wedge is cheap and fast; the success fee (P4) removes budget friction |
 | Operator does not believe a new metric | High | P0 on their own records before any subscription talk; publish model error openly |
 | Data governance blocks access | High | Design for on-premise/aggregated ingestion; NDA-first; never request raw operational dumps |
 | Niche ceiling | Medium | Accept and state it; grow by adding hazards (turbidity events, oil, brine intrusion), not by pretending to be bigger |
@@ -168,8 +191,17 @@ not into a vacuum — a harder sale, and a more defensible one.
 - No "market size" number without a source and a grade (`../research/EVIDENCE_LEDGER.md`).
 - No claim that a plant *will* replace membranes because of a bloom — the Sept 2026 event went
   the other way (see v3→v4 change item 1 in `../README.md`).
-- **No day-level event-forecast-accuracy claim** — the seasonal risk model is measured and reproducible, and we consume the
-  plant's existing forecast (E25–E27). We sell the decision on top of it.
+- **No day-level event-forecast-accuracy claim** — the onset risk model is measured on a
+  California holdout (69.4% precision / 55.8% recall / AUC 0.887, 572 days) and reproducible,
+  and we consume the plant's existing forecast (E25–E27). We sell the decision on top of it.
+- **The measured claim, and its boundary.** The California onset model is measured at 69.4%
+  precision @ 55.8% recall, ROC-AUC 0.887, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier), on a 572-day unseen
+  holdout (`../machine learning/bloom-onset-poc/POC_REPORT.md`); DISPATCH (CUSUM) episode
+  precision 73% (8/11); theoretical ceiling ≈ 79%. Cross-site transfer is 57.8% precision
+  **after recalibration**, and 1–3 months of unlabeled intake data restores full skill
+  (`../machine learning/MODEL_CARD.md`). **Nothing is validated on Saudi water yet** — the
+  satellite-only Gulf replication returned **NO-SKILL** (land-masked AUC 0.545; a persistence
+  baseline scores 0.614 and beats it). We quote no Gulf/Red-Sea performance.
 - **No claim that the p* ≈ 9% default is calibrated** — C_hit, C_mit and C_fa stay SIMULATED
   until one real plant's bloom + CIP + chemical + production records arrive (M1/G1).
 - **No claim of a working bloom classifier.** No image model exists — the photo-based bloom

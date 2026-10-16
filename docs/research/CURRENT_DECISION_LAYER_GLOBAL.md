@@ -106,7 +106,7 @@ Pattern: every product occupies **alert** or, at most, **alert + human playbook*
 | SEAWATCH (Fugro) | Forecast concentration vs operator-set thresholds | Alert → customer playbook (human actuation) | Yes (1 named deployment) | C |
 | Spectromarine SM One | Measured optical parameters | Alert into SCADA | Yes (pilots) | C |
 | DHI / HABGuardAI | Model forecast | Alert/consulting | Advisory | C / C-X |
-| **BloomShield target cell** | **Cost (p\* from the intake's own C_fa, C_hit−C_mit) + species-aware response selection** | **Select + advise (human-in-loop actuation)** | **No** | **D (our design, unvalidated)** |
+| **BloomShield target cell** | **Cost (p\* = 1/(1+R) from the intake's own C_fa, C_hit−C_mit; MODELLED, valid only while R ≥ 9) + species-aware response selection** | **Select + advise (human-in-loop actuation)** | **No** | **D (our design, unvalidated)** |
 
 The table read vertically: concentration occupies every row of the *basis* column for deployed systems; cost appears once (papers) and once (our unvalidated design). Nothing found contradicts the prior-art file's conclusion; this survey *reinforces* it with operational detail the prior-art file did not have.
 
@@ -114,7 +114,7 @@ The table read vertically: concentration occupies every row of the *basis* colum
 
 ## WHAT THIS MEANS FOR BLOOMSHIELD (honest)
 
-- **The empty cell we fill is unchanged:** a **cost-priced act/wait decision at one intake** — converting that intake's incoming bloom probability into act-vs-wait using its own false-alarm and shutdown/production-loss costs. No surveyed regime, product, or program does this. That claim is **not upgraded** by this survey; it is the same D-grade residual as in `DECISION_LAYER_PRIOR_ART.md` §5.
+- **The empty cell we fill is unchanged:** a **cost-priced act/wait decision at one intake** — converting that intake's incoming bloom probability into act-vs-wait using its own false-alarm and shutdown/production-loss costs (`p\* = 1/(1+R)`, **MODELLED**, valid only while R ≥ 9). No surveyed regime, product, or program does this. That claim is **not upgraded** by this survey; it is the same D-grade residual as in `DECISION_LAYER_PRIOR_ART.md` §5.
 - **Everything else is occupied, and occupied by people who write things down:** tiered concentration triggers (WHO, Australia, NSSP, SWRO matrices), pre-arranged playbooks (all of them), expert judgement with qualitative economic consideration (NSSP reopening criteria), forecast-into-playbook handoff (SEAWATCH). BloomShield must not claim the playbook pattern, the tiering pattern, the alert product, or the sensor layer.
 - **The honest read of SEAWATCH's case study:** "every forecasted event was actioned before it impacted operations" is the industry's best publicly-documented forecast→action chain, and even it stops at an emailed alert that a human acts on. The market already *believes* in pre-arranged playbooks triggered by forecasts — BloomShield's contribution is pricing the *trigger*, not inventing the response.
 - **Warning unchanged from prior art:** an empty commercial category can mean *unserved* or *not wanted*. The documented behaviour of every surveyed actor — statutory closures on concentration, interlocks on setpoints, operators following matrices — shows the industry already has a functioning decision layer it trusts. BloomShield's pitch is that this layer leaves money on the table (unnecessary false-alarm responses; late responses) — a claim that itself remains unmeasured (FCI/ROI modelling is our own, D-grade).

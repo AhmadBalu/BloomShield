@@ -9,7 +9,7 @@ Rendered SVGs are the authoritative versions (dark palette, deck-consistent); th
 ```mermaid
 flowchart LR
     A["Satellite record<br/>28.8 yr measured chlorophyll<br/>OUR reproducible asset"] --> L1
-    B["Regional event forecast<br/>already exists in Saudi Arabia<br/>CONSUMED, not claimed"] --> L1
+    B["Existing forecast services<br/>(where they exist)<br/>CONSUMED, not claimed"] --> L1
     C["Intake sensing<br/>buoys / plant instruments<br/>CONSUMED"] --> L1
     L1["L1 - PREDICT<br/>seasonal bloom risk at this intake<br/>measured climatology"] --> L2
     L2["L2 - DECIDE<br/>act when p > p* = 1/(1+R)<br/>valid while R >= 9 - MODELLED"] --> R

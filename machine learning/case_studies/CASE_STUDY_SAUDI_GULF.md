@@ -17,7 +17,7 @@ Transplant the California methodology — onset ≤7 days from clean days, seaso
 
 | Version | Holdout AUC | Persistence baseline | Verdict |
 |---|---|---|---|
-| v1 raw box-mean | 0.545 | — | no skill |
+| v1 raw box-mean (unmasked) | 0.551 | 0.534 | no skill |
 | v2 fixed labels (train-only cutoff) | 0.508 | — | no skill |
 | v3 7-day-smoothed series | **0.555** | **0.534** | ≈ persistence; no real skill |
 | near-coast pixel box (27.3–28.0N) | not modeled — lag-1 autocorr **0.04** | — | even noisier |

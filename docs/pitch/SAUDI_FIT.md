@@ -231,7 +231,7 @@ We do **not** have a procurement vehicle, pre-qualification, an in-Kingdom servi
 a reference plant. That is exactly why the path is **data-first, not contract-first**:
 
 1. **Do not sell a product. Sell a cheap, checkable artefact.** The **P0 Bloom-Cost Retrospective**
-   (free for the first plant, then SAR 40–80k; `BUSINESS_MODEL.md` §2) is a one-off audit on the plant's *own* records. It can
+   (**FREE — the entry point**; later audits quoted *ESTIMATED*; `BUSINESS_MODEL.md` §2) is a one-off audit on the plant's *own* records. It can
    start as a **free/subsidised** deliverable under an NDA, or as a small consultancy/PO that does
    not require a framework — because it is not a capital item and not control-system software.
 2. **Route around the framework, not through it.** A student team does not get onto a framework.
@@ -325,7 +325,7 @@ part of the score, not decoration. **Recommended split:**
 ### 7.1 What must be in Arabic
 | Item | Why |
 |---|---|
-| **Deck headlines / slide titles** (at minimum a full Arabic mirror of the 17 slides) | A national panel reads Arabic natively; English-only headlines read as an imported pitch. |
+| **Deck headlines / slide titles** (at minimum a full Arabic mirror of the deck's slides) | A national panel reads Arabic natively; English-only headlines read as an imported pitch. |
 | **The one-pager** (`GTM.md` §5 already specifies AR + EN) | It is the leave-behind; it must be usable by a ministry or programme official. |
 | **The problem statement — the local events** (2008–09, Shuqaiq 2021) | These are Saudi events; naming them in Arabic signals ownership of the problem. |
 | **The five responses and the product one-liner** | The operational vocabulary must match what operators actually say. |
@@ -380,16 +380,22 @@ measurement protocol pre-registered before we see any plant's data."*
 (`MIYAHTHON_PLAN.md` §5; `PROBLEM_STATEMENT.md` §4.)
 
 ### Q2. "Saudi Arabia already has 35 buoys and AI forecasts. What is new here?"
-**A:** *"Prediction is solved here, and we do not pitch it — Saudi Arabia runs 35 smart buoys
+**A:** *"Event prediction is solved here, and we do not pitch it — Saudi Arabia runs 35 smart buoys
 across ~3,500 km of coast (E25), a satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and
-TAQA already forecast 24–72 h ahead (E27). We sit **downstream** of that forecast. The gap is the
+TAQA already forecast 24–72 h ahead (E27). Our own measured model is an **onset** model, not an event
+forecast: 69.4% precision at 55.8% recall, ROC-AUC 0.887, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier) on a 572-day
+unseen California holdout — the satellite-only Gulf replication was an honest **no-skill**, which is
+why the intake sensor is the load-bearing one. We sit **downstream** of the local event forecast. The gap is the
 decision: a forecast tells you a bloom is coming; it does not tell you whether a ~10% risk
 justifies pre-dosing, or which of your five standard responses to run for the species in the
 water. That is what we sell — timing and method selection, not the forecast."*
 
 ### Q3. "Do you have a plant? Do you have data? Is any of this real?"
 **A:** *"No plant, no data, no pilot, no paying customer — and we say that before you ask. Every
-cost figure in the deck is SIMULATED. The 'act at ~10%' headline is the modelled default p\* ≈ 9%
+cost figure in the deck is SIMULATED, and we hold **no measured Saudi number**. What we *do* hold
+measured is our California **onset** model: 69.4% precision at 55.8% recall, ROC-AUC 0.887, 6 of 8
+major blooms caught on a 572-day unseen holdout (the satellite-only Gulf replication was an honest
+**no-skill**). The 'act at ~10%' headline is the modelled default p\* ≈ 9%
 that follows from R = 10 — and it holds **only while R ≥ ~9**; a 2× error on both costs swings p\*
 from ~2.4% to ~28.6% and reverses the claim whenever R drops below ~3 (EVIDENCE_LEDGER C13). It is
 a modelled default, not a measurement. Our ask today is exactly one thing: **one plant's 12–24 months of records, under NDA**,
@@ -430,7 +436,7 @@ rung either happens or it does not; there is no partial credit for intent.
 
 | Rung | Name | What must be true | Artefact | Honest status today |
 |---|---|---|---|---|
-| **M0** | **Concept** | A defensible problem, a software-only product, an evidence ledger, a demo that runs offline on a replayed event | This doc set + the 17-slide deck + the controller demo | ✅ **held** |
+| **M0** | **Concept** | A defensible problem, a software-only product, an evidence ledger, a demo that runs offline on a replayed event | This doc set + the competition deck + the controller demo | ✅ **held** |
 | **M1** | **One plant's records** | One operator signs an NDA and hands over 12–24 months of production/dosing/CIP/turbidity records | Signed NDA + the data-request sheet, filled | ❌ **not held — the single blocker** |
 | **M2** | **One retrospective** | A bloom-cost report on real records, assumptions on page 1, published only with written consent | The P0 retrospective (real, not SIMULATED) | ❌ not held (a SIMULATED draft exists) |
 | **M3** | **One pilot** | One plant runs the decision layer against its own forecast; a measured avoided-cost is produced | Signed pilot (LOI → paid P1) + a verified avoided-cost number | ❌ not held |

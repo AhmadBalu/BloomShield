@@ -66,6 +66,15 @@ The five are the industry's own ranking (IOC/UNESCO–IDA Guide No. 78, Ch. 9; s
 `../research/RESPONSE_OPTIONS.md`, ledger E30–E37). BloomShield builds none of the unit
 processes — it sequences them, and the **forecast-aware decision layer** decides when.
 
+**The input layer, measured (added v4.10).** The load-bearing input is the **intake chlorophyll-a
+probe + thermistor** — the one-pier daily package on which the champion onset model was measured
+(572-day unseen holdout: **69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557**; 6 of 8 major blooms at the never-miss tier
+majors caught, first warning ~7–12 days; one sudden-onset major missed; `machine learning/`).
+Satellite is **display/context** and **must be land-masked** before any box-mean or detector. The
+**free-sensor sweep is closed** (wind, precipitation, Kd490, SPM, SMOS salinity all tested and
+rejected). Sensors die **channel-by-channel and silently** (Newport's chlorophyll channel blank
+since 2026-08-11 while its thermistor reports) → **redundancy + channel monitoring required.**
+
 ## 2. ① Avoid — subsurface intake (strong form) vs depth selection (weak form)
 - **Strong form — subsurface / beach-well intake:** draw seawater *through* sand and alluvial material: it is intake **and** first pretreatment. Nearly all algae removed, >90% bacteria, biofouling biopolymers virtually eliminated, SWRO opex −5 to −30% (E29). **But:** it is a capital project with site-specific hydrogeology and possibly limiting capacity — not a lever a controller can throw at 03:00.
 - **Weak form — depth-selective draw (below):** the buoy profiles the water column; the controller recommends/drives the **adjustable-depth intake** to draw the cleanest layer. It is the free operational lever, but it is *conditional*.

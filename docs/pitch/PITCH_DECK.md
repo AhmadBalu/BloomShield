@@ -30,7 +30,7 @@ tagged **SIMULATED** before rehearsal.
 | 9 | **The decision rule (the money slide)** | Act when the hit is more likely than the false-alarm/hit ratio: **p\* = 1/(1+R)**, **R = (C_hit − C_mit)/C_fa**. Worked default: 250,000 / 25,000 SAR ⇒ **R = 10, p\* ≈ 9%** (holds while R ≥ 9) — avoiding the hit saves far more than a false alarm costs, so even a fairly unlikely forecast justifies pre-dosing | our model (**ESTIMATED**); `../feasibility/FEASIBILITY.md` §4.3 |
 | 10 | **The menu is the industry's own five** | avoid (subsurface intake) · separate gently (coag + DAF) · separate conventionally (coag + GMF) · polish (coag + UF) · contain (throttle + suspend chlorination + DBNPA + CIP). The guide's no-lysis rule rules out oxidant; we add no device. *Suspending chlorination is paired with the plant's toxin barrier and monitoring — never a substitute for them (ledger #11)* | IOC/UNESCO–IDA Guide No. 78 Ch. 9 (B, E30–E35); `../research/RESPONSE_OPTIONS.md` |
 | 12 | **How we prove it** | Pre-registered tests (T1–T8) on one plant's records; we beat the naive baseline or report the null; the decision threshold is calibrated from the plant's own false-alarm vs hit costs | `../feasibility/FEASIBILITY.md` §3; `../feasibility/RETROSPECTIVE_PROTOCOL.md` §4b |
-| 13 | **Business** | P0 retrospective (free first plant, then SAR 40–80k) → P1 Copilot (SAR 10–20k/plant/month, tiered; first pilot season 50% off) → P2 advisory integration; share-of-savings alternative (15–25%); honest niche ceiling | `../business/BUSINESS_MODEL.md` |
+| 13 | **Business** | v5 ladder: free retrospective audit → **Monitor** subscription → **success fee per validated catch** → **fleet licence**, anchored on the plant's coagulant spend (1–2% of its chemical budget). Loss model: an unprepared event ~897k SAR. Honest niche ceiling | `../business/BUSINESS_MODEL.md` |
 | 14 | **The ask** | One plant's records under NDA + a mentor introduction. That is the whole ask. | — |
 
 **Backup slides:** FCI equations; controller state machine + species→method table; the decision rule's
@@ -63,6 +63,9 @@ claim" list.
 ---
 
 ## 3. The 60-second demo script
+> **Panel note:** the **live, public panel is `bloom-shield.com/Live`** (four tabs — Overview /
+> Map / Bloom history / Plant view), and that is the panel the newest meeting prep demos; the
+> 60-second script below walks the decision-layer build. Show the live panel first.
 1. **The alert:** a bloom is **~8 h** from the intake; **P = 62%**; lead time and provenance shown.
 2. **The decision:** the layer computes the threshold (**p\* ≈ 9%** at `R = 10`; valid only while
    R ≥ 9) and recommends **pre-dose now** — "the forecast is only 62%, but avoiding the hit is worth ~10× a false alarm."
@@ -79,10 +82,10 @@ claim" list.
 
 | Question | Answer |
 |---|---|
-| *"Saudi already predicts blooms with buoys and AI — what's new?"* | "Correct, and we say so on the slide. SWCC, ACWA and TAQA run their own 24–72 h intake forecasts; the state's 35 smart buoys are NCEC environmental monitoring, not plant-intake ops. We predict this site's own risk from 28.8 years of measured record, and we take your event forecast — then answer the next question: **which of your levers do you pull for this species, and what does each cost?**" |
+| *"Saudi already predicts blooms with buoys and AI — what's new?"* | "Correct, and we say so on the slide. SWCC, ACWA and TAQA run their own 24–72 h intake forecasts; the state's 35 smart buoys are NCEC environmental monitoring, not plant-intake ops. We predict this site's own risk from our own measured model (a California onset model at **69.4% precision / AUC 0.887 on a 572-day holdout**; the satellite-only Gulf replication was an honest **no-skill**), and we take your event forecast — then answer the next question: **which of your levers do you pull for this species, and what does each cost?**" |
 | *"Forecasting already exists — what's new?"* | "Forecasting exists and is free. We are downstream of it: the forecast says *a bloom is coming*; we say *it's a dinoflagellate, so skip the depth bias and go straight to capture — here's the price of each option, and here's whether it's worth acting now or waiting*." |
 | *"A raw forecast already tells me a bloom is coming — what do you add?"* | "A lead time, a probability, and a **rule**: act when the hit is more likely than the false-alarm/hit ratio (`p\* = 1/(1+R)`). The forecast gives a colour; we give a number to threshold against your own costs — and we log it so it is auditable." |
-| *"How accurate is your forecast?"* | "Our seasonal risk model is measured from 28.8 years at this intake and is reproducible; we hold **no day-level event-forecast skill figure** — so we never quote one. The alert carries a confidence tag and provenance; the decision is built to be robust to an imperfect p, because the asymmetry is large." |
+| *"How accurate is your forecast?"* | "We hold **no day-level event-forecast skill figure** — the event forecast is upstream and not ours to claim. What we *did* measure is an **onset** model: on a 572-day unseen holdout in California, **69.4% precision at 55.8% recall, ROC-AUC 0.887, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier)** (median first warning ~7–12 days; one sudden-onset major missed) — and the honest Gulf satellite-only replication scored **no skill** (holdout AUC 0.545, below the 0.614 persistence baseline). The alert carries a confidence tag and provenance; the decision is built to be robust to an imperfect p, because the asymmetry is large." |
 | *"A ~9% threshold (while R ≥ 9) sounds reckless — you'll cry wolf."* | "The threshold is low because the stakes are lopsided, not because we trust the forecast: in the default, an avoided hit is ~10× a false alarm. It isn't fixed — `R` is calibrated from *your* records, and a false alarm is logged and bounded (`C_fa`), while the hit is not." |
 | *"What if the bloom never arrives?"* | "Then it's a false alarm — bounded, logged, and cheap relative to the hit. That asymmetry is exactly why the rule says pre-dose at a modest probability, and the logged false-alarm rate is what recalibrates the threshold." |
 | *"What if the species is one method doesn't suit?"* | "Then the selector doesn't pick it. That is the entire product: a diatom bloom and a buoyant dinoflagellate bloom do not take the same sequence, so a fixed train wastes money." |
@@ -97,7 +100,9 @@ claim" list.
 ---
 
 ## 5. Never say (rehearsal checklist)
-1. No forecast-accuracy percentages.
+1. No **day-level event-forecast**-accuracy percentages. The measured **onset** numbers (69.4%
+   precision / 55.8% recall / AUC 0.887, 8-of-8 majors on a 572-day California holdout) may be
+   quoted — always with their site and holdout attached, never as a Gulf forecast figure.
 2. No "zero TEP" / "removes all TEP" / "TEP sensor".
 3. No membrane-replacement claim as a certainty.
 4. No physical treatment device claims of any kind — the product is a decision layer over the

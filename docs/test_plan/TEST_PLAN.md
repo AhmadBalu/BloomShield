@@ -70,6 +70,18 @@ costs cancels — the `p\* ≈ 9%` default holds **only while R ≥ 9** (at R = 
 **WAIT** on a 10% signal, p\* = 28.6%). Every threshold is **MODELLED** (ESTIMATED), not measured.
 The layer under test is **advisory** (human-in-the-loop) and does not control the fouling load.
 
+### 3c. L2c — measured-model & input-integrity acceptance tests (added v4.10)
+
+These lock the frozen champion and the input rules the ML work measured. Source of truth for the
+numbers: `machine learning/`.
+
+| ID | Test | Acceptance |
+|---|---|---|
+| M1 | **Frozen champion reproduces its holdout numbers** | Re-executing the frozen pipeline on the 572-day unseen holdout returns **precision 69.4% @ recall 55.8%, ROC-AUC 0.887, PR-AUC 0.557** (±0.5 pt); **6 of 8 majors flagged at the never-miss tier** (7 of 8 with the ramp tier); **DISPATCH (CUSUM) 73%**; M2 (sudden onset) the only true miss |
+| M2 | **Land mask is enforced before any box-mean or detector** | With the coastline mask disabled the test asserts the detector is **refused**, not silently run (unmasked land pixels averaged **21.9 µg/L** vs **0.21** at sea; the Gulf box is **31% land**) |
+| M3 | **Channel-level failure ⇒ degrade, never assume a live feed** | A chlorophyll channel that returns blank while temperature is live (the Newport **2026-08-11** case) raises a channel-death alarm and downgrades the alert; any code path that assumes a **continuously available chlorophyll feed** fails the test |
+| M4 | **Rejected inputs stay out** | Static check: wind, precipitation, Kd490, SPM and SMOS salinity appear in **no** feature list (the free-sensor sweep is closed — `machine learning/planning/ML_PLAN.md` §3) |
+
 ---
 
 ## 4. L3 — Replay validation (public events)

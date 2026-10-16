@@ -218,6 +218,7 @@ ul.b.sm li{font-size:26px}
           </div>
         </div>
         <ul class="b tight" style="flex:1;justify-content:center">
+          <li class="hi">Our measured <b>onset</b> model: <b class="num">69.4%</b> precision at 55.8% recall, ROC-AUC <b class="num">0.887</b>, <b>6 of 8</b> major blooms caught on a 572-day unseen California holdout (the satellite-only Gulf replication was an honest no-skill)</li>
           <li class="hi">Median event <b class="num">1 day</b>. Longest 13. The decision window is days</li>
           <li>Every bloom day falls in <b>Nov–Apr</b></li>
           <li class="warn">Threshold-dependent, not absolute: May–Oct zero <b>only at the 5 µg/L threshold</b>. At ≤1 µg/L there are 62 Jun–Oct days, and published work reports a summer bloom. We claim no absence</li>
@@ -237,7 +238,7 @@ ul.b.sm li{font-size:26px}
         <div class="rule"></div>
         <ul class="b">
           <li class="hi"><b>P0 · Bloom-Cost Retrospective</b> — what did your last bloom actually cost <i>this</i> plant: CIP (cleaning cycles), chemicals, uptime, membrane amortisation. Every assumption listed</li>
-          <li><span class="num" style="color:var(--cyan);font-size:36px">SAR 40–80k</span> one-off (first plant free), delivered on the plant's own records under NDA</li>
+          <li><span class="num" style="color:var(--cyan);font-size:36px">FREE</span> — the entry point (later audits quoted, <span class="tag">ESTIMATED</span>), delivered on the plant's own records under NDA</li>
           <li>No integration. No hardware. No behaviour change</li>
           <li class="hi">It is checkable by the buyer — and it converts, because <b>the report is the product demo</b></li>
           <li class="warn">Every cost figure is <span class="tag">MODELLED</span> until that plant's records say otherwise</li>
@@ -264,7 +265,7 @@ ul.b.sm li{font-size:26px}
           <li>A live cost index in riyals, with an error band</li>
           <li class="hi">The act/wait recommendation, governed by the rule on the hero slide</li>
           <li>An event log, and a post-event savings report</li>
-          <li class="warn">The alert carries its source on its face: <b>"surrogate agreement — self-reported, not a calibrated accuracy figure"</b>. No forecast-accuracy number, ever</li>
+          <li class="warn">The alert carries its source on its face: <b>"surrogate agreement — self-reported, not a calibrated accuracy figure"</b> — never a day-level event-forecast number. Our own measured <b>onset</b> model (69.4% / AUC 0.887 / 8-of-8 on a 572-day California holdout) is quoted separately, with its site and holdout</li>
           <li class="hi" style="margin-top:8px"><span class="num" style="font-size:36px">SAR 10–20k</span> per plant per month, tiered by capacity; first pilot season 50% off — <b>the engine of the business</b></li>
         </ul>
       </div>
@@ -358,16 +359,19 @@ ul.b.sm li{font-size:26px}
           <table class="btable">
             <tr><th>Tier</th><th>What it is</th><th style="text-align:right">Price</th><th style="text-align:right">Model</th></tr>
             <tr class="hl"><td><span class="tier">P0</span></td><td>Bloom-Cost Retrospective — the wedge</td>
-              <td class="r">SAR 40–80k<span class="est">one-off · first plant free</span></td><td class="m">one-time, paid pilot wedge</td></tr>
-            <tr class="hl"><td><span class="tier">P1</span></td><td>Fouling-$ Copilot — the decision layer<span class="sub">lead-time + probability alert, live FCI, act/wait, event log</span></td>
+              <td class="r">FREE<span class="est">the entry point · later audits quoted</span></td><td class="m">free audit — the wedge</td></tr>
+            <tr class="hl"><td><span class="tier">P1</span></td><td>Monitor subscription — the decision layer<span class="sub">lead-time + probability alert, live FCI, act/wait, event log</span></td>
               <td class="r">SAR 10–20k<span class="est">per plant / month · tiered</span></td><td class="m">recurring — the engine · first pilot season 50% off</td></tr>
             <tr><td><span class="tier">P2</span></td><td>Response Control<span class="sub">forecast-aware sequencing of the industry's five responses</span></td>
               <td class="r">SAR 50–150k<span class="est">+ SAR 10k / month</span></td><td class="m">advisory integration · read-only in, panel out — no write path to plant control</td></tr>
-            <tr><td><span class="tier">P3</span></td><td>Monitoring hardware — sensors or a complete buoy</td>
+            <tr><td><span class="tier">P3</span></td><td>Monitoring hardware — sensors or a complete buoy<span class="sub">the customer's optional capital decision, not a product tier</span></td>
               <td class="r"><span class="est" style="font-size:21px"><span class="tag">ESTIMATED</span> priced per site</span></td><td class="m">hardware + install + service</td></tr>
-            <tr><td><span class="tier">P4</span></td><td>Share-of-savings option</td>
-              <td class="r">15–25%<span class="est">of verified avoided cost</span></td><td class="m">alternative to P1</td></tr>
+            <tr><td><span class="tier">P4</span></td><td>Success fee per validated catch</td>
+              <td class="r">15–25%<span class="est">of verified avoided cost</span></td><td class="m">alternative to P1 — "no saving, no pay"</td></tr>
+            <tr><td><span class="tier">—</span></td><td>Fleet licence<span class="sub">multi-plant rung above P1</span></td>
+              <td class="r"><span class="est" style="font-size:21px"><span class="tag">ESTIMATED</span> priced per fleet</span></td><td class="m">recurring</td></tr>
           </table>
+          <div class="foot">Anchor: the plant's <b>coagulant spend</b> (1–2% of its chemical budget) against an <b>unprepared event modelled at ≈ 897k SAR</b>.</div>
         </div>
         <div style="flex:1">
           <div style="font-size:20px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:10px">UNIT ECONOMICS — P1</div>

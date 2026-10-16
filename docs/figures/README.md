@@ -2,7 +2,7 @@
 
 **Doc-set revision:** v4.9 (Oct 13, 2026)
 
-Seven hand-drawn SVG figures plus three mermaid diagrams for the deck, the docs and the README. Dark palette copied from
+Eight hand-drawn SVG figures plus three mermaid diagrams for the deck, the docs and the README. Dark palette copied from
 `docs/pitch/build_deck.py`, so they sit in the same visual family as the deck and the
 demo cockpit.
 
@@ -36,7 +36,7 @@ $CHROME --headless --screenshot=fig01.png --window-size=1470,870 \
 | 01 | `fig01_bloom_calendar.svg` | The measured seasonal window — blooming months cyan, May–Oct at zero **at the 5 µg/L threshold** | Copernicus CMEMS L3 4 km daily chl-a, Fujairah box, 1998–2026 (6,714 valid days); `data/scripts/bloom_event_stats.py` |
 | 02 | `fig02_threshold_curve.svg` | The decision rule `p* = 1/(1+R)` with the **R ≥ 9 validity band** and the R = 2.5 counter-case | Modelled (grade D). `docs/architecture/FCI_MODEL.md` |
 | 03 | `fig03_removal_gap.svg` | The founding claim: ≈90% of chlorophyll/SDI removed but only ≈30% of TEP — the gap that fouls RO | Peer-reviewed, full-scale 300,000 m³/d SWRO plant (ledger E2) |
-| 04 | `fig04_decision_pipeline.svg` | What the product is: forecast (not ours) → decision layer → response → plant levers, with the validation loop | Ledger E21/C18; `docs/architecture/CONTROLLER_SPEC.md` |
+| 04 | `fig04_decision_pipeline.svg` | What the product is: forecast (not ours; consumed where one exists) → decision layer → response → plant levers, with the validation loop | Ledger E21/C18; `docs/architecture/CONTROLLER_SPEC.md` |
 | 05 | `fig05_response_menu.svg` | The five industry-standard responses, plus the rejected oxidative-lysis path | IOC/UNESCO–IDA Guide No. 78 Ch. 9 (grade **B**) |
 | 06 | `fig06_evidence_grades.svg` | Grade distribution across the evidence ledger — the honesty scoreboard | Counted from `docs/research/EVIDENCE_LEDGER.md` at build time |
 | 07 | `fig07_events_timeline.svg` | Regional events and prior art: 2008–09 Gulf, **Shuqaiq 2021 (Saudi)**, SEAWATCH live 2025, this project | Ledger E5, E28; prior-art report |

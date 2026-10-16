@@ -1,9 +1,16 @@
-# BloomShield v4 — Retrospective Protocol (M2)
+# BloomShield v5 — Retrospective Protocol (M2)
 ## How we prove (or falsify) "this bloom cost you $X" on one plant's records
 
-**Date:** Oct 10, 2026 · **Status:** v4 · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v5 (Oct 16, 2026) · **Author:** Ahmd + Hermes
 **This is the P0 product and the feasibility test in one document.** If it cannot be run, we
 have no product.
+
+> **v5 note (2026-10-16).** This protocol is the **free entry point** of the product ladder
+> (free audit → Monitor subscription → success fee per validated catch → fleet licence): one
+> plant, **12–24 months of records, under NDA**. The anchor it calibrates is **coagulant spend**
+> (1–2% of the chemical budget) — every number below stays MODELLED/ESTIMATED until these
+> records arrive. No model is validated on Saudi water yet (Gulf satellite-only test = NO-SKILL),
+> so a station's own records are the test.
 
 ---
 

@@ -1,7 +1,7 @@
 # BloomShield — The Commercial Case
 ## The business half of the MiyahThon pitch. Judge-ready, self-contained, honest about the ceiling.
 
-**Date:** Oct 12, 2026 · **Status:** v4.2 (own content) · **Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13) · **Companion to:** `PROMPT_JUDGES.md` (technical half)
+**Date:** Oct 12, 2026 · **Status:** v4.2 (own content) · **Doc-set revision:** v5 (Oct 16, 2026) — pricing ladder reconciled to v5 (P0 free audit → Monitor subscription → success fee per validated catch → fleet licence) · **Companion to:** `PROMPT_JUDGES.md` (technical half)
 **Scope of this document:** what we sell, to whom, for how much, why they buy, how big it can get, and what we cannot yet claim.
 
 > **Read this first.** Every cost, price and margin figure below is a **modelled or estimated** number, not a measured one. There is **no plant data, no pilot, no paying customer and no signed LOI**. Where a figure is modelled we label it **SIMULATED** or **ESTIMATED** in the line itself. A judge who finds an inflated number should discount the whole deck; so we do not inflate. The ceiling is small and we state it out loud.
@@ -12,10 +12,10 @@
 
 | Question | Answer |
 |---|---|
-| **What is sold** | A **forecast-aware adaptive pretreatment controller** — a software **decision layer** for seawater reverse-osmosis (SWRO) desalination plants. It consumes the bloom forecast the plant **already receives** (we do **not** forecast) and answers the two questions the forecast leaves open: **(1) act now or wait?** and **(2) which of the industry's five standard responses to run?** |
+| **What is sold** | A **forecast-aware adaptive pretreatment controller** — a software **decision layer** for seawater reverse-osmosis (SWRO) desalination plants. It supplies the site's own risk from our measured **onset** model and consumes the bloom forecast the plant **already receives** (we do **not** claim day-level event-forecast skill) and answers the two questions the forecast leaves open: **(1) act now or wait?** and **(2) which of the industry's five standard responses to run?** |
 | **What it is not** | Not just a forecast — a prediction **and** a decision layer. Not a treatment device. Not a chemical. **Software (P0–P2) plus optional water-quality sensing (P3)** — no proprietary treatment equipment, nothing added to the process train. |
 | **To whom** | The operator of a large coastal SWRO plant that (a) already gets a 24–72 h bloom forecast and (b) owns the five-response pretreatment train. In the Gulf: SWCC-operated plants, ACWA Power / Marafiq / PPP SPVs, and the regional IOCs (Veolia Arabia, Doosan, Metito). |
-| **At what price** | **P0 Bloom-Cost Retrospective** — **free for the first plant**, then SAR 40–80k, **one-off** (the wedge). **P1 Fouling-$ Copilot** — **SAR 10–20k per plant per month, tiered by capacity**, recurring (the engine); **first pilot season 50% off**. **P2 Advisory integration** — SAR 50–150k one-time (read-only API/historian connection + panel embedding; no write path to plant control) + SAR 10k/month (optional). **P3** share-of-savings alternative — 15–25% of verified avoided cost. *ESTIMATED.* |
+| **At what price** | **P0 Bloom-Cost Retrospective** — **FREE** (the entry point; later audits quoted — *ESTIMATED*). **P1 Monitor subscription** — **SAR 10–20k per plant per month, tiered by capacity**, recurring (the engine); **first pilot season 50% off**. **P2 Advisory integration** — SAR 50–150k one-time (read-only API/historian connection + panel embedding; no write path to plant control) + SAR 10k/month (optional). **P4 Success fee per validated catch** — 15–25% of verified avoided cost (*ESTIMATED*). **Fleet licence** — the multi-plant rung above P1, priced per fleet. Anchor: the plant's **coagulant spend** (1–2% of its chemical budget) against an **unprepared event modelled at ≈ 897k SAR**. |
 | **Why they buy** | Because a bloom's damage is done by the organic matter released when cells are **lysed**, and the industry's own reference guide says so — so the right move is usually **not** to kill the bloom. Avoiding the hit saves far more than a false alarm costs, which means even a ~10% bloom probability justifies a cheap, reversible pre-dose. **The forecast gives a colour; we give a number to threshold against the plant's own costs.** *SIMULATED.* **The anchor:** one correct decision per season (conservative saving **SAR 250–400k**) covers the annual subscription at the new lower price (mid **≈ SAR 180k/yr ≈ $48k**). *SIMULATED.* |
 | **The number that carries it** | **Act when p > p\*, p\* = 1/(1+R), R = (C_hit − C_mit)/C_fa.** Defaults (all **SIMULATED**): C_hit − C_mit = 250,000 SAR, C_fa = 25,000 SAR → **R = 10 → p\* ≈ 9.1%**. **Condition:** the "act at ~10%" headline holds only while **R ≥ ~9**. At R = 2.5, p\* = 28.6% and the same rule says **wait** on a 10% signal. R is a ratio, so equal errors in both costs cancel — but the default is uncalibrated until one plant's records arrive. |
 | **The ask (now)** | **Not a product sale.** Prize/grant funding to cover ~$150–600 of compute plus team travel for the hackathon stage. The real ask is an **introduction**: one plant, one dataset (12–24 months of production, dosing, CIP and turbidity records), under NDA. |
@@ -58,10 +58,10 @@ Every figure below is **ESTIMATED**. We show the working so a judge can check it
 
 ### 3.1 The table
 
-| Line | **P0 — Bloom-Cost Retrospective** | **P1 — Fouling-$ Copilot** |
+| Line | **P0 — Bloom-Cost Retrospective** | **P1 — Monitor subscription** |
 |---|---|---|
-| Price | Free first plant, then SAR 40–80k **one-off** (mid **SAR 60k**) | SAR 10–20k/plant/month, tiered by capacity (mid **SAR 15k/mo**); first pilot season 50% off |
-| Annualised revenue | SAR 60k (non-recurring) | **ACV ≈ SAR 180k (~$48k)** |
+| Price | **FREE** — the entry point (the wedge); later audits quoted *ESTIMATED* | SAR 10–20k/plant/month, tiered by capacity (mid **SAR 15k/mo**); first pilot season 50% off |
+| Annualised revenue | SAR 0 (P0 is the free entry; later audits quoted *ESTIMATED*) | **ACV ≈ SAR 180k (~$48k)** |
 | Incremental COGS | Analyst time (services-like) | 10–15%: cloud, model maintenance; Copernicus data = $0 |
 | **Gross margin** | **ESTIMATED 30–50%** on a fully-costed basis (dominated by human analyst time). Cash-basis higher because student labour is in-kind — **do not bank on that.** | **ESTIMATED 85–90%** (software only) |
 | CAC | shared | first plant paid in kind during the free-P0 window; **referral-plant target ≤ SAR 100–150k** via a signed channel |
@@ -84,12 +84,12 @@ A referral-plant CAC of ≤ SAR 100–150k against an ACV of SAR 180k is **56–
 
 ### 3.4 The one metric we actually run the business on
 
-> **P0 → P1 conversion rate.** The number of paid P0 retrospectives that convert into a paid P1 subscription.
+> **P0 → P1 conversion rate.** The number of free P0 retrospectives that convert into a paid P1 subscription.
 
 Not ARR. Not plant count. **Conversion**, because it is the single test of whether this is a software company or a consultancy (see §4). Our pre-registered target and falsifier:
 
-- **Target:** ≥ **1 of the first 3** paid P0 audits converts to a paid P1 subscription within 12 months.
-- **Falsifier:** if after **3 paid P0 audits none converts**, the model is a services firm, not software — and we will report that null result rather than rebrand it.
+- **Target:** ≥ **1 of the first 3** P0 retrospectives converts to a paid P1 subscription within 12 months.
+- **Falsifier:** if after **3 P0 retrospectives none converts**, the model is a services firm, not software — and we will report that null result rather than rebrand it.
 
 ---
 
@@ -113,7 +113,7 @@ The **P0 Bloom-Cost Retrospective** asks the plant for its **own records** and r
 1. **We concede P0 is services-like.** Its margin is **ESTIMATED 30–50%**, not 85–90%. We do **not** claim P0 is the software business; we claim P0 is the **wedge into** the software business.
 2. **The conversion is the whole thesis, and it is a testable, pre-registered event** (§3.4). We do not assert that P0 converts; we state the target (1 of first 3) and the falsifier (0 of 3 → it is a consultancy, report it).
 3. **The design difference from a consultancy:** the audit is generated by the **same code** that becomes P1. It is not a bespoke human study; it is the retrospective mode of the software. The human cost is in getting the records, not in producing the report.
-4. **We sell the audit below the software price to remove the budget friction**, and we offer **P3 (share-of-savings)** whenever procurement says "no budget," which converts a budget objection into a measurement problem — our strength.
+4. **We sell the audit below the software price to remove the budget friction**, and we offer **P4 (success fee per validated catch)** whenever procurement says "no budget," which converts a budget objection into a measurement problem — our strength.
 
 **Bottom line:** if P0 does not convert, the VC is right and we are a consultancy. That is a live risk we name, not a risk we have eliminated.
 
@@ -236,8 +236,8 @@ For a company with this profile, **non-dilutive national capital exists** — **
 
 We end where the honest judge's scepticism starts. **These three are not caveats — they are the load-bearing unknowns.**
 
-1. **It has no plant data.** There is no pilot, no plant records, and therefore **no measured number anywhere in this document.** Every cost, price, margin, threshold and ARR figure is **SIMULATED or ESTIMATED**. In particular, **R = 10 and p\* ≈ 9.1% are modelled defaults, not measurements** — and the "act at ~10%" headline holds **only while R ≥ ~9** (at R = 2.5, p\* = 28.6% and the rule says wait). The single hard dependency is one plant's false-alarm and hit records.
-2. **It has no proven conversion and no paying customer.** There is **no LOI, no signed pilot, no paid P0, and no evidence that a retrospective converts to a subscription.** The entire software-vs-consultancy question rests on the **P0 → P1 conversion rate** (§3.4), which is currently **0-for-0** and unproven.
+1. **It has no plant data.** There is no pilot and no plant records — so **every cost, price, margin, threshold and ARR figure in this document is SIMULATED or ESTIMATED**. (What we *do* hold measured — outside this document, and not a Saudi figure — is our California **onset** model: 69.4% precision at 55.8% recall, ROC-AUC 0.887, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier) on a 572-day unseen holdout; the satellite-only Gulf replication was an honest no-skill. **No Saudi cost or accuracy number has been measured.**) In particular, **R = 10 and p\* ≈ 9.1% are modelled defaults, not measurements** — and the "act at ~10%" headline holds **only while R ≥ ~9** (at R = 2.5, p\* = 28.6% and the rule says wait). The single hard dependency is one plant's false-alarm and hit records.
+2. **It has no proven conversion and no paying customer.** There is **no LOI, no signed pilot, no converted retrospective, and no evidence that a free audit converts to a subscription.** The entire software-vs-consultancy question rests on the **P0 → P1 conversion rate** (§3.4), which is currently **0-for-0** and unproven.
 3. **It has no defensible moat against the incumbent who already owns the plant.** The taxonomy is the industry's published manual, the threshold is textbook expected-value theory, and the incumbent holds the historian, the sensors and the support contract. **On their numbers, they can build our advice-only layer in one quarter for less than we would charge to integrate it.** Our only honest defences are a first reference plant, vendor-neutral independence, and the calibrated cost pair — none of which we have yet.
 
 **A judge who trusts this deck should trust it precisely because it says these three things out loud.**

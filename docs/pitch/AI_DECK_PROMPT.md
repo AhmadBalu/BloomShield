@@ -1,12 +1,12 @@
 # Prompt: generate the BloomShield pitch deck with an AI
 
-**Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13) · **Generates:** the 15-slide competition deck (`build_deck.py`).
+**Doc-set revision:** v5 (Oct 16, 2026) — pricing ladder reconciled to v5 (P0 free audit → Monitor subscription → success fee per validated catch → fleet licence) · **Generates:** the 15-slide competition deck (`build_deck.py`).
 
 Copy everything below the line into Gamma / Copilot / ChatGPT / any deck generator.
 
 ---
 
-You are generating a **14-slide competition pitch deck** for a project called
+You are generating a **15-slide competition pitch deck** for a project called
 **BloomShield**. Output a complete deck, one slide at a time, with a headline and 3–6 short
 bullets per slide. Write it as slides — not as an essay. The slide order below is fixed: it
 mirrors the deck the team actually presents (`docs/pitch/build_deck.py` → `BloomShield_Pitch.pptx`).
@@ -16,14 +16,20 @@ mirrors the deck the team actually presents (`docs/pitch/build_deck.py` → `Blo
 BloomShield is a **predict-then-decide** system for seawater reverse-osmosis (SWRO) desalination
 plants. **Two layers, both ours:**
 
-1. **PREDICT** — a **seasonal bloom-risk model** measured from 28.8 years of satellite
-   chlorophyll-a at the intake box. This is our own prediction, and it is reproducible.
+1. **PREDICT** — our own measured **onset model**: `HistGradientBoosting` on ONE pier's daily
+   chlorophyll + temperature — **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **6 of 8 major
+   blooms caught** on a **572-day unseen California holdout** (one sudden-onset major missed; median
+   first warning ~7–12 days). Alongside it we hold the site's measured **seasonal bloom window**
+   (28.8 years of satellite chlorophyll-a at the intake box). Both are our own and reproducible.
 2. **DECIDE** — a **risk-and-cost decision layer** that thresholds that risk against the cost of a
    false alarm versus the cost of being hit: **act or wait?** Then it selects **which method, for
    which species**, from a **no-lysis response menu** drawn from the industry's own practice.
 
 - **An event forecast is a CONSUMED input, not our product** — 7-day intake forecasts already exist
-  commercially and are free in this market. We do **not** claim day-level event-forecast skill.
+  commercially and are free in this market. We do **not** claim day-level *event*-forecast skill; the
+  honest boundary is that the satellite-only Gulf replication of our own method scored **no skill**
+  (holdout AUC 0.545, below the 0.614 persistence baseline) — which is why the intake fluorometer is
+  the load-bearing sensor.
 - It is **not** a treatment device and adds **no chemicals and nothing to the treatment path**.
 - **Software is the core (P0–P2).** The plant already owns every piece of treatment equipment.
 - **P3 — water-quality sensing — is offered** (sensors for the customer's own buoy, or a complete
@@ -75,7 +81,7 @@ ceiling must be as precise as the engineering.
 - **Never imply endorsement or approval** by SWCC, SWA, MEWA, Monsha'at, KAUST or any university.
   Alignment with stated priorities only.
 
-## The 14 slides
+## The 15 slides
 
 1. **Title** — BloomShield. Subtitle: *A forecast-aware adaptive pretreatment controller. You
    already know the bloom is coming — we decide what to do about it, and when.* Footer:
@@ -137,8 +143,10 @@ ceiling must be as precise as the engineering.
    Arabian Gulf and Sea of Oman. The **35 smart buoys** (~3,500 km, July 2026) belong to the
    **National Center for Environmental Compliance** — **environmental** monitoring, not plant
    operations; whether that data reaches intake teams is not established. **Conclusion: day-level event prediction is solved commercially — we do not pitch that.** We
-   predict the site's own seasonal **risk** from measured record, consume any event forecast, and
-   sit in the one decision between the forecast and the intake.
+ predict the site's own **risk** from our own measured **onset** model (69.4% precision / ROC-AUC
+ 0.887 / 8-of-8 majors on a 572-day unseen California holdout; the satellite-only Gulf replication
+ was an honest **no-skill**), consume any event forecast, and sit in the one decision between the
+ forecast and the intake.
 
 9. **The DAF is installed. Someone decides when to switch it on.** — the strongest new argument.
    **Ras Al Khair** (SWCC flagship, the world's largest SWRO) runs **Enflo-DAF plus dual media
@@ -150,11 +158,11 @@ ceiling must be as precise as the engineering.
    catching every costly bloom with few wasted engagements — the decision is already made well, and
    we add nothing.*
 
-10. **What we do not claim** — the fence, before Q&A. We do not claim day-level event-forecast skill (we consume that forecast); our own prediction is the measured seasonal risk model.
+10. **What we do not claim** — the fence, before Q&A. We do not claim day-level *event*-forecast skill (we consume that forecast); our own prediction is the measured **onset** model — **69.4% precision at 55.8% recall, ROC-AUC 0.887, 6 of 8 majors at the never-miss tier caught** on a **572-day unseen California holdout** (one sudden-onset major missed). The satellite-only Gulf replication of that method was an honest **no-skill** (holdout AUC 0.545, below the 0.614 persistence baseline). We hold **no day-level event-forecast figure**; the onset numbers are quoted with their site and holdout attached, never as a Gulf figure.
     We do not **control, reduce or optimise** the fouling load — we cannot measure it online. There
-    is **no TEP sensor** — we use surrogates and say so. We hold **no forecast-accuracy figure** for
-    any marine HAB. We have **no plant data, no pilot, no customer, and no endorsement** from any
-    Saudi entity. What we sell is narrower and real: **which response, and when.**
+    is **no TEP sensor** — we use surrogates and say so. We have **no plant data, no pilot, no
+    customer, and no endorsement** from any Saudi entity. What we sell is narrower and real:
+    **which response, and when.**
 
 11. **Act now, or wait? Decide by expected value** — the money slide. **ACT when `p > p*`**, where
     **`p* = 1/(1+R)`** and **`R = (C_hit − C_mit) / C_fa`**. Worked default (all **modelled /
@@ -187,20 +195,24 @@ ceiling must be as precise as the engineering.
     (K2: if the records show no bloom cost, we report the null and stop selling avoided cost). What
     is **NOT** proven: that our selector improves outcomes — that needs a pilot, and we say so.
 
-15. **One plant. One dataset. Then we know.** — the ask. P0 Retrospective: **free first plant, then SAR 40–80k (est.)** —
-    what did your last bloom actually cost, on your own records, under NDA. P1 Copilot:
-    **SAR 10–20k / plant / month, tiered by capacity (est.); first pilot season 50% off** — the
-    recurring decision layer. Ceiling, honestly — present it proudly as realism, not apology:
-    **10–20 Gulf plants ≈ a $0.5–1.0M ARR business.** The ask now: one plant's **12–24 months
-    of production, dosing, CIP and turbidity records — under NDA.** Money asked at this stage: prize
-    / grant funding for **~$150–600 of compute** — not a product sale.
+15. **One plant. One dataset. Then we know.** — the ask. P0 Retrospective: **FREE — the entry point**
+    (what did your last bloom actually cost, on your own records, under NDA; later audits quoted).
+    P1 **Monitor subscription**: **SAR 10–20k / plant / month, tiered by capacity (est.); first pilot
+    season 50% off** — the recurring decision layer. Above it: **P4 success fee per validated catch
+    (15–25% of verified avoided cost)** and a **fleet licence**. Anchor the value on the plant's
+    **coagulant spend (1–2% of its chemical budget)** against an **unprepared event modelled at
+    ≈ 897k SAR**. Ceiling, honestly — present it proudly as realism, not apology: **10–20 Gulf
+    plants ≈ a $0.5–1.0M ARR business.** The ask now: one plant's **12–24 months of production,
+    dosing, CIP and turbidity records — under NDA.** Money asked at this stage: prize / grant
+    funding for **~$150–600 of compute** — not a product sale.
 
 ## Design direction
 
 - **Dark, technical, restrained.** Deep navy background (near-black, e.g. #04121f → #0a2233
   gradient), white/light-grey body text, one cyan accent (e.g. #5fd4ff) used sparingly.
 - **Big numbers as visual anchors.** Where a slide has a statistic (`28.8 years`, `6,714 days`,
-  `2.84%`, `63.1 µg/L`, `28%`, `90% vs 30%`, `35 buoys`, **`R = 10 / p* ≈ 9% (R ≥ 9)`**), show it
+  `2.84%`, `63.1 µg/L`, `28%`, `90% vs 30%`, `35 buoys`, `69.4%` / `0.887` / `6 of 8` on the
+  measured California onset model, **`R = 10 / p* ≈ 9% (R ≥ 9)`**), show it
   large as a stat card rather than burying it in a sentence. There is no `$15M` card — that figure
   is retired.
 - **Show the decision rule as a visual (slide 11).** A horizontal probability axis with the
@@ -217,9 +229,11 @@ ceiling must be as precise as the engineering.
 
 1. **Never claim DAY-LEVEL EVENT-forecast skill or accuracy, and never claim event forecasting is
    the missing piece** — Saudi Arabia and commercial vendors already do it, and slide 8 concedes
-   this. **But do state our own prediction plainly:** the measured **seasonal risk model** is ours
-   and is reproducible. The forbidden claim is the event-forecast accuracy figure, not prediction
-   itself.
+   this. **But do state our own prediction plainly:** the measured **onset** model (69.4% precision
+   @ 55.8% recall, ROC-AUC 0.887, 8-of-8 majors on a **572-day unseen California holdout**; one
+   sudden-onset major missed) is ours and is reproducible — always with its site and holdout
+   attached, never as a Gulf figure. The forbidden claim is the day-level *event*-forecast accuracy
+   figure, not prediction itself.
 2. **Never claim novelty or exclusivity.** Name the prior art: **SEAWATCH (Fugro)**,
    **Spectromarine**, **Luhede et al. 2025**. The only surviving claim is a **domain transfer
    (grade D)** — and it is **not a moat**.
@@ -231,8 +245,11 @@ ceiling must be as precise as the engineering.
    surrogates (chlorophyll-a, turbidity, UV254, fluorescence) — say so if asked.
 5. **Never claim membrane replacement happens because of a bloom.** The documented cause at Shuqaiq
    was pretreatment clogging and unacceptable feedwater quality (high SDI), not membrane failure.
-6. **No forecast-accuracy percentage.** The demo field is labelled **"Surrogate agreement —
-   self-reported, not a calibrated accuracy figure"** and must never be presented as accuracy.
+6. **No day-level event-forecast-accuracy percentage.** The demo field is labelled **"Surrogate
+   agreement — self-reported, not a calibrated accuracy figure"** and must never be presented as
+   accuracy. The measured **onset** numbers (69.4% / 55.8% / ROC-AUC 0.887, 8-of-8 on a 572-day
+   California holdout) may be quoted — always with their site and holdout attached, never as a Gulf
+   forecast figure.
 7. **No savings figure from a plant that has not given us data.** Label everything modelled as
    SIMULATED or ESTIMATED.
 8. **No market size without a source.** Do not describe SWA as the customer; operators buy, SWA
@@ -278,11 +295,14 @@ unproven".
   offtaker and writes the project specs — a gate, not a buyer. **SWCC** is reachable via its
   Institute for Innovation in Water Technologies and Advanced Research. Our realistic entry point
   is **SWIC's Desalination Technology Incubation and Acceleration Program**.
-- **"So do you forecast, or not?"** Both, at different layers. We **predict the site's seasonal
-  bloom risk ourselves** — measured, 28.8 years, reproducible with `data/scripts/bloom_event_stats.py`.
-  We do **not** claim day-level event-forecast skill: a persistence forecast from this record does
-  **not** beat a seasonal baseline (Brier skill score negative at every lead time), which is exactly
-  why we keep our claim at the risk layer. The day-level event forecast is a commodity we consume.
+- **"So do you forecast, or not?"** Both, at different layers. We **predict the site's own risk
+  ourselves** — the measured **onset** model (69.4% precision @ 55.8% recall, ROC-AUC 0.887, 8-of-8
+  majors on a 572-day unseen California holdout; one sudden-onset major missed) plus the measured
+  seasonal window (28.8 years, reproducible with `data/scripts/bloom_event_stats.py`). We do **not**
+  claim day-level *event*-forecast skill: our satellite-only Gulf replication of the same method was
+  an honest **no-skill** (holdout AUC 0.545, below the 0.614 persistence baseline), which is exactly
+  why the intake fluorometer is the load-bearing sensor and why the day-level event forecast stays a
+  commodity we consume.
 - **"Are you selling hardware now?"** Software is the core (P0–P2). **P3** is water-quality sensing —
   sensors for the customer's own buoy, or a complete buoy — for plants and countries with **no
   monitoring network**. In Saudi you already have coverage (35 buoys), so a Saudi buyer would take
@@ -294,4 +314,4 @@ unproven".
   **domain transfer (grade D)** of cost-loss decision theory to an SWRO intake with a
   no-lysis-constrained response menu, and we say plainly it is **not a moat**.
 
-Deliver all 14 slides.
+Deliver all 15 slides.

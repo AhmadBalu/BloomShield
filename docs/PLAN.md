@@ -4,6 +4,14 @@
 **Date:** Oct 10, 2026 · **Doc-set revision:** v4.5 (Oct 12, 2026) · **Owner:** Ahmd (lead) · **Horizon:** MiyahThon prototype phase → final (Dec 14–16) → senior project semester
 
 > **Version note.** `v1.0` in this file is the **frozen model/demo artefact** version (the Nov 30 freeze), not this document's revision — the doc set as a whole is **v4.4 (Oct 12, 2026)**.
+>
+> **Current state (2026-10-15).** The working model and every measured number live in
+> **`../machine learning/`** (source of truth); the product is **public** at **bloom-shield.com**
+> (`/` landing, `/Live` plant panel — `../webapp/DEPLOY.md`). The measured champion is
+> HistGradientBoosting on ONE pier's daily chlorophyll + temperature (572-day unseen holdout:
+> **69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557**; 6 of 8 majors flagged at the never-miss tier (7 of 8 with the ramp tier), first
+> warning ~7–12 days, one sudden-onset major missed). The workstreams below are the software plan
+> *on top of* that model.
 
 ---
 
@@ -132,9 +140,12 @@ source or labelled SIMULATED; forbidden-claims list enforced at every review. No
 ## 6. What we deliberately do NOT do in v4
 - No wet-lab bench (v2's Chamber Gate is dead — physics wall documented in v3).
 - No physical device claims; we orchestrate published unit processes.
-- **No forecast product and no forecast-accuracy claim** — forecasting is a commodity the Gulf
-  already has (E25–E27); we also predict the site's own seasonal risk and sell the *decision* on top. The forecast alert is a
-  translation of the plant's own signal into a lead time + probability, not our own prediction.
+- **No third-party forecast-accuracy claim** — forecasting is a commodity the Gulf already has
+  (E25–E27). We *do* predict the site's own onset risk from the measured champion model
+  (HistGradientBoosting; 572-day unseen holdout: 69.4% precision @ 55.8% recall, ROC-AUC 0.887;
+  6 of 8 majors flagged at the never-miss tier (7 of 8 with the ramp tier), first warning ~7–12 days, one missed; `../machine learning/`) and sell the
+  *decision* on top. The forecast alert re-expresses the plant's own signal (or our onset model's
+  `p`) as a lead time + probability; for a *consumed* forecast we claim no skill.
 - No membrane-replacement-profit claim from the Sept 2026 event; the observed loss was
   downtime and pretreatment overload (see `README.md` §3, item 1).
 - No channel-lock on the response set: we encode the industry-standard five

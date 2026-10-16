@@ -1,7 +1,7 @@
 # BloomShield — ماذا ستدفع المحطة وماذا ستوفر؟
 **What the plant pays vs what it saves — mid-capacity SWRO plant (100,000 m³/day example)**
 All prices **ESTIMATED** · all savings **MODELLED** until one plant's own records calibrate them (that is what the free retrospective P0 does).
-**Status:** v4.10 (Oct 13, 2026) — pricing ladder reduced (~40% cut, founder decision); savings model unchanged.
+**Status:** v5 (Oct 16, 2026) — ladder reconciled to **audit (free) → Monitor subscription → success fee per validated catch → fleet licence**; sensing is now the customer's optional capital decision, not a tier. Savings model unchanged. All $/SAR figures **ESTIMATED**.
 
 ---
 
@@ -10,17 +10,19 @@ All prices **ESTIMATED** · all savings **MODELLED** until one plant's own recor
 ### First time (one-off)
 | Item | SAR | Note |
 |---|---|---|
-| P0 — Bloom-Cost Retrospective (audit of their past bloom losses) | **FREE first plant** (then 40–80k) | the wedge — measures THEIR real C_hit and C_fa |
+| P0 — Bloom-Cost Retrospective (**the FREE entry point**) | **FREE** | one plant, 12–24 months of records, under NDA — the wedge; measures THEIR real C_hit and C_fa |
 | P2 — Advisory integration (optional) | 50,000 – 150,000 | read-only data connection (API/historian in) + panel out; **no write path to plant control — ever**; optional, later |
-| P3 — sensors package for their existing buoy (optional, no-coverage markets only) | ~40,000 – 105,000 | COTS sensors; Saudi excluded — NCEC network exists |
-| P3 — complete monitored buoy (optional) | ~100,000 – 300,000 | hardware only, thin margin, service contract separate |
+| P3 — sensors package for their existing buoy (optional, no-coverage markets only) | **ESTIMATED** ≈ $10,000–19,000 (≈ 40,000 – 71,000) | COTS sensors; **the customer's optional capital decision — not our product**; Saudi excluded — NCEC network exists |
+| P3 — complete monitored buoy (optional) | **ESTIMATED** ≈ $45,000–120,000 (≈ 170,000 – 450,000) | hardware only, thin margin, service contract separate |
 
 ### Monthly (recurring)
 | Item | SAR / month | Note |
 |---|---|---|
-| P1 — Decision layer (the engine) | **10,000 – 20,000** | mid-capacity plant ≈ 15,000/month → **ACV ≈ SAR 180k/yr (~$48k)**; first pilot season at 50% off for the reference plant |
+| P1 — **Monitor subscription** (the engine) | **10,000 – 20,000** | mid-capacity plant ≈ 15,000/month → **ACV ≈ SAR 180k/yr (~$48k)**; first pilot season at 50% off for the reference plant |
 | P2 — Advisory integration licence (optional) | 10,000 | only if they bought the integration |
 | P3 service contract (if buoy sold) | ~2,000 – 5,000 | sensor cleaning 2–4×/season + calibration |
+| P4 — success fee per validated catch (alternative to P1) | 15–25% of verified avoided cost, year 1 (*ESTIMATED*) | the "no saving, no pay" option |
+| Fleet licence (multi-plant) | priced per fleet (*ESTIMATED*) | the rung above P1, for operators running several plants |
 
 **Typical all-in year 1 (no hardware):**
 P0 free + P1 at 15k/month = **SAR 180,000/year** (~$48k); first pilot season at 50% off (reference plant) = **SAR 90,000** — nothing added to the treatment path.
@@ -71,6 +73,7 @@ Real-world anchor (grade A): Shuqaiq, Red Sea, Aug 2021 — RO suspended, **~28%
 ---
 
 ## 4) Viability snapshot (for the pitch)
+- **The anchor is coagulant spend** — total chemical budget is only ~1–2% of OPEX, and the coagulant top-up we time is a small slice of *that*; the asymmetry (hit ≫ false alarm) is what makes a low threshold rational — *ESTIMATED*
 - Gross margin on software: **85–90%** (COGS 10–15%: cloud + Copernicus + maintenance)
 - CAC: the **free P0 is the first plant's CAC** (paid in analyst time, not cash); target CAC on referral plants **≤ SAR 100–150k** → payback **8–16 months**
 - Ceiling (honest): 10 plants → **SAR 1.8M ≈ $0.5M ARR**; 20 → SAR 3.6M ≈ **$1.0M ARR** — about a $1M ARR ceiling

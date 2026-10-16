@@ -9,7 +9,7 @@
 **Never open with a percentage.** Open with the event, close with the number.
 
 1. *"In August 2021, Shuqaiq lost 28% of production with zero warning."* (the fear they already have)
-2. *"Our system caught 8 out of 8 major bloom events in two years of unseen California data — including events 20 times above normal."* (the promise, no percentages yet)
+2. *"Our system flagged 6 of the 8 major bloom events before onset in two years of unseen California data (7 of 8 with the low-threshold ramp tier) — including events 20 times above normal. One sudden-onset event we missed, and we say so."* (the promise, no percentages yet)
 3. *"And when it tells you to act, it's right 3 times out of 4."* (the credibility, said plainly)
 
 Percentages land AFTER the story, as proof — not as the headline.
@@ -44,7 +44,7 @@ Then anchor it: *"It works like a storm watch vs a storm warning. You get the ye
 
 Keep ONE slide with the measured table, labeled exactly as measured:
 
-- Major bloom events caught: **8 of 8** (2 years, unseen data)
+- Major bloom events caught: **6 of 8 at the never-miss tier, 7 of 8 with the ramp tier; one true miss** (2 years, unseen data)
 - Act-now precision: **3 of 4 episodes** (11 tested)
 - Extra physical channels, complexity, offshore patches: **tested, didn't help** — we removed them
 - Honest limit: typical **first warning lands days-to-weeks ahead** of major blooms (median ~7–12 days measured); the act-now signal fires 2–6 days ahead of the biggest events; one sudden-onset event in eight was missed

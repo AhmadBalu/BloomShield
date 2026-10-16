@@ -5,7 +5,8 @@ Why: python-pptx's default template renders plain white bullet walls.
 Rendering designed HTML through headless chromium and placing full-bleed
 images gives real typography, colour and layout control.
 
-Doc-set revision: v4.10 (Oct 13, 2026) — 15 slides. Pricing ladder cut ~40% by founder decision (2026-10-13): P0 free first plant then SAR 40–80k; P1 SAR 10–20k/plant/month tiered (first pilot season 50% off); P2 SAR 50–150k + 10k/mo; P4 15–25%; ask SAR 400k–1M. Ceiling ≈ $0.5–1.0M ARR, presented as realism. The photo-based detection layer (v4.7) and the fisher-intake channel (v4.8) were REMOVED by founder decision (2026-10-13); the deck is back to the pre-feature 15-slide structure.
+Doc-set revision: v5 (Oct 16, 2026) — 15 slides. Pricing ladder reconciled to v5: P0 free retrospective audit (the entry point); P1 Monitor subscription SAR 10–20k/plant/month tiered (first pilot season 50% off); P2 SAR 50–150k + 10k/mo; P4 success fee per validated catch 15–25%; fleet licence rung added; anchor = the plant's coagulant spend (1–2% of its chemical budget); an unprepared event is modelled at ≈ 897k SAR. Ask SAR 400k–1M. Ceiling ≈ $0.5–1.0M ARR, presented as realism.
+Measured ML (added 2026-10-16): our own prediction is a California **onset** model (HistGradientBoosting on ONE pier's daily chlorophyll + temperature) — 69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557 on a 572-day unseen holdout; 6 of 8 majors caught at the never-miss tier (7 of 8 with the ramp tier), median first warning ~7–12 days, DISPATCH episode precision 73%; one sudden-onset major missed. The satellite-only Gulf replication is an honest NO-SKILL (holdout AUC 0.545, below the 0.614 persistence baseline) — so the intake fluorometer is the load-bearing sensor. We hold no day-level EVENT-forecast figure; the onset numbers are quoted with their site and holdout attached, never as a Gulf figure. Source: machine learning/bloom-onset-poc/POC_REPORT.md. The photo-based detection layer (v4.7) and the fisher-intake channel (v4.8) were REMOVED by founder decision (2026-10-13); the deck is back to the pre-feature 15-slide structure.
 
 v4.7 (Oct 13, 2026) — 16 slides (SUPERSEDED, removed in v4.9). Added the photo-based bloom identification
   slide (14), the detection layer: a phone photo plus an image classifier returns a taxon call
@@ -319,8 +320,7 @@ slides.append(page(f"""<div class="wrap">
       plant operations. Whether that data reaches intake teams is not established</li>
   </ul>
   <ul class="b" style="margin-top:26px">
-    <li class="hi">So we pitch neither the day-level event forecast, nor plant-wide AI, nor fouling control — <b>we predict this site's own bloom risk</b>, then decide
-      we sit in the one decision between the forecast and the intake</li>
+    <li class="hi">So we pitch neither the day-level event forecast, nor plant-wide AI, nor fouling control — <b>we predict this site's own bloom risk from our own measured onset model</b>, then decide — we sit in the one decision between the forecast and the intake</li>
   </ul>
   <div class="src">Sources: Arab News (14 Sep 2026); KAUST (2026); 2026 EO/ML HAB-forecasting paper; NCEC (2026)</div>
 </div>""", 8))
@@ -358,11 +358,11 @@ slides.append(page(f"""<div class="wrap">
   <h1 class="sm">What we do not claim</h1>
   <div class="rule"></div>
   <ul class="b small-ul">
-    <li>We do not claim day-level event forecasting. Saudi already does it — we consume that forecast, and our own prediction is the measured seasonal risk at this intake</li>
+    <li>We do not claim day-level <i>event</i>-forecast skill. Saudi already does it — we consume that forecast. What we <i>did</i> measure is our own <b>onset</b> model: <b>69.4% precision at 55.8% recall, ROC-AUC 0.887</b>, <b>6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier)</b> on a <b>572-day unseen California holdout</b> (one sudden-onset major missed)</li>
     <li>We do not control, reduce or optimise your fouling load — we cannot measure it online,
       and we will not pretend otherwise</li>
     <li>There is no TEP sensor. We use surrogates and say so</li>
-    <li class="warn">We hold no day-level event-forecast-accuracy figure — for any marine HAB, anywhere. Our seasonal risk model is measured and reproducible</li>
+    <li class="warn">We hold no day-level <i>event</i>-forecast-accuracy figure — the event forecast is upstream and not ours. What we measured is the California <b>onset</b> model above; the satellite-only Gulf replication was an honest <b>no-skill</b> (holdout AUC 0.545, below the 0.614 persistence baseline)</li>
     <li class="warn">We have no plant data, no pilot, no customer, and no endorsement from any
       Saudi entity</li>
   </ul>
@@ -454,15 +454,16 @@ slides.append(page(f"""<div class="wrap">
   <div class="rule"></div>
   <div class="mrow">
     <div class="mcard ok"><div class="t">P0 · Retrospective</div>
-      <div class="d">Free first plant, then <b>SAR 40–80k</b> <i>(est.)</i><br>What did your last bloom actually cost?
+      <div class="d"><b>FREE</b> — the entry point (later audits quoted, <i>est.</i>)<br>What did your last bloom actually cost?
       On your own records, under NDA.</div></div>
-    <div class="mcard ok"><div class="t">P1 · Copilot</div>
+    <div class="mcard ok"><div class="t">P1 · Monitor subscription</div>
       <div class="d"><b>SAR 10–20k</b> / plant / month, tiered <i>(est.)</i><br>First pilot season 50% off — the recurring decision layer</div></div>
     <div class="mcard mid"><div class="t">Ceiling, honestly</div>
       <div class="d">10–20 Gulf plants ≈ a $0.5–1.0M ARR business. Small, real, fundable — realism, not apology.</div></div>
   </div>
   <ul class="b" style="margin-top:34px">
     <li class="hi">Ask now: one plant's 12–24 months of production, dosing, CIP and turbidity records — under NDA</li>
+    <li class="dim">The commercial anchor: the plant's coagulant spend — 1–2% of its chemical budget — against an unprepared event modelled at ≈ 897k SAR. Above P1: P4 success fee per validated catch (15–25%) and a fleet licence.</li>
     <li class="warn">Money asked at this stage: prize/grant funding for ~$150–600 of compute. Not a product sale.</li>
   </ul>
 </div>""", 15))

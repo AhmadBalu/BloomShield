@@ -22,9 +22,14 @@ without a procurement process, which SWA cannot.
 > grade, every modelled number labelled. It is written to survive an auditor, not to win a slide. Where
 > the honest answer is "no, not today," it says so.
 
-> **Rules this document obeys (from `EVIDENCE_LEDGER.md` §2).** We do not claim we forecast; we do not
+> **Rules this document obeys (from `EVIDENCE_LEDGER.md` §2).** We do not claim day-level *event*-forecast skill;
+> we do not
 > propose a physical device; we do not claim a TEP sensor or "zero TEP"; we do not claim membrane
-> replacement happens because of a bloom; we state no forecast-accuracy figure; every savings figure is
+> replacement happens because of a bloom; we quote no *day-level event-forecast* accuracy figure —
+> but we do quote our own measured **onset** model (69.4% precision at 55.8% recall, ROC-AUC 0.887,
+> 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier) on a 572-day unseen California holdout; the satellite-only Gulf
+> replication was an honest no-skill), always with its site and holdout attached and never as a Gulf
+> figure; every savings figure is
 > labelled **SIMULATED** or **ESTIMATED**; no market size without a source; and **no endorsement,
 > approval, partnership or support by SWCC, SWA, MEWA, Monsha'at, KAUST or any university is claimed or
 > implied — alignment with stated priorities only.** Where `p*` appears, it carries its condition: the
@@ -92,8 +97,9 @@ argument's falsifier, not as an inconvenience to hide.
 The same *Desalination* 2022 review (grade **A**) names the future direction of the field as
 **"intelligent monitoring and prediction of HABs."**
 
-We must read that precisely. The review points at **prediction**. **We do not sell prediction** — we
-consume a forecast the plant already receives (`PROBLEM_STATEMENT.md` §0). So this sentence is *not* a
+We must read that precisely. The review points at **prediction**. **We do not sell a day-level event
+forecast** — we consume a forecast the plant already receives (`PROBLEM_STATEMENT.md` §0) and we supply
+the site's own risk from our measured **onset** model. So this sentence is *not* a
 vindication of our pitch; if anything it is a caution, because the published direction of the field is
 the layer **upstream** of us. It is honest to say the field is moving toward monitoring and forecasting,
 that Saudi Arabia has already deployed monitoring and (reportedly) forecasting, and that our product sits
@@ -227,8 +233,10 @@ that reduced power consumption **7%**, cut chemical use **15%** and increased wa
 attributed as **"a reported example"** (grade **B/C** — attributed, not independently audited).
 
 **Concede it.** These are **reported operational gains** in the buyer's own country, from AI deployments
-already running. We have **no measured gain of any kind** — every figure we hold is **SIMULATED or
-ESTIMATED**. Any claim we make must sit below this line, and we should say so out loud rather than invite
+already running. We have **no measured Saudi gain of any kind** — every Saudi-facing cost and saving figure we hold is **SIMULATED or
+ESTIMATED**. (What we *do* hold measured — and never as a Saudi number — is our California **onset**
+model: 69.4% precision at 55.8% recall, ROC-AUC 0.887, 6 of 8 majors at the never-miss tier on a 572-day unseen holdout; the
+satellite-only Gulf replication was an honest no-skill.) Any claim we make must sit below this line, and we should say so out loud rather than invite
 the comparison.
 
 ### 3.6 The layer is COMMERCIALLY occupied, not just academically — the named incumbents
@@ -426,10 +434,10 @@ traceable to a source above):
 > *"SWCC-scale plants already own the equipment a bloom response needs — Ras Al Khair runs DAF and dual
 > media filtration, and at Al-Zawrah the DAF sits on a bypass line and is brought online only for red
 > tides. That 'bring it online' call is made by operators on judgement today, and it is exactly the
-> decision we put a number against: we consume the bloom forecast the plant already receives, and we predict the site's risk ourselves — but we do not
-> forecast — and we tell the operator whether to act now or wait, and which of the responses they already
-> own to run for the species in the water. We are not claiming a plant, a partnership, or a forecast, and
-> we have no measured number yet — we are claiming that the switch decision is real, recurring, and
+> decision we put a number against: we consume the bloom forecast the plant already receives, and we predict the site's own risk ourselves from our measured **onset** model — one
+> we do not claim day-level *event*-forecast skill — and we tell the operator whether to act now or wait, and which of the responses they already
+> own to run for the species in the water. We are not claiming a plant, a partnership, or a day-level event forecast, and
+> we have no measured *Saudi* number yet — our California onset model is measured (69.4% precision / AUC 0.887 / 8-of-8 majors on a 572-day unseen holdout; the satellite-only Gulf replication was an honest no-skill) — we are claiming that the switch decision is real, recurring, and
 > cheaper to get right than to get wrong, and the only way to prove it is one plant's records."*
 
 **One sentence to add if a judge presses on viability** (because a judge will):

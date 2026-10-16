@@ -1,101 +1,94 @@
-# BloomShield — v4
+# BloomShield
 
-Consolidated, organized v4 project. Everything BloomShield **v4** in one place.
+An early-warning decision layer for algal blooms at desalination intakes: **predict** the site's
+onset risk from the water it already measures, **decide** whether and when to pre-position the
+plant's existing pretreatment — **advisory only**, no control write-path, no treatment hardware.
 
-> **This is a copy.** The originals still live in `/root/BloomShield/BloomShield/`
-> (`docs/v4/`, `FrontEnd v4/`, `data/`). Nothing was deleted.
+**Live and public:** **bloom-shield.com** — landing page at `/`, operational plant panel at
+**/Live** (overview / map with a 2019–2026 history slider / bloom history / plant view).
+
+---
+
+## What is measured (the honest headline)
+
+The working model is a `HistGradientBoostingClassifier` on **ONE pier's daily chlorophyll +
+temperature** (California, SCCOOS Newport Beach Pier). On a **572-day unseen holdout**:
+
+| Metric | Value |
+|---|---|
+| Precision @ recall | **69.4% @ 55.8%** (operating point 9%) |
+| ROC-AUC / PR-AUC | **0.887 / 0.557** |
+| Major blooms caught | **6 of 8**, median first-warning lead **~7–12 days** |
+| DISPATCH (CUSUM) episode precision | **73%**, lead 2–6 days on the biggest events |
+| Theoretical ceiling (this data) | **~79%**; **one sudden-onset major missed** |
+
+Cost rule: act when `p > p* ≈ 9%`, valid **only while the cost ratio `R ≥ 9`** (worked default
+`R = 10`). Every number here — and every null — is maintained in **`machine learning/`**, the
+**source of truth** for all figures.
+
+**Saudi / Gulf status:** the satellite-only replication is an honest **no-skill** result
+(land-masked holdout AUC **0.545**; persistence 0.614 beats it; 31% of the box was land). The
+**intake fluorometer** — not any satellite product — is the load-bearing sensor. **Nothing is
+validated on Saudi water yet.**
+
+---
+
+## Where to start
+
+| If you want… | Read |
+|---|---|
+| the numbers and the model spec | **`machine learning/`** — start at `machine learning/planning/ML_PLAN.md` and `machine learning/MODEL_CARD.md` |
+| the design set (problem, architecture, risk, tests) | **`docs/README.md`** then `docs/PLAN.md` |
+| the live site and how it is wired | `webapp/DEPLOY.md` |
+| a plain-language tour of the website | `WEBSITE_EXPLAINED.md` |
 
 ---
 
 ## Layout
 
 ```
-bloomshield/
+bloomshield Latest/
 ├── README.md          ← this file
-├── docs/              ← v4 planning + design docs (22 files)
-├── frontend/          ← the v4 Next.js app (52 files)
-└── data/              ← HAB dataset + fetch scripts (15 files, 182 MB)
+├── machine learning/  ← THE WORKING MODEL + source of truth for every number
+├── docs/              ← design docs: problem, architecture, feasibility, risk, test plan, pitch
+├── webapp/            ← the LIVE Next.js site (bloom-shield.com); model runs in-app, no Python service
+├── frontend/          ← earlier v4 Next.js app (treatment-response chooser) — lineage, not the live site
+└── data/              ← early Gulf-of-Oman HAB dataset + fetch scripts (superseded by machine learning/)
 ```
 
-### `docs/` — v4 design
+### `machine learning/`
 
-The full v4 documentation set. Start with `PLAN.md`, then `README.md`.
+The source of truth. Champion model, every measured number v1→v2.5, the documented nulls, the
+California case study, the honest no-skill Saudi/Gulf case study, the data-source reference, and
+the sensor budget. See `machine learning/README.md`.
 
-| folder | contents |
-|---|---|
-| `architecture/` | **CONTROLLER_SPEC.md** (the mitigation-response chooser), SYSTEM_ARCHITECTURE, FCI_MODEL, TIER2_LAYERED_DESIGN, MITIGATION_REDESIGN |
-| `business/` | BUSINESS_MODEL, GTM, FINANCIALS.xlsx |
-| `feasibility/` | FEASIBILITY, RETROSPECTIVE_PROTOCOL |
-| `competition/` | MIYAHTHON_PLAN |
-| `lit/` | LITERATURE_REVIEW |
-| `pitch/` | EXECUTIVE_SUMMARY, PITCH_DECK |
-| `problem/` | PROBLEM_STATEMENT |
-| `regulatory/` | REGULATORY |
-| `research/` | EVIDENCE_LEDGER, INDEX |
-| `risk/` | RISK_REGISTER |
-| `test_plan/` | TEST_PLAN |
+### `docs/`
 
-**The key v4 doc is `architecture/CONTROLLER_SPEC.md`** — the Response Controller
-Specification. It turns a bloom load index `L(d)` + the FCI model into a
-*recommendation*: which response mode, at what intensity, starting when, and with
-what rationale. Six states (`IDLE → MONITOR → WATCH → WARNING → CRITICAL →
-THROTTLE`), hysteresis (`T_up` 6 h / `T_down` 24 h), and a decision table.
+The v4 design set (still current for architecture, problem statement, risk register and test
+plan): the forecast-aware controller, the FCI (Fouling-Cost Impact) model, the industry-standard
+five responses, the retrospective protocol, the evidence ledger and the pitch material. **Numbers
+in `docs/` point to `machine learning/` — that directory wins any disagreement.** See `docs/README.md`.
 
-### `frontend/` — the v4 app
+### `webapp/`
 
-Next.js app. The mitigation-choosing logic lives in:
+The public site. Next.js, bound to loopback behind Apache (systemd unit `bloomshield`); the
+gradient-boosting model is exported to JSON and runs **inside the app**. Deployment and operations:
+`webapp/DEPLOY.md`.
 
-- `src/lib/treatment-response.ts` — maps replay state → the response frame
-- `src/hooks/use-operations.ts` — the operations state machine
-- `src/data/scenario.ts` — `recommendationStage` / `treatmentStage` / `finalStage`
-- `src/components/fci.tsx` — the FCI cost strip
-- `src/components/mitigation-panel.tsx`, `response-demo.tsx`, `response-panel.tsx`
-- `src/services/providers.ts`, `src/types/operations.ts`
+### `frontend/`, `data/`
 
-```bash
-cd frontend
-npm install
-npm run dev      # demo at /demo
-npm run build
-```
-
-### `data/` — HAB dataset
-
-The supervised-data work for the bloom-prediction model. **Not part of the
-frontend build.**
-
-```
-data/
-├── HAB_MODEL_LITERATURE.md          ← how others build coastal HAB models
-├── raw/
-│   ├── gulf_oman/                   ← the real target: Fujairah box, 1998–2026
-│   │   ├── oc_4km_multi.nc          133 MB · CHL + DINO/DIATO/HAPTO (functional types)
-│   │   ├── phy_glorys.nc             13 MB · SST, salinity, currents, SSH, MLD
-│   │   ├── bgc_025.nc               2 MB · gap-free chl, no3, po4, o2, si
-│   │   └── wind_0125.nc              34 MB · hourly wind, 2007–2026
-│   ├── nerrs/                       ← Florida PoC sensor data (WQP)
-│   ├── satellite/                   ← Florida PoC CMEMS OLCI
-│   └── station.json
-└── scripts/
-    ├── cmems_env.sh                 ← loads Copernicus credentials (env-var route)
-    └── fetch_gulf_oman_cmems.sh     ← re-runnable download
-```
-
-Reproduce the Gulf of Oman download:
-
-```bash
-cd data/scripts
-bash fetch_gulf_oman_cmems.sh 1998-01-01 2026-10-11
-```
-
-See `data/raw/gulf_oman/README.md` for coverage, quality numbers, and the two
-traps (credentials-file bug, and the 0.25° wind product ending in 2009).
+Earlier artefacts kept for lineage — `frontend/` is the v4 response-chooser app; `data/` is the
+Gulf-of-Oman HAB matrix and a first notebook. Neither is the live product.
 
 ---
 
-## Status
+## Scope and safety
 
-- **FrontEnd v4** — restored from git (`8f210bb`), byte-identical, complete
-- **data/** — Gulf of Oman matrix complete (4 sources, all checksums verified)
-- **Next:** Phase 2 feature engineering — chlorophyll anomaly vs day-of-year
-  climatology, 8-day composites, lags
+- **Advisory only.** No write path into plant control exists anywhere in the code; the system
+  fences and times a response, it does not operate equipment.
+- **No fouling-control claim.** The decision layer times a response and selects one to reduce
+  avoided production loss; it makes no claim that it controls or reduces the fouling load.
+- **No novelty claim.** The response menu is the industry's own; the adjacent space is occupied
+  (see `docs/research/DECISION_LAYER_PRIOR_ART.md`).
+- **Every figure carries its basis** (MODELLED / ESTIMATED / measured). This is explicitly a
+  research prototype, not a control system.

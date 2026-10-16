@@ -17,6 +17,14 @@ guardrails are identical to a future closed-loop version, which is why they are 
 > are different problems (§3b). Not prediction, not hardware — *method choice by species at
 > least cost and least lysis risk*, using only the plant's own treatment levers.
 
+**The probability `p` this layer gates on has a measured source.** Where the plant's own record
+supports it, `p` is the output of our onset model — HistGradientBoosting on ONE pier's daily
+chlorophyll + temperature: **69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557 on a
+572-day unseen holdout, 6 of 8 majors flagged at the never-miss tier (7 of 8 with the ramp tier), first warning ~7–12 days, one sudden-onset major
+missed** (`machine learning/`). Where an event is already inbound, `p` may instead come from a
+consumed third-party forecast. The onset model is measured on **California** water only;
+**nothing is validated on Saudi water yet.**
+
 ---
 
 ## 2. States
@@ -262,7 +270,7 @@ evidence before doing the expensive thing.** The thresholds are derived and band
 | G-h | **No physical-treatment device** | The planner's method set contains no hardware we would add; only the plant's own levers | `test_no_device_methods` |
 | G-i | **Non-lytic preference** | Where two methods are adequate and within cost tolerance, the lower-lysis-risk method is selected | `test_prefers_non_lytic` |
 | G-j | **Structural advice is capex-framed** | A subsurface-intake recommendation must state capacity limits, site-specific feasibility, and its assumed payback horizon; never presented as a cheap fix | `test_structural_advice_qualified` |
-| G-k | **Forecast alert is unclaimed input** | The alert shows provenance, lead time and confidence; the system never publishes or implies a forecast skill/accuracy figure (no marine-HAB skill number is held) | `test_no_forecast_skill_claim` |
+| G-k | **Consumed forecast is unclaimed input** | The alert shows provenance, lead time and confidence; the system never publishes or implies a skill/accuracy figure for a *consumed third-party* forecast (no marine-HAB event-forecast number is held). Our own onset model's measured holdout numbers are stated as ours | `test_no_forecast_skill_claim` |
 | G-l | **No probability churn** | Probability-driven transitions obey the dead-band + persistence of §3f; action toggles are rate-limited | `test_no_prob_churn` |
 | G-m | **Threshold ordering** | If action A costs less to get wrong than action B (`C_fa,ᴬ < C_fa,ᴮ`), the controller must never use a threshold for B below A's (§3g) | `test_threshold_ordering` |
 | G-n | **Toxin barrier is never waived** | Where a toxin-forming taxon is present or cell counts cross the plant's toxin-trigger, any recommendation to suspend or withhold intake oxidant must carry the toxin-barrier requirement and the monitoring obligation alongside it. The controller may not present lysis-avoidance as removing the toxin barrier, and may not suppress a plant's oxidant barrier without that statement attached | `test_toxin_barrier_stated`, `test_no_toxin_waiver` |
@@ -325,8 +333,12 @@ the mechanical assumption stated on the same page. **This is a simulation result
 ---
 
 ## 7. What we deliberately did not specify
-- Predictive control tuning (no plant model exists to tune against); we *consume* a forecast,
-  we do not train or validate one, and we claim no forecast skill (G-k).
+- Predictive control tuning (no plant model exists to tune against); we *consume* a third-party
+  event forecast and claim no skill for it (G-k). Our own **onset model is trained and validated**
+  — 69.4% precision @ 55.8% recall, ROC-AUC 0.887 on a 572-day unseen holdout, 6 of 8 majors caught at the never-miss tier (7 of 8 with the ramp tier),
+  first warning ~7–12 days, one sudden-onset major missed (`machine learning/`) — and it is the
+  measured source of `p` where the plant's own record exists; it is validated on California data
+  only, not Saudi.
 - Thresholds `C_hit`, `C_mit`, `C_fa` calibrated to a specific plant: the worked default
   (R = 10, p* ≈ 9%) is a SIMULATED starting point until one plant's records set them.
 - Sensor hardware selection (plant-specific; a partner decision).

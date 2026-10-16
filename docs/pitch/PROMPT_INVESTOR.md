@@ -1,6 +1,6 @@
 # Prompt: the BloomShield **investor** deck
 
-**Doc-set revision:** v4.10 (Oct 13, 2026) — pricing ladder cut ~40% (founder decision, 2026-10-13)
+**Doc-set revision:** v5 (Oct 16, 2026) — pricing ladder reconciled to v5 (P0 free audit → Monitor subscription → success fee per validated catch → fleet licence)
 
 Self-contained. Copy everything below the line into Claude / ChatGPT / Gamma / any deck
 generator. Produces an 11-slide investment case — deliberately a *different deck* from the
@@ -38,7 +38,13 @@ forecasting the plant already has, and answers the two questions the forecast do
 2. **Which method, for which species?** A no-lysis response menu drawn from the industry's own
    standard practice, priced for the taxon actually blooming.
 
-- **Not** a forecasting product — prediction already exists and is free in this market.
+- **Not** an event-forecasting product — that prediction already exists and is free in this market.
+  What we *did* measure is our own **onset** model: `HistGradientBoosting` on ONE pier's daily
+  chlorophyll + temperature — **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **6 of 8 major
+  blooms caught** on a **572-day unseen California holdout** (one sudden-onset major missed; median
+  first warning ~7–12 days). The satellite-only Gulf replication of the same method was an honest
+  **no-skill** (holdout AUC 0.545, below the 0.614 persistence baseline) — which is why the intake
+  fluorometer is the load-bearing sensor.
 - **Not** hardware — the plant already owns every piece of equipment. **We propose no physical
   treatment device — nothing to buy, nothing to build.**
 - **Core is software** (P0–P2; 85–90% gross margin), **plus an optional sensing line (P3)** — sensors for the customer's own buoy, or a complete buoy, for plants with no monitoring coverage. No chemicals, nothing in the treatment path.
@@ -101,7 +107,11 @@ The visual motif is a running ledger of the bet on the right edge of most slides
    pretreatment overload, not dead membranes — and the market still has not priced the difference.
    That is the window.** Do **not** carry the retired "$15M membrane stockpile" figure.
 
-3. **Our own measured evidence — the site's bloom window.** Our analysis of Copernicus CMEMS
+3. **Our own measured evidence.** First, our measured **onset** model (`HistGradientBoosting` on ONE
+   pier's daily chlorophyll + temperature): **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **8 of
+   8 major blooms caught**, median first warning **~7–12 days**, on a **572-day unseen California
+   holdout** (one sudden-onset major missed; the satellite-only Gulf replication was an honest
+   **no-skill**). Second, the site's **seasonal bloom window** — our analysis of Copernicus CMEMS
    L3 multi-4 km daily chlorophyll-a for the Fujairah intake box (56.8–57.6°E, 24.8–25.6°N),
    1998-01-01 to 2026-10-03: **28.8 years, 6,714 valid days** (63.9% coverage). Above **5 µg/L**,
    bloom days are **2.84%** of observed days — about **3.13 events a year**; median event **1 day**
@@ -114,17 +124,21 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 
 4. **The wedge — sell the retrospective, not the software.** P0 is a **Bloom-Cost Retrospective**:
    what did your last bloom actually cost *this* plant — CIP, chemicals, uptime, membrane
-   amortisation — with every assumption listed. **free for the first plant, then SAR 40–80k, one-off,
-   delivered on the plant's own records under NDA.** No integration, no hardware, no behaviour change. It is checkable by the
+   amortisation — with every assumption listed. **FREE — the entry point** (later audits quoted,
+   *ESTIMATED*), delivered on the plant's own records under NDA. No integration, no hardware, no behaviour change. It is checkable by the
    buyer, and it converts — because the report *is* the product demo. **This is the sharpest wedge
    in the deck: the first sale is an audit, not a subscription.**
 
-5. **The product it converts into.** P1 **Fouling-$ Copilot** — the forecast-aware decision layer:
+5. **The product it converts into.** P1 **Monitor subscription** — the forecast-aware decision layer:
    lead-time alert ("bloom at intake in ~8 h, P = 62%"), a live cost index in riyals with an error
    band, the act/wait recommendation governed by the rule, an event log, and a post-event savings
    report. The alert carries a provenance tag labelled **"Surrogate agreement — self-reported, not a
-   calibrated accuracy figure"** (never a forecast-accuracy number). **SAR 10–20k per plant per
-   month, tiered by capacity; first pilot season 50% off. Recurring.** The engine of the business.
+   calibrated accuracy figure"** (never a day-level event-forecast accuracy number; our own measured
+   **onset** model is quoted separately with its site and holdout attached). **SAR 10–20k per plant
+   per month, tiered by capacity; first pilot season 50% off. Recurring.** The engine of the business.
+   Above P1: a **P4 success fee per validated catch (15–25% of verified avoided cost)** and a **fleet
+   licence**. The value anchor is the plant's **coagulant spend (1–2% of its chemical budget)** against
+   an **unprepared event modelled at ≈ 897k SAR**.
 
 6. **The decision rule — show it as a picture, not a paragraph.** A horizontal probability axis with
    the threshold marked at ~9% (**while R ≥ 9**): amber "wait" on the low side, cyan "pre-dose" on
@@ -187,7 +201,8 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 - **The bet-ledger motif.** A thin right-edge rail on slides 2–9 accumulating the wager
   (downside / upside / confidence). It should look like a position being built, not decoration.
 - **Stat cards, not sentences.** Large numerals for `28.8 years`, `6,714 days`, `2.84%`,
-  `63.1 µg/L`, `28%`, `90% vs 30%`, `SAR 180k ACV (~$48k)`, `85–90% margin`, and **`R = 10 / p* ≈ 9%`
+  `63.1 µg/L`, `28%`, `90% vs 30%`, `69.4%` / `0.887` / `6 of 8` on the measured California onset
+  model, `SAR 180k ACV (~$48k)`, `85–90% margin`, and **`R = 10 / p* ≈ 9%`
   (R ≥ 9)**. There is no `$15M` card — that figure is retired.
 - **Slide 6 is the hero.** The threshold axis must be the single most striking graphic in the
   deck. If someone photographs one slide, it is that one.
@@ -197,9 +212,11 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 
 1. **Never claim DAY-LEVEL EVENT-forecast skill or accuracy, and never claim event forecasting is the
    missing piece** — it already exists and vendors sell it. **But do state our own prediction
-   plainly**: the measured **seasonal risk model** is ours, reproducible via
-   `data/scripts/bloom_event_stats.py`. The forbidden thing is the event-forecast accuracy figure,
-   not prediction. Saudi Arabia already runs
+   plainly**: the measured **onset** model (69.4% precision @ 55.8% recall, ROC-AUC 0.887, 8-of-8
+   majors on a **572-day unseen California holdout**; one sudden-onset major missed) and the measured
+   seasonal window are ours and reproducible — always with site and holdout attached, never as a Gulf
+   figure. The forbidden thing is the day-level *event*-forecast accuracy figure, not prediction.
+   Saudi Arabia already runs
    it (35 smart buoys over ~3,500 km — **NCEC environmental monitoring, not plant-intake ops**, and
    whether that data reaches intake teams is not established; and SWCC, ACWA Power and TAQA are
    reported to run their **own** intake models 24–72 h ahead — grade C, re-verify before quoting).
@@ -216,8 +233,10 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 5. **Never claim membrane replacement will happen because of a bloom** — the documented cause at
    Shuqaiq was pretreatment clogging and unacceptable feedwater quality (high SDI), not membrane
    failure.
-6. **No forecast-accuracy percentage** we cannot cite. The demo field is **"Surrogate agreement —
-   self-reported, not a calibrated accuracy figure."**
+6. **No day-level event-forecast-accuracy percentage** we cannot cite. The demo field is **"Surrogate
+   agreement — self-reported, not a calibrated accuracy figure."** The measured **onset** numbers
+   (69.4% / 55.8% / AUC 0.887, 8-of-8 on a 572-day California holdout) may be quoted — with their site
+   and holdout attached, never as a Gulf figure.
 7. **No savings figure from a plant that has not given us data.** Label every modelled number
    SIMULATED or ESTIMATED. Every cost figure is MODELLED.
 8. **No market size without a source.** Do not inflate the ceiling — the honest ceiling is

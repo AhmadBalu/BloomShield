@@ -15,9 +15,11 @@ the projector-failure backup. §5 is the click-by-click live demo. §6 is the re
    most counts. Our defence is never "no" — it is "yes, and here is the smaller claim that survives."
 2. **Never answer with a number we cannot grade.** Every figure below carries its ledger grade or
    the word SIMULATED / ESTIMATED / MODELLED.
-3. **Say the condition, not just the headline.** We never print `p*` without `R ≳ 9`. We never
-   present `p* ≈ 9%` as calibrated. We never claim we control fouling load, forecast blooms, or
-   that no-lysis removes the toxin barrier.
+1. **Say the condition, not just the headline.** We never print `p*` without `R ≳ 9`. We never
+   present `p* ≈ 9%` as calibrated. We never claim we control fouling load, that we forecast
+   day-level events, or that no-lysis removes the toxin barrier. (We *do* quote our measured
+   **onset** model — 69.4% precision / AUC 0.887, 6 of 8 majors at the never-miss tier on a 572-day California holdout —
+   always with its site and holdout attached.)
 
 **Scope of the claim (memorise this sentence).** *BloomShield is a response-timing and
 production-loss decision layer: it consumes the bloom forecast the plant already receives, decides
@@ -176,9 +178,7 @@ The moment you say "9.1%" without "modelled," you have handed the judge Critic 5
 ### Q8. "No operational marine-HAB forecast delivers an 8-hour point-arrival probability at a specific intake — those products are regional and days-to-week. And 8 hours isn't a chemical-resupply timescale; bulk coagulant arrives by tanker in days. Where does '8 h, P = 62%' come from?"
 *Source: Critic 1, objection 5.*
 
-**A.** It is a **SIMULATED** headline, labelled as such — not a headline we produce. It is the incoming event forecast we consume, and our own prediction is the measured seasonal risk
-plant's existing 24–72 h forecast and expose a lead time and a probability as a mapping; we hold **no**
-marine-HAB skill figure and never quote one. On resupply you are right, and we should say "confirm
+**A.** It is a **SIMULATED** headline, labelled as such — not a headline we produce. It is the incoming event forecast we consume, and our own prediction is the measured seasonal risk. The headline maps the plant's existing 24–72 h forecast and exposes a lead time and a probability as a mapping; we hold **no** day-level event-forecast skill figure and never quote one — but we *do* hold a measured **onset** model (**69.4% precision / 55.8% recall, AUC 0.887, 6 of 8 majors at the never-miss tier** on a 572-day unseen California holdout; the Gulf satellite-only replication was an honest **no-skill**). On resupply you are right, and we should say "confirm
 on-site stock," not "top up": the 8-hour window buys the actions that are genuinely hours-real —
 staging DAF/UF, clearing storage, rostering the shift, verifying CIP chemicals. We should not have
 implied tanker-scale resupply inside the lead time.
@@ -187,8 +187,10 @@ implied tanker-scale resupply inside the lead time.
 G-k (never publish a forecast skill figure); E23 (the old 45–60% figure — **retracted**);
 PREPARATION_ACTIONS (lead times 2–8 h, and the resupply-relevant one is "confirm," not "order").
 
-**Mistake to avoid.** Never imply we generate the 8-h arrival or that we hold a skill figure. If
-asked for accuracy, the only correct answer is "we hold no marine-HAB skill number."
+**Mistake to avoid.** Never imply we generate the 8-h arrival, or that we hold a **day-level
+event-forecast** skill figure. If asked for accuracy, the correct answer is "we hold no day-level
+event-forecast number — what we do have is a measured **onset** model: 69.4% precision / 55.8%
+recall / AUC 0.887, 8-of-8 majors on a 572-day unseen California holdout."
 
 ---
 
@@ -242,7 +244,9 @@ bottom-up — so we don't claim it. If the room needs a venture outcome, the hon
 this is the wrong shape for it.
 
 **Backing.** BUSINESS_MODEL §4 (ceiling stated, ≈ $0.5–1.0M ARR); Critic 2 kill shot; RISK R13
-(niche ceiling — accepted).
+(niche ceiling — accepted). Ladder superseded by **v5**: free retrospective audit → **Monitor**
+subscription → **success fee per validated catch** → **fleet licence**, anchored on the plant's
+coagulant spend (1–2% of its chemical budget).
 
 **Mistake to avoid.** Never inflate the TAM or promise venture-scale ARR. Do not dodge the ceiling
 question — answering it plainly is the only move that keeps credibility.
@@ -262,7 +266,8 @@ unit economics remain a target, not a result. Payback in revenue is vanity; we s
 cash-payback problem rather than hiding it.
 
 **Backing.** BUSINESS_MODEL §4 (ACV/CAC/gross margin — D, modelled); GTM §6 (channel models);
-Critic 2 objection 2 (arithmetic).
+Critic 2 objection 2 (arithmetic). Note: the ladder has since moved to **v5** (free audit → Monitor
+subscription → success fee per validated catch → fleet licence); the ACV arithmetic above predates it.
 
 **Mistake to avoid.** Never present the "≈ 8–16 month payback" as achieved or as if P0 delivery cost
 is not also a cost — Critic 2's arithmetic already accounts for that and a judge may too.
@@ -277,7 +282,7 @@ a P0 produces a **signed P1**. We have neither a converted pilot nor a subscript
 conversion claim is unproven. What P0 does buy is the one thing we cannot otherwise get — the
 plant's own records, which is the single hard dependency of the entire project.
 
-**Backing.** BUSINESS_MODEL §2 (P0 described as "paid pilot wedge"); Critic 2 objection 3; R1/R11
+**Backing.** BUSINESS_MODEL §2 (the free P0 retrospective as the entry wedge); Critic 2 objection 3; R1/R11
 (data + long cycle are the top-scored risks).
 
 **Mistake to avoid.** Never present P0 as recurring revenue or as a product. Its only justification
@@ -422,7 +427,7 @@ Owning these is worth more than bluffing. For each: the question, and the honest
 | # | The question we cannot answer | Honest holding response |
 |---|---|---|
 | **H1** | **"Does your controller actually improve outcomes?"** | "We don't know, and we won't pretend. We have no plant validation, no pilot and no measured result. What we have is verified third-party evidence, a prototype that runs on replayed data, and a pre-registered protocol ready for the first plant that gives us records. The test that would answer you is written down (K2/K3, T7/T8) — it just needs the dataset." |
-| **H2** | **"What is the accuracy of your bloom probability p?"** | "We hold no marine-HAB skill figure and never quote one — the one we once cited was retracted because it came from a freshwater-lake study. The alert's probability is a **modelled** mapping of the plant's existing forecast to site relevance; its calibration is a deliverable of the retrospective, not a claim we make today. If a judge wants a number, the honest answer is that we don't have one." |
+| **H2** | **"What is the accuracy of your bloom probability p?"** | "We hold no **day-level event-forecast** skill figure and never quote one — the one we once cited was retracted because it came from a freshwater-lake study. What we *have* measured is an **onset** model: 69.4% precision / 55.8% recall, AUC 0.887, 6 of 8 major blooms at the never-miss tier on a 572-day unseen California holdout (one sudden-onset major missed) — and the Gulf satellite-only replication was an honest **no-skill**. The alert's day-level probability is a **modelled** mapping of the plant's existing forecast to site relevance; its calibration is a deliverable of the retrospective, not a claim we make today." |
 | **H3** | **"Is p* ≈ 9% the right threshold?"** | "Not proven. It is a modelled default (grade D) from two chosen costs, and it is only true while R ≳ 9. A 2× error on both terms swings p* from 2.4% to 28.6% and reverses the headline below R ≈ 3. It closes only with one plant's false-alarm and hit records — and until then we show the condition, not just the number." |
 | **H4** | **"Does the no-lysis sequence actually leave a lower foulant load than lysing-with-capture?"** | "That is our weakest claim — we grade it D, a hypothesis, not a finding. It needs a pilot or published counter-evidence (kill criterion K5), and we say so out loud rather than papering over it. We keep the design rule because it is defensible even if the advantage turns out to be modest." |
 | **H5** | **"Do you have a customer, an LOI, or any adoption?"** | "No. No plant data, no pilot, no LOI, no paying customer. That is why the ask is a dataset and a mentor introduction, not money. Our operator conversations are still being run (the Q2 ten-conversation test), and if they show no operator owns bloom cost, the thesis is falsified, not just the pitch — kill criterion K4." |
@@ -446,18 +451,54 @@ MiyahThon winners were selected on **technical and commercial viability**, judge
 | **Mechanism soundness** | Latency is the cost driver; lysis adds AOM; the five responses are the industry's own | E20 (D), E30–E35 (B) | **Good but consensus-grade.** Mechanism is the guide's, not measured by us. |
 | **Buildability / demo** | Software-only, offline replay, working frontend, 0 console errors; ~$150–600 compute | FEASIBILITY §6; demo verified | **Strong.** A working artefact exists. |
 | **Differentiation / novelty** | Method-choice by species from a probabilistic forecast, priced | E21 (**RETRACTED v4.4**), C18 | **Weakest link #1.** No novel claim survives — the adjacent space is **occupied** (SEAWATCH®/Fugro, Spectromarine; Luhede et al. 2025 applies the same threshold to a fishery). Our differentiation is a **domain transfer (grade D)**, not a moat. |
-| **Validation** | None. Pre-registered tests exist (T1–T8, D1–D3, K1–K9); no result | FEASIBILITY §3–4 | **Weakest link #2 (co-equal).** No measured anchor; all world-facing tests deferred. |
+| **Validation** | Measured **onset model** (California): 69.4% precision / 55.8% recall, AUC 0.887, **6 of 8 major blooms at the never-miss tier** on a 572-day unseen holdout; honest **no-skill** Gulf satellite-only replication (0.545 < 0.614 persistence). Plant-facing tests (T1–T8, D1–D3, K1–K9) still have no result | `machine learning/` POC_REPORT; E51 | **Partial.** A measured anchor exists for the *onset/risk* layer — not for the controller's plant-level benefit, which stays the weakest link. |
 
-**Technical weakest link:** *no measured validation* — the controller's benefit is unfalsified and
-every test that would close it needs plant data we do not hold. The evidence-integrity dimension is
-genuinely strong (graded ledger, retractions, forbidden-claims list) — but integrity is not proof.
+**Technical weakest link:** *no measured validation of the controller's plant benefit* — that is
+unfalsified and every test that would close it needs plant data we do not hold. (The **onset/risk**
+layer *is* measured — 69.4% precision / AUC 0.887 / 8-of-8 majors on a 572-day California holdout —
+but that is a data-science result, not the commercial decision layer's benefit.) The
+evidence-integrity dimension is genuinely strong (graded ledger, retractions, forbidden-claims list)
+— but integrity is not proof.
+
+### 3a-bis. Measured findings added since this Q&A was last revised (2026-10-15)
+
+Five measured findings landed after the last revision; they sharpen — and in one case **correct** —
+the evidence above. All live in `machine learning/`.
+
+- **The Gulf replication came back an honest NO-SKILL — and it corrects an earlier claim.** The
+  satellite-only Arabian Gulf model scored a land-masked holdout **AUC 0.545**, *below* a plain
+  **persistence baseline of 0.614**. Root cause: **31% of the study box was land pixels**
+  (896 → 616 seaward px/day) and daily coastal satellite chlorophyll is noise-dominated. A previously
+  claimed "SST lifts Gulf AUC to 0.683" is **retracted** (land-masked value 0.244 on 105 days). Net:
+  **no satellite product is load-bearing; the intake fluorometer is the sensor that matters.**
+- **One instrument is enough; record length is the lever.** Adding piers as features buys nothing
+  (Newport-only 0.907 vs +Scripps 0.890 vs +all three 0.900). **Length** moves the score: 3y 0.833,
+  5y 0.879, 8y 0.952, 11y 0.920 (below ~3 years the monthly baselines are underfit). Cross-site
+  transfer is partial (Newport→Scripps 0.798, →Santa Monica 0.824, →Stearns 0.454 = fails);
+  zero-label recalibration recovers **40.5% → 57.8%** precision against **69.4%** same-site.
+- **The land mask is mandatory in the satellite layer.** Land pixels averaged **21.9 µg/L** (peak
+  99.9) against ocean **0.21 µg/L** — the earlier "patches" were land contamination. In the last 90
+  days exactly **one** real patch (2026-09-09, 6 px, ~94 km offshore).
+- **Real species-level ground truth exists at our own pier.** `HABs-NewportBeachPier` (CalHABMAP, on
+  the same ERDDAP) carries weekly cell counts since 2008 (*Pseudo-nitzschia*, *Alexandrium*,
+  *Dinophysis*, *Lingulodinium*, *Akashiwo*, *Cochlodinium*) plus particulate domoic acid — 64 of our
+  68 episodes have a species sample within ±7 days, and 41 of those 64 are confirmed algal. That is
+  the path to an algal-vs-non-algal label. (Note: **"NOAA HABSOOS" does not exist**; the real NOAA
+  system is **HABSOS**, Gulf of America, *Karenia brevis*.)
+- **Sensors fail channel-by-channel, silently.** The SCCOOS Newport chlorophyll channel has returned
+  **blank since 2026-08-11** while its temperature channel is live — never imply the chlorophyll feed
+  is currently live.
+
+The 2026-10-15 free-sensor sweep rejected wind after a 4-pier replication (mean +0.0025, only 2 of 4
+sites positive), precipitation is harmful, and gap-filled Kd490 (+0.0054, p=0.70) / SPM (+0.0031,
+p=0.65) are noise — every free atmospheric/marine variable moved |ΔAUC| ≤ 0.011.
 
 ### 3b. Commercial viability (~50%)
 
 | Sub-criterion | What we bring | Evidence / grade | Honest read |
 |---|---|---|---|
 | **Market & pain** | A named, costly, recurring pain; buyer named (SWCC, ACWA, Veolia, Doosan, Metito) | E6/E7 (B); BUSINESS_MODEL §3 | **Good.** The pain is real and verified; the *ownership* of it by operations is unproven (K4). |
-| **Pricing** | P0 free first plant, then SAR 40–80k → P1 SAR 10–20k/month → P2 → P3 share-of-savings (15–25%) | BUSINESS_MODEL §2 (draft, cut ~40% v4.10) | **Plausible, unvalidated.** No operator has agreed a price. |
+| **Pricing** | v5 ladder: free retrospective audit → **Monitor** subscription → **success fee per validated catch** → **fleet licence**, anchored on the plant's coagulant spend (1–2% of its chemical budget) | BUSINESS_MODEL §2 (v5) | **Plausible, unvalidated.** No operator has agreed a price. |
 | **Unit economics** | ACV ~SAR 180k (~$48k), GM 85–90%, referral-plant CAC target ≤ SAR 100–150k | BUSINESS_MODEL §4 (**D**) | **Weakest link.** CAC is still 56–83% of revenue; not self-funding without a signed channel. |
 | **GTM & team** | Staged funnel; P0 wedge; channel options | GTM §2/§6 | **Weak.** No domain co-founder, no sales record, no reference plant, 5-buyer market, 12–24 month cycles. |
 | **Defensibility & risk** | Species→method taxonomy + accumulated plant history; scored risk register | E21 (**RETRACTED v4.4**), C18; RISK_REGISTER | **Weak.** No novelty claim survives (SEAWATCH®/Fugro, Spectromarine occupy the space); the moat is a moat only against someone with no plant relationship. |
@@ -486,7 +527,7 @@ stick and in cloud storage.
 | # | Time | Shot (screen) | Narration (what must land) |
 |---|---|---|---|
 | 1 | 0:00–0:08 | Title card: "BloomShield — the decision layer on top of the forecast you already get." | "Saudi Arabia already monitors and forecasts blooms. Thirty-five smart buoys, AI intake models 24 to 72 hours ahead. **We predict this site's risk, then we decide what to do about the forecast.**" |
-| 2 | 0:08–0:22 | Forecast alert panel: "BLOOM EXPECTED IN ~8 H", P = 62%, surrogate agreement 71%, chl-a 63.1 µg/L Category IV (the site's own 28.8-yr record event). | "This alert is simulated, and we say so. It shows what a raw forecast stops at: a lead time and a probability. The plant's real forecast is an input we consume — we hold no accuracy figure and never quote one." |
+| 2 | 0:08–0:22 | Forecast alert panel: "BLOOM EXPECTED IN ~8 H", P = 62%, surrogate agreement 71%, chl-a 63.1 µg/L Category IV (the site's own 28.8-yr record event). | "This alert is simulated, and we say so. It shows what a raw forecast stops at: a lead time and a probability. The plant's real forecast is an input we consume — we quote no accuracy figure for it, and none for Gulf water. What we measured ourselves is the California onset model (AUC 0.887, 6 of 8 majors at the never-miss tier)." |
 | 3 | 0:22–0:38 | Decision panel: costs C_fa 25k, C_hit 531,894, C_mit 281,894, R = 10, p* = 9.1%. | "Here's the decision a raw forecast leaves out. Act when the hit is more likely than the false-alarm-to-hit ratio: p* = 1 over 1 plus R. In the default, the avoided hit is worth ten times a false alarm, so the threshold sits at nine percent." |
 | 4 | 0:38–0:54 | Slider dragged from 62% down to 9%: verdict flips ACT → WAIT; drag back to 10%: flips to ACT. | "Watch the verdict flip. Above nine percent the layer says act; below it, wait. That flip point is the product — a rule, not a mood. And note: every cost here is modelled; the headline holds only while R is about nine or more." |
 | 5 | 0:54–1:08 | Response-train view: five cards — Intercept, Capture, Media Filter, Polish, Throttle — one marked Recommended. | "The response set is the industry's own five, from Guide 78 — the plant's own treatment train. We propose no device. Oxidation is the rejected counterfactual: it bursts the cells and releases the organic matter that fouls the membrane." |
@@ -501,8 +542,12 @@ without narrating over it.
 
 ## §5. THE LIVE DEMO RUN-SHEET
 
-Route: **`/demo`**. It runs **offline** from a replayed dataset — no live API, no external
-dependency. Default state on load: **DEMO mode, replay playing** (starts at "Baseline monitoring").
+Route: the local decision-layer build at **`/demo`** (repo `frontend/`) — the run-sheet below.
+**The live, public panel is `bloom-shield.com/Live`** (repo `webapp/`), a four-tab ML dashboard —
+**Overview / Map / Bloom history / Plant view** — and that is the panel the newest meeting prep
+demos; show it first on stage. The `/demo` replay runs **offline** from a replayed dataset — no live
+API, no external dependency. Default state on load: **DEMO mode, replay playing** (starts at
+"Baseline monitoring").
 The replay auto-advances one stage every 7 seconds and **deliberately pauses at stage 6,
 "Authorization required," awaiting the operator** — it cannot run past that point without
 authorization, so it will wait for you. Stages 4–6 also show a red "HARMFUL ALGAL BLOOM DETECTED"

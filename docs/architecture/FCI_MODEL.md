@@ -146,6 +146,14 @@ The **net downside** of being caught unprepared is `C_hit − C_mit`; the contro
 p* = 1 / (1 + R),      R = (C_hit - C_mit) / C_fa        (equivalently p* = C_fa / (C_fa + (C_hit - C_mit)))
 ```
 
+> **The measured model runs at this same 9% operating point.** The frozen onset champion
+> (HistGradientBoosting on one pier's daily chlorophyll + temperature; 572-day unseen holdout:
+> **69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557**; 6 of 8 majors flagged at the never-miss tier (7 of 8 with the ramp tier), first
+> warning ~7–12 days, DISPATCH 73%, one sudden-onset major missed; `machine learning/`) is
+> deployed at exactly this `p* ≈ 9%` threshold. The *threshold* is a measured operating point;
+> the *dollar costs behind it* (`C_hit`, `C_mit`, `C_fa`) remain SIMULATED until a plant
+> calibrates them.
+
 **Worked default — kept consistent across the whole repo:** `C_hit − C_mit = 250,000 SAR` and
 `C_fa = 25,000 SAR` → **R = 10, p\* ≈ 9%.** Both anchors tie straight to the §6 magnitudes:
 

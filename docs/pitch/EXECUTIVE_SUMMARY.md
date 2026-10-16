@@ -87,6 +87,19 @@ states that broken cells release AOM and that **the AOM matters more than the in
 plant already owns every lever the controller chooses among, which is why this is software rather
 than a hardware sale.
 
+**The measured evidence — what we actually built and tested.** On California's own free public
+data we trained and validated a bloom-onset model (HistGradientBoosting on one pier's daily
+chlorophyll + temperature). On a **572-day unseen holdout** it ran at **69.4% precision /
+55.8% recall** (ROC-AUC 0.887), caught **6 of 8 major blooms at the never-miss tier**, gave a median **~7–12-day** first
+warning, and its act-now tier was right **73% of the time (8/11 episodes)**; one sudden-onset major
+was missed and the arithmetic ceiling on this data is ~79%. We then transplanted the same method
+into a **satellite-only replication over Gulf water** and got an honest **no-skill result** — after
+masking the 31% of the box that was land pixels, the holdout AUC was **0.545**, *below* the
+**0.614 persistence baseline**, so **no satellite product is load-bearing: the intake fluorometer is
+the sensor that matters.** The full ledger of measured numbers — and the nulls (wind, precipitation,
+clarity/turbidity, extra channels, offshore-transport features — all rejected) — lives in
+`machine learning/`.
+
 **Evidence status, all of it.** TEP as the primary RO foulant (peer-reviewed), TEP passing
 pretreatment (full-scale plant data), DAF as the standard algal-water pretreatment (Ghallilah,
 Ras Al Khaimah, built for red tides), UF in-line coagulation as a bloom-mode fix (Evides
@@ -99,13 +112,16 @@ records. We will return a retrospective on what their last bloom actually cost, 
 and only then discuss a paid pilot. Money asked for at this stage: prize/grant funding to cover
 ~$150–600 of compute and the team's travel, not a product sale.
 
-**The honest ceiling.** A handful of Gulf plants at SAR 10–20k/plant/month *(ESTIMATED)* is a
-≈ $0.5–1.0M ARR business — real, fundable, and small; the founder cut the ladder ~40% for realism
-and we present the smaller ceiling proudly, not apologetically. We would rather be precise than
+**The honest ceiling.** The current ladder *(ESTIMATED)* is a **free retrospective audit → a
+Monitor subscription → a success fee per validated catch → a fleet licence**, anchored on the
+plant's own **coagulant spend (1–2% of its chemical budget)**; an unprepared event is modelled at
+**~897k SAR**. A handful of Gulf plants is a ≈ $0.5–1.0M ARR business — real, fundable, and small;
+we present the smaller ceiling proudly, not apologetically. We would rather be precise than
 impressive.
 
 **Why this team can do it.** Everything is software on open satellite data plus the plant's own
 exports: ingestion, an explainable cost model, a deterministic controller with tests, a dashboard
-(a working frontend already exists), and a measurement protocol pre-registered before we see any
-data. The physics that would have required a lab has been ruled out and documented rather than
+now **live and public at bloom-shield.com** (a landing page plus the operational `/Live` plant
+panel with Overview / Map / Bloom history / Plant view), and a measurement protocol pre-registered
+before we see any data. The physics that would have required a lab has been ruled out and documented rather than
 quietly dropped.

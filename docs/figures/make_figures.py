@@ -260,10 +260,10 @@ def fig04_decision_pipeline() -> None:
     W, H = 1000, 480
     p = svg_open(W, H, "The decision layer pipeline")
     p += header(W, "A decision layer — not a forecast and not hardware",
-                "We consume the forecast the plant already receives and return one action")
+                "We consume an existing forecast where one exists and return one action")
 
     boxes = [
-        (60,  "FORECAST", "Already arriving\n(SWCC / SEAWATCH /\nnational AI)", DIM, "NOT OURS"),
+        (60,  "FORECAST", "Consumed where one\nexists\n(vendor / national\nservices)", DIM, "NOT OURS"),
         (300, "DECISION LAYER", "Cost-loss rule\np > p* = 1/(1+R)\n→ ACT or WAIT", CYAN, "OURS"),
         (540, "RESPONSE", "Which of the five\nlevers, and when\n(seq) 'act' fires", CYAN, "OURS"),
         (780, "PLANT", "Existing train:\ndraw · DAF · GMF\n· UF · throttle", DIM, "THEIRS"),
@@ -439,7 +439,7 @@ def fig08_architecture() -> None:
 
     layers = [
         ("IN — event forecast: existing, not ours", DIM,
-         ["SWCC / national forecasting", "Vendor forecasts (SEAWATCH®)", "Satellite + model products"],
+         ["Existing forecast services (where they exist)", "Vendor forecasts (SEAWATCH®)", "Satellite + model products"],
          "Event forecast: consumed\nRisk model: ours, measured"),
         ("DECISION LAYER — ours (software)", CYAN,
          ["Cost-loss rule: p > p* = 1/(1+R)", "Species-aware response selection",

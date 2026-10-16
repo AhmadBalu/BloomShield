@@ -158,14 +158,20 @@ decision layer speak in the plant's own load units rather than in chlorophyll al
 **Correction:** v3 quoted "onset TPR 45–60%" and attributed it to Lin et al. That figure is
 **not in the paper**, and the paper is about a freshwater lake, not marine HAB onset. v4 states
 instead: *"data-driven bloom forecasting is feasible and skill-limited, demonstrated on
-freshwater systems; we hold no verified marine-HAB accuracy figure."* Mis-citing a number is
+freshwater systems; we hold no verified **third-party or Gulf** marine-HAB accuracy figure — our own
+measured skill is an **onset** model on California data (AUC 0.887)."* Mis-citing a number is
 exactly the failure mode domain judges punish.
 
-**The narrower, defensible claim (v4.1).** Prediction is a *commodity input* in the Gulf: Saudi
-Arabia runs **35 smart buoys** across ~3,500 km of coast (E25), an integrated
-satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and TAQA already run AI intake-quality
-models predicting blooms and high-turbidity events **24–72 h ahead** (E27, grade C). We therefore
-never pitch forecasting as novel. An independent prior-art check **falsified the "unoccupied space" claim** (ledger E21 retracted; C18):
+**The narrower, defensible claim (v4.1; re-scoped v4.3).** Prediction is *not ours to sell*. The 35
+smart buoys across ~3,500 km of coast (E25) and the satellite→drone→buoy→lab stack (E26) are **NCEC
+environmental/pollution monitoring, not intake instruments**, and whether their data reaches
+SWCC/SWA intake or operations teams is **not established** by any located source. The claim that
+SWCC, ACWA Power and TAQA run AI intake-quality models predicting blooms and high-turbidity events
+**24–72 h ahead** rests on a **single secondary source and must not be stated as fact** (E27(a),
+grade C; forbidden claim #14) — operator-side intake forecasting is **our inference (D)**, not a
+documented capability (E27(b)). On the measured evidence, in-situ intake data is the load-bearing
+input and no free satellite product carries the onset signal; we therefore never pitch forecasting
+as novel, and equally never assert an operator-side forecast we have not verified. An independent prior-art check **falsified the "unoccupied space" claim** (ledger E21 retracted; C18):
 **SEAWATCH® (Fugro)** already sells 7-day desalination intake forecasts and states pretreatment
 (DAF, dosing) "can be activated before the event arrives", and **Spectromarine** already sells
 "predictive biofouling control ... decision enablement" — both vendor material (grade **C**);

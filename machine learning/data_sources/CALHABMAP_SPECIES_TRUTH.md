@@ -47,6 +47,10 @@ MAJOR ≥35, MEDIUM 15–35, SMALL <15 µg/L). Matched each episode to the neare
 
 By tier: MAJOR 30/47 algal, MEDIUM 9/15, SMALL 2/2.
 
+*Denominators, so the two counts are not confused:* the **catalogue** holds 68 episodes (51 MAJOR /
+15 MEDIUM / 2 SMALL); **64** of them matched a CalHABMAP sample within ±7 days (47 MAJOR / 15 MEDIUM /
+2 SMALL) — the 4 non-matching majors simply had no sample in that window.
+
 Individual species hits among the 64 matched episodes:
 
 | species / toxin | episodes ≥10,000 cells/L (or >0) |

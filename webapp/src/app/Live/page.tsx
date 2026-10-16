@@ -532,7 +532,7 @@ export default function Home() {
           <div className="grid g3" style={{ marginTop: 18 }}>
             <div className="card">
               <h3>What the watch tier means</h3>
-              <p className="small">Across two years of blind testing every major bloom was flagged before arrival — 10 of 10 majors, first warning typically days to weeks ahead. The tier is deliberately sensitive, so expect quiet alarms.</p>
+              <p className="small">Across two years of blind testing the never-miss tier flagged 6 of the 8 major blooms before onset — 7 of 8 once the low-threshold ramp tier is included, first warning typically days to weeks ahead. One sudden-onset event was missed entirely, which is why the tier is deliberately sensitive: expect quiet alarms.</p>
             </div>
             <div className="card">
               <h3>What the act tier means</h3>

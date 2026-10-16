@@ -39,9 +39,10 @@ machine learning/
 |---|---|---|
 | Precision (day-level, 9% threshold) | **69.4%** | 572-day unseen holdout |
 | Recall | **55.8%** | same |
-| PR-AUC / ROC-AUC | **0.887** | same |
-| Major blooms caught (WATCH) | **8 of 8** | ≥3 days above seasonal p90 in a 7-day window |
-| First-warning lead on majors | **median ~7–12 days** (6 of 8) | first alert before onset (v2.5 correction) |
+| ROC-AUC | **0.887** | same |
+| PR-AUC | **0.557** | same |
+| Major blooms caught (WATCH, 9%) | **6 of 8** | ≥3 days above seasonal p90 in a 7-day window; M2 (sudden onset) is the only true miss |
+| First-warning lead on majors | **median ~7–12 days** (on the 6 caught) | first alert before onset (v2.5 correction); +M8 at 13 d via the 4% ramp tier |
 | DISPATCH (CUSUM episode) precision | **73%** (8/11) | act-now tier |
 | Dispatch lead on the 4 biggest events | **2–6 days** | CUSUM episode start → onset |
 | Theoretical precision ceiling (this data) | ~79% | AUC 0.887 + 17% base-rate arithmetic |
@@ -58,7 +59,7 @@ chl lags 1/2/3/5/7/14/30/60 · roll mean/max 7/30/90 · ratio-to-30d · slopes 7
 | Source | What | Where | Status |
 |---|---|---|---|
 | SCCOOS pier stations | daily chl fluorometry + temp, 2013→ | sccoos.org / coastwatch ERDDAP | ✅ in use (CA) |
-| Sentinel-3A/B OLCI | 300m–1km daily chl, 2019-06→ | coastwatch.noaa.gov `noaacwS3AOLCIchlaDaily` (+S3B) | ✅ CA archive done (1,038 days); **Gulf pull running** |
+| Sentinel-3A/B OLCI | 300m–1km daily chl, 2019-06→ | coastwatch.noaa.gov `noaacwS3AOLCIchlaDaily` (+S3B) | ✅ CA archive done (1,038 days); **Gulf pull done** (2,682 valid days, 2019-06→2026-10) |
 | VIIRS NOAA-20 | 750m daily chl | `noaacwN20VIIRSchlaDaily` (old ID dead) | ✅ verified |
 | MODIS-Aqua | 4km chl, 2002→ | pfeg `erdMH1chla1day_R2022NRT` (3-bracket syntax) | ✅ verified |
 | Copernicus Marine | 29-yr reanalysis chl + currents + forecasts | data.marine.copernicus.eu (free reg.) | ✅ catalog-verified; needs account for API |
@@ -73,13 +74,17 @@ chl lags 1/2/3/5/7/14/30/60 · roll mean/max 7/30/90 · ratio-to-30d · slopes 7
 Every idea got a pre-registered kill-criterion BEFORE the test. Results so far:
 - ✅ **PASSED:** onset model itself (v2.3 label hygiene took precision 61→69.4), CUSUM dispatch tier, transfer recalibration via climatology+QM (58% zero-label), lead-time first-warning definition (v2.5 correction: 1d artifact → 7–12d real)
 - ❌ **FAILED:** offshore transport linkage (null — trajectory stays display-only), stacking, physics features, calibration, boundary cleaning, persistence rule
-- ⏳ **PENDING:** event-composite transport retry (fairer test), Saudi satellite-only replication (running)
+- ❌ **FAILED (2026-10-15):** Saudi satellite-only replication — honest no-skill at daily resolution (land-masked
+  holdout AUC 0.545; persistence 0.614 beats it; the SST-lift-to-0.683 claim is retracted)
+- ⏳ **PENDING:** event-composite transport retry (fairer test)
 
 ## 6. Roadmap (priority order)
 
 **Now (this sprint)**
 1. ✅ California model v2.5 complete + documented
-2. ⏳ **Saudi Gulf satellite-only replication** — pull running; model + 2008-09 Cochlodinium validation next. Expected: AUC 0.80–0.85, precision 55–65% (satellite-proxy labels cost skill). *This is the transfer claim for the pitch.*
+2. ✅ **Saudi Gulf satellite-only replication — COMPLETE: NO SKILL.** The pre-registered expectation
+   (AUC 0.80–0.85) was **falsified**: land-masked holdout AUC 0.545, and persistence (0.614) beats it. Requires
+   in-situ intake data. Use it as the measured argument FOR the intake sensor, **never** as a transfer claim.
 3. ⏳ Event-composite transport retry — one last fair chance for the trajectory layer
 
 **Next (needs plant cooperation, still $0 for us)**

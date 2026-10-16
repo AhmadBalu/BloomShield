@@ -1,9 +1,16 @@
-# BloomShield v4 — Feasibility Study
+# BloomShield v5 — Feasibility Study
 ## Can four CS students build and prove a bloom-response control layer?
 
-**Date:** Oct 10, 2026 · **Status:** v4.10 (Oct 13, 2026) · **Author:** Ahmd + Hermes
+**Date:** Oct 10, 2026 · **Status:** v5 (Oct 16, 2026) · **Author:** Ahmd + Hermes
 **Purpose:** answer honestly, with kill criteria, whether this is buildable — and what
 would prove us wrong.
+
+> **v5 note (2026-10-16).** Reconciled to the measured ML set (`../machine learning/`): the
+> California onset model is **measured** (69.4% precision @ 55.8% recall, ROC-AUC 0.887, 6 of 8 major blooms at the never-miss tier
+> major blooms caught, 572-day unseen holdout); **no model is validated on Saudi water yet**
+> (satellite-only Gulf replication = **NO-SKILL**). The sensing hardware is the customer's
+> **optional capital decision**, not the product; the product is the decision layer, sold
+> **free audit → Monitor subscription → success fee per validated catch → fleet licence**.
 
 ---
 
@@ -27,9 +34,9 @@ semester thereafter, build software that:
 | Data availability (bloom side) | ✅ | Copernicus/CMEMS chlorophyll, SST and operational HAB products are open and free; no gatekeeper |
 | Data availability (plant side) | ❌→🟡 | Everything hinges on **one plant's records**. Not obtainable online. This is the single hard dependency (G1) |
 | Modelling — FCI | 🟡 | The equation is ordinary engineering; the **coefficients** need plant data. Shippable with literature defaults, clearly labelled SIMULATED |
-| Modelling — forecasting | ✅ but not the product | Data-driven bloom forecasting is feasible and already commercial (see §5). We predict the site's seasonal risk ourselves and consume event forecasts; we do not sell an event-forecast product |
-| Control logic | 🟡 | State machine, setpoints, hysteresis and guardrails are pure CS and testable in simulation. Whether a plant *lets* us write to its setpoints is a commercial question, not a technical one |
-| Forecast alert (lead time + probability + confidence) | ✅ | Consumes an existing forecast feed; the alert is a mapping plus a provenance tag — pure software. We hold **no verified marine-HAB skill figure** and never claim one (§4.1) |
+| Modelling — onset prediction | ✅ **measured**, but not the event-forecast product | Our California onset model is **measured and reproducible** (69.4% precision @ 55.8% recall, ROC-AUC 0.887, 6 of 8 majors at the never-miss tier, 7 of 8 with the ramp tier, on a 572-day unseen holdout). It is an early-warning *risk* layer with a ≤7-day window — not a day-level event forecast — and we still consume the plant's existing event forecast |
+| Control logic | 🟡 | State machine, hysteresis and guardrails are pure CS and testable in simulation. Whether a plant *acts* on the recommendation is a commercial question, not a technical one — the layer is advisory and has **no write path to plant control** |
+| Forecast/onset alert (lead time + probability + confidence) | ✅ | The alert is a mapping plus a provenance tag — pure software. Backed by the **measured California onset model** (§5); we hold **no verified figure for Gulf/Red-Sea water** and never claim one (§4.1) |
 | Decision layer (expected-value rule) | 🟡 | The arithmetic is ordinary; the **costs** `C_fa`, `C_hit`, `C_mit` need one plant's records to calibrate. Shippable with literature defaults, labelled ESTIMATED (§4.3) |
 | Domain knowledge (RO/TEP chemistry) | 🟡→🟢 | We do not invent chemistry: TEP-fouling, coagulation and DAF are published, verified unit processes. We translate them into cost and sequence |
 | Wet lab / hardware | 🟢 avoided | v4 requires **no bench**. There is no physical claim to validate — which is the main reason a CS team can complete this |
@@ -83,10 +90,17 @@ can act on:
 | Every alert carries a **confidence / provenance** tag | The operator must know how much to trust it | Tag source and freshness (satellite / buoy / plant observation); refuse to alert on stale data (guardrail G-c) |
 | The alert is **advisory** | No write path to control exists in v4 | Same guardrail set as the controller (G-f) |
 
-**Honesty constraint:** we hold **no verified marine-HAB skill figure** and never quote one (E23
-retracted; E13 is a freshwater-lake study). The alert's probability is therefore presented as a
-**modelled** quantity whose calibration is a deliverable of the retrospective
-(`RETROSPECTIVE_PROTOCOL.md`), not a claim.
+**Honesty constraint — what is measured, and what is not.** We *do* hold a measured figure for
+the onset model, on **California** water: 69.4% precision @ 55.8% recall, ROC-AUC 0.887, 6 of 8 major blooms at the never-miss tier
+major blooms caught, on a 572-day unseen holdout (`../machine learning/bloom-onset-poc/POC_REPORT.md`);
+DISPATCH (CUSUM) episode precision 73%; cross-site transfer 57.8% after recalibration, with
+1–3 months of unlabeled intake data restoring full skill. We hold **no verified figure for
+Gulf/Red-Sea water** — the satellite-only Gulf replication returned **NO-SKILL** (land-masked
+AUC 0.545; a persistence baseline scores 0.614 and beats it) — and we never quote one. On a
+customer's own water the alert's probability is therefore presented as a **modelled** quantity
+whose calibration is a deliverable of the retrospective (`RETROSPECTIVE_PROTOCOL.md`), not a
+claim. (Third-party marine-HAB figures we looked at remain unusable: E23 retracted; E13 is a
+freshwater-lake study.)
 
 ### 4.2 The surrogate inputs (never a TEP sensor)
 
@@ -152,9 +166,10 @@ it is measured by the extended retrospective (`RETROSPECTIVE_PROTOCOL.md` §4b).
   years of campaign data; the 2010 buffer-tank dosing was unstable at 1–4 mg Fe/L and the fix
   was moving coagulation in-line).
 - Open HAB forecast products exist (CMEMS and national programmes). Forecasting is commodity.
-- Data-driven bloom forecasting works but with limited skill — demonstrated on a well-monitored
-  **freshwater** lake (Lin, Pierson & Mesman 2023, *GMD* 16:35–53). We have **no verified
-  marine-HAB skill figure**; do not quote one.
+- Data-driven bloom forecasting works but with limited skill in the literature — e.g. on a
+  well-monitored **freshwater** lake (Lin, Pierson & Mesman 2023, *GMD* 16:35–53). **Our own
+  measured onset model is separate and better documented for California** (§4.1); we hold **no
+  verified figure for Gulf/Red-Sea water** and do not quote one.
 
 **We must build (all software):**
 1. The FCI model and its calibration (`../architecture/FCI_MODEL.md`).
@@ -188,8 +203,10 @@ that **nothing physical has to be true**.
 ## 7. Residual unknowns that a judge will attack
 1. *"Forecasters already exist."* → True — at the day level. We are not an event forecaster; we predict the site's risk and price the bloom and
    sequence the response. The forecast is an input we buy for free.
-2. *"Do you have any plant validation?"* → Not yet; that is gate G1, and it is why we ask for
-   an introduction, not for a cheque.
+2. *"Do you have any plant validation?"* → "On our own water, yes: a **measured California onset
+   model** (69.4% precision / AUC 0.887, 572-day unseen holdout, 6 of 8 majors at the never-miss tier; 7 of 8 with the ramp tier). On a plant's
+   water, **not yet** — that is gate G1, and the satellite-only Gulf test proved satellites alone
+   do not carry the signal (NO-SKILL). That is why we ask for an introduction, not a cheque."
 3. *"Is it a real product or a school project?"* → A software-only product with a defined buyer,
    price and pilot path; the honest ceiling is about **$1M ARR** (10 plants ≈ SAR 1.8M, 20 plants
    ≈ SAR 3.6M — stated before anyone asks).

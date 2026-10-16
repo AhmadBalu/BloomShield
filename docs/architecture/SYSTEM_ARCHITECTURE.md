@@ -40,13 +40,19 @@
 most plants as kit we sequence; where it does not exist, we recommend and integrate — we do not
 manufacture.
 
-**The build/buy boundary, stated plainly.** **Day-level event prediction is an input we consume; the RISK prediction is ours, measured — not a
-capability we sell.** Bloom and intake-quality forecasting is *already a Gulf commodity*:
-Saudi Arabia runs a 35-buoy monitoring network across ~3,500 km of coast (E25) inside a
-satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and TAQA already run AI
-intake-quality models that predict blooms **24–72 h ahead** (E27). We do not compete with
+**The build/buy boundary, stated plainly.** **Our measured layer is the onset model: a
+HistGradientBoosting classifier on ONE pier's daily chlorophyll + temperature — 69.4% precision
+at 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557 on a 572-day unseen holdout; 6 of 8 major blooms at the never-miss tier
+caught with a median first warning of ~7–12 days, DISPATCH (CUSUM) precision 73%, one sudden-onset
+major missed, theoretical ceiling ~79%** (source of truth: `machine learning/`). That is a
+*risk/onset* prediction from the site's own measured record. The third-party **day-level event
+forecast** is a separate thing — an *input we consume*. Bloom and intake-quality forecasting is
+*already a Gulf commodity*: Saudi Arabia runs a 35-buoy monitoring network across ~3,500 km of
+coast (E25) inside a satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and TAQA already
+run AI intake-quality models that predict blooms **24–72 h ahead** (E27). We do not compete with
 that; we take its output — a probability, a lead time and a confidence — as one more Tier 0
-feed alongside satellite chl-a and the plant historian.
+feed alongside satellite chl-a and the plant historian. Nothing of ours is validated on Saudi
+water yet.
 
 **What BloomShield adds is the response decision.** A raw forecast does not tell a plant
 manager what to *do*, when to *start*, at *what* cost, or whether acting is worth it. The
@@ -55,6 +61,24 @@ the lead time)`, the cost of acting and being wrong (`C_fa`) and the cost of bei
 (`C_hit` vs `C_mit`), it decides **ACT vs WAIT** per action and drives forecast-aware adaptive
 pretreatment. That decision — and the FCI engine that prices both sides of it — is the
 product. There is **no forecast-accuracy claim anywhere in this system** (see §3, rule 7).
+
+**What the sensors are, measured (added v4.10).** The load-bearing input is the **intake
+fluorometer + thermistor** — the same one-pier daily chlorophyll + temperature package the champion
+onset model runs on (`machine learning/`); it is what makes the onset signal predictable (California
+pier lag-1 autocorrelation 0.83). A **land mask is mandatory** on every satellite detector (unmasked
+land pixels averaged 21.9 µg/L vs 0.21 at sea, and the Gulf box is 31% land). The **free-sensor
+sweep is closed**: wind, precipitation, Kd490, SPM and SMOS salinity were each tested and rejected
+(wind: 4-pier replication mean +0.0025 AUC, 2/4 sites; Kd490 p=0.702; SPM p=0.647; SMOS
+all-NaN at the coast) — no architecture or test doc may add them as inputs (see
+`machine learning/planning/ML_PLAN.md` §3). Sensors fail **channel-by-channel and silently**
+(Newport's chlorophyll channel has been blank since 2026-08-11 while its thermistor reports
+normally), so sensor **redundancy + channel monitoring** is a hard requirement, not a nice-to-have.
+Label truth in California comes from **CalHABMAP** (`HABs-NewportBeachPier`, same ERDDAP, weekly
+since ~2008): species-level cell counts + particulate domoic acid at our own pier — the real
+binary label (`machine learning/data_sources/CALHABMAP_SPECIES_TRUTH.md`). No equivalent cell-count
+series exists for Saudi water; the weekly microscopy protocol is what a pilot must create. (The
+named "NOAA HABSOOS" does not exist; the real NOAA system is **HABSOS**, a Gulf-of-America
+observing system, not a California per-site fluorescence label.)
 
 
 ---
@@ -85,7 +109,9 @@ safety case, interlocks and commissioning. Do not demo otherwise.
  [FORECAST feed]  ─┐   {lead time, P(reach intake), confidence}
  [Satellite/CMEMS] ├─►  INGEST ─►  NORMALISE ─┬─► FORECAST INGEST ─► alert  e.g. "8 h, P=62%"
  [Plant obs/logs] ─┘                          └─► EXPOSURE ENGINE ─► L(d) + confidence
- [In-situ surrogates: fluorescence-EEM, UV254, turbidity, chlorophyll-a -> TEP SURROGATES, NEVER "TEP sensor"]
+ [In-situ: intake chlorophyll-a + temperature — the load-bearing, measured inputs]
+ [TEP surrogates: fluorescence-EEM, UV254, turbidity, chlorophyll-a -> NEVER a "TEP sensor"]
+ [Satellite: LAND MASK MANDATORY before any box-mean or detector; chl = display/context, never a model input]
                                                      │
                                                      ▼
                                    FCI MODEL ──► C_hit, C_mit, C_fa per candidate response
@@ -115,14 +141,20 @@ safety case, interlocks and commissioning. Do not demo otherwise.
 4. **Degrades safely:** if inputs are stale or missing, the planner outputs `HOLD` and the
    baseline response continues; nothing is recommended on absent data.
 5. **Data minimisation:** derived aggregates leave the plant; raw historian exports do not.
-6. **Prediction is an input, not a claim.** The forecast layer consumes a third-party signal
-   (lead time + probability + confidence). If that feed is absent, stale or ungraded, the alert
-   layer degrades to the plant's own observations and says so; the decision layer still runs on
-   whatever `p` the surrogates and historian support.
-7. **No forecast-accuracy claim.** BloomShield publishes no HAB-forecast skill number — we hold
-   no verified marine-HAB skill figure. The ledger's forecast entries are graded **B/C** and
-   marked "re-verify before quoting" (E13, E27); the product's claim is on the *response
-   decision*, never on the forecast's hit rate.
+6. **Two probability sources, and we say which.** The alert's `p` may come from (a) **our own
+   measured onset model** — HistGradientBoosting on one pier's daily chlorophyll + temperature,
+   69.4% precision @ 55.8% recall, ROC-AUC 0.887 on a 572-day unseen holdout, 6 of 8 majors caught at the never-miss tier (7 of 8 with the ramp tier),
+   first warning ~7–12 days, one sudden-onset major missed (`machine learning/`) — or (b) a
+   third-party **event forecast** we consume (lead time + probability + confidence). If a feed is
+   absent, stale or ungraded, the alert layer degrades to the plant's own observations and says so;
+   the decision layer still runs on whatever `p` the surrogates and historian support. The onset
+   model is measured on **California** data only — **nothing is validated on Saudi water yet** —
+   and it is deployed at the same `p* ≈ 9%` cost threshold used below.
+7. **No third-party forecast-accuracy claim.** BloomShield publishes no *marine-HAB event-forecast*
+   skill number for any consumed feed — we hold no verified figure. The ledger's forecast entries
+   are graded **B/C** and marked "re-verify before quoting" (E13, E27). The skill we *do* claim is
+   our own onset model's measured holdout result (69.4% / 0.887, above); the product's claim is the
+   *response decision*, never a consumed forecast's hit rate.
 8. **Outcome logging closes the loop.** Every ACT/WAIT decision stores the `p` used, the `p*`
    applied, the action taken and the observed outcome, so the decision rule can be
    **retrospectively re-calibrated against real plant records** — the only calibration that
@@ -141,7 +173,8 @@ safety case, interlocks and commissioning. Do not demo otherwise.
 | Layer | Choice | Why |
 |---|---|---|
 | Ingestion | Python (xarray/cfgrib for CMEMS, pandas for plant CSVs) | Standard, free |
-| Exposure engine | Rule-based index from chl-a anomaly + turbidity, with a documented mapping | Explainable to an operator; ML only if it beats the rule |
+| Onset model (measured) | HistGradientBoosting on ONE pier's daily chlorophyll + temperature — 69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557 (572-day unseen holdout); 6 of 8 majors flagged at the never-miss tier (7 of 8 with the ramp tier), first warning ~7–12 d, DISPATCH 73%, ceiling ~79%, one sudden-onset major missed | The host training/demo layer (`machine learning/`); it has already beaten the rule, which stays only as the explainable fallback |
+| Exposure engine (FCI load index) | Rule-based index from chl-a anomaly + turbidity, with a documented mapping | Explainable to an operator for relaxing `L(d)` into the FCI/response layer |
 | FCI model | Python, closed-form terms + Monte-Carlo bands | Auditable arithmetic, not a black box |
 | Planner | Deterministic state machine (`CONTROLLER_SPEC.md`) | Testable; no ML in the safety path |
 | Replay/evidence | Append-only event log (SQLite/Parquet) | Retrospective reports must reproduce exactly |
@@ -173,6 +206,8 @@ possible ask for the first plant and the fastest path to the retrospective.
 
 | Failure | System behaviour | Operator experience |
 |---|---|---|
+| In-situ chlorophyll channel fails silently | channel-level QC flags it; the alert downgrades to a degraded-confidence state; the live temperature channel keeps the model running | sees which channel died (e.g. Newport chlorophyll blank since 2026-08-11 while temp still reports) |
+| Satellite product used without a land mask | detector refuses to run on unmasked land-adjacent pixels | never sees a "bloom" over a reservoir; the Gulf box is 31% land |
 | Satellite data gap / cloud cover | confidence drops; planner holds last known state and says so | sees a stale-data banner |
 | Plant records delayed | FCI marked PARTIAL; no savings claims | sees missing-terms list |
 | Surrogate sensor drift | cross-check against lab/records; if inconsistent, disable that input | sees degraded-confidence badge |

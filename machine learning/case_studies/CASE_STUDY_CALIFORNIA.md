@@ -39,18 +39,18 @@ The site is also a real analog of our target customer:
 | Precision (day-level, 9% operating point) | **69.4%** | flagged days are ~4× the 17% base rate |
 | Recall | **55.8%** | |
 | AUC | **0.887** | theoretical precision ceiling on this data ≈ 79% |
-| **Major blooms caught** | **8 of 8** | majors = ≥3 days above seasonal p90 in a 7-day window |
+| **Major blooms caught** | **6 of 8 at the never-miss (9%) tier** | 7 of 8 once the 4% ramp tier is included; **M2 (sudden onset) is the only true miss**. majors = ≥3 days above seasonal p90 in a 7-day window |
 | First-warning lead on majors | **4–21 days, median ~7–12** | v2.5 correction (see §6) |
 | DISPATCH (act-now) episode precision | **73%** (8 of 11) | CUSUM on the probability stream |
 | Dispatch lead on the 4 biggest events | **2–6 days** | |
 | Transfer, zero labels | **57.8% precision, 5.35× enrichment** | climatology + quantile-map to a second site (Scripps) with no target labels |
 
-The eight major events, verbatim from the analysis (peaks of 35–49 µg/L against a ~2 µg/L normal are Shuqaiq-class magnitudes):
+The eight major events, verbatim from the analysis — majors are defined **relative to the seasonal p90** (≥3 days above it in a 7-day window), so amplitudes vary: the three largest peak at 35–49 µg/L (Shuqaiq-class magnitudes against a ~2 µg/L normal) while M2/M5/M8 are low-amplitude crossings that still clear the p90 bar:
 
 | Event | Onset | Length | Peak chl (µg/L) | Caught |
 |---|---|---|---|---|
 | M1 | 2025-06-18 | 1d | 48.9 | ✅ |
-| M2 | 2025-07-09 | 4d | 2.0 | ✅ |
+| M2 | 2025-07-09 | 4d | 2.0 | ❌ **missed — the only true miss, at every tier** |
 | M3 | 2025-08-29 | 7d | 44.6 | ✅ (dispatch 6 d ahead) |
 | M4 | 2025-11-13 | 5d | 44.1 | ✅ (dispatch 3 d ahead) |
 | M5 | 2025-12-03 | 4d | 1.2 | ✅ |
@@ -60,7 +60,7 @@ The eight major events, verbatim from the analysis (peaks of 35–49 µg/L again
 
 ## 5. The cost-of-error design (why the numbers are shaped this way)
 
-False alarm ≈ **25k SAR** (a day of mild precaution). Missed major ≈ **250k+ per day**. Cost ratio 10:1 → optimal operating probability p* ≈ 9% → the system is *deliberately* sensitive. Consequences measured: WATCH never misses a major (8/8); DISPATCH filters that down to "right 3 times out of 4 when we say act now." One model, two operating points, no retraining.
+False alarm ≈ **25k SAR** (a day of mild precaution). Missed major ≈ **250k+ per day**. Cost ratio 10:1 → optimal operating probability p* ≈ 9% → the system is *deliberately* sensitive. Consequences measured: WATCH catches 6 of the 8 majors before onset (7 of 8 with the ramp tier; M2, a sudden-onset event, is the only true miss); DISPATCH filters that down to "right 3 times out of 4 when we say act now." One model, two operating points, no retraining.
 
 ## 6. What we tried and killed (the honest ledger)
 
@@ -82,10 +82,10 @@ Every negative was pre-registered with a kill-criterion and measured:
 
 ## 8. What California proves (and does not)
 
-**Proves:** the method — free public data + honest labeling + gradient boosting + cost-based alerting — reaches 69.4% precision with every major bloom caught and warnings landing days-to-weeks ahead, on data the model never saw. It also proves our discipline: we killed our own favorite ideas when the tests said no, and we publish the nulls.
+**Proves:** the method — free public data + honest labeling + gradient boosting + cost-based alerting — reaches 69.4% precision with **6 of 8 majors flagged before onset at the never-miss tier** (7 of 8 with the ramp tier) and warnings landing days-to-weeks ahead, on data the model never saw. It also proves our discipline: we killed our own favorite ideas when the tests said no, and we publish the nulls.
 
-**Does not prove:** Saudi performance. That is the running experiment — the same pipeline transplanted to a Ras Al Khair satellite-only box, validated against the documented 2008–09 Cochlodinium event and Kuwait's bloom catalog. Expected honest result: lower numbers (satellite-proxy labels), but the *existence* of the Saudi replication plus event-anchored validation is the transfer claim.
+**Does not prove:** Saudi performance — and that question is now **answered**: the same pipeline transplanted to a Ras Al Khair satellite-only box returned **no skill** at daily resolution (land-masked holdout AUC 0.545, below a 0.614 persistence baseline; the SST-lift result was retracted). It is a data-quality finding, not a geography finding: satellite daily coastal chlorophyll is noise-dominated (lag-1 autocorrelation 0.24 vs this pier's 0.83). The transfer claim is therefore **not** "the model works anywhere" but "a plant's own intake record is what makes it work." See `CASE_STUDY_SAUDI_GULF.md`.
 
 **The one-line summary:**
 
-> *On 100% free public data in California, BloomShield caught every major bloom in two years of blind testing, warned days-to-weeks ahead, called act-now correctly 3-of-4 times — and documented every idea that failed along the way.*
+> *On 100% free public data in California, BloomShield flagged 6 of 8 major blooms before onset (7 of 8 with the low-threshold ramp tier) across two years of blind testing, warned days-to-weeks ahead, called act-now correctly 3-of-4 times — and documented every idea that failed along the way, including the one major it missed.*

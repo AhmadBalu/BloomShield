@@ -13,9 +13,11 @@ Early warning for coastal water-quality operations (desalination intakes, aquacu
 ## Out-of-sample performance (572-day holdout, unseen)
 - Precision 69.4% @ recall 55.8% (operating point 9%)
 - ROC-AUC 0.887, PR-AUC 0.557
-- Major bloom events (≥3 days above seasonal p90): 8/8 caught, median first-warning lead ~7–12 days
+- Major bloom events (≥3 days above seasonal p90): **6 of 8** flagged before onset at the never-miss
+  (WATCH, 9%) tier, median first-warning lead ~7–12 days; **7 of 8** once the 4% ramp tier is included
 - DISPATCH episodes: 73% precision (8/11), lead 2–6 days on the four largest events
-- One sudden-onset major missed; theoretical ceiling on this data ≈ 79%
+- **M2 (sudden onset) is the only true miss** — it is not flagged by any tier. M8 is missed at 9% but
+  caught 13 days ahead by the 4% ramp tier. Theoretical ceiling on this data ≈ 79%
 
 ## Features
 chl lags (1,2,3,5,7,14,30,60d) · rolling mean/max (7/30/90d) · ratio-to-30d-mean · 7/14-day slopes · water temp + 7-day temp drop · seasonal z-score vs calendar-month climatology · day-of-year sin/cos
@@ -32,7 +34,11 @@ Same-site retraining assumed. Zero-label transfer to a new site: climatology + q
 ## Limitations & ethics
 - Trained on ONE site's proxy label (fluorescence ≠ biomass ≠ operational impact); species-blind (chl can't tell harmful from harmless blooms)
 - Not a safety system: advisory only, never a write-path into plant control
-- Performance on Saudi waters not yet measured (satellite-only replication in progress; expected AUC 0.80–0.85)
+- **Saudi waters: not validated.** The satellite-only replication is **complete and returned no skill** at daily
+  resolution: land-masked holdout AUC **0.545**, while a plain persistence baseline scores **0.614** and beats it.
+  Root cause is data quality, not geography — Gulf satellite daily chlorophyll is noise-dominated (lag-1
+  autocorrelation 0.24 vs the in-situ pier's 0.83). In-situ station data is the load-bearing input; no satellite
+  product is. Details and the retracted SST-lift claim: `case_studies/CASE_STUDY_SAUDI_GULF.md`.
 - Red Sea chlorophyll algorithms require the Brewin 2015 regional correction
 
 ## Reproducibility

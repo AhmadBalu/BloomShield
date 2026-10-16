@@ -1,13 +1,23 @@
-# BloomShield v4 — MiyahThon Plan
-## Track, schedule, deliverables, and the framing that fits a v4 (software-only) entry
+# BloomShield v5 — MiyahThon Plan
+## Track, schedule, deliverables, and the framing that fits a v5 (software-only, decision-layer) entry
 
-**Date:** Oct 10, 2026 · **Status:** v4 · **Verified schedule (SWIC):** Digital bootcamp Sep 13–17 ·
+**Date:** Oct 10, 2026 · **Status:** v5 (Oct 16, 2026) · **Verified schedule (SWIC):** Digital bootcamp Sep 13–17 ·
 Riyadh in-person Oct 6–8 · Rabigh Oct 13–15 · shortlist Oct 22 · prototype phase Oct 25 – Nov 30 ·
 final hackathon, Jeddah, Dec 14–16.
 
 **⚠ Date discrepancy:** a second SWIC page shows finalists Nov 20 and the hackathon **Dec 8–10**
 with ceremonial close Dec 10. **Confirm in writing with SWIC before booking anything.**
 (Note: the team also has AquaSentinel commitments around Dec 8–10 — resolve the clash early.)
+
+---
+
+> **v5 note (2026-10-16).** The measured evidence is the California onset model: **69.4%
+> precision @ 55.8% recall, ROC-AUC 0.887, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier)**, on a 572-day unseen
+> holdout (`../machine learning/bloom-onset-poc/POC_REPORT.md`). **Nothing is validated on Saudi
+> water yet** (satellite-only Gulf replication = NO-SKILL) — the honest line is a station's own
+> **12–24 months of records**. The product is the **decision layer** (free audit → Monitor
+> subscription → success fee per validated catch → fleet licence); sensing is the customer's
+> optional capital decision, not our offering.
 
 ---
 
@@ -93,9 +103,9 @@ Use `../pitch/PITCH_DECK.md` §4 verbatim, plus these competition-specific ones:
 | Question | Answer |
 |---|---|
 | *"This is a water competition — where's the engineering?"* | "The engineering is the decision system: bloom-load indexing, a cost model with error bands, and a deterministic controller with a no-oxidant safety guardrail. The unit processes it sequences are already engineered in the plants — we make them respond on time." |
-| *"What have you measured yourself?"* | "Nothing physical — and we won't pretend otherwise. What we have is verified third-party evidence, a prototype that runs on real historical bloom data, and a measurement protocol ready for the first plant that gives us records." |
+| *"What have you measured yourself?"* | "Nothing physical — and we won't pretend otherwise. What we *have* measured is the onset model on real historical bloom data: **69.4% precision @ 55.8% recall, ROC-AUC 0.887, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier)**, on a 572-day unseen holdout (California); DISPATCH (CUSUM) episode precision 73%. It is **not** validated on Saudi water yet — our satellite-only Gulf test returned **NO-SKILL** — so the honest test is a station's own 12–24 months of records. Plus verified third-party evidence and a measurement protocol ready for the first plant that gives us records." |
 | *"What's the national benefit?"* | "Resilience: Saudi plants are the world's largest desalinated-water producers; a bloom-induced outage is a water-security event, not just an OPEX line. Our layer is a cheap insurance policy that produces a documented record during abnormal events." |
-| *"How is this different from the AI-startup entry?"* | "They predict; we decide and act. Our demo takes a raw forecast, adds a lead time and a probability, and thresholds it against the cost of a false alarm versus the cost of being hit — then picks the method. And we've written down what would prove us wrong." |
+| *"How is this different from the AI-startup entry?"* | "They forecast; we decide and time the response. Our own onset model is measured (69.4% precision / AUC 0.887 on a 572-day unseen holdout), and the demo takes that signal, adds a lead time and a probability, and thresholds it against the cost of a false alarm versus the cost of being hit — then picks the method, advisory only. And we've written down what would prove us wrong." |
 | *"The forecast already says a bloom is coming — why do we need you?"* | "Because a forecast isn't a decision. Ours adds a lead time, a probability, and a rule: act when the hit is more likely than the false-alarm/hit ratio. In the demo the bloom is ~8 h out at P = 62% and the layer says pre-dose; drag P below ~9% (while R ≥ 9) and it flips to wait. That flip point is auditable." |
 
 ---

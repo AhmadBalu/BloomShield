@@ -14,6 +14,8 @@
 
 This site is a **California demonstration** of that pipeline — real piers, real satellite, real public data — because we have 13 years of clean records there. Saudi gets the same architecture once an intake sensor exists.
 
+**It is live and public:** **bloom-shield.com** serves the landing page at `/` and this operational plant panel at **/Live**. The app itself binds to loopback only; Apache is the public face (systemd unit `bloomshield` — see `webapp/DEPLOY.md`).
+
 ---
 
 ## 2. The four tabs
@@ -41,7 +43,7 @@ This is **display and context**, not prediction. It answers "is anything visible
 - **Orange circles** = detected bloom patches (a group of ≥4 contiguous high pixels)
 - **Dark dashed lines** = 72-hour projected drift path, with a shaded uncertainty band — **display only**, transport was tested and falsified
 - **Small dots** = the background chlorophyll field, shown so you can see the field a patch sits in
-- **The button row** = pick a date; "all passes (90 d)" shows everything in the window
+- **The history slider + button row** = jump to any archived year **2019–2026** (land-masked, same detector as the live view), or forward to "past 90 d"; then pick a specific pass date. The archived years are the frozen per-year bundles — the slider's forward stop is the live view
 - **Seasonal context strip** (under the map) = mean chlorophyll per month in this box. **This is the panel that explains an empty map.** If you present in October, the box is at its annual minimum (~0.2 µg/L). March–April is the bloom season (means 1.1–1.4, peaks ~20)
 
 **Two rules this map follows, learned the hard way:**
@@ -120,6 +122,9 @@ ssh -L 3000:localhost:3000 root@<vps-ip>
 # then open http://127.0.0.1:3000
 ```
 
+In production it is already deployed: Apache proxies **bloom-shield.com** to the loopback app
+(systemd unit `bloomshield`), so `/` and `/Live` are reachable publicly — see `webapp/DEPLOY.md`.
+
 **30-second demo script:**
 1. Overview → point at the **tier badge** and the **9% threshold line** on the onset histogram
 2. Say: *"the model says 1.6% today, so we do nothing. In August 2026 it said high, and the plant would have had 7–12 days."*
@@ -138,7 +143,7 @@ ssh -L 3000:localhost:3000 root@<vps-ip>
 - **Precision / recall** — of the days we warned, how many bloomed / of the blooms, how many we warned
 - **CUSUM** — a running-sum detector that catches slow drift; our fast-response layer
 - **Tier** — QUIET / WATCH / PREPARE / ACT, the decision output
-- **p\*** — the probability where acting becomes cheaper than not acting. Ours ≈ **9%** (from a cost–loss model: unprepared event ≈ SAR 897k vs false alarm 25k)
+- **p\*** — the probability where acting becomes cheaper than not acting. Ours ≈ **9%** (from a cost–loss model: unprepared event ≈ SAR 897k vs false alarm 25k; **valid only while the cost ratio R ≥ 9** — the R-condition is never dropped when this number is quoted)
 - **Holdout** — the final 572 days the model never saw during training. All quoted scores come from there
 
 ---

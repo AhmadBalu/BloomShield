@@ -12,6 +12,23 @@
 > deleted (git history preserves them). Ledger entries **E53/E54 are struck** as
 > **RETRACTED/RETIRED v4.9**; forbidden claims **#16/#17 remain in force**.
 
+> **Current state (2026-10-15) — read this before quoting any number.** The working model, the live
+> website and every measured figure now live **outside this doc set**:
+> - **`machine learning/`** is the **source of truth** for every ML number (champion, holdout
+>   metrics, nulls, closed sensor sweep). Start at `machine learning/planning/ML_PLAN.md` and
+>   `machine learning/MODEL_CARD.md`.
+> - The product is **public**: **bloom-shield.com** serves the landing page at `/` and the
+>   operational plant panel at **/Live** (overview / map with a 2019–2026 history slider / bloom
+>   history / plant view). Operations in `../webapp/DEPLOY.md`.
+> - **Measured champion:** HistGradientBoosting on ONE pier's daily chlorophyll + temperature —
+>   **69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557** on a **572-day unseen
+>   holdout**; 6 of 8 majors flagged at the never-miss tier (7 of 8 with the ramp tier), first warning ~7–12 days, DISPATCH 73%, one sudden-onset major
+>   missed, ceiling ~79%.
+> - **Saudi/Gulf:** the satellite-only replication is an honest **no-skill** result (land-masked
+>   holdout AUC **0.545**; persistence 0.614 beats it; 31% of the box is land). The **intake
+>   fluorometer** — not any satellite product — is the load-bearing sensor. **Nothing is validated
+>   on Saudi water yet.**
+
 > **Revision note.** This index is at **v4.4 (Oct 12, 2026)**. The `v4.1`/`v4.2` labels below are historical change-log markers (when each change landed), kept as a record.
 >
 > **v4.5 sweep (de-foreignisation).** Foreign, single-country material was removed from every
@@ -88,7 +105,7 @@ v4/
 ├── regulatory/REGULATORY.md       ← KSA permits, data-sharing, chemical & discharge rules
 ├── risk/RISK_REGISTER.md          ← rescored risks with owners + triggers
 ├── test_plan/TEST_PLAN.md         ← bench-free validation: simulation + pilot protocol
-├── figures/                       ← 9 generated SVG figures (fig01–fig09); see figures/README.md
+├── figures/                       ← generated SVG figures (fig01–fig14 + intake-types.svg); see figures/README.md
 ├── pitch/
 │   ├── EXECUTIVE_SUMMARY.md       ← one-page, for a plant manager or a judge
 │   ├── PITCH_DECK.md              ← slide-by-slide deck plan + judge Q&A
@@ -97,6 +114,10 @@ v4/
 │   └── PROMPT_JUDGES.md           ← AI prompt: 12-slide judge deck ("claim · evidence · falsifier")
 └── competition/MIYAHTHON_PLAN.md  ← track choice, schedule, deliverables, Q&A
 ```
+
+**Outside this `docs/` tree:** **`machine learning/`** holds the working model and is the **source
+of truth for every number** (this doc set points to it rather than keeping a second copy); the
+**`webapp/`** folder holds the **live** Next.js site at bloom-shield.com (`webapp/DEPLOY.md`).
 
 ---
 
@@ -143,6 +164,9 @@ v4/
 | Claim | Status |
 |---|---|
 | Problem is real and evidenced | **A/B** — verified news + peer-reviewed chemistry; no plant-level $ breakdown in public |
+| The onset model works on California | **MEASURED** — 69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557 on a 572-day unseen holdout; 6 of 8 majors flagged at the never-miss tier (7 of 8 with the ramp tier), first warning ~7–12 days, DISPATCH 73%, one sudden-onset major missed; ceiling ~79% (`machine learning/`) |
+| Saudi/Gulf satellite-only onset | **NO SKILL (measured)** — land-masked holdout AUC 0.545; persistence 0.614 beats it; 31% of the box was land. The in-situ intake sensor is load-bearing; **nothing validated on Saudi water yet** |
+| The product is live | **PUBLIC** — bloom-shield.com (`/` landing, `/Live` plant panel); systemd unit `bloomshield` |
 | TEP survives conventional pretreatment | **A** — full-scale data |
 | Saudi already monitors + forecasts | **B/C** — 35 smart buoys (NCEC); SWCC/ACWA/TAQA AI forecasts 24–72 h (E25–E27). **Do not pitch prediction.** |
 | The industry-standard five responses | **B** — IOC/UNESCO–IDA Guide No. 78, page-cited per option (E30–E37). Consensus manual → B, not A (regraded v4.2) |

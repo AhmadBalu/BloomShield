@@ -1,7 +1,7 @@
-# BloomShield v4 — Go-To-Market
+# BloomShield v5 — Go-To-Market
 ## How a 4-person student team gets one plant to say yes
 
-**Date:** Oct 10, 2026 · **Status:** v4
+**Date:** Oct 10, 2026 · **Status:** v5 (Oct 16, 2026)
 
 ---
 
@@ -11,6 +11,12 @@
 it consumes the forecast the plant already gets and decides **which** response, **when**, and at
 **what confidence**. We are a prediction-and-decision layer: we predict the site's seasonal bloom risk and consume the event forecast the Gulf already produces 24–72 h ahead
 (E25–E27), so we sell the decision *downstream* of that forecast, not the forecast itself.
+
+**What backs it (measured, and its boundary):** the onset model is measured at **69.4% precision
+@ 55.8% recall, ROC-AUC 0.887**, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier), on a 572-day unseen holdout
+(`../machine learning/bloom-onset-poc/POC_REPORT.md`); DISPATCH (CUSUM) episode precision 73%.
+It is **not** validated on Saudi water yet — the satellite-only Gulf replication returned
+**NO-SKILL** — so the honest test is a station's own **12–24 months** of records.
 
 We are four CS students. We have no product reference, no installed base, no sales team, and
 no right to ask for raw operational data. Every realistic path starts with **a human
@@ -24,7 +30,7 @@ introduction** and a **cheap, checkable first deliverable**.
    40 named targets            →  12 conversations        →  3 data conversations
    (plants + corporates)           (30-min, pain-focused)     (NDA + records)
                                                                       │
-   1 paid/subsidised P0  ←  1 pilot LOI  ←  1 retrospective draft  ←──┘
+   1 free P0 audit  ←  1 pilot LOI  ←  1 retrospective draft  ←───────┘
    (Bloom-Cost Retrospective)                    (from public data, on us)
 ```
 
@@ -68,8 +74,10 @@ collect names and roles, not brochures.
   software benchmarks.
 - **Never lead with the subscription.** Lead with the retrospective. The subscription is the
   consequence of them believing the number.
-- **Offer share-of-savings (P3) whenever procurement says "no budget."** It converts a budget
-  objection into a measurement problem — which is our strength.
+- **Offer the success fee (P4) whenever procurement says "no budget."** It converts a budget
+  objection into a measurement problem — which is our strength. The ladder above the free audit
+  is **Monitor subscription (P1) → success fee per validated catch (P4) → fleet licence**;
+  sensing (P3) is only ever the customer's own optional capital decision.
 - Say the ceiling out loud to judges; say nothing about ceiling to plant managers (they do not
   care how big our business can get — only what the plant saves this season).
 
