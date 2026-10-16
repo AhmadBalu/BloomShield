@@ -32,6 +32,9 @@ browser → Cloudflare (TLS, proxy)
 systemctl status bloomshield
 tail -f /var/log/bloomshield-app.log
 
+# after changing the MODEL: regenerate the browser payload from the trainer first
+python3 "../machine learning/bloom-onset-poc/train_champion.py"
+
 # after changing any code: rebuild, then restart the service
 cd "/root/bloomshield Latest/webapp"
 npx tsc --noEmit -p tsconfig.json      # type check
