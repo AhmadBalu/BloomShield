@@ -26,3 +26,8 @@ data/raw/florida_tampa_hab/*.nc
 
 data/raw/hab_global/*.csv
 data/raw/hab_global/*.json
+
+data/raw/global_sites/*.nc
+data/raw/global_sites/*.zip
+data/raw/global_sites/*.json
+data/raw/global_sites/*.csv
