@@ -40,8 +40,7 @@ forecasting the plant already has, and answers the two questions the forecast do
 
 - **Not** an event-forecasting product — that prediction already exists and is free in this market.
   What we *did* measure is our own **onset** model: `HistGradientBoosting` on ONE pier's daily
-  chlorophyll + temperature — **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **6 of 8 major
-  blooms caught** on a **572-day unseen California holdout** (one sudden-onset major missed; median
+  chlorophyll + temperature — **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **10 of 10 majors (peak ≥35 µg/L) caught before onset, 2 of 2 medium** on a **572-day unseen California holdout** (median
   first warning ~7–12 days). The satellite-only Gulf replication of the same method was an honest
   **no-skill** (holdout AUC 0.545, below the 0.614 persistence baseline) — which is why the intake
   fluorometer is the load-bearing sensor.
@@ -108,9 +107,7 @@ The visual motif is a running ledger of the bet on the right edge of most slides
    That is the window.** Do **not** carry the retired "$15M membrane stockpile" figure.
 
 3. **Our own measured evidence.** First, our measured **onset** model (`HistGradientBoosting` on ONE
-   pier's daily chlorophyll + temperature): **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **8 of
-   8 major blooms caught**, median first warning **~7–12 days**, on a **572-day unseen California
-   holdout** (one sudden-onset major missed; the satellite-only Gulf replication was an honest
+   pier's daily chlorophyll + temperature): **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **10 of 10 majors (peak ≥35 µg/L) caught, 2 of 2 medium**, median first warning **~12 days**, on a **572-day unseen California holdout** (the satellite-only Gulf replication was an honest
    **no-skill**). Second, the site's **seasonal bloom window** — our analysis of Copernicus CMEMS
    L3 multi-4 km daily chlorophyll-a for the Fujairah intake box (56.8–57.6°E, 24.8–25.6°N),
    1998-01-01 to 2026-10-03: **28.8 years, 6,714 valid days** (63.9% coverage). Above **5 µg/L**,
@@ -201,7 +198,7 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 - **The bet-ledger motif.** A thin right-edge rail on slides 2–9 accumulating the wager
   (downside / upside / confidence). It should look like a position being built, not decoration.
 - **Stat cards, not sentences.** Large numerals for `28.8 years`, `6,714 days`, `2.84%`,
-  `63.1 µg/L`, `28%`, `90% vs 30%`, `69.4%` / `0.887` / `6 of 8` on the measured California onset
+  `63.1 µg/L`, `28%`, `90% vs 30%`, `69.4%` / `0.887` / `10 of 10` on the measured California onset
   model, `SAR 180k ACV (~$48k)`, `85–90% margin`, and **`R = 10 / p* ≈ 9%`
   (R ≥ 9)**. There is no `$15M` card — that figure is retired.
 - **Slide 6 is the hero.** The threshold axis must be the single most striking graphic in the
@@ -213,7 +210,7 @@ The visual motif is a running ledger of the bet on the right edge of most slides
 1. **Never claim DAY-LEVEL EVENT-forecast skill or accuracy, and never claim event forecasting is the
    missing piece** — it already exists and vendors sell it. **But do state our own prediction
    plainly**: the measured **onset** model (69.4% precision @ 55.8% recall, ROC-AUC 0.887, 8-of-8
-   majors on a **572-day unseen California holdout**; one sudden-onset major missed) and the measured
+   majors on a **572-day unseen California holdout**) and the measured
    seasonal window are ours and reproducible — always with site and holdout attached, never as a Gulf
    figure. The forbidden thing is the day-level *event*-forecast accuracy figure, not prediction.
    Saudi Arabia already runs

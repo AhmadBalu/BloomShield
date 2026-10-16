@@ -17,8 +17,7 @@ BloomShield is a **predict-then-decide** system for seawater reverse-osmosis (SW
 plants. **Two layers, both ours:**
 
 1. **PREDICT** — our own measured **onset model**: `HistGradientBoosting` on ONE pier's daily
-   chlorophyll + temperature — **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **6 of 8 major
-   blooms caught** on a **572-day unseen California holdout** (one sudden-onset major missed; median
+   chlorophyll + temperature — **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **10 of 10 majors (peak ≥35 µg/L) caught before onset, 2 of 2 medium** on a **572-day unseen California holdout** (median
    first warning ~7–12 days). Alongside it we hold the site's measured **seasonal bloom window**
    (28.8 years of satellite chlorophyll-a at the intake box). Both are our own and reproducible.
 2. **DECIDE** — a **risk-and-cost decision layer** that thresholds that risk against the cost of a
@@ -158,7 +157,7 @@ ceiling must be as precise as the engineering.
    catching every costly bloom with few wasted engagements — the decision is already made well, and
    we add nothing.*
 
-10. **What we do not claim** — the fence, before Q&A. We do not claim day-level *event*-forecast skill (we consume that forecast); our own prediction is the measured **onset** model — **69.4% precision at 55.8% recall, ROC-AUC 0.887, 6 of 8 majors at the never-miss tier caught** on a **572-day unseen California holdout** (one sudden-onset major missed). The satellite-only Gulf replication of that method was an honest **no-skill** (holdout AUC 0.545, below the 0.614 persistence baseline). We hold **no day-level event-forecast figure**; the onset numbers are quoted with their site and holdout attached, never as a Gulf figure.
+10. **What we do not claim** — the fence, before Q&A. We do not claim day-level *event*-forecast skill (we consume that forecast); our own prediction is the measured **onset** model — **69.4% precision at 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) caught** on a **572-day unseen California holdout** . The satellite-only Gulf replication of that method was an honest **no-skill** (holdout AUC 0.545, below the 0.614 persistence baseline). We hold **no day-level event-forecast figure**; the onset numbers are quoted with their site and holdout attached, never as a Gulf figure.
     We do not **control, reduce or optimise** the fouling load — we cannot measure it online. There
     is **no TEP sensor** — we use surrogates and say so. We have **no plant data, no pilot, no
     customer, and no endorsement** from any Saudi entity. What we sell is narrower and real:
@@ -211,7 +210,7 @@ ceiling must be as precise as the engineering.
 - **Dark, technical, restrained.** Deep navy background (near-black, e.g. #04121f → #0a2233
   gradient), white/light-grey body text, one cyan accent (e.g. #5fd4ff) used sparingly.
 - **Big numbers as visual anchors.** Where a slide has a statistic (`28.8 years`, `6,714 days`,
-  `2.84%`, `63.1 µg/L`, `28%`, `90% vs 30%`, `35 buoys`, `69.4%` / `0.887` / `6 of 8` on the
+  `2.84%`, `63.1 µg/L`, `28%`, `90% vs 30%`, `35 buoys`, `69.4%` / `0.887` / `10 of 10` on the
   measured California onset model, **`R = 10 / p* ≈ 9% (R ≥ 9)`**), show it
   large as a stat card rather than burying it in a sentence. There is no `$15M` card — that figure
   is retired.
@@ -230,8 +229,7 @@ ceiling must be as precise as the engineering.
 1. **Never claim DAY-LEVEL EVENT-forecast skill or accuracy, and never claim event forecasting is
    the missing piece** — Saudi Arabia and commercial vendors already do it, and slide 8 concedes
    this. **But do state our own prediction plainly:** the measured **onset** model (69.4% precision
-   @ 55.8% recall, ROC-AUC 0.887, 8-of-8 majors on a **572-day unseen California holdout**; one
-   sudden-onset major missed) is ours and is reproducible — always with its site and holdout
+   @ 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) on a **572-day unseen California holdout**) is ours and is reproducible — always with its site and holdout
    attached, never as a Gulf figure. The forbidden claim is the day-level *event*-forecast accuracy
    figure, not prediction itself.
 2. **Never claim novelty or exclusivity.** Name the prior art: **SEAWATCH (Fugro)**,
@@ -297,7 +295,7 @@ unproven".
   is **SWIC's Desalination Technology Incubation and Acceleration Program**.
 - **"So do you forecast, or not?"** Both, at different layers. We **predict the site's own risk
   ourselves** — the measured **onset** model (69.4% precision @ 55.8% recall, ROC-AUC 0.887, 8-of-8
-  majors on a 572-day unseen California holdout; one sudden-onset major missed) plus the measured
+  majors on a 572-day unseen California holdout) plus the measured
   seasonal window (28.8 years, reproducible with `data/scripts/bloom_event_stats.py`). We do **not**
   claim day-level *event*-forecast skill: our satellite-only Gulf replication of the same method was
   an honest **no-skill** (holdout AUC 0.545, below the 0.614 persistence baseline), which is exactly

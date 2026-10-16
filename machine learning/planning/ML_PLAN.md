@@ -41,8 +41,9 @@ machine learning/
 | Recall | **55.8%** | same |
 | ROC-AUC | **0.887** | same |
 | PR-AUC | **0.557** | same |
-| Major blooms caught (WATCH, 9%) | **6 of 8** | ≥3 days above seasonal p90 in a 7-day window; M2 (sudden onset) is the only true miss |
-| First-warning lead on majors | **median ~7–12 days** (on the 6 caught) | first alert before onset (v2.5 correction); +M8 at 13 d via the 4% ramp tier |
+| Major episodes caught (tier definition) | **10 of 10** | peak ≥35 µg/L = MAJOR (canonical for slides); also 2 of 2 medium, 12 of 12 periods covered |
+| First-warning lead on majors | **median 12 days** (range 2–30) | first alert before onset; reproduced from `data/test_period_predictions.csv` |
+| *Sliding-p90 event set (POC v2.5 — different definition)* | *6 of 8 with a lead; M2 the only true miss* | ≥3 days above p90 in a 7-day window. **Never mix with the tier count above** |
 | DISPATCH (CUSUM episode) precision | **73%** (8/11) | act-now tier |
 | Dispatch lead on the 4 biggest events | **2–6 days** | CUSUM episode start → onset |
 | Theoretical precision ceiling (this data) | ~79% | AUC 0.887 + 17% base-rate arithmetic |

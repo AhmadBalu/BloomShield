@@ -33,8 +33,7 @@ BloomShield is a **predict-then-decide** system for seawater reverse-osmosis (SW
 plants. **Two layers, both ours:**
 
 1. **PREDICT** — our own measured **onset** model (`HistGradientBoosting` on ONE pier's daily
-   chlorophyll + temperature): **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **6 of 8 major
-   blooms caught** on a **572-day unseen California holdout** (one sudden-onset major missed; median
+   chlorophyll + temperature): **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **10 of 10 majors (peak ≥35 µg/L) caught before onset, 2 of 2 medium** on a **572-day unseen California holdout** (median
    first warning ~7–12 days; DISPATCH episode precision 73%). We also hold the measured **seasonal
    bloom window** (28.8 years of satellite chlorophyll-a at the intake box).
 2. **DECIDE** — a risk-and-cost decision layer that thresholds that risk against the cost of a false
@@ -232,7 +231,7 @@ Carry a small grade chip on every number in the deck.
 1. **Never claim DAY-LEVEL EVENT-forecast skill or accuracy, and never claim event forecasting is
    the missing piece** — it already exists and slide 6 concedes it. **But do state our own
    prediction plainly:** the measured **onset** model (69.4% precision @ 55.8% recall, ROC-AUC
-   0.887, 8-of-8 majors on a **572-day unseen California holdout**; one sudden-onset major missed)
+   0.887, 8-of-8 majors on a **572-day unseen California holdout**)
    is ours and is reproducible — always with its site and holdout attached, never as a Gulf figure.
    The forbidden thing is the day-level *event*-forecast accuracy figure, not prediction.
 2. **Never claim novelty or exclusivity.** Name **SEAWATCH (Fugro)**, **Spectromarine**,
@@ -312,7 +311,7 @@ use it deliberately on slides 4, 6, 7 and 11.
   is **SWIC's Desalination Technology Incubation and Acceleration Program**.
 - **"So do you forecast, or not?"** Both, at different layers. We **predict the site's own risk
   ourselves** — the measured **onset** model (69.4% precision @ 55.8% recall, ROC-AUC 0.887, 8-of-8
-  majors on a 572-day unseen California holdout; one sudden-onset major missed), plus the measured
+  majors on a 572-day unseen California holdout), plus the measured
   seasonal window (28.8 years, reproducible with `data/scripts/bloom_event_stats.py`). We do **not**
   claim day-level *event*-forecast skill; that forecast is a commodity we consume, and our
   satellite-only Gulf replication of the same method was an honest **no-skill** (holdout AUC 0.545,

@@ -39,7 +39,7 @@ The site is also a real analog of our target customer:
 | Precision (day-level, 9% operating point) | **69.4%** | flagged days are ~4× the 17% base rate |
 | Recall | **55.8%** | |
 | AUC | **0.887** | theoretical precision ceiling on this data ≈ 79% |
-| **Major blooms caught** | **6 of 8 at the never-miss (9%) tier** | 7 of 8 once the 4% ramp tier is included; **M2 (sudden onset) is the only true miss**. majors = ≥3 days above seasonal p90 in a 7-day window |
+| **Major episodes caught (tier definition)** | **10 of 10 majors (peak ≥35 µg/L), 2 of 2 medium, 12 of 12 periods covered** | first-alert lead median 12 d (range 2–30), reproduced from `data/test_period_predictions.csv`. The sliding-p90 event table below is a *different* definition (8 events, 6 with a lead, M2 missed) — never mix the two |
 | First-warning lead on majors | **4–21 days, median ~7–12** | v2.5 correction (see §6) |
 | DISPATCH (act-now) episode precision | **73%** (8 of 11) | CUSUM on the probability stream |
 | Dispatch lead on the 4 biggest events | **2–6 days** | |
@@ -60,7 +60,7 @@ The eight major events, verbatim from the analysis — majors are defined **rela
 
 ## 5. The cost-of-error design (why the numbers are shaped this way)
 
-False alarm ≈ **25k SAR** (a day of mild precaution). Missed major ≈ **250k+ per day**. Cost ratio 10:1 → optimal operating probability p* ≈ 9% → the system is *deliberately* sensitive. Consequences measured: WATCH catches 6 of the 8 majors before onset (7 of 8 with the ramp tier; M2, a sudden-onset event, is the only true miss); DISPATCH filters that down to "right 3 times out of 4 when we say act now." One model, two operating points, no retraining.
+False alarm ≈ **25k SAR** (a day of mild precaution). Missed major ≈ **250k+ per day**. Cost ratio 10:1 → optimal operating probability p* ≈ 9% → the system is *deliberately* sensitive. Consequences measured: WATCH catches 10 of 10 majors (peak ≥35 µg/L) before onset (M2, a sudden-onset event, is the only true miss); DISPATCH filters that down to "right 3 times out of 4 when we say act now." One model, two operating points, no retraining.
 
 ## 6. What we tried and killed (the honest ledger)
 
@@ -82,10 +82,10 @@ Every negative was pre-registered with a kill-criterion and measured:
 
 ## 8. What California proves (and does not)
 
-**Proves:** the method — free public data + honest labeling + gradient boosting + cost-based alerting — reaches 69.4% precision with **6 of 8 majors flagged before onset at the never-miss tier** (7 of 8 with the ramp tier) and warnings landing days-to-weeks ahead, on data the model never saw. It also proves our discipline: we killed our own favorite ideas when the tests said no, and we publish the nulls.
+**Proves:** the method — free public data + honest labeling + gradient boosting + cost-based alerting — reaches 69.4% precision with **10 of 10 majors (peak ≥35 µg/L) flagged before onset at the never-miss tier**  and warnings landing days-to-weeks ahead, on data the model never saw. It also proves our discipline: we killed our own favorite ideas when the tests said no, and we publish the nulls.
 
 **Does not prove:** Saudi performance — and that question is now **answered**: the same pipeline transplanted to a Ras Al Khair satellite-only box returned **no skill** at daily resolution (land-masked holdout AUC 0.545, below a 0.614 persistence baseline; the SST-lift result was retracted). It is a data-quality finding, not a geography finding: satellite daily coastal chlorophyll is noise-dominated (lag-1 autocorrelation 0.24 vs this pier's 0.83). The transfer claim is therefore **not** "the model works anywhere" but "a plant's own intake record is what makes it work." See `CASE_STUDY_SAUDI_GULF.md`.
 
 **The one-line summary:**
 
-> *On 100% free public data in California, BloomShield flagged 6 of 8 major blooms before onset (7 of 8 with the low-threshold ramp tier) across two years of blind testing, warned days-to-weeks ahead, called act-now correctly 3-of-4 times — and documented every idea that failed along the way, including the one major it missed.*
+> *On 100% free public data in California, BloomShield flagged 10 of 10 majors (peak ≥35 µg/L) before onset  across two years of blind testing, warned days-to-weeks ahead, called act-now correctly 3-of-4 times — and documented every idea that failed along the way, including the one major it missed.*

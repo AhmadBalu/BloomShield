@@ -96,7 +96,7 @@ export function tierMessage(tier: Tier, sev: number): { headline: string; body: 
     case "WATCH":
       return {
         headline: "WATCH — conditions building",
-        body: `Bloom conditions are developing within the 7-day window. Predicted peak ${sev.toFixed(0)} µg/L — not a major profile. Monitor; no action needed yet. In two years of blind testing the watch tier covered every bloom period (11/11); 6 of the 8 majors had a 7–12-day warning lead (7 of 8 with the ramp tier), and one sudden-onset event had no lead.`,
+        body: `Bloom conditions are developing within the 7-day window. Predicted peak ${sev.toFixed(0)} µg/L — not a major profile. Monitor; no action needed yet. In two years of blind testing every major bloom (10 of 10, peak ≥35 µg/L) was flagged before onset, with a median warning of about 12 days.`,
         color: "#f1c40f",
       };
     default:

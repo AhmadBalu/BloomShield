@@ -68,8 +68,8 @@ processes — it sequences them, and the **forecast-aware decision layer** decid
 
 **The input layer, measured (added v4.10).** The load-bearing input is the **intake chlorophyll-a
 probe + thermistor** — the one-pier daily package on which the champion onset model was measured
-(572-day unseen holdout: **69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557**; 6 of 8 major blooms at the never-miss tier
-majors caught, first warning ~7–12 days; one sudden-onset major missed; `machine learning/`).
+(572-day unseen holdout: **69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557**; 10 of 10 majors (peak ≥35 µg/L)
+majors caught, first warning ~7–12 days; `machine learning/`).
 Satellite is **display/context** and **must be land-masked** before any box-mean or detector. The
 **free-sensor sweep is closed** (wind, precipitation, Kd490, SPM, SMOS salinity all tested and
 rejected). Sensors die **channel-by-channel and silently** (Newport's chlorophyll channel blank

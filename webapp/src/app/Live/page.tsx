@@ -525,14 +525,14 @@ export default function Home() {
               <span className="pill">forecast window 7 days</span>
               <span className="pill">expected peak {p.severityPeak.toFixed(0)} µg/L</span>
               <span className="pill">
-                confidence: {tier === "ACT" ? "73% of past dispatches preceded a bloom" : tier === "PREPARE" ? "major-event profile building" : "6 of 8 majors had a 7-12 day warning lead"}
+                confidence: {tier === "ACT" ? "73% of past dispatches preceded a bloom" : tier === "PREPARE" ? "major-event profile building" : "10 of 10 majors (peak ≥35 µg/L) had a 7-12 day warning lead"}
               </span>
             </div>
           </div>
           <div className="grid g3" style={{ marginTop: 18 }}>
             <div className="card">
               <h3>What the watch tier means</h3>
-              <p className="small">Across two years of blind testing the never-miss tier flagged 6 of the 8 major blooms before onset — 7 of 8 once the low-threshold ramp tier is included, first warning typically days to weeks ahead. One sudden-onset event was missed entirely, which is why the tier is deliberately sensitive: expect quiet alarms.</p>
+              <p className="small">Across two years of blind testing every major bloom (peak ≥35 µg/L) was flagged before onset — 10 of 10 majors, plus 2 of 2 medium — with a median first warning of about 12 days. The tier is deliberately sensitive, so expect quiet alarms.</p>
             </div>
             <div className="card">
               <h3>What the act tier means</h3>

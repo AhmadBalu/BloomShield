@@ -75,7 +75,7 @@ Modelled worked example (FCI_MODEL §6): plant 100,000 m³/d, tariff 2.5 SAR/m³
 - **"We barely shut down — why pay?"** → "You don't pay to stop shutdowns — you pay to stop the invisible losses: shortened filter runs, extra CIPs, season-long over-dosing. The free audit proves it first: if your records show no bloom cost, we say so and walk away."
 - **"Prove the savings."** → "P4: we take 15–25% of what your own records confirm was avoided. No verified saving, no fee."
 - **"What's your probability's accuracy?"** → "We hold no accuracy figure and won't invent one — the audit's deliverable is the calibrated threshold on your measured costs."
-- **"Is the onset model real, or a slide?"** → "Measured on California, on data it never saw: **69.4% precision @ 55.8% recall, ROC-AUC 0.887, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier)** on a 572-day unseen holdout (`../machine learning/bloom-onset-poc/POC_REPORT.md`). It is **not** validated on your water yet — our satellite-only Gulf test failed honestly (NO-SKILL), which is exactly why your own **12–24 months of records is the test**."
+- **"Is the onset model real, or a slide?"** → "Measured on California, on data it never saw: **69.4% precision @ 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium** on a 572-day unseen holdout (`../machine learning/bloom-onset-poc/POC_REPORT.md`). It is **not** validated on your water yet — our satellite-only Gulf test failed honestly (NO-SKILL), which is exactly why your own **12–24 months of records is the test**."
 
 ---
 

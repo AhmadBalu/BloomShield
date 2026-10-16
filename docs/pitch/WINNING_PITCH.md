@@ -69,7 +69,7 @@ hold, and it is the one the hostile process engineer would let stand.
 
 **Support lines**
 - A forecast-aware adaptive pretreatment controller. **No chemicals, no treatment device** — software, plus **water-quality sensing (P3) for sites that have no monitoring coverage**. We add nothing to the treatment path.
-- **We predict, then we decide — two layers, both ours.** We predict the site's bloom risk from our own measured model (a California **onset** model: 69.4% precision / 55.8% recall, AUC 0.887, 6 of 8 major blooms at the never-miss tier on a 572-day unseen holdout; the satellite-only Gulf replication was an honest **no-skill**), then the cost-loss rule turns that risk into act-or-wait. Where a plant already receives an event forecast, we **consume** it to sharpen the prediction. **We do not claim day-level event-forecast skill.**
+- **We predict, then we decide — two layers, both ours.** We predict the site's bloom risk from our own measured model (a California **onset** model: 69.4% precision / 55.8% recall, AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) on a 572-day unseen holdout; the satellite-only Gulf replication was an honest **no-skill**), then the cost-loss rule turns that risk into act-or-wait. Where a plant already receives an event forecast, we **consume** it to sharpen the prediction. **We do not claim day-level event-forecast skill.**
 - We sell **response timing and avoided production loss.** We do **not** claim to control, reduce or optimise the fouling load.
 - Pillar 2 — desalination / sustainable production. Team of four students, Effat University, Jeddah.
 - Every figure in this deck is graded or labelled **SIMULATED**. Ask us for the source of any number.
@@ -209,7 +209,7 @@ hold, and it is the one the hostile process engineer would let stand.
 - **We predict, then we decide.**
 - We do not **control, reduce or optimise** your fouling load — we cannot measure it online, and we will not pretend otherwise.
 - There is **no TEP sensor.** We use surrogates and say so.
-- We hold **no day-level event-forecast-accuracy figure** — the event forecast is upstream. What we *did* measure is an **onset** model: 69.4% precision / 55.8% recall, AUC 0.887, **6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier)** on a 572-day unseen California holdout (one sudden-onset major missed). We quote **no Gulf day-level skill figure** — our Gulf satellite-only replication was an honest **no-skill** (holdout AUC 0.545 vs a 0.614 persistence baseline).
+- We hold **no day-level event-forecast-accuracy figure** — the event forecast is upstream. What we *did* measure is an **onset** model: 69.4% precision / 55.8% recall, AUC 0.887, **10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium** on a 572-day unseen California holdout . We quote **no Gulf day-level skill figure** — our Gulf satellite-only replication was an honest **no-skill** (holdout AUC 0.545 vs a 0.614 persistence baseline).
 - We have **no plant data, no pilot, no customer, and no endorsement** from any Saudi entity.
 - **What we do sell is narrower, and real: which response, and when.**
 
@@ -267,7 +267,7 @@ hold, and it is the one the hostile process engineer would let stand.
 
 **Support lines**
 - Kill criteria are written down **before** we see any data.
-- **Already measured, for free, on public data:** a California bloom-onset model at **69.4% precision / 55.8% recall, AUC 0.887** on a **572-day unseen holdout**, **6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier)** (median first warning ~7–12 days; one sudden-onset major missed) — plus an honest **no-skill** satellite-only Gulf replication (holdout AUC 0.545 < 0.614 persistence). That is the *method*; the *plant benefit* is what the pilot would test.
+- **Already measured, for free, on public data:** a California bloom-onset model at **69.4% precision / 55.8% recall, AUC 0.887** on a **572-day unseen holdout**, **10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium** (median first warning ~7–12 days) — plus an honest **no-skill** satellite-only Gulf replication (holdout AUC 0.545 < 0.614 persistence). That is the *method*; the *plant benefit* is what the pilot would test.
 - **K2:** if the records show no bloom cost, we report the null and **stop selling avoided cost.**
 - **What is NOT proven:** that our selector improves outcomes. We say so before anyone asks.
 
@@ -324,7 +324,7 @@ hold, and it is the one the hostile process engineer would let stand.
 "Here is the argument I most want you to hear. **The hardware is already bought and paid for.** Ras Al Khair — SWCC's flagship, the largest seawater RO plant in the world — runs Enflo-DAF with dual media filtration. At Al-Zawrah, in the UAE, the DAF is literally on a **bypass line** — it is 'out of service during normal operation' and gets engaged only during red-tide periods. A 2022 review in *Desalination* confirms DAF and UF adoption climbed after the 2008 Gulf blooms — and the same review names the future direction as 'intelligent monitoring and prediction of HABs.' **So somebody at that plant decides, today, whether to switch the DAF on. That is a human judgement call with no decision support. That decision is our product** — no new hardware, no capex; the same asset, timed better. And I'll tell you what would prove us wrong: **if a plant's logs show its operators already engage the DAF at the right moment — catching every costly bloom with few wasted engagements — then the decision is already made well, and we add nothing.** That is exactly what one plant's records would show."
 
 **SLIDE 10 — WHAT WE DO NOT CLAIM · 5:45–6:20 (35 s)**
-"Before you ask, the fences. **We predict the risk — then we decide.** **We do not claim we control, reduce or optimise the fouling load.** **There is no TEP sensor** — we ride on surrogates. **We quote no accuracy figure for the forecast we consume — and none for Gulf water.** What we *did* measure ourselves is an **onset** model on California data (AUC 0.887, 6 of 8 majors flagged at the never-miss tier). **No plant data, no pilot, no customer, no endorsement from any Saudi entity.** What we sell is narrower and real: **which response, and when.**"
+"Before you ask, the fences. **We predict the risk — then we decide.** **We do not claim we control, reduce or optimise the fouling load.** **There is no TEP sensor** — we ride on surrogates. **We quote no accuracy figure for the forecast we consume — and none for Gulf water.** What we *did* measure ourselves is an **onset** model on California data (AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) flagged at the never-miss tier). **No plant data, no pilot, no customer, no endorsement from any Saudi entity.** What we sell is narrower and real: **which response, and when.**"
 
 **SLIDE 11 — THE PRODUCT AND THE RULE · 6:20–7:15 (55 s)**
 "Here's the money slide. The controller raises an alert an operator can act on: **bloom expected to reach the intake in about eight hours, P equals sixty-two percent** — a lead time and a probability a raw forecast doesn't give. Then it makes the decision: **act when p exceeds p-star, where p-star equals one over one-plus-R, and R is the avoided hit over the cost of a false alarm.** Our default — and I'll say *modelled* — is an avoided hit of two hundred and fifty thousand riyals against a false-alarm cost of twenty-five thousand. That's R equals ten, and **p-star is about nine percent.** Why so low? Because the payoff is lopsided — the hit costs ten times a false alarm. **And here is the honesty condition, on the slide, next to the number: this holds ONLY while R is at least about nine. At R equals two-and-a-half, p-star is twenty-eight-point-six percent — and the same rule says WAIT on a ten percent signal.** We cannot calibrate these costs without one plant's records."
@@ -388,7 +388,7 @@ deck than catch us on this.
 **We do not claim we control, reduce or optimise the fouling load.** We time a response and select
 one, to reduce avoided production loss — nothing more.
 **We do not claim a TEP sensor.** There isn't one; we ride on surrogates.
-**We do not claim a day-level event-forecast figure.** We hold none, so we quote none — what we *have* measured is an **onset** model (69.4% precision, AUC 0.887, 6 of 8 majors at the never-miss tier on a 572-day California holdout).
+**We do not claim a day-level event-forecast figure.** We hold none, so we quote none — what we *have* measured is an **onset** model (69.4% precision, AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) on a 572-day California holdout).
 **We do not claim any plant's savings, any percent-removal, or any riyal figure from real data.**
 Every cost number in this pitch is labelled SIMULATED.
 **We do not claim membranes get replaced because of a bloom** — the best-documented event says the

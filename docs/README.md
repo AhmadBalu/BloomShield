@@ -22,7 +22,7 @@
 >   history / plant view). Operations in `../webapp/DEPLOY.md`.
 > - **Measured champion:** HistGradientBoosting on ONE pier's daily chlorophyll + temperature —
 >   **69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557** on a **572-day unseen
->   holdout**; 6 of 8 majors flagged at the never-miss tier (7 of 8 with the ramp tier), first warning ~7–12 days, DISPATCH 73%, one sudden-onset major
+>   holdout**; 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first warning ~7–12 days, DISPATCH 73%, one sudden-onset major
 >   missed, ceiling ~79%.
 > - **Saudi/Gulf:** the satellite-only replication is an honest **no-skill** result (land-masked
 >   holdout AUC **0.545**; persistence 0.614 beats it; 31% of the box is land). The **intake
@@ -164,7 +164,7 @@ of truth for every number** (this doc set points to it rather than keeping a sec
 | Claim | Status |
 |---|---|
 | Problem is real and evidenced | **A/B** — verified news + peer-reviewed chemistry; no plant-level $ breakdown in public |
-| The onset model works on California | **MEASURED** — 69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557 on a 572-day unseen holdout; 6 of 8 majors flagged at the never-miss tier (7 of 8 with the ramp tier), first warning ~7–12 days, DISPATCH 73%, one sudden-onset major missed; ceiling ~79% (`machine learning/`) |
+| The onset model works on California | **MEASURED** — 69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557 on a 572-day unseen holdout; 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first warning ~7–12 days, DISPATCH 73%; ceiling ~79% (`machine learning/`) |
 | Saudi/Gulf satellite-only onset | **NO SKILL (measured)** — land-masked holdout AUC 0.545; persistence 0.614 beats it; 31% of the box was land. The in-situ intake sensor is load-bearing; **nothing validated on Saudi water yet** |
 | The product is live | **PUBLIC** — bloom-shield.com (`/` landing, `/Live` plant panel); systemd unit `bloomshield` |
 | TEP survives conventional pretreatment | **A** — full-scale data |

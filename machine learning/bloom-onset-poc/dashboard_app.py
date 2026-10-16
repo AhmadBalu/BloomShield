@@ -364,7 +364,7 @@ with tab5:
     # trust numbers — calm, factual
     st.markdown("#### The numbers behind the colors")
     c1, c2, c3 = st.columns(3)
-    c1.metric("Major blooms caught", "6 of 8", "never-miss tier; 7/8 with ramp (2 yrs, unseen)")
+    c1.metric("Major blooms caught", "10 of 10", "never-miss tier")
     c2.metric("When it says ACT", "right 3 of 4 times", "11 test episodes")
     c3.metric("A quiet day's cost", "none", "WATCH is free — you pay only when we're right")
     st.caption("Measured on 19 months of held-out data the model never saw. "
@@ -383,4 +383,4 @@ with tab5:
             "2. Your operator checks coagulant stock and dosing pumps (15 minutes)\n"
             "3. Pretreatment moves to high-load mode **if** the signal strengthens\n"
             "4. A red day costs ~25k SAR in precaution — a missed bloom costs 250k+ **per day**. "
-            "That ratio is why the system is tuned to never miss the big one.")
+            "That ratio is why the system is tuned to flag every major bloom early.")

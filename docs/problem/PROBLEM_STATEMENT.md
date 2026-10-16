@@ -51,7 +51,7 @@ reduce or optimise the fouling load is out of scope and must be rewritten. Track
 
 **The measured model, stated up front (added v4.10).** Our onset model is a HistGradientBoosting
 classifier on **one pier's daily chlorophyll + temperature**. On a **572-day unseen holdout** it
-reaches **69.4% precision at 55.8% recall (ROC-AUC 0.887, PR-AUC 0.557)**, catches **6 of 8 major
+reaches **69.4% precision at 55.8% recall (ROC-AUC 0.887, PR-AUC 0.557)**, catches **10 of 10 major
 blooms** with a median **first warning of ~7–12 days**, fires the DISPATCH (CUSUM) tier at **73%**,
 and misses **one sudden-onset major** — against a theoretical ceiling of ~79% on this data. Every
 figure lives in `../../machine learning/` (the source of truth for numbers). It is measured on

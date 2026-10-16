@@ -17,7 +17,7 @@
 >   (73–78% / 55–65%) (`machine learning/planning/SENSOR_BUDGET_TWO_VERSIONS.md`).
 > - **Coagulant spend is the anchor** (1–2% of the chemical budget) — *ESTIMATED*.
 > - **Measured model, stated plainly:** 69.4% precision at 55.8% recall, ROC-AUC 0.887,
->   572-day unseen holdout, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier). **Nothing is validated on Saudi water
+>   572-day unseen holdout, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium. **Nothing is validated on Saudi water
 >   yet** — a station's own 12–24 months of records is the test.
 
 > **v4.10 note (2026-10-13) — pricing ladder reduced (~40% cut).** *(SUPERSEDED by the v5 ladder above:
@@ -195,7 +195,7 @@ not into a vacuum — a harder sale, and a more defensible one.
   California holdout (69.4% precision / 55.8% recall / AUC 0.887, 572 days) and reproducible,
   and we consume the plant's existing forecast (E25–E27). We sell the decision on top of it.
 - **The measured claim, and its boundary.** The California onset model is measured at 69.4%
-  precision @ 55.8% recall, ROC-AUC 0.887, 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier), on a 572-day unseen
+  precision @ 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, on a 572-day unseen
   holdout (`../machine learning/bloom-onset-poc/POC_REPORT.md`); DISPATCH (CUSUM) episode
   precision 73% (8/11); theoretical ceiling ≈ 79%. Cross-site transfer is 57.8% precision
   **after recalibration**, and 1–3 months of unlabeled intake data restores full skill

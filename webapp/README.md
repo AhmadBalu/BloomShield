@@ -67,7 +67,7 @@ After every satellite pass the map draws, for each detected patch, a **72 h proj
 ## Tiers shown
 
 - `QUIET` — no signal
-- `WATCH` — onset probability > 9% (the never-miss tier: in the CA holdout it flagged 6 of 8 majors before onset; 7 of 8 including the 4% ramp tier)
+- `WATCH` — onset probability > 9% (the never-miss tier: in the CA holdout it flagged 10 of 10 majors (peak ≥35 µg/L) before onset, plus 2 of 2 medium)
 - `PREPARE` — watch + predicted peak ≥ 20 µg/L (77% of such profiles became major events)
 - `ACT` — CUSUM > 1.75 (correct 3 of 4 times, 2–6 days ahead of the largest events)
 

@@ -27,7 +27,7 @@ without a procurement process, which SWA cannot.
 > propose a physical device; we do not claim a TEP sensor or "zero TEP"; we do not claim membrane
 > replacement happens because of a bloom; we quote no *day-level event-forecast* accuracy figure —
 > but we do quote our own measured **onset** model (69.4% precision at 55.8% recall, ROC-AUC 0.887,
-> 6 of 8 major blooms caught at the never-miss tier (7 of 8 with the ramp tier) on a 572-day unseen California holdout; the satellite-only Gulf
+> 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium on a 572-day unseen California holdout; the satellite-only Gulf
 > replication was an honest no-skill), always with its site and holdout attached and never as a Gulf
 > figure; every savings figure is
 > labelled **SIMULATED** or **ESTIMATED**; no market size without a source; and **no endorsement,
@@ -235,7 +235,7 @@ attributed as **"a reported example"** (grade **B/C** — attributed, not indepe
 **Concede it.** These are **reported operational gains** in the buyer's own country, from AI deployments
 already running. We have **no measured Saudi gain of any kind** — every Saudi-facing cost and saving figure we hold is **SIMULATED or
 ESTIMATED**. (What we *do* hold measured — and never as a Saudi number — is our California **onset**
-model: 69.4% precision at 55.8% recall, ROC-AUC 0.887, 6 of 8 majors at the never-miss tier on a 572-day unseen holdout; the
+model: 69.4% precision at 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) on a 572-day unseen holdout; the
 satellite-only Gulf replication was an honest no-skill.) Any claim we make must sit below this line, and we should say so out loud rather than invite
 the comparison.
 

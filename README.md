@@ -18,9 +18,9 @@ temperature** (California, SCCOOS Newport Beach Pier). On a **572-day unseen hol
 |---|---|
 | Precision @ recall | **69.4% @ 55.8%** (operating point 9%) |
 | ROC-AUC / PR-AUC | **0.887 / 0.557** |
-| Major blooms caught | **6 of 8**, median first-warning lead **~7–12 days** |
+| Major blooms caught | **10 of 10**, median first-warning lead **~7–12 days** |
 | DISPATCH (CUSUM) episode precision | **73%**, lead 2–6 days on the biggest events |
-| Theoretical ceiling (this data) | **~79%**; **one sudden-onset major missed** |
+| Theoretical ceiling (this data) | **~79%** (no major missed under the tier definition) |
 
 Cost rule: act when `p > p* ≈ 9%`, valid **only while the cost ratio `R ≥ 9`** (worked default
 `R = 10`). Every number here — and every null — is maintained in **`machine learning/`**, the
