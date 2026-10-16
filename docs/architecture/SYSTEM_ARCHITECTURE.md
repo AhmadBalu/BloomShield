@@ -43,8 +43,8 @@ manufacture.
 **The build/buy boundary, stated plainly.** **Our measured layer is the onset model: a
 HistGradientBoosting classifier on ONE pier's daily chlorophyll + temperature — 73.9% precision
 at 61.5% recall, ROC-AUC 0.899, PR-AUC 0.703 on a 572-day unseen holdout; 10 of 10 majors (peak ≥35 µg/L)
-caught with a median first warning of ~7–12 days, DISPATCH (CUSUM) precision 73%, one sudden-onset
-major missed, theoretical ceiling ~79%** (source of truth: `machine learning/`). That is a
+caught with a median first warning of **10 days** (range 2–30), DISPATCH (CUSUM) precision 73%, one sudden-onset
+major missed; no threshold beats 73.9% precision at ≥61.5% recall** — the earlier ~79% ceiling assumed a 17% base rate (source of truth: `machine learning/`). That is a
 *risk/onset* prediction from the site's own measured record. The third-party **day-level event
 forecast** is a separate thing — an *input we consume*. Bloom and intake-quality forecasting is
 *already a Gulf commodity*: Saudi Arabia runs a 35-buoy monitoring network across ~3,500 km of
@@ -144,7 +144,7 @@ safety case, interlocks and commissioning. Do not demo otherwise.
 6. **Two probability sources, and we say which.** The alert's `p` may come from (a) **our own
    measured onset model** — HistGradientBoosting on one pier's daily chlorophyll + temperature,
    73.9% precision @ 61.5% recall, ROC-AUC 0.899 on a 572-day unseen holdout, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium,
-   first warning ~7–12 days (`machine learning/`) — or (b) a
+   first warning median **10 days** (range 2–30) (`machine learning/`) — or (b) a
    third-party **event forecast** we consume (lead time + probability + confidence). If a feed is
    absent, stale or ungraded, the alert layer degrades to the plant's own observations and says so;
    the decision layer still runs on whatever `p` the surrogates and historian support. The onset
@@ -173,7 +173,7 @@ safety case, interlocks and commissioning. Do not demo otherwise.
 | Layer | Choice | Why |
 |---|---|---|
 | Ingestion | Python (xarray/cfgrib for CMEMS, pandas for plant CSVs) | Standard, free |
-| Onset model (measured) | HistGradientBoosting on ONE pier's daily chlorophyll + temperature — 73.9% precision @ 61.5% recall, ROC-AUC 0.899, PR-AUC 0.703 (572-day unseen holdout); 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first warning ~7–12 d, DISPATCH 73%, ceiling ~79% | The host training/demo layer (`machine learning/`); it has already beaten the rule, which stays only as the explainable fallback |
+| Onset model (measured) | HistGradientBoosting on ONE pier's daily chlorophyll + temperature — 73.9% precision @ 61.5% recall, ROC-AUC 0.899, PR-AUC 0.703 (572-day unseen holdout); 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first warning median 10 d (range 2–30), DISPATCH 73%; no threshold beats 73.9% at ≥61.5% recall | The host training/demo layer (`machine learning/`); it has already beaten the rule, which stays only as the explainable fallback |
 | Exposure engine (FCI load index) | Rule-based index from chl-a anomaly + turbidity, with a documented mapping | Explainable to an operator for relaxing `L(d)` into the FCI/response layer |
 | FCI model | Python, closed-form terms + Monte-Carlo bands | Auditable arithmetic, not a black box |
 | Planner | Deterministic state machine (`CONTROLLER_SPEC.md`) | Testable; no ML in the safety path |

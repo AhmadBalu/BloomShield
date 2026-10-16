@@ -34,7 +34,7 @@ plants. **Two layers, both ours:**
 
 1. **PREDICT** — our own measured **onset** model (`HistGradientBoosting` on ONE pier's daily
    chlorophyll + temperature): **73.9% precision at 61.5% recall, ROC-AUC 0.899**, **10 of 10 majors (peak ≥35 µg/L) caught before onset, 2 of 2 medium** on a **572-day unseen California holdout** (median
-   first warning ~7–12 days; DISPATCH episode precision 73%). We also hold the measured **seasonal
+   first warning median **10 days** (range 2–30); DISPATCH episode precision 73%). We also hold the measured **seasonal
    bloom window** (28.8 years of satellite chlorophyll-a at the intake box).
 2. **DECIDE** — a risk-and-cost decision layer that thresholds that risk against the cost of a false
    alarm versus the cost of being hit (**act or wait?**), then selects **which method, for which

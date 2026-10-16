@@ -197,7 +197,7 @@ not into a vacuum — a harder sale, and a more defensible one.
 - **The measured claim, and its boundary.** The California onset model is measured at 73.9%
   precision @ 61.5% recall, ROC-AUC 0.899, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, on a 572-day unseen
   holdout (`../machine learning/bloom-onset-poc/POC_REPORT.md`); DISPATCH (CUSUM) episode
-  precision 73% (8/11); theoretical ceiling ≈ 79%. Cross-site transfer is 57.8% precision
+  precision 73% (8/11); no threshold beats 73.9% at ≥61.5% recall (the earlier ~79% ceiling assumed a 17% base rate). Cross-site transfer is 57.8% precision
   **after recalibration**, and 1–3 months of unlabeled intake data restores full skill
   (`../machine learning/MODEL_CARD.md`). **Nothing is validated on Saudi water yet** — the
   satellite-only Gulf replication returned **NO-SKILL** (land-masked AUC 0.545; a persistence

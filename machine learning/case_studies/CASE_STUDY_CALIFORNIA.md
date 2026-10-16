@@ -36,9 +36,9 @@ The site is also a real analog of our target customer:
 
 | Metric | Value | Note |
 |---|---|---|
-| Precision (day-level, 9% operating point) | **73.9%** | flagged days are ~4× the 17% base rate |
+| Precision (day-level, 9% operating point) | **73.9%** | flagged days are ~5.4× the 13.6% holdout onset rate |
 | Recall | **61.5%** | |
-| AUC | **0.899** | theoretical precision ceiling on this data ≈ 79% |
+| AUC | **0.899** | measured ceiling: no threshold beats 73.9% precision at ≥61.5% recall on this data |
 | **Major episodes caught (tier definition)** | **10 of 10 majors (peak ≥35 µg/L), 2 of 2 medium, 12 of 12 periods covered** | first-alert lead median 12 d (range 2–30), reproduced from `data/test_period_predictions.csv`. The sliding-p90 event table below is a *different* definition (8 events, 6 with a lead, M2 missed) — never mix the two |
 | First-warning lead on majors | **4–21 days, median ~7–12** | v2.5 correction (see §6) |
 | DISPATCH (act-now) episode precision | **73%** (8 of 11) | CUSUM on the probability stream |
@@ -72,7 +72,7 @@ Every negative was pre-registered with a kill-criterion and measured:
 - **Isotonic calibration, boundary cleaning, CORAL**: no improvement or worse → dead
 - **Partial sparse satellite merge into the model**: 0.899→0.880 → dead. *Satellite's role is lead-time and display, not day-level precision.*
 - **Offshore patch → pier transport features** (the big one): full 5.8-yr patch archive tracked, falsification tests run — lag correlation |r| ≤ 0.069, spike lift 1.01×, phase-control shows noise. **NULL.** Trajectory layer stays a display product; never claimed as a predictive feature
-- **"Median lead 1 day"** — was a *definition artifact* (last-alert-before-onset). Corrected to first-warning: **median ~7–12 days on majors** (v2.5)
+- **"Median lead 1 day"** — was a *definition artifact* (last-alert-before-onset). Corrected to first-warning: **median **10 days** (range 2–30) on majors** (v2.5)
 
 ## 7. What we shipped (artifacts)
 

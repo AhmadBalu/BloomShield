@@ -127,7 +127,7 @@ In production it is already deployed: Apache proxies **bloom-shield.com** to the
 
 **30-second demo script:**
 1. Overview → point at the **tier badge** and the **9% threshold line** on the onset histogram
-2. Say: *"the model says 1.6% today, so we do nothing. In August 2026 it said high, and the plant would have had 7–12 days."*
+2. Say: *"the model says 1.6% today, so we do nothing. In August 2026 it said high, and the plant would have had a median 10 days of warning (range 2–30)."*
 3. Map → show the **seasonal strip** and say: *"October is the annual minimum — an empty map here is the season, not a failure."*
 4. Bloom history → *"68 episodes on this coast since 2013. This is not a rare event."*
 5. Plant view → *"and here's what the operator actually sees."*

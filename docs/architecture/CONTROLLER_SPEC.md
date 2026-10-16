@@ -20,7 +20,7 @@ guardrails are identical to a future closed-loop version, which is why they are 
 **The probability `p` this layer gates on has a measured source.** Where the plant's own record
 supports it, `p` is the output of our onset model — HistGradientBoosting on ONE pier's daily
 chlorophyll + temperature: **73.9% precision @ 61.5% recall, ROC-AUC 0.899, PR-AUC 0.703 on a
-572-day unseen holdout, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first warning ~7–12 days, one sudden-onset major
+572-day unseen holdout, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first warning median **10 days** (range 2–30), one sudden-onset major
 missed** (`machine learning/`). Where an event is already inbound, `p` may instead come from a
 consumed third-party forecast. The onset model is measured on **California** water only;
 **nothing is validated on Saudi water yet.**
@@ -336,7 +336,7 @@ the mechanical assumption stated on the same page. **This is a simulation result
 - Predictive control tuning (no plant model exists to tune against); we *consume* a third-party
   event forecast and claim no skill for it (G-k). Our own **onset model is trained and validated**
   — 73.9% precision @ 61.5% recall, ROC-AUC 0.899 on a 572-day unseen holdout, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium,
-  first warning ~7–12 days (`machine learning/`) — and it is the
+  first warning median **10 days** (range 2–30) (`machine learning/`) — and it is the
   measured source of `p` where the plant's own record exists; it is validated on California data
   only, not Saudi.
 - Thresholds `C_hit`, `C_mit`, `C_fa` calibrated to a specific plant: the worked default

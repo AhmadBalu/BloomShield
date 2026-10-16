@@ -14,7 +14,7 @@ const STEPS = [
 const MEASURED = [
   { v: "0.899", l: "AUC", s: "Blind holdout — 572 days the model never saw during training." },
   { v: "73.9%", l: "precision at 61.5% recall", s: "Same holdout, at the operating point the decision layer uses." },
-  { v: "7–12 days", l: "first warning", s: "Ahead of the event on 10 of 10 majors (peak ≥35 µg/L) in the untouched test period." },
+  { v: "10 days", l: "median first warning", s: "Median lead ahead of the event on 10 of 10 majors (peak ≥35 µg/L) in the untouched test period; range 2–30 days." },
   { v: "68", l: "bloom episodes catalogued", s: "2013–2026 across four public shore stations — 51 of them major. This coast does this every year." },
 ];
 

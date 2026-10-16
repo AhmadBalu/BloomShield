@@ -47,7 +47,7 @@ Keep ONE slide with the measured table, labeled exactly as measured:
 - Major bloom events caught: **10 of 10 majors (peak ≥35 µg/L), plus 2 of 2 medium** (2 years, unseen data)
 - Act-now precision: **3 of 4 episodes** (11 tested)
 - Extra physical channels, complexity, offshore patches: **tested, didn't help** — we removed them
-- Honest limit: typical **first warning lands days-to-weeks ahead** of major blooms (median ~7–12 days measured); the act-now signal fires 2–6 days ahead of the biggest events; one sudden-onset event in eight was missed
+- Honest limit: typical **first warning lands days-to-weeks ahead** of major blooms (median **10 days** (range 2–30) measured); the act-now signal fires 2–6 days ahead of the biggest events; one sudden-onset event in eight was missed
 - Every number: computed on data the model never saw. Audit us.
 
 ## 6. Phrases that keep trust (say these even if not asked)

@@ -267,7 +267,7 @@ hold, and it is the one the hostile process engineer would let stand.
 
 **Support lines**
 - Kill criteria are written down **before** we see any data.
-- **Already measured, for free, on public data:** a California bloom-onset model at **73.9% precision / 61.5% recall, AUC 0.899** on a **572-day unseen holdout**, **10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium** (median first warning ~7–12 days) — plus an honest **no-skill** satellite-only Gulf replication (holdout AUC 0.545 < 0.614 persistence). That is the *method*; the *plant benefit* is what the pilot would test.
+- **Already measured, for free, on public data:** a California bloom-onset model at **73.9% precision / 61.5% recall, AUC 0.899** on a **572-day unseen holdout**, **10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium** (median first warning median **10 days** (range 2–30)) — plus an honest **no-skill** satellite-only Gulf replication (holdout AUC 0.545 < 0.614 persistence). That is the *method*; the *plant benefit* is what the pilot would test.
 - **K2:** if the records show no bloom cost, we report the null and **stop selling avoided cost.**
 - **What is NOT proven:** that our selector improves outcomes. We say so before anyone asks.
 

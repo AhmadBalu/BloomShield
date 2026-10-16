@@ -47,7 +47,7 @@ A bloom "reaching" a location is a **transport event**: biomass that exists some
 ### Tier C — known traps (each one we or the literature fell into)
 9. **Persistence/same-day leakage** — always defeated by construction (see #2).
 10. **Temporal leakage across sites** — training on site B through 2026 while testing site A's 2024–26 window leaks the same regional bloom episodes. Every training site must stop at the same cutoff. (We caught a suspicious AUC 0.979/recall-100% run this way.)
-11. **The precision ceiling is arithmetic, not effort**: at AUC 0.89 and 17% base rate, per-day precision caps near 79% at 37% recall — 80%+ needs AUC ≥ 0.92, i.e. **new information**, not new math.
+11. **The precision ceiling is arithmetic, not effort**: measured on this holdout (13.6% onset rate), no threshold beats **73.9% precision at ≥61.5% recall** — more precision needs **new information** (in-situ intake data), not new math.
 12. **Clouds + land mask** kill the satellite exactly when near shore — interpolate ≤3 days, never fill longer gaps; plan for ~2–4 no-data days/month.
 13. **Subsurface chlorophyll maxima are invisible to ocean color** — an upwelling bloom can surface days late; zero anomaly offshore ≠ zero risk. Keep the in-situ model always on.
 14. **Satellite intensity ≠ biomass severity** (the "quantity" question): chl is a proxy; neither satellite nor buoy measures toxins or cell counts — lab samples do. Fix severity language accordingly.

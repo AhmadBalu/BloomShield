@@ -41,7 +41,7 @@ forecasting the plant already has, and answers the two questions the forecast do
 - **Not** an event-forecasting product — that prediction already exists and is free in this market.
   What we *did* measure is our own **onset** model: `HistGradientBoosting` on ONE pier's daily
   chlorophyll + temperature — **73.9% precision at 61.5% recall, ROC-AUC 0.899**, **10 of 10 majors (peak ≥35 µg/L) caught before onset, 2 of 2 medium** on a **572-day unseen California holdout** (median
-  first warning ~7–12 days). The satellite-only Gulf replication of the same method was an honest
+  first warning median **10 days** (range 2–30). The satellite-only Gulf replication of the same method was an honest
   **no-skill** (holdout AUC 0.545, below the 0.614 persistence baseline) — which is why the intake
   fluorometer is the load-bearing sensor.
 - **Not** hardware — the plant already owns every piece of equipment. **We propose no physical

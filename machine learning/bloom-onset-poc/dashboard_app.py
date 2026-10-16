@@ -224,8 +224,8 @@ with tab3:
     k4.metric("Onset events", m["onsets"])
     st.markdown("#### Honest context")
     st.markdown(
-        "- **The ceiling:** at this model's ranking skill (AUC 0.89) and bloom rarity (17% of days), "
-        "probability theory caps per-day precision near **79% at 37% recall** — the day-level numbers "
+        "- **The ceiling:** at this model's ranking skill (AUC 0.89) and an onset rate of 13.6% of holdout days, "
+        "**no threshold beats 73.9% precision at ≥61.5% recall** — the day-level numbers "
         "sit on that frontier. Precision past it requires **new information**: the plant's own intake "
         "records — exactly what the free P0 audit collects.\n"
         "- **Transfer:** trained on 3 sites, tested on an unseen station (Scripps): 58% precision with "

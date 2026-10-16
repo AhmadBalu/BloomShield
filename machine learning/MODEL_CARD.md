@@ -34,17 +34,17 @@ Early warning for coastal water-quality operations (desalination intakes, aquacu
 - Precision 73.9% @ recall 61.5% (operating point 9%)
 - ROC-AUC 0.899, PR-AUC 0.703
 - Major bloom episodes flagged before onset — **10 of 10 majors (peak ≥35 µg/L), 2 of 2 medium**, and
-  **12 of 12 bloom periods covered**; first-alert lead median 12 days (range 2–30), reproducible from
+  **12 of 12 bloom periods covered**; first-alert lead median **10 days** (range 2–30), reproducible from
   `data/test_period_predictions.csv`
 - DISPATCH episodes: 73% precision (8/11), lead 2–6 days on the four largest events
 - **M2 (sudden onset) is the only true miss** — it is not flagged by any tier. M8 is missed at 9% but
-  caught 13 days ahead by the 4% ramp tier. Theoretical ceiling on this data ≈ 79%
+  caught 13 days ahead by the 4% ramp tier. Measured ceiling on this data: no threshold beats 73.9% precision at ≥61.5% recall (the earlier ~79% assumed a 17% base rate)
 
 **TWO MAJOR DEFINITIONS — never mix them.** (This is the classic error in this file set; it has
 produced "8/8", "6 of 8", "11/11" and "10/10" phrasings that look like moving numbers.)
 - **Tier definition — canonical, use it on every slide and in every doc:** an *episode* peaking
   ≥35 µg/L is MAJOR, 15–35 is MEDIUM. Measured on the 572-day holdout: **10 of 10 majors flagged
-  before onset, 2 of 2 medium, 12 of 12 bloom periods covered**; first-alert lead median 12 days
+  before onset, 2 of 2 medium, 12 of 12 bloom periods covered**; first-alert lead median **10 days**
   (range 2–30). Reproduce from `bloom-onset-poc/data/test_period_predictions.csv`.
 - **Sliding-p90 definition — used only by POC_REPORT's v2.5 event list:** ≥3 days above the seasonal
   p90 within a 7-day window → 8 events, of which **6 of 8** carried a first-warning lead and **M2 is

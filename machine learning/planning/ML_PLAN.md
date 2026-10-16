@@ -62,11 +62,11 @@ machine learning/
 | ROC-AUC | **0.899** | same |
 | PR-AUC | **0.703** | same |
 | Major episodes caught (tier definition) | **10 of 10** | peak ≥35 µg/L = MAJOR (canonical for slides); also 2 of 2 medium, 12 of 12 periods covered |
-| First-warning lead on majors | **median 12 days** (range 2–30) | first alert before onset; reproduced from `data/test_period_predictions.csv` |
+| First-warning lead on majors | median **10 days** (range 2–30) | first alert before onset; reproduced from `data/test_period_predictions.csv` |
 | *Sliding-p90 event set (POC v2.5 — different definition)* | *6 of 8 with a lead; M2 the only true miss* | ≥3 days above p90 in a 7-day window. **Never mix with the tier count above** |
 | DISPATCH (CUSUM episode) precision | **73%** (8/11) | act-now tier |
 | Dispatch lead on the 4 biggest events | **2–6 days** | CUSUM episode start → onset |
-| Theoretical precision ceiling (this data) | ~79% | AUC 0.899 + 17% base-rate arithmetic |
+| Precision ceiling (this data, measured) | **73.9%** at ≥61.5% recall | no threshold on this holdout does better; the earlier ~79% was arithmetic on a 17% base rate the artifacts do not support |
 
 **Model:** `Pipeline(SimpleImputer → HistGradientBoostingClassifier)`. **Label:** clean day today → bloom-day (chl > pooled seasonal p90) within ≤7 days. **Split:** strict time holdout; every threshold chosen on train only.
 
@@ -93,7 +93,7 @@ chl lags 1/2/3/5/7/14/30/60 · roll mean/max 7/30/90 · ratio-to-30d · slopes 7
 ## 5. Falsification ledger (the project's spine)
 
 Every idea got a pre-registered kill-criterion BEFORE the test. Results so far:
-- ✅ **PASSED:** onset model itself (v2.3 label hygiene took precision 61→69.4), CUSUM dispatch tier, transfer recalibration via climatology+QM (58% zero-label), lead-time first-warning definition (v2.5 correction: 1d artifact → 7–12d real)
+- ✅ **PASSED:** onset model itself (v2.3 label hygiene took precision 61 → 73.9), CUSUM dispatch tier, transfer recalibration via climatology+QM (58% zero-label), lead-time first-warning definition (v2.5 correction: 1d artifact → 7–12d real)
 - ❌ **FAILED:** offshore transport linkage (null — trajectory stays display-only), stacking, physics features, calibration, boundary cleaning, persistence rule
 - ❌ **FAILED (2026-10-15):** Saudi satellite-only replication — honest no-skill at daily resolution (land-masked
   holdout AUC 0.545; persistence 0.614 beats it; the SST-lift-to-0.683 claim is retracted)

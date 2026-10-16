@@ -16,7 +16,7 @@ Every layer of the stack has a documented weakness, and the layers exist to cove
 | Satellite: sees position, not subsurface biomass | intake fluorometer |
 | In-situ: no lead time (sees bloom on arrival) | offshore buoy + satellite |
 | In-situ: cannot say where the bloom is going | satellite tracking + HF radar |
-| ML model: ceiling ~79% precision on public data (arithmetic) | species-level ground truth |
+| ML model: measured ceiling 73.9% precision at ≥61.5% recall on public data (no threshold does better) | species-level ground truth |
 | Everything: chlorophyll is a proxy, not toxicity | lab tows / cell counts |
 
 The best single sensor cannot see the whole problem. The best *combination* makes every member cheaper because it does less alone.

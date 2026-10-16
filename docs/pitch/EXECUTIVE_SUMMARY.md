@@ -90,9 +90,9 @@ than a hardware sale.
 **The measured evidence — what we actually built and tested.** On California's own free public
 data we trained and validated a bloom-onset model (HistGradientBoosting on one pier's daily
 chlorophyll + temperature). On a **572-day unseen holdout** it ran at **73.9% precision /
-61.5% recall** (ROC-AUC 0.899), caught **10 of 10 majors (peak ≥35 µg/L)**, gave a median **~7–12-day** first
+61.5% recall** (ROC-AUC 0.899), caught **10 of 10 majors (peak ≥35 µg/L)**, gave a median **10-day** first
 warning, and its act-now tier was right **73% of the time (8/11 episodes)**; one sudden-onset major
-was missed and the arithmetic ceiling on this data is ~79%. We then transplanted the same method
+was missed and the measured ceiling on this data is 73.9% at ≥61.5% recall (no threshold does better). We then transplanted the same method
 into a **satellite-only replication over Gulf water** and got an honest **no-skill result** — after
 masking the 31% of the box that was land pixels, the holdout AUC was **0.545**, *below* the
 **0.614 persistence baseline**, so **no satellite product is load-bearing: the intake fluorometer is
