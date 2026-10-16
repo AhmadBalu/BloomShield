@@ -52,6 +52,10 @@ def station_month() -> pd.DataFrame:
     df = pd.read_csv(GS / "rephy_extract.csv", dtype={"station_id": str},
                      usecols=["station_id", "date", "lat", "lon", "param", "value"])
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    # Guard: the extract must be ISO (YYYY-MM-DD). REPHY's native format is DD/MM/YYYY, and
+    # parsing that as MM/DD once dropped 59% of the rows by turning days >12 into NaT.
+    assert df["date"].astype(str).str.match(r"^\d{4}-\d{2}-\d{2}").mean() > 0.99, (
+        "rephy_extract.csv is not ISO-dated — rebuild it with build_rephy_extract.py")
     df = df.dropna(subset=["date", "value"])
     df["ym"] = df["date"].dt.to_period("M").dt.to_timestamp()
     df["is_chl"] = df["param"] == "Chlorophylle a"
