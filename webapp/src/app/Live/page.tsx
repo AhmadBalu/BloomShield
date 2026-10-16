@@ -234,7 +234,7 @@ export default function Home() {
                 <tr><td>severity rank corr.</td><td className="mono">{data.model.severity_spearman}</td></tr>
               </tbody></table>
               </div>
-              <div className="small" style={{ marginTop: 8 }}>Champion HistGB scores AUC 0.887; this app runs an equivalent exported GBM.</div>
+              <div className="small" style={{ marginTop: 8 }}>This panel runs the champion model itself, exported to the browser — verified identical to the training run (max |diff| 3.5e-18 on the frozen holdout).</div>
             </div>
             <div className="card">
               <h3>Recent satellite passes</h3>
@@ -562,10 +562,10 @@ export default function Home() {
         Satellite is a monitoring layer only (falsified for daily onset).
         <br /><br />
         <b>Where this prediction applies.</b> It is a <b>pier-level</b> forecast: labels and features come from the Newport
-        Beach Pier fluorometer, and the quoted scores (AUC 0.887, 69.4% precision) are <b>same-site</b> figures. The Carlsbad
+        Beach Pier fluorometer, and the quoted scores (AUC 0.899, 73.9% precision) are <b>same-site</b> figures. The Carlsbad
         SWRO intake has <b>no public sensor and therefore no ground truth</b>, so no intake-level accuracy is claimed here.
         A Newport-trained model transferred to another pier scores 0.80 at Scripps but 0.45 where events are rare; with
-        climatology + quantile-mapping recalibration (zero labels) transfer precision is ~58% against 69.4% same-site.
+        climatology + quantile-mapping recalibration (zero labels) transfer precision is ~58% against 73.9% same-site.
         One to three months of unlabeled intake data restores full skill; two to three seasons of labelled history makes it
         a same-site model outright. Bloom history uses a chlorophyll-threshold definition, not plant impact.
         <br /><br />

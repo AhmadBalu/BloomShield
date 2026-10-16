@@ -29,7 +29,7 @@ This site is a **California demonstration** of that pipeline — real piers, rea
 | **Onset probability** | Model output: chance a bloom starts within 7 days | Compare to the **9% action threshold** drawn on the histogram |
 | **Predicted severity** | How high chlorophyll is likely to go | Estimate only, log-scale |
 | **NOAA C-HARM** | Pseudo-nitzschia (toxic algae) probability, 0–1 | **The toxicity context** — our model says *biomass*, C-HARM says *toxicity* |
-| **Model quality (blind holdout)** | AUC, precision@watch, recall@watch, severity R² | The scorecard. Champion: **AUC 0.887, 69.4% precision @ 55.8% recall** |
+| **Model quality (blind holdout)** | AUC, precision@watch, recall@watch, severity R² | The scorecard. Champion: **AUC 0.899, 73.9% precision @ 61.5% recall** |
 | **Recent satellite passes** | Latest daily pass means in the monitored box | Context only. **No satellite value ever enters the model** |
 
 **How to read the tier:** QUIET = do nothing. WATCH = watch, pre-stage nothing yet. PREPARE = check stocks, brief the shift. ACT = act.
@@ -139,7 +139,7 @@ In production it is already deployed: Apache proxies **bloom-shield.com** to the
 
 - **Onset** — a bloom *starting* within the next 7 days (from an otherwise clean day)
 - **p90** — the 90th percentile of chlorophyll for that month at that site, *fitted on training data only*
-- **AUC** — 0.5 = coin flip, 1.0 = perfect. Ours: **0.887**
+- **AUC** — 0.5 = coin flip, 1.0 = perfect. Ours: **0.899**
 - **Precision / recall** — of the days we warned, how many bloomed / of the blooms, how many we warned
 - **CUSUM** — a running-sum detector that catches slow drift; our fast-response layer
 - **Tier** — QUIET / WATCH / PREPARE / ACT, the decision output
@@ -152,7 +152,7 @@ In production it is already deployed: Apache proxies **bloom-shield.com** to the
 
 - الموقع **نموذج تنبؤ** لازدهار الطحالب، يشتغل على بيانات حقيقية من كاليفورنيا (أرصفة SCCOOS + أقمار صناعية + C-HARM).
 - **طبقتان:** تنبؤ (احتمال بدء الازدهار في ٧ أيام) ثم قرار (عتبة ٩٪ = وقت التحرك). الموقع **لا يتحكم بأي صمام**، فقط ينبّه.
-- **قوة النموذج:** AUC 0.887، دقة ٦٩٪ عند تغطية ٥٦٪، وتوقّع أول ٧–١٢ يوم قبل الحدث.
+- **قوة النموذج:** AUC 0.899، دقة ٦٩٪ عند تغطية ٥٦٪، وتوقّع أول ٧–١٢ يوم قبل الحدث.
 - **الأقمار وحدها لا تكفي** — أُثبت أن نموذج الأقمار فقط بلا مهارة (AUC 0.55). **الحسّاس عند المأخذ هو الأساس.**
 - **الخريطة للعرض والسياق**، والأرض مستثناة من التصوير (لأن الأقمار تعطي قراءات مضلّلة فوق اليابسة).
 - الموقع الحالي **نموذج بحثي**، وليس نظام تشغيل. الأرقام كلها تقديرية ومُسمّاة كذلك.

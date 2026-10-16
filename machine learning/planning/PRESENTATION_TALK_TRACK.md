@@ -21,7 +21,7 @@ Percentages land AFTER the story, as proof — not as the headline.
 | "55% precision" | "days we flag are **3–5× more likely** to bloom than a normal day" |
 | "73% dispatch precision" | "when we say act now, **3 out of 4 times** it's real" |
 | "100% recall on majors" | "**every major bloom** in 2 years triggered an alert — we tested that on purpose" |
-| "AUC 0.887" | (never say this to operators — save it for the technical judge) |
+| "AUC 0.899" | (never say this to operators — save it for the technical judge) |
 
 Fractions ("3 out of 4") beat percentages ("72.7%") — humans process them instantly.
 

@@ -159,7 +159,7 @@ decision layer speak in the plant's own load units rather than in chlorophyll al
 **not in the paper**, and the paper is about a freshwater lake, not marine HAB onset. v4 states
 instead: *"data-driven bloom forecasting is feasible and skill-limited, demonstrated on
 freshwater systems; we hold no verified **third-party or Gulf** marine-HAB accuracy figure — our own
-measured skill is an **onset** model on California data (AUC 0.887)."* Mis-citing a number is
+measured skill is an **onset** model on California data (AUC 0.899)."* Mis-citing a number is
 exactly the failure mode domain judges punish.
 
 **The narrower, defensible claim (v4.1; re-scoped v4.3).** Prediction is *not ours to sell*. The 35

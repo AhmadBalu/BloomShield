@@ -16,8 +16,8 @@ temperature** (California, SCCOOS Newport Beach Pier). On a **572-day unseen hol
 
 | Metric | Value |
 |---|---|
-| Precision @ recall | **69.4% @ 55.8%** (operating point 9%) |
-| ROC-AUC / PR-AUC | **0.887 / 0.557** |
+| Precision @ recall | **73.9% @ 61.5%** (operating point 9%) |
+| ROC-AUC / PR-AUC | **0.899 / 0.703** |
 | Major blooms caught | **10 of 10**, median first-warning lead **~7–12 days** |
 | DISPATCH (CUSUM) episode precision | **73%**, lead 2–6 days on the biggest events |
 | Theoretical ceiling (this data) | **~79%** (no major missed under the tier definition) |

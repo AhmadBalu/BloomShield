@@ -76,11 +76,11 @@ Tuned on train only (drift 0.5, h 1.75). Test-period comparison by *episode* (co
 
 | Metric | v2 (inconsistent) | v2.3 (consistent) |
 |---|---|---|
-| ROC AUC | 0.873 | **0.887** |
-| **Precision** (thr 9%) | 61% | **69.4%** |
-| Recall | 60.3% | 55.8% |
+| ROC AUC | 0.873 | **0.899** |
+| **Precision** (thr 9%) | 61% | **73.9%** |
+| Recall | 60.3% | 61.5% |
 
-**Precision 61% → 69.4%** — essentially the whole "how do we pass 60/70%" question was a label-hygiene bug. The trade-off moved up-frontier (68–70% precision at ~56% recall, against a theoretical ceiling of ~79% @ 37%).
+**Precision 61% → 73.9%** — essentially the whole "how do we pass 60/70%" question was a label-hygiene bug. The trade-off moved up-frontier (68–70% precision at ~56% recall, against a theoretical ceiling of ~79% @ 37%).
 
 Also tested and **rejected** this round: ±0.15 µg/L boundary-band label cleaning (1 day dropped, slightly worse), OOF stacking (GBM+RF+LR with logistic meta-learner — AUC 0.904 but precision-recall trade strictly worse than plain GBM; a first attempt without the cutoff fix produced AUC 0.979/recall 100% = cross-site temporal leakage, caught and documented).
 

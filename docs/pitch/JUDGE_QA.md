@@ -18,7 +18,7 @@ the projector-failure backup. §5 is the click-by-click live demo. §6 is the re
 1. **Say the condition, not just the headline.** We never print `p*` without `R ≳ 9`. We never
    present `p* ≈ 9%` as calibrated. We never claim we control fouling load, that we forecast
    day-level events, or that no-lysis removes the toxin barrier. (We *do* quote our measured
-   **onset** model — 69.4% precision / AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) on a 572-day California holdout —
+   **onset** model — 73.9% precision / AUC 0.899, 10 of 10 majors (peak ≥35 µg/L) on a 572-day California holdout —
    always with its site and holdout attached.)
 
 **Scope of the claim (memorise this sentence).** *BloomShield is a response-timing and
@@ -178,7 +178,7 @@ The moment you say "9.1%" without "modelled," you have handed the judge Critic 5
 ### Q8. "No operational marine-HAB forecast delivers an 8-hour point-arrival probability at a specific intake — those products are regional and days-to-week. And 8 hours isn't a chemical-resupply timescale; bulk coagulant arrives by tanker in days. Where does '8 h, P = 62%' come from?"
 *Source: Critic 1, objection 5.*
 
-**A.** It is a **SIMULATED** headline, labelled as such — not a headline we produce. It is the incoming event forecast we consume, and our own prediction is the measured seasonal risk. The headline maps the plant's existing 24–72 h forecast and exposes a lead time and a probability as a mapping; we hold **no** day-level event-forecast skill figure and never quote one — but we *do* hold a measured **onset** model (**69.4% precision / 55.8% recall, AUC 0.887, 10 of 10 majors (peak ≥35 µg/L)** on a 572-day unseen California holdout; the Gulf satellite-only replication was an honest **no-skill**). On resupply you are right, and we should say "confirm
+**A.** It is a **SIMULATED** headline, labelled as such — not a headline we produce. It is the incoming event forecast we consume, and our own prediction is the measured seasonal risk. The headline maps the plant's existing 24–72 h forecast and exposes a lead time and a probability as a mapping; we hold **no** day-level event-forecast skill figure and never quote one — but we *do* hold a measured **onset** model (**73.9% precision / 61.5% recall, AUC 0.899, 10 of 10 majors (peak ≥35 µg/L)** on a 572-day unseen California holdout; the Gulf satellite-only replication was an honest **no-skill**). On resupply you are right, and we should say "confirm
 on-site stock," not "top up": the 8-hour window buys the actions that are genuinely hours-real —
 staging DAF/UF, clearing storage, rostering the shift, verifying CIP chemicals. We should not have
 implied tanker-scale resupply inside the lead time.
@@ -189,8 +189,8 @@ PREPARATION_ACTIONS (lead times 2–8 h, and the resupply-relevant one is "confi
 
 **Mistake to avoid.** Never imply we generate the 8-h arrival, or that we hold a **day-level
 event-forecast** skill figure. If asked for accuracy, the correct answer is "we hold no day-level
-event-forecast number — what we do have is a measured **onset** model: 69.4% precision / 55.8%
-recall / AUC 0.887, 8-of-8 majors on a 572-day unseen California holdout."
+event-forecast number — what we do have is a measured **onset** model: 73.9% precision / 61.5%
+recall / AUC 0.899, 8-of-8 majors on a 572-day unseen California holdout."
 
 ---
 
@@ -427,7 +427,7 @@ Owning these is worth more than bluffing. For each: the question, and the honest
 | # | The question we cannot answer | Honest holding response |
 |---|---|---|
 | **H1** | **"Does your controller actually improve outcomes?"** | "We don't know, and we won't pretend. We have no plant validation, no pilot and no measured result. What we have is verified third-party evidence, a prototype that runs on replayed data, and a pre-registered protocol ready for the first plant that gives us records. The test that would answer you is written down (K2/K3, T7/T8) — it just needs the dataset." |
-| **H2** | **"What is the accuracy of your bloom probability p?"** | "We hold no **day-level event-forecast** skill figure and never quote one — the one we once cited was retracted because it came from a freshwater-lake study. What we *have* measured is an **onset** model: 69.4% precision / 55.8% recall, AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) on a 572-day unseen California holdout  — and the Gulf satellite-only replication was an honest **no-skill**. The alert's day-level probability is a **modelled** mapping of the plant's existing forecast to site relevance; its calibration is a deliverable of the retrospective, not a claim we make today." |
+| **H2** | **"What is the accuracy of your bloom probability p?"** | "We hold no **day-level event-forecast** skill figure and never quote one — the one we once cited was retracted because it came from a freshwater-lake study. What we *have* measured is an **onset** model: 73.9% precision / 61.5% recall, AUC 0.899, 10 of 10 majors (peak ≥35 µg/L) on a 572-day unseen California holdout  — and the Gulf satellite-only replication was an honest **no-skill**. The alert's day-level probability is a **modelled** mapping of the plant's existing forecast to site relevance; its calibration is a deliverable of the retrospective, not a claim we make today." |
 | **H3** | **"Is p* ≈ 9% the right threshold?"** | "Not proven. It is a modelled default (grade D) from two chosen costs, and it is only true while R ≳ 9. A 2× error on both terms swings p* from 2.4% to 28.6% and reverses the headline below R ≈ 3. It closes only with one plant's false-alarm and hit records — and until then we show the condition, not just the number." |
 | **H4** | **"Does the no-lysis sequence actually leave a lower foulant load than lysing-with-capture?"** | "That is our weakest claim — we grade it D, a hypothesis, not a finding. It needs a pilot or published counter-evidence (kill criterion K5), and we say so out loud rather than papering over it. We keep the design rule because it is defensible even if the advantage turns out to be modest." |
 | **H5** | **"Do you have a customer, an LOI, or any adoption?"** | "No. No plant data, no pilot, no LOI, no paying customer. That is why the ask is a dataset and a mentor introduction, not money. Our operator conversations are still being run (the Q2 ten-conversation test), and if they show no operator owns bloom cost, the thesis is falsified, not just the pitch — kill criterion K4." |
@@ -451,11 +451,11 @@ MiyahThon winners were selected on **technical and commercial viability**, judge
 | **Mechanism soundness** | Latency is the cost driver; lysis adds AOM; the five responses are the industry's own | E20 (D), E30–E35 (B) | **Good but consensus-grade.** Mechanism is the guide's, not measured by us. |
 | **Buildability / demo** | Software-only, offline replay, working frontend, 0 console errors; ~$150–600 compute | FEASIBILITY §6; demo verified | **Strong.** A working artefact exists. |
 | **Differentiation / novelty** | Method-choice by species from a probabilistic forecast, priced | E21 (**RETRACTED v4.4**), C18 | **Weakest link #1.** No novel claim survives — the adjacent space is **occupied** (SEAWATCH®/Fugro, Spectromarine; Luhede et al. 2025 applies the same threshold to a fishery). Our differentiation is a **domain transfer (grade D)**, not a moat. |
-| **Validation** | Measured **onset model** (California): 69.4% precision / 55.8% recall, AUC 0.887, **10 of 10 majors (peak ≥35 µg/L)** on a 572-day unseen holdout; honest **no-skill** Gulf satellite-only replication (0.545 < 0.614 persistence). Plant-facing tests (T1–T8, D1–D3, K1–K9) still have no result | `machine learning/` POC_REPORT; E51 | **Partial.** A measured anchor exists for the *onset/risk* layer — not for the controller's plant-level benefit, which stays the weakest link. |
+| **Validation** | Measured **onset model** (California): 73.9% precision / 61.5% recall, AUC 0.899, **10 of 10 majors (peak ≥35 µg/L)** on a 572-day unseen holdout; honest **no-skill** Gulf satellite-only replication (0.545 < 0.614 persistence). Plant-facing tests (T1–T8, D1–D3, K1–K9) still have no result | `machine learning/` POC_REPORT; E51 | **Partial.** A measured anchor exists for the *onset/risk* layer — not for the controller's plant-level benefit, which stays the weakest link. |
 
 **Technical weakest link:** *no measured validation of the controller's plant benefit* — that is
 unfalsified and every test that would close it needs plant data we do not hold. (The **onset/risk**
-layer *is* measured — 69.4% precision / AUC 0.887 / 8-of-8 majors on a 572-day California holdout —
+layer *is* measured — 73.9% precision / AUC 0.899 / 8-of-8 majors on a 572-day California holdout —
 but that is a data-science result, not the commercial decision layer's benefit.) The
 evidence-integrity dimension is genuinely strong (graded ledger, retractions, forbidden-claims list)
 — but integrity is not proof.
@@ -475,7 +475,7 @@ the evidence above. All live in `machine learning/`.
   (Newport-only 0.907 vs +Scripps 0.890 vs +all three 0.900). **Length** moves the score: 3y 0.833,
   5y 0.879, 8y 0.952, 11y 0.920 (below ~3 years the monthly baselines are underfit). Cross-site
   transfer is partial (Newport→Scripps 0.798, →Santa Monica 0.824, →Stearns 0.454 = fails);
-  zero-label recalibration recovers **40.5% → 57.8%** precision against **69.4%** same-site.
+  zero-label recalibration recovers **40.5% → 57.8%** precision against **73.9%** same-site.
 - **The land mask is mandatory in the satellite layer.** Land pixels averaged **21.9 µg/L** (peak
   99.9) against ocean **0.21 µg/L** — the earlier "patches" were land contamination. In the last 90
   days exactly **one** real patch (2026-09-09, 6 px, ~94 km offshore).
@@ -527,7 +527,7 @@ stick and in cloud storage.
 | # | Time | Shot (screen) | Narration (what must land) |
 |---|---|---|---|
 | 1 | 0:00–0:08 | Title card: "BloomShield — the decision layer on top of the forecast you already get." | "Saudi Arabia already monitors and forecasts blooms. Thirty-five smart buoys, AI intake models 24 to 72 hours ahead. **We predict this site's risk, then we decide what to do about the forecast.**" |
-| 2 | 0:08–0:22 | Forecast alert panel: "BLOOM EXPECTED IN ~8 H", P = 62%, surrogate agreement 71%, chl-a 63.1 µg/L Category IV (the site's own 28.8-yr record event). | "This alert is simulated, and we say so. It shows what a raw forecast stops at: a lead time and a probability. The plant's real forecast is an input we consume — we quote no accuracy figure for it, and none for Gulf water. What we measured ourselves is the California onset model (AUC 0.887, 10 of 10 majors (peak ≥35 µg/L))." |
+| 2 | 0:08–0:22 | Forecast alert panel: "BLOOM EXPECTED IN ~8 H", P = 62%, surrogate agreement 71%, chl-a 63.1 µg/L Category IV (the site's own 28.8-yr record event). | "This alert is simulated, and we say so. It shows what a raw forecast stops at: a lead time and a probability. The plant's real forecast is an input we consume — we quote no accuracy figure for it, and none for Gulf water. What we measured ourselves is the California onset model (AUC 0.899, 10 of 10 majors (peak ≥35 µg/L))." |
 | 3 | 0:22–0:38 | Decision panel: costs C_fa 25k, C_hit 531,894, C_mit 281,894, R = 10, p* = 9.1%. | "Here's the decision a raw forecast leaves out. Act when the hit is more likely than the false-alarm-to-hit ratio: p* = 1 over 1 plus R. In the default, the avoided hit is worth ten times a false alarm, so the threshold sits at nine percent." |
 | 4 | 0:38–0:54 | Slider dragged from 62% down to 9%: verdict flips ACT → WAIT; drag back to 10%: flips to ACT. | "Watch the verdict flip. Above nine percent the layer says act; below it, wait. That flip point is the product — a rule, not a mood. And note: every cost here is modelled; the headline holds only while R is about nine or more." |
 | 5 | 0:54–1:08 | Response-train view: five cards — Intercept, Capture, Media Filter, Polish, Throttle — one marked Recommended. | "The response set is the industry's own five, from Guide 78 — the plant's own treatment train. We propose no device. Oxidation is the rejected counterfactual: it bursts the cells and releases the organic matter that fouls the membrane." |

@@ -16,7 +16,7 @@
 >   sensor tier ≈ **$10–19k** (70–75% precision / 50–60% recall); best tier ≈ **$45–120k**
 >   (73–78% / 55–65%) (`machine learning/planning/SENSOR_BUDGET_TWO_VERSIONS.md`).
 > - **Coagulant spend is the anchor** (1–2% of the chemical budget) — *ESTIMATED*.
-> - **Measured model, stated plainly:** 69.4% precision at 55.8% recall, ROC-AUC 0.887,
+> - **Measured model, stated plainly:** 73.9% precision at 61.5% recall, ROC-AUC 0.899,
 >   572-day unseen holdout, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium. **Nothing is validated on Saudi water
 >   yet** — a station's own 12–24 months of records is the test.
 
@@ -192,10 +192,10 @@ not into a vacuum — a harder sale, and a more defensible one.
 - No claim that a plant *will* replace membranes because of a bloom — the Sept 2026 event went
   the other way (see v3→v4 change item 1 in `../README.md`).
 - **No day-level event-forecast-accuracy claim** — the onset risk model is measured on a
-  California holdout (69.4% precision / 55.8% recall / AUC 0.887, 572 days) and reproducible,
+  California holdout (73.9% precision / 61.5% recall / AUC 0.899, 572 days) and reproducible,
   and we consume the plant's existing forecast (E25–E27). We sell the decision on top of it.
-- **The measured claim, and its boundary.** The California onset model is measured at 69.4%
-  precision @ 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, on a 572-day unseen
+- **The measured claim, and its boundary.** The California onset model is measured at 73.9%
+  precision @ 61.5% recall, ROC-AUC 0.899, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, on a 572-day unseen
   holdout (`../machine learning/bloom-onset-poc/POC_REPORT.md`); DISPATCH (CUSUM) episode
   precision 73% (8/11); theoretical ceiling ≈ 79%. Cross-site transfer is 57.8% precision
   **after recalibration**, and 1–3 months of unlabeled intake data restores full skill

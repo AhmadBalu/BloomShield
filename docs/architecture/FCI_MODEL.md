@@ -148,7 +148,7 @@ p* = 1 / (1 + R),      R = (C_hit - C_mit) / C_fa        (equivalently p* = C_fa
 
 > **The measured model runs at this same 9% operating point.** The frozen onset champion
 > (HistGradientBoosting on one pier's daily chlorophyll + temperature; 572-day unseen holdout:
-> **69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557**; 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first
+> **73.9% precision @ 61.5% recall, ROC-AUC 0.899, PR-AUC 0.703**; 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first
 > warning ~7–12 days, DISPATCH 73%; `machine learning/`) is
 > deployed at exactly this `p* ≈ 9%` threshold. The *threshold* is a measured operating point;
 > the *dollar costs behind it* (`C_hit`, `C_mit`, `C_fa`) remain SIMULATED until a plant

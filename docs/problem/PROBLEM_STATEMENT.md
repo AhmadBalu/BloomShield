@@ -51,7 +51,7 @@ reduce or optimise the fouling load is out of scope and must be rewritten. Track
 
 **The measured model, stated up front (added v4.10).** Our onset model is a HistGradientBoosting
 classifier on **one pier's daily chlorophyll + temperature**. On a **572-day unseen holdout** it
-reaches **69.4% precision at 55.8% recall (ROC-AUC 0.887, PR-AUC 0.557)**, catches **10 of 10 major
+reaches **73.9% precision at 61.5% recall (ROC-AUC 0.899, PR-AUC 0.703)**, catches **10 of 10 major
 blooms** with a median **first warning of ~7–12 days**, fires the DISPATCH (CUSUM) tier at **73%**,
 and misses **one sudden-onset major** — against a theoretical ceiling of ~79% on this data. Every
 figure lives in `../../machine learning/` (the source of truth for numbers). It is measured on
@@ -287,8 +287,8 @@ and pre-position DAF or UF** so the response is already running when the load ar
 Gulf shutdowns lasted weeks to months and Shuqaiq 2021 lost ~28% of daily production, with the
 cause documented as pretreatment clogging and feedwater quality, not membrane failure (E5, E28). A raw 24–72 h forecast (E27) tells the plant
 *that* a bloom is coming; it does not turn that into a lead time, a probability, or a decision.
-The controller's `p` comes from **our own measured onset model** (69.4% precision @ 55.8% recall,
-ROC-AUC 0.887 on a 572-day unseen holdout; `../../machine learning/`) where the plant's own record
+The controller's `p` comes from **our own measured onset model** (73.9% precision @ 61.5% recall,
+ROC-AUC 0.899 on a 572-day unseen holdout; `../../machine learning/`) where the plant's own record
 supports it, or from the consumed forecast where an event is already inbound.
 
 ### 4.2 Risk-and-cost decision layer — when to act, and at what confidence

@@ -373,7 +373,7 @@ table.dt{width:100%;border-collapse:collapse;background:#0f2131;border:1px solid
         <li class="hi">So we do not pitch the day-level <i>event</i> forecast. <b>We predict this site's own risk
           ourselves from our own measured onset model — and consume any event forecast, then decide.</b></li>
         <li>Our measured model: a California <b>onset</b> model (one pier's daily chlorophyll + temperature) —
-          <b>69.4% precision at 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium</b> on a
+          <b>73.9% precision at 61.5% recall, ROC-AUC 0.899, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium</b> on a
           <b>572-day unseen holdout</b> . The satellite-only Gulf replication of
           the same method was an honest <b>no-skill</b> (holdout AUC 0.545 vs a 0.614 persistence baseline)</li>
       </ul>
@@ -423,7 +423,7 @@ table.dt{width:100%;border-collapse:collapse;background:#0f2131;border:1px solid
         <div class="stat" style="flex:1">
           <div style="font-size:15px;letter-spacing:3px;color:#5fd4ff;font-weight:700;text-transform:uppercase;margin-bottom:14px">1 · Forecast alert</div>
           <div class="mono" style="font-size:26px;color:#eaf6ff;line-height:1.4">"bloom at intake in ~8 h, P = 62%"</div>
-          <div class="l" style="margin-top:16px">carries a provenance tag: <span style="color:#fbbf24;font-style:italic">"Surrogate agreement — self-reported, not a calibrated accuracy figure"</span> — never a day-level event-forecast number; our own measured onset model (69.4% / AUC 0.887 / 8-of-8 on a 572-day California holdout) is quoted separately, with its site and holdout</div>
+          <div class="l" style="margin-top:16px">carries a provenance tag: <span style="color:#fbbf24;font-style:italic">"Surrogate agreement — self-reported, not a calibrated accuracy figure"</span> — never a day-level event-forecast number; our own measured onset model (73.9% / AUC 0.899 / 8-of-8 on a 572-day California holdout) is quoted separately, with its site and holdout</div>
         </div>
         <div class="stat" style="flex:1">
           <div style="font-size:15px;letter-spacing:3px;color:#5fd4ff;font-weight:700;text-transform:uppercase;margin-bottom:14px">2 · Risk-and-cost decision layer</div>
@@ -596,7 +596,7 @@ table.dt{width:100%;border-collapse:collapse;background:#0f2131;border:1px solid
         </div>
       </div>
       <div class="note">What is NOT proven: that our selector improves outcomes — that needs a pilot. What IS
-        measured: our own onset model — 69.4% precision / AUC 0.887 / 8-of-8 majors on a 572-day unseen
+        measured: our own onset model — 73.9% precision / AUC 0.899 / 8-of-8 majors on a 572-day unseen
         California holdout (the satellite-only Gulf replication was an honest no-skill). If the
         kill criteria fire, we report the null and stop. That is the commitment.</div>
     </div>

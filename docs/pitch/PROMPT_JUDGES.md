@@ -33,7 +33,7 @@ BloomShield is a **predict-then-decide** system for seawater reverse-osmosis (SW
 plants. **Two layers, both ours:**
 
 1. **PREDICT** — our own measured **onset** model (`HistGradientBoosting` on ONE pier's daily
-   chlorophyll + temperature): **69.4% precision at 55.8% recall, ROC-AUC 0.887**, **10 of 10 majors (peak ≥35 µg/L) caught before onset, 2 of 2 medium** on a **572-day unseen California holdout** (median
+   chlorophyll + temperature): **73.9% precision at 61.5% recall, ROC-AUC 0.899**, **10 of 10 majors (peak ≥35 µg/L) caught before onset, 2 of 2 medium** on a **572-day unseen California holdout** (median
    first warning ~7–12 days; DISPATCH episode precision 73%). We also hold the measured **seasonal
    bloom window** (28.8 years of satellite chlorophyll-a at the intake box).
 2. **DECIDE** — a risk-and-cost decision layer that thresholds that risk against the cost of a false
@@ -145,7 +145,7 @@ Carry a small grade chip on every number in the deck.
    data quality, specialist shortage). **Name the commercial prior art rather than deny it:**
    **SEAWATCH (Fugro)** already sells desalination intake forecasts with pre-event DAF/dosing
    activation, and **Spectromarine** sells "predictive biofouling control" (vendor material, C).
-   **Conclusion: day-level event prediction is solved commercially. We do not pitch that — we predict the site's own RISK ourselves (measured **onset** model: 69.4% precision / ROC-AUC 0.887 / 8-of-8 majors on a 572-day unseen California holdout; the satellite-only Gulf replication was an honest **no-skill**) and consume any event forecast, then decide.**
+   **Conclusion: day-level event prediction is solved commercially. We do not pitch that — we predict the site's own RISK ourselves (measured **onset** model: 73.9% precision / ROC-AUC 0.899 / 8-of-8 majors on a 572-day unseen California holdout; the satellite-only Gulf replication was an honest **no-skill**) and consume any event forecast, then decide.**
 
 7. **The gap — and the narrowest surviving claim.** *"A bloom is coming"* is not a decision. Every
    incumbent either forecasts, or runs **one fixed treatment train** regardless of what is blooming.
@@ -230,8 +230,8 @@ Carry a small grade chip on every number in the deck.
 
 1. **Never claim DAY-LEVEL EVENT-forecast skill or accuracy, and never claim event forecasting is
    the missing piece** — it already exists and slide 6 concedes it. **But do state our own
-   prediction plainly:** the measured **onset** model (69.4% precision @ 55.8% recall, ROC-AUC
-   0.887, 8-of-8 majors on a **572-day unseen California holdout**)
+   prediction plainly:** the measured **onset** model (73.9% precision @ 61.5% recall, ROC-AUC
+   0.899, 8-of-8 majors on a **572-day unseen California holdout**)
    is ours and is reproducible — always with its site and holdout attached, never as a Gulf figure.
    The forbidden thing is the day-level *event*-forecast accuracy figure, not prediction.
 2. **Never claim novelty or exclusivity.** Name **SEAWATCH (Fugro)**, **Spectromarine**,
@@ -246,7 +246,7 @@ Carry a small grade chip on every number in the deck.
    was pretreatment clogging and unacceptable feedwater quality (high SDI), not membrane failure.
 6. **No day-level event-forecast-accuracy percentage** we cannot cite. The demo field is **"Surrogate
    agreement — self-reported, not a calibrated accuracy figure."** The measured **onset** numbers
-   (69.4% / 55.8% / AUC 0.887, 8-of-8 on a 572-day California holdout) may be quoted — with their site
+   (73.9% / 61.5% / AUC 0.899, 8-of-8 on a 572-day California holdout) may be quoted — with their site
    and holdout attached, never as a Gulf figure.
 7. **No savings figure from a plant that has not given us data.** Label every modelled number
    SIMULATED or ESTIMATED.
@@ -310,7 +310,7 @@ use it deliberately on slides 4, 6, 7 and 11.
   Institute for Innovation in Water Technologies and Advanced Research. Our realistic entry point
   is **SWIC's Desalination Technology Incubation and Acceleration Program**.
 - **"So do you forecast, or not?"** Both, at different layers. We **predict the site's own risk
-  ourselves** — the measured **onset** model (69.4% precision @ 55.8% recall, ROC-AUC 0.887, 8-of-8
+  ourselves** — the measured **onset** model (73.9% precision @ 61.5% recall, ROC-AUC 0.899, 8-of-8
   majors on a 572-day unseen California holdout), plus the measured
   seasonal window (28.8 years, reproducible with `data/scripts/bloom_event_stats.py`). We do **not**
   claim day-level *event*-forecast skill; that forecast is a commodity we consume, and our

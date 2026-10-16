@@ -26,7 +26,7 @@ without a procurement process, which SWA cannot.
 > we do not
 > propose a physical device; we do not claim a TEP sensor or "zero TEP"; we do not claim membrane
 > replacement happens because of a bloom; we quote no *day-level event-forecast* accuracy figure —
-> but we do quote our own measured **onset** model (69.4% precision at 55.8% recall, ROC-AUC 0.887,
+> but we do quote our own measured **onset** model (73.9% precision at 61.5% recall, ROC-AUC 0.899,
 > 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium on a 572-day unseen California holdout; the satellite-only Gulf
 > replication was an honest no-skill), always with its site and holdout attached and never as a Gulf
 > figure; every savings figure is
@@ -235,7 +235,7 @@ attributed as **"a reported example"** (grade **B/C** — attributed, not indepe
 **Concede it.** These are **reported operational gains** in the buyer's own country, from AI deployments
 already running. We have **no measured Saudi gain of any kind** — every Saudi-facing cost and saving figure we hold is **SIMULATED or
 ESTIMATED**. (What we *do* hold measured — and never as a Saudi number — is our California **onset**
-model: 69.4% precision at 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) on a 572-day unseen holdout; the
+model: 73.9% precision at 61.5% recall, ROC-AUC 0.899, 10 of 10 majors (peak ≥35 µg/L) on a 572-day unseen holdout; the
 satellite-only Gulf replication was an honest no-skill.) Any claim we make must sit below this line, and we should say so out loud rather than invite
 the comparison.
 
@@ -437,7 +437,7 @@ traceable to a source above):
 > decision we put a number against: we consume the bloom forecast the plant already receives, and we predict the site's own risk ourselves from our measured **onset** model — one
 > we do not claim day-level *event*-forecast skill — and we tell the operator whether to act now or wait, and which of the responses they already
 > own to run for the species in the water. We are not claiming a plant, a partnership, or a day-level event forecast, and
-> we have no measured *Saudi* number yet — our California onset model is measured (69.4% precision / AUC 0.887 / 8-of-8 majors on a 572-day unseen holdout; the satellite-only Gulf replication was an honest no-skill) — we are claiming that the switch decision is real, recurring, and
+> we have no measured *Saudi* number yet — our California onset model is measured (73.9% precision / AUC 0.899 / 8-of-8 majors on a 572-day unseen holdout; the satellite-only Gulf replication was an honest no-skill) — we are claiming that the switch decision is real, recurring, and
 > cheaper to get right than to get wrong, and the only way to prove it is one plant's records."*
 
 **One sentence to add if a judge presses on viability** (because a judge will):

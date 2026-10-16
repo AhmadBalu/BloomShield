@@ -70,7 +70,7 @@ Domoic-acid episodes: 2025-04-18 (*seriata* 116,945 cells/L, pDA 3.109 ng/mL), 2
 
 1. **The label ceiling is now attackable.** Our model's labels are a chlorophyll *proxy*. With species
    counts at the same pier we can build the real binary label — *algal bloom vs non-algal spike* — and
-   measure how much of our 69.4% precision was earned against genuinely algal events. The 36% with no
+   measure how much of our 73.9% precision was earned against genuinely algal events. The 36% with no
    species signal are exactly the cases that matter: either our proxy fired on non-algal water
    (turbidity, resuspension, an uncounted species) or the weekly sample simply missed the event.
 2. **It makes species-aware selection real.** The v4.2 differentiator ("pick the method by what is

@@ -383,7 +383,7 @@ measurement protocol pre-registered before we see any plant's data."*
 **A:** *"Event prediction is solved here, and we do not pitch it — Saudi Arabia runs 35 smart buoys
 across ~3,500 km of coast (E25), a satellite→drone→buoy→lab stack (E26), and SWCC, ACWA Power and
 TAQA already forecast 24–72 h ahead (E27). Our own measured model is an **onset** model, not an event
-forecast: 69.4% precision at 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium on a 572-day
+forecast: 73.9% precision at 61.5% recall, ROC-AUC 0.899, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium on a 572-day
 unseen California holdout — the satellite-only Gulf replication was an honest **no-skill**, which is
 why the intake sensor is the load-bearing one. We sit **downstream** of the local event forecast. The gap is the
 decision: a forecast tells you a bloom is coming; it does not tell you whether a ~10% risk
@@ -393,7 +393,7 @@ water. That is what we sell — timing and method selection, not the forecast."*
 ### Q3. "Do you have a plant? Do you have data? Is any of this real?"
 **A:** *"No plant, no data, no pilot, no paying customer — and we say that before you ask. Every
 cost figure in the deck is SIMULATED, and we hold **no measured Saudi number**. What we *do* hold
-measured is our California **onset** model: 69.4% precision at 55.8% recall, ROC-AUC 0.887, 10 of 10
+measured is our California **onset** model: 73.9% precision at 61.5% recall, ROC-AUC 0.899, 10 of 10
 major blooms caught on a 572-day unseen holdout (the satellite-only Gulf replication was an honest
 **no-skill**). The 'act at ~10%' headline is the modelled default p\* ≈ 9%
 that follows from R = 10 — and it holds **only while R ≥ ~9**; a 2× error on both costs swings p\*

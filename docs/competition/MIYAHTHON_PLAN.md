@@ -11,8 +11,8 @@ with ceremonial close Dec 10. **Confirm in writing with SWIC before booking anyt
 
 ---
 
-> **v5 note (2026-10-16).** The measured evidence is the California onset model: **69.4%
-> precision @ 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium**, on a 572-day unseen
+> **v5 note (2026-10-16).** The measured evidence is the California onset model: **73.9%
+> precision @ 61.5% recall, ROC-AUC 0.899, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium**, on a 572-day unseen
 > holdout (`../machine learning/bloom-onset-poc/POC_REPORT.md`). **Nothing is validated on Saudi
 > water yet** (satellite-only Gulf replication = NO-SKILL) — the honest line is a station's own
 > **12–24 months of records**. The product is the **decision layer** (free audit → Monitor
@@ -103,9 +103,9 @@ Use `../pitch/PITCH_DECK.md` §4 verbatim, plus these competition-specific ones:
 | Question | Answer |
 |---|---|
 | *"This is a water competition — where's the engineering?"* | "The engineering is the decision system: bloom-load indexing, a cost model with error bands, and a deterministic controller with a no-oxidant safety guardrail. The unit processes it sequences are already engineered in the plants — we make them respond on time." |
-| *"What have you measured yourself?"* | "Nothing physical — and we won't pretend otherwise. What we *have* measured is the onset model on real historical bloom data: **69.4% precision @ 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium**, on a 572-day unseen holdout (California); DISPATCH (CUSUM) episode precision 73%. It is **not** validated on Saudi water yet — our satellite-only Gulf test returned **NO-SKILL** — so the honest test is a station's own 12–24 months of records. Plus verified third-party evidence and a measurement protocol ready for the first plant that gives us records." |
+| *"What have you measured yourself?"* | "Nothing physical — and we won't pretend otherwise. What we *have* measured is the onset model on real historical bloom data: **73.9% precision @ 61.5% recall, ROC-AUC 0.899, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium**, on a 572-day unseen holdout (California); DISPATCH (CUSUM) episode precision 73%. It is **not** validated on Saudi water yet — our satellite-only Gulf test returned **NO-SKILL** — so the honest test is a station's own 12–24 months of records. Plus verified third-party evidence and a measurement protocol ready for the first plant that gives us records." |
 | *"What's the national benefit?"* | "Resilience: Saudi plants are the world's largest desalinated-water producers; a bloom-induced outage is a water-security event, not just an OPEX line. Our layer is a cheap insurance policy that produces a documented record during abnormal events." |
-| *"How is this different from the AI-startup entry?"* | "They forecast; we decide and time the response. Our own onset model is measured (69.4% precision / AUC 0.887 on a 572-day unseen holdout), and the demo takes that signal, adds a lead time and a probability, and thresholds it against the cost of a false alarm versus the cost of being hit — then picks the method, advisory only. And we've written down what would prove us wrong." |
+| *"How is this different from the AI-startup entry?"* | "They forecast; we decide and time the response. Our own onset model is measured (73.9% precision / AUC 0.899 on a 572-day unseen holdout), and the demo takes that signal, adds a lead time and a probability, and thresholds it against the cost of a false alarm versus the cost of being hit — then picks the method, advisory only. And we've written down what would prove us wrong." |
 | *"The forecast already says a bloom is coming — why do we need you?"* | "Because a forecast isn't a decision. Ours adds a lead time, a probability, and a rule: act when the hit is more likely than the false-alarm/hit ratio. In the demo the bloom is ~8 h out at P = 62% and the layer says pre-dose; drag P below ~9% (while R ≥ 9) and it flips to wait. That flip point is auditable." |
 
 ---

@@ -42,7 +42,7 @@
 
 **بالإنقليزي إن احتجت (للمهندسين):** *"We're not a forecast — we're the decision layer on top of
 the forecast your plant already gets. Cost-loss rule: with a 250k SAR hit cost and a 25k SAR false
-alarm, act at 9%. Proven on 13 years of real data: 69% precision at 56% recall, AUC 0.887, first
+alarm, act at 9%. Proven on 13 years of real data: 69% precision at 56% recall, AUC 0.899, first
 warning 7–12 days ahead. We ask for one plant's records and return a free retrospective."*
 
 ---

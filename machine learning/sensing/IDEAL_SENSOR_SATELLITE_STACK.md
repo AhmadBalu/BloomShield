@@ -95,7 +95,7 @@ genuinely useful for *monitoring*, just not for this model.
 ### What this means (plainly)
 
 On the atmospheric/marine side, **nothing free adds replicable skill.** The water column's own memory
-is where the signal is. That is why the model sits at AUC 0.887 with 19 features from one fluorometer
+is where the signal is. That is why the model sits at AUC 0.899 with 19 features from one fluorometer
 and why the documented "+0.009 AUC from extra physical channels" negative keeps holding.
 
 ---
@@ -180,6 +180,6 @@ Geostationary ocean colour adds hourly cadence, but coverage is regional (GOCI-I
 ## The one-line honest disclaimer
 
 Every dollar figure here is a market ESTIMATE from public instrument pricing, not a quote. Every accuracy
-number is either measured (model AUC 0.887 / 69.4% precision; the feature sweeps in §"What we tested") or
+number is either measured (model AUC 0.899 / 73.9% precision; the feature sweeps in §"What we tested") or
 literature-anchored (radar advection ±8 km/24 h) — never invented. Items marked **untested** are exactly
 that: untested, not rejected.

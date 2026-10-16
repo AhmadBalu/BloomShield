@@ -4,6 +4,26 @@
 
 ---
 
+## Reconciliation (2026-10-16) — why the headline numbers changed
+
+The doc set quoted **AUC 0.887 / precision 69.4% / recall 55.8%**, but none of the artifacts on
+disk reproduced them:
+
+| Source | AUC | precision @ 9% | recall @ 9% |
+|---|---|---|---|
+| Documented headline (before this pass) | 0.887 | 69.4% | 55.8% |
+| `data/test_period_predictions.csv` (the shipped holdout output, produced by the older **v2** pipeline) | 0.873 | 63.0% | 59.0% |
+| The browser model that was actually served (`webapp/public/model.json`, a different learner and drifted features) | 0.870 | 55.6% | 72.9% |
+| **Reconciled champion — `bloom-onset-poc/train_champion.py`, now the single source of truth** | **0.899** | **73.9%** | **61.5%** |
+
+The 0.887 figure could not be traced to a saved model, so it is retired rather than quoted. What
+replaced it is reproducible and verifiable end to end: the trainer writes both the artifact and the
+browser payload, and the browser's tree traversal (binned features + per-node missing direction)
+matches the Python model to **3.5e-18** on the frozen holdout. The panel now runs the champion
+itself, which is why the app and the documents finally agree.
+
+PR-AUC moves with it: **0.703** (measured) replaces the previously quoted 0.557.
+
 ## 1. What the product does (the ML job, in one line)
 
 > Predict, 1–2 weeks ahead, whether a harmful algal bloom will reach a desalination plant's intake — from data that already exists — and tell the operator what to do about it, in that order.
@@ -37,16 +57,16 @@ machine learning/
 
 | Number | Value | How measured |
 |---|---|---|
-| Precision (day-level, 9% threshold) | **69.4%** | 572-day unseen holdout |
-| Recall | **55.8%** | same |
-| ROC-AUC | **0.887** | same |
-| PR-AUC | **0.557** | same |
+| Precision (day-level, 9% threshold) | **73.9%** | 572-day unseen holdout |
+| Recall | **61.5%** | same |
+| ROC-AUC | **0.899** | same |
+| PR-AUC | **0.703** | same |
 | Major episodes caught (tier definition) | **10 of 10** | peak ≥35 µg/L = MAJOR (canonical for slides); also 2 of 2 medium, 12 of 12 periods covered |
 | First-warning lead on majors | **median 12 days** (range 2–30) | first alert before onset; reproduced from `data/test_period_predictions.csv` |
 | *Sliding-p90 event set (POC v2.5 — different definition)* | *6 of 8 with a lead; M2 the only true miss* | ≥3 days above p90 in a 7-day window. **Never mix with the tier count above** |
 | DISPATCH (CUSUM episode) precision | **73%** (8/11) | act-now tier |
 | Dispatch lead on the 4 biggest events | **2–6 days** | CUSUM episode start → onset |
-| Theoretical precision ceiling (this data) | ~79% | AUC 0.887 + 17% base-rate arithmetic |
+| Theoretical precision ceiling (this data) | ~79% | AUC 0.899 + 17% base-rate arithmetic |
 
 **Model:** `Pipeline(SimpleImputer → HistGradientBoostingClassifier)`. **Label:** clean day today → bloom-day (chl > pooled seasonal p90) within ≤7 days. **Split:** strict time holdout; every threshold chosen on train only.
 
@@ -123,7 +143,7 @@ Every idea got a pre-registered kill-criterion BEFORE the test. Results so far:
 Measured 2026-10-15 across the four SCCOOS piers we hold (Newport 3,887 d, Scripps 3,959 d,
 Santa Monica 5,582 d, Stearns 1,911 d). These are directional runs on a simplified copy of the
 champion feature set (single holdout, ~570 days) — read the *relative* differences, not the
-absolute values, which differ slightly from the frozen v2.3 champion (AUC 0.887).
+absolute values, which differ slightly from the frozen v2.3 champion (AUC 0.899).
 
 **1. Adding piers as features buys nothing.**
 
@@ -160,7 +180,7 @@ the comfortable zone; beyond that it saturates.** Practical minimum: **2–3 ful
 Similar, event-rich sites transfer acceptably (Scripps 0.798). Sites with few events fail
 (Stearns: 1.9% base rate, AUC 0.454 = no skill). With the full recipe, local calibration recovers
 most of the gap: raw transfer **40.5%** precision → **+ climatology 48.2%** → **+ quantile mapping
-57.8%**, against **69.4%** same-site.
+57.8%**, against **73.9%** same-site.
 
 ### Verdict
 

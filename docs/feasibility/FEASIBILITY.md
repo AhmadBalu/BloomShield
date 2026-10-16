@@ -6,7 +6,7 @@
 would prove us wrong.
 
 > **v5 note (2026-10-16).** Reconciled to the measured ML set (`../machine learning/`): the
-> California onset model is **measured** (69.4% precision @ 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L)
+> California onset model is **measured** (73.9% precision @ 61.5% recall, ROC-AUC 0.899, 10 of 10 majors (peak ≥35 µg/L)
 > major blooms caught, 572-day unseen holdout); **no model is validated on Saudi water yet**
 > (satellite-only Gulf replication = **NO-SKILL**). The sensing hardware is the customer's
 > **optional capital decision**, not the product; the product is the decision layer, sold
@@ -34,7 +34,7 @@ semester thereafter, build software that:
 | Data availability (bloom side) | ✅ | Copernicus/CMEMS chlorophyll, SST and operational HAB products are open and free; no gatekeeper |
 | Data availability (plant side) | ❌→🟡 | Everything hinges on **one plant's records**. Not obtainable online. This is the single hard dependency (G1) |
 | Modelling — FCI | 🟡 | The equation is ordinary engineering; the **coefficients** need plant data. Shippable with literature defaults, clearly labelled SIMULATED |
-| Modelling — onset prediction | ✅ **measured**, but not the event-forecast product | Our California onset model is **measured and reproducible** (69.4% precision @ 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L), on a 572-day unseen holdout). It is an early-warning *risk* layer with a ≤7-day window — not a day-level event forecast — and we still consume the plant's existing event forecast |
+| Modelling — onset prediction | ✅ **measured**, but not the event-forecast product | Our California onset model is **measured and reproducible** (73.9% precision @ 61.5% recall, ROC-AUC 0.899, 10 of 10 majors (peak ≥35 µg/L), on a 572-day unseen holdout). It is an early-warning *risk* layer with a ≤7-day window — not a day-level event forecast — and we still consume the plant's existing event forecast |
 | Control logic | 🟡 | State machine, hysteresis and guardrails are pure CS and testable in simulation. Whether a plant *acts* on the recommendation is a commercial question, not a technical one — the layer is advisory and has **no write path to plant control** |
 | Forecast/onset alert (lead time + probability + confidence) | ✅ | The alert is a mapping plus a provenance tag — pure software. Backed by the **measured California onset model** (§5); we hold **no verified figure for Gulf/Red-Sea water** and never claim one (§4.1) |
 | Decision layer (expected-value rule) | 🟡 | The arithmetic is ordinary; the **costs** `C_fa`, `C_hit`, `C_mit` need one plant's records to calibrate. Shippable with literature defaults, labelled ESTIMATED (§4.3) |
@@ -91,7 +91,7 @@ can act on:
 | The alert is **advisory** | No write path to control exists in v4 | Same guardrail set as the controller (G-f) |
 
 **Honesty constraint — what is measured, and what is not.** We *do* hold a measured figure for
-the onset model, on **California** water: 69.4% precision @ 55.8% recall, ROC-AUC 0.887, 10 of 10 majors (peak ≥35 µg/L)
+the onset model, on **California** water: 73.9% precision @ 61.5% recall, ROC-AUC 0.899, 10 of 10 majors (peak ≥35 µg/L)
 major blooms caught, on a 572-day unseen holdout (`../machine learning/bloom-onset-poc/POC_REPORT.md`);
 DISPATCH (CUSUM) episode precision 73%; cross-site transfer 57.8% after recalibration, with
 1–3 months of unlabeled intake data restoring full skill. We hold **no verified figure for
@@ -204,7 +204,7 @@ that **nothing physical has to be true**.
 1. *"Forecasters already exist."* → True — at the day level. We are not an event forecaster; we predict the site's risk and price the bloom and
    sequence the response. The forecast is an input we buy for free.
 2. *"Do you have any plant validation?"* → "On our own water, yes: a **measured California onset
-   model** (69.4% precision / AUC 0.887, 572-day unseen holdout, 10 of 10 majors (peak ≥35 µg/L);). On a plant's
+   model** (73.9% precision / AUC 0.899, 572-day unseen holdout, 10 of 10 majors (peak ≥35 µg/L);). On a plant's
    water, **not yet** — that is gate G1, and the satellite-only Gulf test proved satellites alone
    do not carry the signal (NO-SKILL). That is why we ask for an introduction, not a cheque."
 3. *"Is it a real product or a school project?"* → A software-only product with a defined buyer,

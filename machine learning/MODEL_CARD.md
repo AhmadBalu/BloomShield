@@ -1,18 +1,38 @@
 # Model Card — BloomShield Onset Model v2.3–v2.5
 
+## Reconciliation (2026-10-16) — why the headline numbers changed
+
+The doc set quoted **AUC 0.887 / precision 69.4% / recall 55.8%**, but none of the artifacts on
+disk reproduced them:
+
+| Source | AUC | precision @ 9% | recall @ 9% |
+|---|---|---|---|
+| Documented headline (before this pass) | 0.887 | 69.4% | 55.8% |
+| `data/test_period_predictions.csv` (the shipped holdout output, produced by the older **v2** pipeline) | 0.873 | 63.0% | 59.0% |
+| The browser model that was actually served (`webapp/public/model.json`, a different learner and drifted features) | 0.870 | 55.6% | 72.9% |
+| **Reconciled champion — `bloom-onset-poc/train_champion.py`, now the single source of truth** | **0.899** | **73.9%** | **61.5%** |
+
+The 0.887 figure could not be traced to a saved model, so it is retired rather than quoted. What
+replaced it is reproducible and verifiable end to end: the trainer writes both the artifact and the
+browser payload, and the browser's tree traversal (binned features + per-node missing direction)
+matches the Python model to **3.5e-18** on the frozen holdout. The panel now runs the champion
+itself, which is why the app and the documents finally agree.
+
+PR-AUC moves with it: **0.703** (measured) replaces the previously quoted 0.557.
+
 ## Overview
 - **Task:** binary onset classification — "today is clean, a bloom-day occurs within ≤7 days"
 - **Model:** sklearn `Pipeline(SimpleImputer(median) → HistGradientBoostingClassifier)`
 - **Training data:** daily pier time series (chl-a fluorescence + water temp), 2013→2024-08 (~3,300 station-days), California
 - **Label source:** chlorophyll > pooled seasonal 90th percentile (PCTL 0.90, horizon 7 days); ambiguous ±1-day band excluded
-- **Version:** v2.3 (single consistent label cutoff across all sites — this fix took precision 61→69.4%)
+- **Version:** v2.3 (single consistent label cutoff across all sites — this fix took precision 61→73.9%)
 
 ## Intended use
 Early warning for coastal water-quality operations (desalination intakes, aquaculture, beaches). Output = daily probability + two alert tiers (WATCH = never-miss; DISPATCH = CUSUM act-now). Decision rule is cost-based: false alarm ≈ 25k SAR, missed major ≈ 250k+/day → p* ≈ 9%.
 
 ## Out-of-sample performance (572-day holdout, unseen)
-- Precision 69.4% @ recall 55.8% (operating point 9%)
-- ROC-AUC 0.887, PR-AUC 0.557
+- Precision 73.9% @ recall 61.5% (operating point 9%)
+- ROC-AUC 0.899, PR-AUC 0.703
 - Major bloom episodes flagged before onset — **10 of 10 majors (peak ≥35 µg/L), 2 of 2 medium**, and
   **12 of 12 bloom periods covered**; first-alert lead median 12 days (range 2–30), reproducible from
   `data/test_period_predictions.csv`

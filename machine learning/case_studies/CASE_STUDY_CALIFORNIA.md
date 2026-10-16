@@ -36,9 +36,9 @@ The site is also a real analog of our target customer:
 
 | Metric | Value | Note |
 |---|---|---|
-| Precision (day-level, 9% operating point) | **69.4%** | flagged days are ~4× the 17% base rate |
-| Recall | **55.8%** | |
-| AUC | **0.887** | theoretical precision ceiling on this data ≈ 79% |
+| Precision (day-level, 9% operating point) | **73.9%** | flagged days are ~4× the 17% base rate |
+| Recall | **61.5%** | |
+| AUC | **0.899** | theoretical precision ceiling on this data ≈ 79% |
 | **Major episodes caught (tier definition)** | **10 of 10 majors (peak ≥35 µg/L), 2 of 2 medium, 12 of 12 periods covered** | first-alert lead median 12 d (range 2–30), reproduced from `data/test_period_predictions.csv`. The sliding-p90 event table below is a *different* definition (8 events, 6 with a lead, M2 missed) — never mix the two |
 | First-warning lead on majors | **4–21 days, median ~7–12** | v2.5 correction (see §6) |
 | DISPATCH (act-now) episode precision | **73%** (8 of 11) | CUSUM on the probability stream |
@@ -70,7 +70,7 @@ Every negative was pre-registered with a kill-criterion and measured:
 - **Physics features** (ERA5 winds, Bakun upwelling index): degraded the model → dead
 - **Stacking ensemble**: AUC 0.979 → **leakage caught**, rebuilt, no real gain → dead
 - **Isotonic calibration, boundary cleaning, CORAL**: no improvement or worse → dead
-- **Partial sparse satellite merge into the model**: 0.887→0.880 → dead. *Satellite's role is lead-time and display, not day-level precision.*
+- **Partial sparse satellite merge into the model**: 0.899→0.880 → dead. *Satellite's role is lead-time and display, not day-level precision.*
 - **Offshore patch → pier transport features** (the big one): full 5.8-yr patch archive tracked, falsification tests run — lag correlation |r| ≤ 0.069, spike lift 1.01×, phase-control shows noise. **NULL.** Trajectory layer stays a display product; never claimed as a predictive feature
 - **"Median lead 1 day"** — was a *definition artifact* (last-alert-before-onset). Corrected to first-warning: **median ~7–12 days on majors** (v2.5)
 
@@ -82,7 +82,7 @@ Every negative was pre-registered with a kill-criterion and measured:
 
 ## 8. What California proves (and does not)
 
-**Proves:** the method — free public data + honest labeling + gradient boosting + cost-based alerting — reaches 69.4% precision with **10 of 10 majors (peak ≥35 µg/L) flagged before onset at the never-miss tier**  and warnings landing days-to-weeks ahead, on data the model never saw. It also proves our discipline: we killed our own favorite ideas when the tests said no, and we publish the nulls.
+**Proves:** the method — free public data + honest labeling + gradient boosting + cost-based alerting — reaches 73.9% precision with **10 of 10 majors (peak ≥35 µg/L) flagged before onset at the never-miss tier**  and warnings landing days-to-weeks ahead, on data the model never saw. It also proves our discipline: we killed our own favorite ideas when the tests said no, and we publish the nulls.
 
 **Does not prove:** Saudi performance — and that question is now **answered**: the same pipeline transplanted to a Ras Al Khair satellite-only box returned **no skill** at daily resolution (land-masked holdout AUC 0.545, below a 0.614 persistence baseline; the SST-lift result was retracted). It is a data-quality finding, not a geography finding: satellite daily coastal chlorophyll is noise-dominated (lag-1 autocorrelation 0.24 vs this pier's 0.83). The transfer claim is therefore **not** "the model works anywhere" but "a plant's own intake record is what makes it work." See `CASE_STUDY_SAUDI_GULF.md`.
 

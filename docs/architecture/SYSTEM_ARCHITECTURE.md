@@ -41,8 +41,8 @@ most plants as kit we sequence; where it does not exist, we recommend and integr
 manufacture.
 
 **The build/buy boundary, stated plainly.** **Our measured layer is the onset model: a
-HistGradientBoosting classifier on ONE pier's daily chlorophyll + temperature — 69.4% precision
-at 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557 on a 572-day unseen holdout; 10 of 10 majors (peak ≥35 µg/L)
+HistGradientBoosting classifier on ONE pier's daily chlorophyll + temperature — 73.9% precision
+at 61.5% recall, ROC-AUC 0.899, PR-AUC 0.703 on a 572-day unseen holdout; 10 of 10 majors (peak ≥35 µg/L)
 caught with a median first warning of ~7–12 days, DISPATCH (CUSUM) precision 73%, one sudden-onset
 major missed, theoretical ceiling ~79%** (source of truth: `machine learning/`). That is a
 *risk/onset* prediction from the site's own measured record. The third-party **day-level event
@@ -143,7 +143,7 @@ safety case, interlocks and commissioning. Do not demo otherwise.
 5. **Data minimisation:** derived aggregates leave the plant; raw historian exports do not.
 6. **Two probability sources, and we say which.** The alert's `p` may come from (a) **our own
    measured onset model** — HistGradientBoosting on one pier's daily chlorophyll + temperature,
-   69.4% precision @ 55.8% recall, ROC-AUC 0.887 on a 572-day unseen holdout, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium,
+   73.9% precision @ 61.5% recall, ROC-AUC 0.899 on a 572-day unseen holdout, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium,
    first warning ~7–12 days (`machine learning/`) — or (b) a
    third-party **event forecast** we consume (lead time + probability + confidence). If a feed is
    absent, stale or ungraded, the alert layer degrades to the plant's own observations and says so;
@@ -153,7 +153,7 @@ safety case, interlocks and commissioning. Do not demo otherwise.
 7. **No third-party forecast-accuracy claim.** BloomShield publishes no *marine-HAB event-forecast*
    skill number for any consumed feed — we hold no verified figure. The ledger's forecast entries
    are graded **B/C** and marked "re-verify before quoting" (E13, E27). The skill we *do* claim is
-   our own onset model's measured holdout result (69.4% / 0.887, above); the product's claim is the
+   our own onset model's measured holdout result (73.9% / 0.899, above); the product's claim is the
    *response decision*, never a consumed forecast's hit rate.
 8. **Outcome logging closes the loop.** Every ACT/WAIT decision stores the `p` used, the `p*`
    applied, the action taken and the observed outcome, so the decision rule can be
@@ -173,7 +173,7 @@ safety case, interlocks and commissioning. Do not demo otherwise.
 | Layer | Choice | Why |
 |---|---|---|
 | Ingestion | Python (xarray/cfgrib for CMEMS, pandas for plant CSVs) | Standard, free |
-| Onset model (measured) | HistGradientBoosting on ONE pier's daily chlorophyll + temperature — 69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557 (572-day unseen holdout); 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first warning ~7–12 d, DISPATCH 73%, ceiling ~79% | The host training/demo layer (`machine learning/`); it has already beaten the rule, which stays only as the explainable fallback |
+| Onset model (measured) | HistGradientBoosting on ONE pier's daily chlorophyll + temperature — 73.9% precision @ 61.5% recall, ROC-AUC 0.899, PR-AUC 0.703 (572-day unseen holdout); 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first warning ~7–12 d, DISPATCH 73%, ceiling ~79% | The host training/demo layer (`machine learning/`); it has already beaten the rule, which stays only as the explainable fallback |
 | Exposure engine (FCI load index) | Rule-based index from chl-a anomaly + turbidity, with a documented mapping | Explainable to an operator for relaxing `L(d)` into the FCI/response layer |
 | FCI model | Python, closed-form terms + Monte-Carlo bands | Auditable arithmetic, not a black box |
 | Planner | Deterministic state machine (`CONTROLLER_SPEC.md`) | Testable; no ML in the safety path |

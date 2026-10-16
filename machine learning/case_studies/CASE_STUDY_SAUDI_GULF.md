@@ -21,7 +21,7 @@ Transplant the California methodology — onset ≤7 days from clean days, seaso
 | v2 fixed labels (train-only cutoff) | 0.508 | — | no skill |
 | v3 7-day-smoothed series | **0.555** | **0.534** | ≈ persistence; no real skill |
 | near-coast pixel box (27.3–28.0N) | not modeled — lag-1 autocorr **0.04** | — | even noisier |
-| *(California, same recipe)* | *0.887* | *(persistence negative)* | *works* |
+| *(California, same recipe)* | *0.899* | *(persistence negative)* | *works* |
 
 In-sample AUC 1.00 vs holdout 0.56 → the model memorizes noise. **The Gulf satellite-only onset model does not work at daily resolution.**
 
@@ -40,7 +40,7 @@ Satellite retrievals in the Gulf do not provide that:
 
 The Gulf satellite series is **noise-dominated at daily resolution**: ~40% pixel coverage, dust-aerosol contamination, variable scene composition, retrieval artifacts. Smoothing restores autocorrelation (0.94 — the bloom signal exists!) but the *timing of threshold crossings* in the smoothed series is still not predictable from its own history — the label flips ~2×/month while the smooth level barely moves, i.e., crossings are driven by observation noise, not ecology.
 
-**Conclusion: this is a DATA-QUALITY finding, not a geography finding.** The same pipeline scores 0.887 on a clean in-situ series and 0.55 on a noisy satellite series. In-situ station data is not a nice-to-have — it is the load-bearing input.
+**Conclusion: this is a DATA-QUALITY finding, not a geography finding.** The same pipeline scores 0.899 on a clean in-situ series and 0.55 on a noisy satellite series. In-situ station data is not a nice-to-have — it is the load-bearing input.
 
 ## 3b. SST experiment (2026-10-15, later the same day)
 

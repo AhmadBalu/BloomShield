@@ -38,7 +38,8 @@ discarded as retrieval artifacts (glint / land adjacency), and the last 5–10 k
 thresholds), evaluated by `src/lib/model.ts`. Exported from the same feature pipeline as the
 documented POC:
 
-- onset AUC **0.870** (champion HistGB scores 0.887 — small, documented gap from the export format)
+- onset AUC **0.899**, precision **73.9%** at recall **61.5%** — measured on the frozen holdout
+  by `machine learning/bloom-onset-poc/train_champion.py`, the same numbers the panel displays
 - precision @ watch 0.556 · recall @ watch 0.729 (blind 15% time holdout, never touched)
 - severity regressor: R²(log) 0.424, rank correlation 0.621
 

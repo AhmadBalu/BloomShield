@@ -9,7 +9,7 @@
 > **`../machine learning/`** (source of truth); the product is **public** at **bloom-shield.com**
 > (`/` landing, `/Live` plant panel — `../webapp/DEPLOY.md`). The measured champion is
 > HistGradientBoosting on ONE pier's daily chlorophyll + temperature (572-day unseen holdout:
-> **69.4% precision @ 55.8% recall, ROC-AUC 0.887, PR-AUC 0.557**; 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first
+> **73.9% precision @ 61.5% recall, ROC-AUC 0.899, PR-AUC 0.703**; 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first
 > warning ~7–12 days). The workstreams below are the software plan
 > *on top of* that model.
 
@@ -142,7 +142,7 @@ source or labelled SIMULATED; forbidden-claims list enforced at every review. No
 - No physical device claims; we orchestrate published unit processes.
 - **No third-party forecast-accuracy claim** — forecasting is a commodity the Gulf already has
   (E25–E27). We *do* predict the site's own onset risk from the measured champion model
-  (HistGradientBoosting; 572-day unseen holdout: 69.4% precision @ 55.8% recall, ROC-AUC 0.887;
+  (HistGradientBoosting; 572-day unseen holdout: 73.9% precision @ 61.5% recall, ROC-AUC 0.899;
   10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, first warning ~7–12 days, one missed; `../machine learning/`) and sell the
   *decision* on top. The forecast alert re-expresses the plant's own signal (or our onset model's
   `p`) as a lead time + probability; for a *consumed* forecast we claim no skill.

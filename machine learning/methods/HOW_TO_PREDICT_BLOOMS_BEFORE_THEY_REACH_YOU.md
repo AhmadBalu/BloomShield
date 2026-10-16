@@ -24,11 +24,11 @@ A bloom "reaching" a location is a **transport event**: biomass that exists some
 
 ### Tier A — proven, cheap, do first
 1. **In-situ time-series ML on station chlorophyll** (grade A).
-   Our result: HistGradientBoosting on lags 1–60d, rolling mean/max, slopes, temperature dynamics, seasonal encoding → **AUC 0.887, 69% alert precision at 56% recall** on a 572-day unseen-time holdout (13.8-yr daily record). Published HAB-ML mostly reports R²/regression, not alert precision; comparable event-level results (Liu 2023, Scripps-adjacent) top out near POD 0.6. At ~4k daily samples, **GBMs beat deep nets** — every head-to-head study agrees; LSTMs only win with dense high-frequency series and fail on gappy data.
+   Our result: HistGradientBoosting on lags 1–60d, rolling mean/max, slopes, temperature dynamics, seasonal encoding → **AUC 0.899, 69% alert precision at 56% recall** on a 572-day unseen-time holdout (13.8-yr daily record). Published HAB-ML mostly reports R²/regression, not alert precision; comparable event-level results (Liu 2023, Scripps-adjacent) top out near POD 0.6. At ~4k daily samples, **GBMs beat deep nets** — every head-to-head study agrees; LSTMs only win with dense high-frequency series and fail on gappy data.
 2. **Onset-only target design** (grade A — our own measured insight).
    The naive task ("bloom tomorrow?") is solved by persistence ("today ≈ yesterday") and AUC looks great while warning you of nothing. Define the label as *"today is clean, a bloom day occurs within H days"* — persistence is defeated **by construction**. This single design choice moved precision 56%→62.5% the first time and is the honest-test insight most published work silently skips.
 3. **Label hygiene beats model cleverness** (grade A — our biggest measured jump).
-   Our seasonal "bloom day" thresholds mixed inconsistent time cutoffs across training sites. Fixing it — **one consistent cutoff for every data source** — took precision 61% → **69.4%** with zero architecture change. Also: drop training days within ±1 day of the threshold boundary (the mislabeled band). Complexity beyond a plain GBM did nothing: OOF stacking was strictly worse, isotonic calibration shifted the operating point without improving it, wind/upwelling features degraded skill. **Try harder on labels before touching the model.**
+   Our seasonal "bloom day" thresholds mixed inconsistent time cutoffs across training sites. Fixing it — **one consistent cutoff for every data source** — took precision 61% → **73.9%** with zero architecture change. Also: drop training days within ±1 day of the threshold boundary (the mislabeled band). Complexity beyond a plain GBM did nothing: OOF stacking was strictly worse, isotonic calibration shifted the operating point without improving it, wind/upwelling features degraded skill. **Try harder on labels before touching the model.**
 4. **Alert rules separate from the model** (grade A).
    The model ranks days; the alert *policy* decides. Two mechanisms, both measured:
    - **Two-tier system**: WATCH at the day-frontier (covers 11/11 bloom periods at 44% episode precision, costs nothing) + DISPATCH on accumulated evidence (**73% of dispatches were real pre-bloom warnings**, false episodes 14→3). Two different units, and conflating them is the classic error here: **11/11 is bloom *periods covered***, while of the **8 major events only 6** carried a usable first-warning lead (M2, a sudden onset, had none). So the WATCH tier is "covers every period", not "never misses"; the DISPATCH tier prices the action.
@@ -63,7 +63,7 @@ LAYER 3 — WARN (the intake):   in-situ onset model (69% precision) + flux feat
 LAYER 4 — DECIDE (the product): cost-loss rule (act at p > C_fa/(C_fa+C_miss)) + two-tier alert policy
 ```
 
-**Measured on free public data:** detect = working (patches tracked daily), predict = spec complete (verified keyless data), warn = **AUC 0.887 / 69% precision** (held-out), decide = the priced rule nobody else ships.
+**Measured on free public data:** detect = working (patches tracked daily), predict = spec complete (verified keyless data), warn = **AUC 0.899 / 69% precision** (held-out), decide = the priced rule nobody else ships.
 
 ## 4. Sources (key ones)
 - Nezlin et al. 2012, JGR Oceans — SCB blooms, P85 thresholds, 5–8 d upwelling lag

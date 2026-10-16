@@ -12,8 +12,8 @@ it consumes the forecast the plant already gets and decides **which** response, 
 **what confidence**. We are a prediction-and-decision layer: we predict the site's seasonal bloom risk and consume the event forecast the Gulf already produces 24–72 h ahead
 (E25–E27), so we sell the decision *downstream* of that forecast, not the forecast itself.
 
-**What backs it (measured, and its boundary):** the onset model is measured at **69.4% precision
-@ 55.8% recall, ROC-AUC 0.887**, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, on a 572-day unseen holdout
+**What backs it (measured, and its boundary):** the onset model is measured at **73.9% precision
+@ 61.5% recall, ROC-AUC 0.899**, 10 of 10 majors (peak ≥35 µg/L) caught before onset, plus 2 of 2 medium, on a 572-day unseen holdout
 (`../machine learning/bloom-onset-poc/POC_REPORT.md`); DISPATCH (CUSUM) episode precision 73%.
 It is **not** validated on Saudi water yet — the satellite-only Gulf replication returned
 **NO-SKILL** — so the honest test is a station's own **12–24 months** of records.
