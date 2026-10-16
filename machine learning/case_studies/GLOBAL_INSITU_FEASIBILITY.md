@@ -63,17 +63,28 @@ that was simply wrong. Corrected: median gap **14 days**, **26 stations ≥400 e
 stations with ≥60 station-months. Always parse with `dayfirst=True` (or an explicit format) and
 assert that the day-token exceeds 12 somewhere in the column.
 
-## 5. Wind — not answered, and why that matters less than it sounds
+## 5. Wind — answered, and it is not the lever
 
-The global wind test is **blocked**: open-meteo rate-limited this host (HTTP 429 on every request
-after ~170 calls), so the wind arm could not be run. Two things to record honestly:
+Tested properly, on the same stations and the same folds, with CMEMS wind
+(`cmems_obs-wind_glo_phy_my_l4_0.125deg_PT1H`, 10 m hourly, blended L4, reduced to monthly
+means/maxes and direction components; two boxes covering the Thau/Sète Mediterranean and
+Brittany Atlantic clusters, 2015–2022). Both arms restricted to the **same 14 stations** that
+have ≥80% wind coverage, so the comparison differs only in the feature set:
 
-- Prior **measured** evidence in this repo is already negative: in California, physics features
-  (ERA5 winds, Bakun upwelling index) **degraded** the model, which is why wind is not in the
-  champion feature set; the Gulf work also tested and rejected wind.
-- The route that would work is CMEMS wind (`cmems_obs-wind_glo_phy_my_l4_0.125deg_PT1H`), which we
-  already have credentials for and used for the Fujairah box — one consistent global source, no
-  rate limit. That is the way to answer the wind question properly.
+| features | model AUC | persistence | beats null | gain over null |
+|---|---|---|---|---|
+| without wind | 0.771 (median 0.787) | 0.637 | 13/14 | +0.134 |
+| **with wind** | 0.789 (median 0.784) | 0.637 | 13/14 | +0.152 |
+
+**Paired delta: +0.018 AUC, 95% CI [−0.006, +0.041] — includes zero.** Wind helped on **8 of 14**
+stations, i.e. a coin flip. So: **wind does not demonstrably add skill**, which is consistent with
+this project's two earlier measurements — ERA5 winds *degraded* the California model, and wind was
+tested and rejected in the Gulf work. Wind stays out of the feature set; it is context, not signal.
+
+Method notes worth keeping: open-meteo's archive hard rate-limits bursts (HTTP 429 on every
+request after ~170 calls, still blocked hours later) and silently degraded our first wind feature
+set to 2% coverage — use CMEMS instead. And the two arms must run on the **same** stations: the
+first version compared 27 stations without wind against 14 with it, which is not a comparison.
 
 ## 6. Where this leaves the idea
 

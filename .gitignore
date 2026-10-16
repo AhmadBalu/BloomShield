@@ -31,3 +31,5 @@ data/raw/global_sites/*.nc
 data/raw/global_sites/*.zip
 data/raw/global_sites/*.json
 data/raw/global_sites/*.csv
+
+data/raw/global_sites/*.nc
