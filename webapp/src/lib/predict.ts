@@ -84,7 +84,7 @@ export function tierMessage(tier: Tier, sev: number): { headline: string; body: 
     case "ACT":
       return {
         headline: "ACT NOW",
-        body: `Conditions have crossed the action threshold. Predicted peak ${sev.toFixed(0)} µg/L within ~10 days. In blind testing this signal was correct 3 of 4 times and gave 2–6 days of lead on the largest events.`,
+        body: `Conditions have crossed the action threshold. Predicted peak ${sev.toFixed(0)} µg/L within ~10 days. In blind testing 73% of dispatch episodes preceded a bloom (8 of 11) and gave 2–6 days of lead on the largest events.`,
         color: "#c0392b",
       };
     case "PREPARE":
@@ -96,7 +96,7 @@ export function tierMessage(tier: Tier, sev: number): { headline: string; body: 
     case "WATCH":
       return {
         headline: "WATCH — conditions building",
-        body: `Bloom conditions are developing within the 7-day window. Predicted peak ${sev.toFixed(0)} µg/L — not a major profile. Monitor; no action needed yet. The watch tier never missed a major bloom in two years of blind testing.`,
+        body: `Bloom conditions are developing within the 7-day window. Predicted peak ${sev.toFixed(0)} µg/L — not a major profile. Monitor; no action needed yet. In two years of blind testing the watch tier covered every bloom period (11/11); 6 of the 8 majors had a 7–12-day warning lead (7 of 8 with the ramp tier), and one sudden-onset event had no lead.`,
         color: "#f1c40f",
       };
     default:

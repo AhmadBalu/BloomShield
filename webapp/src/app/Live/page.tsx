@@ -79,8 +79,8 @@ export default function Home() {
   const narr: Record<string, string> = {
     QUIET: "No bloom signal inside the 7-day forecast window. Routine monitoring.",
     WATCH: `Bloom conditions are developing. Predicted peak ${p.severityPeak.toFixed(0)} µg/L — below the major-event profile. Monitor; no action yet.`,
-    PREPARE: `A bloom is building with the profile that preceded major events. Predicted peak ${p.severityPeak.toFixed(0)} µg/L — historically this profile became a major event 77% of the time. Begin pretreatment checks.`,
-    ACT: `The action threshold has been crossed. Predicted peak ${p.severityPeak.toFixed(0)} µg/L. Historically correct 3 of 4 times, with 2–6 days of lead on the largest events.`,
+    PREPARE: `A bloom is building with the profile that preceded major events. Predicted peak ${p.severityPeak.toFixed(0)} µg/L. Begin pretreatment checks.`,
+    ACT: `The action threshold has been crossed. Predicted peak ${p.severityPeak.toFixed(0)} µg/L. 73% of past dispatch episodes preceded a bloom (8 of 11), with 2–6 days of lead on the largest events.`,
   };
 
   const hist = p.history as { date: string; chl: number | null; prob: number }[];
@@ -525,7 +525,7 @@ export default function Home() {
               <span className="pill">forecast window 7 days</span>
               <span className="pill">expected peak {p.severityPeak.toFixed(0)} µg/L</span>
               <span className="pill">
-                confidence: {tier === "ACT" ? "acted correctly 3 of 4 times" : tier === "PREPARE" ? "major profile 77% of past cases" : "watch tier never missed a major event"}
+                confidence: {tier === "ACT" ? "73% of past dispatches preceded a bloom" : tier === "PREPARE" ? "major-event profile building" : "6 of 8 majors had a 7-12 day warning lead"}
               </span>
             </div>
           </div>
@@ -536,7 +536,7 @@ export default function Home() {
             </div>
             <div className="card">
               <h3>What the act tier means</h3>
-              <p className="small">The action signal fires only once the evidence accumulates. Historically right 3 of 4 times, with 2–6 days of lead on the largest events. The cost of a false alarm is roughly a day of mild precaution.</p>
+              <p className="small">The action signal fires only once the evidence accumulates. 73% of past dispatch episodes preceded a bloom (8 of 11), with 2–6 days of lead on the largest events. The cost of a false alarm is roughly a day of mild precaution.</p>
             </div>
             <div className="card">
               <h3>What we still need</h3>
