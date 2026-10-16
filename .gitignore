@@ -21,3 +21,5 @@ data/raw/station.json
 
 # POC local datasets (fetched from public APIs; keep out of git)
 machine learning/bloom-onset-poc/data/
+
+data/raw/florida_tampa_hab/*.nc
