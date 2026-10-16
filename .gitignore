@@ -23,3 +23,6 @@ data/raw/station.json
 machine learning/bloom-onset-poc/data/
 
 data/raw/florida_tampa_hab/*.nc
+
+data/raw/hab_global/*.csv
+data/raw/hab_global/*.json
