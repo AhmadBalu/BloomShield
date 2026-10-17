@@ -1,0 +1,3 @@
+site_id,obs_date,cur_u_ms,cur_v_ms,wind_u_ms,wind_v_ms,wind_speed_ms,zos_m,mld_m,tide_m,river_q_m3s
+tampa_bay,2026-01-14,-0.012,0.006,-3.4,5.1,0.012,28.4,0.31,4.2
+newport,2026-03-10,0.021,-0.008,2.1,-4.6,-0.004,41.2,1.12,0.9

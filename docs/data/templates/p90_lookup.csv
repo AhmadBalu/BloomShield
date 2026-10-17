@@ -1,0 +1,3 @@
+site_id,month,p50_chl,p90_chl,computed_from,n_obs
+newport,3,1.9,16.06,2013-01-24..2024-08-11 (train only),62
+santamonica,3,2.4,49.29,2005-06-16..2024-08-11 (train only),84

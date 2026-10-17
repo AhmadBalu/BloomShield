@@ -1,0 +1,3 @@
+site_id,obs_date,sensor,box_radius_km,chl_box_mean_ugL,chl_box_max_ugL,chl_valid_frac,water_type,kd490,spm_gm3,sst_sat_C,patch_present,patch_area_km2,patch_lat,patch_lon,patch_dist_intake_km,patch_bearing_deg
+tampa_bay,2026-01-14,olci,10.0,8.1,22.4,0.21,case2,0.68,12.4,20.9,1,1840.0,27.42,-83.1,74.2,118.0
+newport,2026-03-10,modis,10.0,3.4,9.8,0.62,case1,0.11,1.8,16.4,1,320.0,33.42,-118.1,26.4,205.0

@@ -1,0 +1,3 @@
+site_id,obs_date,intake_turb_NTU,sdi15,cip_event,coag_dose_mgL,antiscalant_dose_mgL,production_m3,downtime_h,mem_replacements,notes
+tampa_bay,2026-01-14,9.8,5.4,1,18.0,2.1,88000.0,4.0,0,CIP due to intake turbidity
+newport,2026-03-10,4.2,2.9,0,11.0,1.8,182000.0,0.0,0,normal

@@ -1,0 +1,3 @@
+site_id,sample_date,sample_time,species,cells_per_L,method,depth_m,lab,qc_flag
+tampa_bay,2026-01-14,09:20:00,Karenia brevis,145000.0,Utermohl,0.5,FWC,ok
+newport,2026-03-10,08:00:00,Pseudo-nitzschia,22000.0,Utermohl,0.5,SCCOOS,ok
