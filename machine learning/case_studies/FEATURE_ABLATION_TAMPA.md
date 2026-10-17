@@ -108,9 +108,59 @@ records** — CIP logs, SDI/TMP trends, dosing, production. That is a *measured*
 W1 data ask rather than an assertion, and it is the honest form of the answer "what other features
 will help": none we can get without you.
 
-## 6. Reproduce
+## 6. Correction: the earlier "wind doesn't help" verdict was drawn from a broken feature
+
+The first wind test used **monthly mean wind speed over the bay** — wrong variable, wrong box,
+wrong timescale. The literature is unambiguous that the driver is the **alongshore wind STRESS**
+(Bakun: cross-shore Ekman transport = alongshore stress / ρf), integrated over days:
+
+- NOAA NCCOS Florida Intensification Forecast: *"Southerly winds blowing along the Florida coast
+  leads to downwelling. Offshore surface waters are moved onshore."*
+- Bakun (1973); improved as CUTI/BEUT by Jacox et al. (2018).
+
+**Rebuilt properly** (`tampa_strongest_features.py`, `california_wind_upwelling_test.py`): wind
+stress τ = ρ_air·C_d·|U|·U, resolved alongshore from the real coastline orientation, converted to
+Bakun cross-shore Ekman transport, accumulated over 3/7/14/30 days, on the **shelf** box rather
+than the bay, at daily resolution.
+
+**The sign flips.** At daily resolution (California, 13 years, champion protocol, parity 0.8987):
+
+| arm | AUC | ΔAUC | 95% CI |
+|---|---|---|---|
+| champion as shipped | 0.8987 | — | — |
+| **+ wind stress / Bakun upwelling** | **0.9077** | **+0.0091** | [−0.0170, +0.0333] |
+
+compared with **−0.019** for the old raw-wind-speed formulation. And the raw physical association
+is real and correctly signed: **Spearman(onset, cumulative upwelling) = +0.089 at a 14-day lag**
+(0 d +0.057, 7 d +0.068, **14 d +0.089**, 21 d +0.010, 30 d +0.013) — upwelling leading onset by
+about two weeks, which is the published mechanism.
+
+**Honest verdict, revised:** wind is **not** useless — it is **weak and currently unresolvable**.
+The effect is +0.009 with a CI spanning zero on 78 holdout positives. At Tampa Bay the label comes
+from **weekly grab samples**, which cannot resolve synoptic wind forcing at all, so there the same
+correct features measure −0.019. Wind needs more data (or pooled sites) to clear the bar; it does
+not need a worse feature.
+
+**Strongest features, measured** (permutation importance, Tampa frozen holdout):
+
+| feature | importance | source |
+|---|---|---|
+| `b_max90` — 90-day peak of the log count | **+0.0547** | the site's own record |
+| `b_z30` — 30-day rolling anomaly | **+0.0292** | the site's own record |
+| `b_log_last` — the last observed count | +0.0129 | the site's own record |
+| `W4|ssh_d7` — SSH 7-day change | +0.0049 | external |
+| `b_doy_cos` | +0.0036 | seasonality |
+| everything else | ≈ 0.0000 | — |
+
+**So the strongest features are memory statistics of the plant's own record.** External physics is
+a weak contributor at best; that is a measurement, not a preference.
+
+## 7. Reproduce
 
 ```bash
 python3 data/scripts/tampa_feature_ablation.py   # external groups vs the in-situ baseline
 python3 data/scripts/tampa_insitu_features.py    # temporal + spatial in-situ features
+python3 data/scripts/tampa_strongest_features.py         # correct wind stress / upwelling + importance
+python3 data/scripts/california_wind_upwelling_test.py   # daily-resolution wind test (California)
+python3 data/scripts/fig_strongest_features.py           # the figure
 ```
