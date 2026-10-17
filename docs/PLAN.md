@@ -150,3 +150,20 @@ source or labelled SIMULATED; forbidden-claims list enforced at every review. No
   downtime and pretreatment overload (see `README.md` §3, item 1).
 - No channel-lock on the response set: we encode the industry-standard five
   (`../research/RESPONSE_OPTIONS.md`), we do not invent a sixth treatment.
+
+### 6a. Four ideas we tested and falsified ourselves (2026-10-16/17) — do not re-propose
+
+Every one of these is a *natural* question a judge, a mentor or a new teammate will raise. Each was
+tested against real data with a persistence null, and each failed. The measured answers are the
+asset; the ideas are not. Ledger entries **E55–E61**; full write-up in
+`../machine learning/case_studies/GLOBAL_INSITU_FEASIBILITY.md`.
+
+| Idea | Measured result | What we say instead |
+|---|---|---|
+| **Pool public in-situ data across continents into one model** | Works *within* a region (Europe, 85 held-out stations: **AUC 0.829** v a 0.728 null) but **loses to the null across continents** (Europe→N. America **0.683 v 0.710**) | The site's own record is the load-bearing input. That is the ask, not a nice-to-have. |
+| **Detect blooms with satellite only** | At Tampa Bay, same-day, no forecast required: **AUC 0.651** (PR-AUC 0.197), decaying to **0.584** at 7 days, against the in-situ model's **0.941**. Only **21%** of box pixels are valid on an average day | Satellite is a **context layer**, never the detection claim. |
+| **Predict the bloom's direction of travel** | Arrival order tracks distance from the Gulf mouth (r = +0.56) but **permutation p = 0.109**; wind/current "signal" is **seasonal** (4/8 months within-month) and the current anomaly is **1.2 cm/s ≈ 7.5 km/week** | Not a product. A direction claim would need a Lagrangian drift model with assimilated currents — a different build, and one we would scope before promising. |
+| **Add wind as a feature** | Paired leave-one-station-out, same stations: **+0.018 AUC, 95% CI [−0.006, +0.041] — includes zero**; helped on 8/14 stations | Wind stays out of the feature set. Consistent with the earlier California (wind degraded the model) and Gulf (rejected) results. |
+
+**Why this section exists.** Two failure modes are worse than being wrong: re-litigating a settled
+question, and letting a judge discover a falsified claim we never mentioned. This table closes both.
