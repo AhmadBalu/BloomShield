@@ -69,7 +69,46 @@ only CI-excluding-zero gain here. That is a concrete, testable improvement to th
 and it must be tested on the California protocol before any number changes, because the champion's
 figures are quoted across the whole doc set and the live site.
 
-## 5. Reproduce
+## 5. Does the Tampa gain transfer to the SHIPPING California champion? **No.**
+
+Tested with `data/scripts/california_feature_test.py`, which replicates `train_champion.py`'s
+protocol exactly (same sites, same pooled seasonal-p90 label from TRAIN slices only, same frozen
+cutoff 2024-08-11, same model parameters, same operating point) and adds the Tampa-winning temporal
+features. Three arms, so the comparison is honest:
+
+| arm | n_train | n_holdout | positives | AUC | PR-AUC | P@0.09 | R@0.09 |
+|---|---|---|---|---|---|---|---|
+| **A — champion as shipped** | 3,225 | 572 | 78 | **0.8987** | 0.7031 | 0.738 | 0.615 |
+| B0 — champion features, B's rows | 3,225 | 572 | 78 | 0.8987 | 0.7031 | 0.738 | 0.615 |
+| B — champion + temporal in-situ | 3,225 | 572 | 78 | **0.8792** | 0.6840 | 0.804 | 0.526 |
+
+- **Parity check:** arm A reproduces the documented **0.8987** (PR 0.7031, P@9 0.738, R@9 0.615) —
+  so the replication is faithful and the comparison means something.
+- **Row-subset effect (B0 − A): 0.0000** — no rows were lost to warm-up, so nothing is confounded.
+- **True feature effect (B − B0): ΔAUC −0.0194, 95% CI [−0.0417, +0.0009] → INCLUDES ZERO** (and is
+  negative). The added features also moved the operating point: precision up (0.738 → 0.804) but
+  recall down (0.615 → 0.526) — fewer, more precise alerts, at a threshold-free cost.
+
+**Verdict: do NOT change the shipping champion on this evidence.** The idea is falsified for the
+California model, which saves a whole re-sweep of the doc set and the live site for no gain.
+
+**Why the two sites disagree (hypotheses, not measurements):**
+1. The California champion is already rich in the same direction — 8 lags, 6 rolling stats, two
+   ratios and two slopes. The marginal value of more z-scores and memory terms is small.
+2. Its label is **self-referential**: a percentile of the *same chlorophyll series* the features are
+   built from, so the features are already close to optimal for that target. Tampa's label is a
+   **species count** — a different variable from the chlorophyll in the feature stack, so there is
+   more signal left to extract.
+3. 44 features against 78 holdout positives invites overfitting.
+
+**The practical conclusion, which matters for the pitch:** we have squeezed the public record dry.
+Feature engineering on this label no longer pays, and every external source (satellite, physics,
+nutrients, wind) measures at or below zero. **The next real gain has to come from the plant's own
+records** — CIP logs, SDI/TMP trends, dosing, production. That is a *measured* justification for the
+W1 data ask rather than an assertion, and it is the honest form of the answer "what other features
+will help": none we can get without you.
+
+## 6. Reproduce
 
 ```bash
 python3 data/scripts/tampa_feature_ablation.py   # external groups vs the in-situ baseline
