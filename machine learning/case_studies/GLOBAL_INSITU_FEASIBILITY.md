@@ -107,3 +107,85 @@ python3 data/scripts/prefetch_wind.py 20 3         # wind cache (rate-limited; r
 python3 data/scripts/fetch_haedat_events.py        # global event record
 ```
 REPHY source: `data/raw/global_sites/rephy.zip` (SEANOE 00361/47248, open licence).
+
+---
+
+# Appendix: "train at sensor sites → detect with satellite only → predict direction"
+
+*The idea restated: train on 2–6 sites that have chlorophyll sensors, then deploy using satellite
+alone anywhere, then predict which way the bloom will move. Each of the three claims tested.*
+
+## A1. Train at sensor sites — ✅ this part is sound
+
+That is exactly the pooled design measured in §1: REPHY's 85 held-out stations give **AUC 0.829**
+against a **0.728** persistence null. More labelled sites help, and they help most when they share
+a region and a regime (the cross-continent test in §3 loses to the null).
+
+## A2. "Detect blooms only with satellite" — ❌ measured at Tampa Bay, with a real species label
+
+The easiest possible version of the claim: **same-day** detection, no forecast required, satellite
+chlorophyll against FWC's *Karenia brevis* cell counts (1,515 matched days, 157 bloom days, 10.4%
+base rate):
+
+| satellite feature | AUC | PR-AUC |
+|---|---|---|
+| box-mean chl | **0.651** | 0.197 |
+| box-90th-pct chl | 0.630 | 0.162 |
+| box-max chl | 0.607 | 0.141 |
+
+Lagging it — what a forecast would actually have — makes it worse: **0.646** (1 d), 0.626 (3 d),
+**0.584** (7 d). For scale, the in-situ model on the same site reaches **0.941**.
+
+Three measured reasons, none of them fixable by more training:
+1. **Only 21% of the box's pixels are valid on an average day** — clouds, land and quality flags
+   eat the rest.
+2. Tampa Bay is a **Case-2 water body** (turbid, CDOM-rich, shallow): ocean-colour chlorophyll is
+   least reliable exactly where the plants are.
+3. **Chlorophyll is not the species.** Other algae carry chlorophyll too, so the satellite cannot
+   separate *Karenia* from a green-water day.
+
+This matches the repo's earlier satellite-only result (Gulf, AUC 0.545 v 0.614 persistence — no
+skill, in-sample 1.00 v holdout 0.56). Satellites can *see* a large, surface-expressed bloom
+(useful as context and for nowcasting); they cannot carry a detection product at this scale.
+
+## A3. "Predict its direction" — ❌ not demonstrated, and the naive test is a seasonal trap
+
+**a) Does the bloom arrive in a consistent order?** Using the FWC station network (28 stations,
+≥100 sampled days; blooms arrive at Gulf-side piers first — Anna Maria mean rank 2.3, Mullet Key
+3.6 — and later up the bay — FWRI/Bayboro 5.3). Arrival rank vs distance from the Gulf mouth:
+**Pearson r = +0.56**, Spearman ρ = +0.58, **permutation p = 0.109** on 9 stations → the direction
+is *suggestive* and points the physically expected way, but is **not distinguishable from chance**
+at this sample size.
+
+**b) Were the winds and currents pushing that way?** CMEMS surface currents (0.083°, daily) and
+10 m L4 wind over the bay, projected on the onshore axis (mouth → inland), comparing 64
+bloom-onset weeks against all others:
+
+| variable | all weeks | Oct–Mar only | **within-month control** |
+|---|---|---|---|
+| onshore wind | p = 0.000 | p = 0.007 | **4/8 months, weighted diff −0.33** |
+| wind speed | p = 0.017 | p = 0.043 | **5/8 months** |
+| onshore current | p = 0.000 | — | **3/8 months, −0.002 m/s** |
+| current speed | p = 0.671 | — | 2/8 months |
+
+**The signal is a seasonal artifact.** Blooms happen Oct–Feb, and Florida's winds and currents
+differ by season, so an all-weeks comparison simply rediscovers the calendar. Compared *within the
+same calendar month*, the effect halves and becomes a coin flip. And the current anomaly is
+**1.2 cm/s** — about **7.5 km of drift per week**, i.e. ~5 weeks to cross a 40 km bay, against
+typical coastal currents of 5–20 cm/s. Physically negligible.
+
+**Verdict:** bloom *transport* is real physics, but a *predictable direction* is not demonstrated
+here — not from the station arrival order (underpowered), and not from winds/currents (seasonal,
+and too weak to matter). It would need higher-frequency station data or a proper Lagrangian drift
+model with assimilated currents, and it is a different product from the onset warning.
+
+## A4. What survives from the idea
+
+| claim | verdict |
+|---|---|
+| train on several sensor sites | ✅ works (0.829 v 0.728), best within a region |
+| deploy satellite-only, anywhere | ❌ 0.651 same-day, 0.584 at 7 days; 21% valid pixels |
+| predict the bloom's direction | ❌ not demonstrated; naive test is seasonal; current signal ~1 cm/s |
+
+The one product line this *does* support is a **satellite context layer** — "there is a large
+surface bloom in this region now" — which is honest as a nowcast and useless as a warning.
