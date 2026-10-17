@@ -1,0 +1,63 @@
+{
+  "task": "unet_bloom_mapping",
+  "channels": 8,
+  "seeds": [
+    0,
+    1
+  ],
+  "train_days": 2029,
+  "test_days": 1141,
+  "test_start": "2023-01-01",
+  "test_end": "2026-10-03",
+  "label": "CHL > per-pixel train p90",
+  "gap_fraction": 0.5,
+  "a_complete": {
+    "unet": {
+      "auc": 0.9987,
+      "dice": 0.9425,
+      "iou": 0.8912,
+      "precision": 0.9158,
+      "recall": 0.9708
+    },
+    "threshold": {
+      "auc": 1.0,
+      "dice": 1.0,
+      "iou": 1.0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "b_masked": {
+    "unet": {
+      "auc": 0.9964,
+      "dice": 0.8714,
+      "iou": 0.7722,
+      "precision": 0.7923,
+      "recall": 0.9681
+    },
+    "threshold": {
+      "auc": 0.7505,
+      "dice": 0.6675,
+      "iou": 0.501,
+      "precision": 1.0,
+      "recall": 0.501
+    }
+  },
+  "c_forecast": {
+    "unet": {
+      "auc": 0.9556,
+      "dice": 0.5579,
+      "iou": 0.3869,
+      "precision": 0.6447,
+      "recall": 0.4917
+    },
+    "persistence": {
+      "auc": 0.8185,
+      "dice": 0.5477,
+      "iou": 0.3771,
+      "precision": 0.6555,
+      "recall": 0.4703
+    }
+  },
+  "seconds": 285
+}

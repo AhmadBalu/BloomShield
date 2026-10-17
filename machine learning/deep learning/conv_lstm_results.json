@@ -1,0 +1,38 @@
+{
+  "task": "conv_lstm_next_map",
+  "seq": 5,
+  "channels": 8,
+  "hidden": 16,
+  "layers": 2,
+  "seeds": [
+    0,
+    1
+  ],
+  "n_train": 2028,
+  "n_test": 1141,
+  "test_start": "2023-01-01",
+  "test_end": "2026-10-03",
+  "persistence": {
+    "rmse": 0.1781,
+    "mae": 0.1174,
+    "corr": 0.898
+  },
+  "climatology": {
+    "rmse": 0.4285,
+    "mae": 0.3695,
+    "corr": 0.0398
+  },
+  "conv_lstm": {
+    "rmse": 0.167,
+    "mae": 0.1147,
+    "corr": 0.91
+  },
+  "skill_vs_persistence": 0.1209,
+  "skill_vs_climatology": 0.8481,
+  "bloom_patch_iou": 0.4145,
+  "top_decile_rmse": {
+    "conv_lstm": 0.3545,
+    "persistence": 0.3396
+  },
+  "seconds": 405
+}
