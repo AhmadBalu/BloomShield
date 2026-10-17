@@ -49,9 +49,15 @@ def ensure(nc: Path, dataset: str, var: list[str], start: str, end: str,
         cmd += ["-v", v]
     if depth:                      # this product needs an explicit depth level
         cmd += ["-z", str(depth[0]), "-Z", str(depth[1])]
-    print("fetching", nc.name, "...")
-    subprocess.run(["bash", "-lc", "source " + str(HERE / "cmems_env.sh") + " && " + " ".join(cmd)],
-                   capture_output=True, text=True, timeout=1800)
+    print("fetching", nc.name, "...", flush=True)
+    r = subprocess.run(["bash", "-lc", "source " + str(HERE / "cmems_env.sh") + " && " + " ".join(cmd)],
+                       capture_output=True, text=True, timeout=1800)
+    # Do NOT swallow this: the first version captured the output and ignored the return code, so a
+    # failed fetch surfaced as "currents unavailable — aborting" with no reason. Print the tail.
+    if r.returncode != 0 or not nc.exists():
+        print(f"  FETCH FAILED ({nc.name}, rc={r.returncode}):")
+        print("  " + "\n  ".join((r.stdout + r.stderr).strip().splitlines()[-6:]), flush=True)
+        raise SystemExit(1)
 
 
 def onshore_unit() -> tuple[float, float]:
@@ -84,8 +90,8 @@ def main() -> int:
            depth=(0.494025, 0.494025))
     ensure(wind, "cmems_obs-wind_glo_phy_my_l4_0.125deg_PT1H", ["eastward_wind", "northward_wind"],
            start, end)
-    if not cur.exists():
-        print("currents unavailable — aborting")
+    if not cur.exists():                      # ensure() raises on failure, so this is a belt-and-braces
+        print("currents unavailable — see the fetch error above")
         return 1
 
     # currents are m/s; wind is m/s at 10 m. Project both on the onshore axis.
