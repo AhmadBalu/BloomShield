@@ -1,0 +1,215 @@
+\chapter{Overall Description}
+\label{ch:overall}
+
+\section{Product Perspective}
+\label{sec:perspective}
+
+\project is a hybrid system: most of its intelligence is in software on land, and its sensing and
+actuation are in the water. The software sits at the centre of four interfaces, and its position
+between them is the reason the requirement set looks the way it does.
+
+\begin{landscape}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{best_hab_pipeline.png}
+  \caption{The pipeline as this project measured it, not as the literature lists it. Two products
+  are never fused: Stage A (onset risk) is the validated one; Stage B (movement) is a separate
+  product and is not claimed; Stage C is what actually raises the ceiling. Within Stage A the order
+  is deliberate --- the decision rule is never applied to a raw signal, and the operator is never
+  bypassed.}
+  \label{fig:pipeline}
+\end{figure}
+\end{landscape}
+
+\begin{table}[H]
+  \centering
+  \caption{System context: what the software consumes and what it delivers}\label{tab:context}
+  \begin{tabular}{@{}p{0.22\textwidth} p{0.36\textwidth} p{0.32\textwidth}@{}}
+    \toprule
+    \textbf{Interface} & \textbf{Into the software} & \textbf{Out of the software}\\
+    \midrule
+    Satellite & Sentinel-3 OLCI chlorophyll-$a$ via CMEMS: free, public, globally available, but
+      patchy under cloud and with a delay of days. & Quality-controlled, gap-flagged, time-aligned
+      chlorophyll series with its provenance attached.\\
+    On-buoy sensors & Dissolved oxygen, pH, temperature and turbidity at a fixed cadence near the
+      intake. & Daily aggregates, plus a live snapshot for display and for the operator's own
+      judgement.\\
+    Risk engine & The plant's own historical record: the baseline against which ``unusual'' is
+      defined. & A calibrated probability of a bloom event at the intake over a stated horizon,
+      with its error characteristics.\\
+    Operator & A decision to acknowledge, to authorise, or to refuse. & A recommendation with an
+      explicit threshold, a deadline, and the reason it was raised.\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Two structural decisions follow from this position and are enforced throughout the requirement set.
+
+First, \textbf{the software never claims to control the fouling load}. It produces a forecast and a
+decision; it does not write to the plant's control system, and it holds no path that could. The
+requirement FR-DEC-02 exists for this purpose: the software shall contain no automatic actuation
+path, and the treatment command shall be reachable only after a human authorisation that the software
+itself records.
+
+Second, \textbf{the forecast is consumed, never asserted}. Every risk figure the software emits is
+accompanied by the threshold it was compared against, the baseline it must beat to be worth using,
+and the state of the data at the moment of the decision. A number that cannot be traced to its
+evidence is a defect, not a feature; this is recorded as SA-ACC-04.
+
+\section{Product Functions}
+\label{sec:functions}
+
+\begin{longtable}{p{0.16\textwidth} p{0.50\textwidth} p{0.24\textwidth}}
+\caption{Summary of product functions}\label{tab:functions}\\
+\toprule
+\textbf{Function} & \textbf{Description} & \textbf{Tier}\\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{Function} & \textbf{Description} & \textbf{Tier}\\
+\midrule
+\endhead
+Satellite ingestion & Retrieval of ocean-colour chlorophyll-$a$ for the region of interest, with
+  cloud and validity flags carried through unchanged, and a per-pixel validity fraction recorded. &
+  Early warning\\
+Sensor ingestion & Acquisition of the on-buoy suite, conversion to engineering units, range
+  checking, and detection of stuck or implausible values. & Early warning\\
+Quality control & Explicit, per-observation quality flags and gap markers. A missing observation is
+  reported as missing; it is never filled by a value the model then cannot distinguish from a
+  measurement. & Early warning\\
+Feature construction & Construction of the feature vector described in Section~\ref{sec:features},
+  including lags, rolling means, rolling maxima, rolling ratios, slopes and seasonal terms. & Early
+  warning\\
+Baseline learning & Learning of the site's own seasonal thresholds, and of the daily aggregates
+  that constitute the plant's historical record. & Early warning\\
+Risk estimation & Estimation of the probability of a bloom event at the intake over a stated horizon,
+  with the model version, the training window and the evaluation metrics carried in the output. &
+  Early warning\\
+Decision rule & Conversion of the risk estimate into ``act'' or ``wait'' using a cost-loss rule whose
+  threshold is computed from the site's own cost and loss values. & Early warning\\
+Operator dashboard & Risk level, trends, alert history, data-quality state, and the current
+  recommendation with its deadline. & Early warning\\
+Acknowledgement and authorisation & Explicit operator steps, each timestamped and attributable, plus
+  a permanently available emergency stop. & Treatment\\
+Treatment control & Execution of an authorised, duty-cycled ultrasound cycle, with interlocks, a
+  stop rule and a full log of the cycle. & Treatment\\
+Logging and audit & An append-only record of every observation, risk score, recommendation,
+  authorisation and treatment event. & Both\\
+Maintenance support & Calibration reminders, biofouling status, incident history and export for
+  performance review. & Both\\
+\bottomrule
+\end{longtable}
+
+Tier 1 (early warning) is deliverable within the project window with components at TRL 8--9. Tier 2
+(treatment) is not: the Feasibility Study \cite{feasibility} records the technology as commercially
+proven for lakes and reservoirs (TRL 9) but with no known validation under high-flow, open-coast
+marine intake conditions (TRL 3--4), and identifies it as the single make-or-break uncertainty.
+The requirement set therefore specifies Tier 2 rigorously while requiring the system to remain fully
+useful if Tier 2 never validates, which is the early-warning-first fallback the Feasibility Study
+describes as the lower-risk commercial entry point.
+
+\section{User Characteristics}
+\label{sec:users}
+
+\begin{longtable}{p{0.20\textwidth} p{0.20\textwidth} p{0.50\textwidth}}
+\caption{Users of the system}\label{tab:users}\\
+\toprule
+\textbf{Role} & \textbf{Organisation} & \textbf{Profile and needs}\\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{Role} & \textbf{Organisation} & \textbf{Profile and needs}\\
+\midrule
+\endhead
+Plant operations manager (primary user) & SWRO plant & Works in a control room, deals with the
+  plant's production commitments first and the bloom second, and needs an unambiguous
+  recommendation with a deadline, not a probability. Assumes a professional operator with no
+  software or data background.\\
+Economic buyer & SWRO operator or asset owner, or an independent water producer & Cares about
+  avoided production loss, chemical operating cost and capital outlay. Needs the value case to be
+  traceable to assumptions, and needs to know which assumptions are still unverified.\\
+Instrumentation / maintenance technician & Plant or service contractor & Needs calibration
+  schedules, biofouling status, and the ability to retrieve a data history for an incident
+  investigation.\\
+Research or marine-monitoring analyst & University, MEDRC, or a monitoring body & Needs the raw
+  and derived data with full provenance, and the ability to reproduce any published figure.\\
+System administrator & Operator or service provider & Needs authenticated accounts, an audit trail
+  of who authorised what, and role-based access.\\
+Safety and environmental reviewer & Regulator, or the operator's HSE function & Needs the
+  ultrasonic emission characteristics, the stop rule, the treatment log, and evidence that no
+  chemical is added to the feed water.\\
+\bottomrule
+\end{longtable}
+
+\section{Constraints}
+\label{sec:constraints}
+
+\begin{longtable}{p{0.26\textwidth} p{0.64\textwidth}}
+\caption{Constraints on the software}\label{tab:constraints}\\
+\toprule
+\textbf{Constraint} & \textbf{Source and consequence}\\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{Constraint} & \textbf{Source and consequence}\\
+\midrule
+\endhead
+No shore power and no cabling & Feasibility Study, Section 3.2. The software on the buoy must be
+  capable of intermittent, duty-cycled operation, and must tolerate being powered down and resumed
+  without data loss beyond the stated logging tolerance.\\
+No chemicals in the treatment path & Feasibility Study, Section 3.2. The software shall never
+  command a dosing action; the only actuation it may request is the non-lytic ultrasound cycle.\\
+Operator authorisation is mandatory & Feasibility Study, Section 3.2. No treatment cycle may begin
+  without a recorded human authorisation, and an emergency stop shall be available at all times.\\
+Satellite data is free and public but incomplete & Feasibility Study, Section 4.3. The software
+  shall function, with reduced confidence, when the satellite product is missing or cloud-contaminated,
+  and shall say so in the output rather than silently degrading.\\
+Telemetry link type depends on distance from shore & Feasibility Study, Section 5.2. The software
+  shall not assume a specific bearer; the link shall be an abstracted interface so that cellular,
+  LoRa or satellite can be substituted without changing the application logic.\\
+Model and dashboard must be deployable on a restricted platform & Feasibility Study, Section 5.4.
+  The demonstrator is a simulation; the software must be able to run against logged and replayed
+  data with no live hardware present.\\
+Prototype and validation budget is capped & Feasibility Study, Section 8.1: USD 7{,}000--20{,}500,
+  plus 15\% contingency, giving USD 8{,}049--23{,}574. This is a hardware budget, but it bounds the
+  telemetry and controller choices the software may assume.\\
+Project window is 13--14 weeks & Feasibility Study, Section 9. A sea prototype, a signed pilot and
+  regulatory approval are out of reach; the software must be demonstrable without them.\\
+Claims must state readiness level honestly & Feasibility Study, Section 11.3 and risk R10. The
+  software shall not present simulated or replayed operation as live operation.\\
+\bottomrule
+\end{longtable}
+
+\section{Assumptions and Dependencies}
+\label{sec:assumptions}
+
+\begin{enumerate}
+  \item \textbf{The software's forecasting capability is already evidenced.} The onset model
+        described in Section~\ref{sec:features} has been measured on public data: AUC 0.899, PR-AUC
+        0.703, precision 73.9\% at recall 61.5\% on a 572-day holdout with 78 positive days, capturing
+        10 of 10 major events, 2 of 2 medium events and 12 of 12 periods, with a median lead time of
+        10 days \cite{california,ablation}. This is a \textbf{measured} result on public data, at a
+        single site. It is not evidence of performance at a Gulf or Red Sea intake, and the
+        requirements in Section~\ref{sec:performance} are written so that the target-site result is
+        a separate, later verification step.
+  \item \textbf{In-situ data is the load-bearing input.} The same model scores 0.899 on a clean
+        in-situ series and 0.545 on a noisy satellite-only series; daily satellite chlorophyll has
+        an autocorrelation of 0.311 against 0.830 for the in-situ pier series \cite{ablation}. The
+        software shall therefore treat the buoy's own sensor record as required input, not as an
+        optional enhancement.
+  \item \textbf{The on-buoy sensor suite is off-the-shelf industrial hardware} at TRL 8--9
+        \cite{feasibility}. The software interfaces are specified against measurements, not against a
+        particular vendor.
+  \item \textbf{Financial figures are planning assumptions.} Reference plant size, water value, unit
+        cost, operating cost ratio, subscription fee, the 30-day avoided event length and the
+        prototype budget ranges are inherited from the Feasibility Study and are not supplier
+        quotations or operator data \cite{feasibility}.
+  \item \textbf{Open access to a pilot site and to plant logs is not assumed.} Requirements that
+        need a customer dataset are written so that their verification is possible on public data,
+        with the customer-side verification marked as a later gate.
+  \item \textbf{Deterministic behaviour is required for the safety-relevant path.} The decision rule,
+        the interlock logic and the stop rule shall be deterministic and testable without a model.
+\end{enumerate}

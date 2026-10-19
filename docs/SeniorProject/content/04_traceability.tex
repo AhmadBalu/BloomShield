@@ -1,0 +1,223 @@
+\chapter{Traceability and Verification}
+\label{ch:traceability}
+
+\section{Traceability matrix}
+\label{sec:traceability}
+
+Every requirement in Chapter~\ref{ch:specific} is traced to the document or experiment that gives
+it meaning, and to the method that will show it met or broken. The source column uses the
+\emph{Feasibility Study} \cite{feasibility} section numbers, the project \emph{evidence ledger}
+entry identifiers \cite{ledger}, and the project case studies where a measured figure is the
+origin of a requirement.
+
+\begin{longtable}{p{0.10\textwidth} p{0.36\textwidth} p{0.36\textwidth} p{0.10\textwidth}}
+\caption{Traceability matrix}\label{tab:traceability}\\
+\toprule
+\textbf{ID} & \textbf{Requirement (short form)} & \textbf{Source} & \textbf{Verif.}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{ID} & \textbf{Requirement (short form)} & \textbf{Source} & \textbf{Verif.}\\
+\midrule
+\endhead
+EIR-01 & Native-resolution satellite retrieval with validity flags retained & Feasibility 5.1, 4.3;
+ E66 & T, D\\
+EIR-02 & On-buoy suite acquisition with quality flags & Feasibility 5.1; E66 & T, D\\
+EIR-03 & Arabic and English, right-to-left interface & Project requirement (operator profile) & T\\
+EIR-04 & Every score shown with its threshold, operating point and data age & E4 (data-quality
+ finding); E62--E66 & T, A\\
+EIR-05 & Authorisation carries identity, time, parameters and score & Feasibility 6.2, gate 4 & T, A\\
+EIR-06 & Telemetry bearer abstracted from application logic & Feasibility 5.2 & A, D\\
+EIR-07 & Replay from a recorded dataset reproduces every published figure & Feasibility 5.4, 9.1 & D, T\\
+EIR-08 & Documented, non-proprietary export & Feasibility 6.2, 4.2 & T\\
+FR-DAT-01 & Provenance on every observation; no invented values & Project measurement rule (E4) & A, T\\
+FR-DAT-02 & Valid-pixel fraction computed and exposed & E66 & T, D\\
+FR-DAT-03 & Flag rather than remove bad values & Feasibility risk R5 & T\\
+FR-DAT-04 & Alignment to a common daily grid, recorded & Measured pipeline protocol & A, T\\
+FR-DAT-05 & Baseline drift detection with an alarm & Measured pipeline (CUSUM drift) & T, D\\
+FR-FEAT-01 & The twenty-two measured features & E20 (shipped model), E67 & T, D\\
+FR-FEAT-02 & Thresholds learned on training data only & Look-ahead defect found and repaired & A, T\\
+FR-FEAT-03 & The plant's own record is a first-class input & E67 (permutation importance) & T, D\\
+FR-FEAT-04 & Weak feature groups are reported as weak & E62--E66 & A, D\\
+FR-FEAT-05 & Feature and model version carried with every score & SA-ACC-04 & A\\
+FR-MOD-01 & Probability with stated horizon and uncertainty & Feasibility 3.2 & T, D\\
+FR-MOD-02 & Terminal time-ordered holdout; AUC, PR-AUC, P, R, positives, days & E20, E21 & M\\
+FR-MOD-03 & Persistence baseline computed and reported & E4 (Saudi Gulf, 0.545 against 0.614) & M\\
+FR-MOD-04 & Performance split by event severity, with lead-time distribution & E21 (10/10, 2/2,
+ 12/12, median 10 d) & M\\
+FR-MOD-05 & Cost-loss rule; threshold from the site's own cost and loss & E13; best-pipeline
+ document & T, A\\
+FR-MOD-06 & Cost and loss values exposed and recorded & E13 & A\\
+FR-MOD-07 & Multi-site support with scale-invariant features & E62--E65 (pooling study) & M\\
+FR-MOD-08 & Byte-reproducible artefact between training and serving & Parity verification (JSON
+ against joblib) & T\\
+FR-MOD-09 & Deep-learning spatial mode reported against persistence & E67 & M, D\\
+FR-DEC-01 & Recommendation only on threshold crossing, with deadline & E13 & T, D\\
+FR-DEC-02 & No automatic actuation path & Feasibility 3.2 (operator control) & A, T\\
+FR-DEC-03 & Emergency stop, always available, model-free & Feasibility 3.2, risk R2 & T\\
+FR-DEC-04 & Append-only audit log of decisions & Feasibility 6.2 & T, A\\
+FR-UI-01 & Risk, trend, quality state, outstanding recommendation & Feasibility 5.4 & T, D\\
+FR-UI-02 & Browsable alert history with the data available at the time & Feasibility 6.2 & T\\
+FR-UI-03 & Treatment log with parameters, duration, energy, stop reason & Feasibility 6.2, 7 & T\\
+FR-CTL-01 & Duty-cycled execution, commanded against measured & Feasibility 5.2, H4 & T, M\\
+FR-CTL-02 & Non-lysis stop rule & Feasibility H2, R2 & T, M\\
+FR-CTL-03 & Operator-agreed interlocks; no start with an interlock open & Feasibility 6.2, gate 4 & T, D\\
+FR-OPS-01 & Calibration schedule, recorded and visible & Feasibility 5.2, R5 & T\\
+FR-OPS-02 & Biofouling status and maintenance alert & Feasibility risk R5 & T, D\\
+FR-OPS-03 & Exportable incident record & Feasibility 6.2 & T\\
+FR-SEC-01 & Authenticated, attributable authorisations & Feasibility 6.2 & T, A\\
+FR-SEC-02 & Role-based separation of view, acknowledge, authorise, administer & Feasibility 6.2 & T\\
+FR-SEC-03 & CMEMS terms of use recorded with the data & Feasibility 7 & A\\
+PR-01 & Daily model cadence & E66 (autocorrelation 0.830 against 0.311) & A, T\\
+PR-02 & Configurable raw log cadence, default 15 minutes & Assumption, pending H4 & T\\
+PR-03 & Risk within 30 minutes of the daily update & Assumption & T\\
+PR-04 & Notification within 5 minutes & Assumption & T\\
+PR-05 & AUC at least 0.85, PR-AUC at least 0.60 on a holdout & E20 (measured 0.899 / 0.703) & M\\
+PR-06 & Precision at least 70\% at recall at least 60\% & E20 (measured 73.9\% / 61.5\%) & M\\
+PR-07 & Must beat persistence, or alarm and suppress & E4 & M, T\\
+PR-08 & Median lead at least 7 days & E21 (measured median 10 d, range 2--30) & M\\
+PR-09 & Energy balance closes on the measured draw & H4, R6 & M\\
+PR-10 & At most 1\% telemetry loss; 72-hour buffering & Assumption & M, T\\
+PR-11 & Dashboard render within 3 s and 10 s & Assumption & T\\
+PR-12 & Five-year retention of raw and derived records & Assumption & A\\
+PR-13 & 99\% service availability in operating hours & Assumption & M\\
+DC-01 & Free public data only & Feasibility 5.1 & A\\
+DC-02 & No pathway to change plant chemistry or production & Feasibility 3.2 & A\\
+DC-03 & Deterministic safety logic, testable with no model & Feasibility 6.2, gate 4 & T, A\\
+DC-04 & Thresholds from training data only & Look-ahead repair & A, T\\
+DC-05 & Strict temporal split; no shuffling & Measurement protocol & A, M\\
+DC-06 & Artefact carries version, window, features, metrics, data identity & SA-ACC-04 & A\\
+DC-07 & Runs on CPU; reproducible from one command & Project constraint & T\\
+DC-08 & One code path for pooled, single-site and baseline & E62--E65 & A, T\\
+DC-09 & Simulated data labelled as simulated & Feasibility 5.4, R10 & A, D\\
+DC-10 & Data age and quality shown plainly & E4 & T\\
+DC-11 & Early-warning-only mode, absence made visible & Feasibility 8.4, 4.4 & T, D\\
+DC-12 & Authorisation and interlock implementable on-board & Fail-safe under link loss & A\\
+SA-REL-01 & Operates on in-situ alone when the satellite feed is lost & Feasibility 4.3 & D, T\\
+SA-REL-02 & Buffers and replays across a link outage & PR-10 & M, T\\
+SA-REL-03 & Fail-safe on internal error & Feasibility gate 4 & T\\
+SA-SEC-01 & Authenticated, attributable actions & Feasibility 6.2, gate 4 & T, A\\
+SA-SEC-02 & Tamper-evident audit log & Feasibility gate 4 & T, A\\
+SA-SEC-03 & No unauthenticated endpoint returns data or accepts a command & Standard control
+ practice & T, A\\
+SA-SEC-04 & Credentials never in the source tree or any artefact & Project standing rule & A\\
+SA-MNT-01 & Separately testable modules with own test suites & Module ownership & A, T\\
+SA-MNT-02 & New site by configuration, not code & Feasibility 6.3 & T, D\\
+SA-MNT-03 & One-command end-to-end demonstration & Feasibility 9, phase 9 & D\\
+SA-POR-01 & Same source tree on controller and on a server & Feasibility 5.2, 5.4 & T\\
+SA-POR-02 & Substitutable telemetry bearer & Feasibility 5.2 & A, D\\
+SA-USA-01 & One-screen recommendation: what, when, why & Feasibility 4.1 & T\\
+SA-USA-02 & Score always with threshold and data quality & EIR-04, DC-10 & T\\
+SA-USA-03 & Arabic right-to-left without layout change & EIR-03 & T\\
+SA-ACC-01 & Every figure reproducible from a named script and dataset & Project measurement rule & D\\
+SA-ACC-02 & Holdout and inner validation must agree & E63 (rejected long-memory arm) & M\\
+SA-ACC-03 & Null comparisons always included & Buy-and-hold control & M\\
+SA-ACC-04 & Every score traceable to data, features, model, threshold & DC-06 & A\\
+SA-ACC-05 & Measured / modelled / estimated labels; estimates until quoted & Feasibility Appendix A & A\\
+SA-VER-01 & Every requirement traced to a source and a verification method & This document & A\\
+SA-VER-02 & Requirements needing absent data are marked with their gate & Feasibility 11.2 & A\\
+\bottomrule
+\end{longtable}
+
+\section{Coverage of the project's risks and hypotheses}
+\label{sec:coverage}
+
+The requirement set is built to answer the risk register of the Feasibility Study \cite{feasibility}.
+The table states which requirement carries which risk, and which requirement states the criterion
+that would falsify the corresponding hypothesis.
+
+\begin{longtable}{p{0.07\textwidth} p{0.34\textwidth} p{0.49\textwidth}}
+\caption{Requirement coverage of risks and hypotheses}\label{tab:riskcoverage}\\
+\toprule
+\textbf{ID} & \textbf{Risk or hypothesis} & \textbf{Carried by}\\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{ID} & \textbf{Risk or hypothesis} & \textbf{Carried by}\\
+\midrule
+\endhead
+R1 & Ultrasound ineffective at marine flow or for local species & PR-09, FR-CTL-01, FR-CTL-02,
+ DC-11, gate 1\\
+R2 & Cell lysis or toxin release & FR-CTL-02, SA-REL-03, FR-DEC-03\\
+R3 & Fusion model does not beat satellite-only & PR-07, FR-MOD-03, FR-MOD-04, EIR-04\\
+R4 & Procurement or rig delays & Schedule constraint, Section~\ref{sec:constraints}\\
+R5 & Biofouling and wave damage & FR-OPS-01, FR-OPS-02, FR-DAT-03\\
+R6 & Power demand exceeds solar supply & PR-09, FR-CTL-01\\
+R7 & No pilot partner or slow procurement & SA-VER-02, gate 3\\
+R8 & Permitting or noise restrictions & Section~\ref{sec:constraints}, gate 4\\
+R9 & Competitor enters marine intakes & Feasibility 4.4 (commercial response, out of software
+ scope)\\
+R10 & Overstated claims from a simulated demonstration & DC-09, SA-ACC-01, SA-ACC-05\\
+H1 & Marine-flow effectiveness of non-lytic settings & FR-CTL-01, FR-CTL-02, PR-09\\
+H2 & No cell rupture & FR-CTL-02\\
+H3 & Fusion improves lead time and accuracy & FR-MOD-02, FR-MOD-03, FR-MOD-04, PR-05, PR-08\\
+H4 & Power budget fits solar supply & PR-09, FR-CTL-01\\
+\bottomrule
+\end{longtable}
+
+\section{Verification gates}
+\label{sec:gates}
+
+The four decision gates of the Feasibility Study \cite{feasibility} are reproduced here with the
+requirements that supply each criterion. Gate 1 is inside the project window; gates 2 to 4 are not,
+and are stated so that the software leaves the project able to answer them.
+
+\begin{table}[H]
+  \centering
+  \caption{Decision gates and the requirements that answer them}\label{tab:gates}
+  \begin{tabular}{@{}p{0.06\textwidth} p{0.34\textwidth} p{0.28\textwidth} p{0.24\textwidth}@{}}
+    \toprule
+    \textbf{Gate} & \textbf{Criterion to proceed} & \textbf{Requirements} & \textbf{If not met}\\
+    \midrule
+    1 & Bench evidence: settling clearly above control, no lysis indicators, effect sustained
+    under simulated flow & FR-CTL-01, FR-CTL-02, PR-09 & Retune once; if still negative, pivot to
+    the early-warning-first product and report the result (DC-11)\\
+    2 & Economics: plausible customer payback using measured power draw and quoted costs &
+    PR-09, SA-ACC-05 & Reduce cost, change the commercial model, or narrow scope\\
+    3 & Pilot path: at least one operator or institution willing to discuss a pilot, permitting
+    route identified & SA-VER-02, FR-OPS-03 & Continue outreach; make no pilot claims\\
+    4 & Safety and compliance: authenticated control, audit trail, interlocks and noise-emission
+    approval & FR-DEC-02, FR-DEC-03, FR-CTL-03, SA-SEC-01, SA-SEC-02 & No field use and no
+    live-equipment control\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Open issues}
+\label{sec:openissues}
+
+These are the requirements that cannot be closed inside the project window. They are listed rather
+than hidden, with the data or event that would close each one.
+
+\begin{longtable}{p{0.12\textwidth} p{0.44\textwidth} p{0.34\textwidth}}
+\caption{Open issues}\label{tab:openissues}\\
+\toprule
+\textbf{Items} & \textbf{What is missing} & \textbf{Closes when}\\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{Items} & \textbf{What is missing} & \textbf{Closes when}\\
+\midrule
+\endhead
+PR-05, PR-06, PR-08 & A holdout at the target site. The measured figures are from a single public
+ site; the target is a Gulf or Red Sea intake with different species, seasonality and thresholds. &
+ A pilot partner provides intake logs under NDA and a seasonal threshold is learned on them.\\
+FR-MOD-07 & A second and third site, to confirm that the multi-site gain reproduces. & Two further
+ operators share logs under NDA.\\
+PR-01, PR-02, PR-09 & The measured power draw of the transducer at effective settings, and the
+ resulting energy balance. & Bench measurement of the transducer draw (hypothesis H4).\\
+PR-03, PR-04, PR-10, PR-11, PR-13 & Latency, loss and availability figures, which are currently
+ assumptions rather than measurements. & Bench and pilot instrumentation.\\
+FR-MOD-09 & A decision on whether the deep-learning spatial mode ships in the first release. &
+ Bench validation of the spatial outputs at the target site.\\
+DC-01, FR-SEC-03 & Commercial terms for the satellite product in a paid service. & A licensing
+ review with the data provider.\\
+FR-CTL-01, FR-CTL-02 & The treatment parameter set for marine species, and the leakage limit that
+ defines the stop rule. & Bench trials with marine cultures, against specialist advice.\\
+EIR-05, FR-DEC-04, SA-SEC-02 & The operator's own identity, authorisation and audit requirements,
+ which are set by the plant's procedures. & A joint workshop with the pilot operator.\\
+\bottomrule
+\end{longtable}

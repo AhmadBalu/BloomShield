@@ -1,0 +1,494 @@
+\chapter{Specific Requirements}
+\label{ch:specific}
+
+This chapter states the requirements. Each carries an identifier, a \emph{shall} statement, the
+reason it exists with the source of that reason, and the method by which conformance will be
+verified. Verification methods are abbreviated: \textbf{T} = test (unit, integration or
+acceptance), \textbf{A} = analysis or inspection of code, configuration or logs, \textbf{D} =
+demonstration against logged or replayed data, \textbf{M} = measurement on a held-out period or
+bench rig.
+
+Every requirement is written so that it can fail. A requirement that cannot be shown to be violated
+is not a requirement.
+
+\section{External Interface Requirements}
+\label{sec:eir}
+
+\begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
+\caption{External interface requirements}\label{tab:eir}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endhead
+EIR-01 & The software shall acquire satellite chlorophyll-$a$ for a configurable bounding box around
+ the target intake from the CMEMS ocean-colour product, and shall retain the native spatial
+ resolution, the acquisition time and the per-pixel validity flags without alteration. &
+ Free, public and globally available, but spatially patchy and delayed; the validity flag is the
+ only honest statement of what the pixel is worth. Feasibility Study 5.1, 4.3. & T, D\\
+EIR-02 & The software shall acquire the on-buoy measurements of dissolved oxygen, pH, temperature
+ and turbidity at a configurable cadence, together with the measurement time, the sensor identifier
+ and the instrument's own quality flag where one is provided. &
+ Off-the-shelf industrial hardware at TRL 8--9; in-situ data is the load-bearing input, not an
+ enhancement. Feasibility Study 5.1; measured autocorrelation 0.830 in situ against 0.311 for
+ satellite. & T, D\\
+EIR-03 & The software shall present the operator interface in Arabic and in English, with the
+ Arabic layout right-to-left. &
+ The operator is a plant engineer in the Kingdom of Saudi Arabia; the academic and industrial
+ audience of the project is English-reading. & T\\
+EIR-04 & The dashboard shall display, for every risk score, the threshold it was compared against,
+ the operating point used, the time of the underlying data, and the data-quality state. &
+ A probability without its threshold and its evidence is not actionable, and the project's own
+ finding is that a score without a baseline comparison is uninterpretable: 0.545 against a 0.614
+ persistence baseline was a data-quality finding, not a geography finding. & T, A\\
+EIR-05 & The treatment interface shall accept only an authorisation that carries an authenticated
+ identity, a timestamp, the treatment parameter set, and the risk score that justified it. &
+ The Feasibility Study requires server-side authorisation, an audit record and command
+ acknowledgement before any real equipment is controlled. & T, A\\
+EIR-06 & The telemetry interface shall be abstracted from the application logic, so that cellular,
+ LoRa and satellite bearers can be substituted without change to the ingestion, model or control
+ code. &
+ Link choice and cost depend on distance from shore. Feasibility Study 5.2. & A, D\\
+EIR-07 & The software shall be able to ingest a recorded, time-stamped data set and to reproduce
+ every published figure from it without a live feed. &
+ The demonstrator is a simulation and no sea deployment is possible inside the project window;
+ reproducibility from logs is therefore the primary verification route. Feasibility Study 5.4, 9.1. & D, T\\
+EIR-08 & The software shall export observations, derived features, risk scores, recommendations,
+ authorisations and treatment events in a documented, non-proprietary, machine-readable format. &
+ The research and performance-review audience needs the data with its provenance; incident
+ investigation needs the same. Feasibility Study 6.2, 4.2. & T\\
+\bottomrule
+\end{longtable}
+
+\section{Functional Requirements}
+\label{sec:functional}
+
+\subsection{Data ingestion and quality control}
+
+\begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
+\caption{Functional requirements --- ingestion}\label{tab:fr-data}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endhead
+FR-DAT-01 & The software shall record, for every ingested observation, its source, its acquisition
+ time, its units and its quality state, and shall never write a value into the observation store
+ that it did not receive. &
+ The project's governing rule is that a missing observation stays missing: a value the model cannot
+ distinguish from a measurement is worse than a gap, because it silently corrupts the baseline. & A, T\\
+FR-DAT-02 & The software shall compute and retain, per satellite acquisition, the fraction of valid
+ pixels over the region of interest, and shall expose it to the operator. &
+ Satellite coverage is the limiting factor; a region with a low valid fraction is a known condition,
+ not an anomaly. Measured: 21.2\% valid pixels in the Tampa box, with day-to-day change variance
+ exceeding the variance of the series itself. & T, D\\
+FR-DAT-03 & The software shall flag, not remove, sensor values that fail a range, rate-of-change or
+ stuck-value check, and shall record the flag with the value. &
+ Flagging preserves the evidence; removal destroys it, and a silently removed series makes the
+ model look stable when it is not. Feasibility Study 10.2 R5. & T\\
+FR-DAT-04 & The software shall align the satellite and in-situ series to a common daily grid, shall
+ mark cells for which either input is missing, and shall record the alignment rule used. &
+ The model consumes daily values; the alignment rule is part of the model's definition and must be
+ reproducible. & A, T\\
+FR-DAT-05 & The software shall detect a change in the baseline behaviour of the monitored series and
+ shall raise an alarm, without changing the model, until the change is reviewed. &
+ A drifting baseline invalidates the threshold; CUSUM drift detection is the mechanism already
+ used in the measured pipeline. & T, D\\
+\bottomrule
+\end{longtable}
+
+\subsection{Feature construction}
+\label{sec:features}
+
+The feature set below is the one measured on public data. It is specified as a requirement because
+it is the part of the pipeline with a measured contribution, not because it is the only possible one.
+
+\begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
+\caption{Functional requirements --- features}\label{tab:fr-feat}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endhead
+FR-FEAT-01 & The software shall construct, for the target site and each day, a feature vector
+ consisting of: chlorophyll lags at 1, 2, 3, 5, 7, 14, 30 and 60 days; rolling means over 7, 30 and
+ 90 days; rolling maxima over 7, 30 and 90 days; the ratio of the 7-day to 30-day mean; rolling
+ slopes over 7 and 14 days; water temperature; the 7-day temperature drop; the seasonal sine and
+ cosine of day of year; and the margin between the current value and the site's seasonal threshold
+ --- twenty-two features in total. &
+ The measured feature set of the shipped model; permutation importance on a frozen holdout puts
+ the plant's own memory statistics first (rolling 90-day maximum $+0.0547$, 30-day anomaly
+ $+0.0292$, log of the last observation $+0.0129$), with every external physical feature
+ contributing approximately zero. \cite{ablation} & T, D\\
+FR-FEAT-02 & The software shall learn the site's seasonal thresholds from training data only, and
+ shall never recompute a threshold from data that includes the period being predicted. &
+ A threshold recomputed over the whole series is a look-ahead leak; the project has already had to
+ repair exactly this defect once, and the repair did not change the result. & A, T\\
+FR-FEAT-03 & The software shall retain the plant's own historical record as a first-class input, and
+ shall compute the memory statistics of that record at prediction time. &
+ The strongest measured features are memory statistics of the plant's own record, not raw levels and
+ not external physics. \cite{ablation} & T, D\\
+FR-FEAT-04 & The software shall not exclude a feature group on the basis of a single site's result;
+ where a feature group has been shown to be weak, the software shall report it as weak rather than
+ present it as a contributor. &
+ Measured: alongshore wind stress and Bakun upwelling contribute $+0.0091$ AUC with a confidence
+ interval spanning zero; satellite-only daily chlorophyll scores 0.651 where in situ scores 0.941.
+ Honest labelling is a requirement, not a courtesy. \cite{ablation} & A, D\\
+FR-FEAT-05 & The software shall record the feature list, the feature version and the model version
+ together with every risk score it emits. &
+ Reproducibility: the deployed artefact and the published figure must be the same artefact.
+ \cite{schemadoc} & A\\
+\bottomrule
+\end{longtable}
+
+\subsection{Risk model, calibration and decision}
+
+\begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
+\caption{Functional requirements --- model and decision}\label{tab:fr-model}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endhead
+FR-MOD-01 & The software shall estimate, for a stated horizon, the probability that a bloom event
+ occurs at the target intake, and shall return the estimate with its uncertainty. &
+ The product is a forecast consumed by a decision rule, not a classification label. & T, D\\
+FR-MOD-02 & The software shall be evaluated on a terminal, time-ordered holdout that was never
+ inspected during development, and shall report, at minimum, AUC, PR-AUC, precision and recall at the
+ operating point, the number of positives, and the number of days in the holdout. &
+ Random splits leak the future into training through adjacent days, and an imbalanced problem
+ needs PR-AUC rather than accuracy. Measured on the shipped model: 572-day holdout, 78 positives
+ (13.6\%), AUC 0.899, PR-AUC 0.703. \cite{california} & M\\
+FR-MOD-03 & The software shall compute a persistence baseline over the same holdout and shall report
+ the model's performance relative to it. &
+ A model that does not beat persistence is worthless; in the Saudi Gulf case the same pipeline
+ scored 0.545 against a 0.614 persistence baseline, which was a data-quality finding. The
+ comparison is therefore mandatory and must be visible in the output. \cite{ablation} & M\\
+FR-MOD-04 & The software shall report the performance of the model separately on major events, on
+ medium events and on the remaining periods, together with the distribution of lead times. &
+ A single aggregate number hides the cases that matter; the measured model reports 10 of 10 major
+ events, 2 of 2 medium events, 12 of 12 periods and a median lead of 10 days (range 2--30).
+ \cite{california} & M\\
+FR-MOD-05 & The software shall convert the risk estimate into a recommendation using a cost-loss
+ rule, and shall compute the operating threshold from the site's own cost of acting and cost of
+ failing to act, rather than from a fixed constant. &
+ A threshold chosen by convention is a threshold chosen without evidence. The shipped model uses
+ the rule $p^{*}=1/(1+R)$ with $R=10$, giving $p^{*}=9\%$. \cite{bestpipeline} & T, A\\
+FR-MOD-06 & The software shall expose the cost and loss values used to compute the operating point,
+ and shall record them with every recommendation. &
+ The recommendation is only as defensible as the cost assumptions behind it. & A\\
+FR-MOD-07 & The software shall support training a model on more than one site at once, and shall
+ apply scale-invariant normalisation when it does, rather than pooling a raw threshold across
+ sites. &
+ Multi-site pooling was measured to lift AUC from 0.899 to 0.956, but only when the features are
+ made scale-invariant; pooling the raw threshold across sites is invalid because the seasonal
+ thresholds differ by an order of magnitude between sites. \cite{pooling} & M\\
+FR-MOD-08 & The software shall preserve the model artefact in a form that is byte-reproducible
+ between the training environment and the serving environment, and shall verify that parity before
+ deployment. &
+ A model that differs between training and serving is a silent failure; the project has verified
+ parity at $3.5\times10^{-18}$ in the JSON and joblib forms. & T\\
+FR-MOD-09 & The software shall support a deep-learning spatial mode in which a convolutional
+ recurrent model produces a next-day chlorophyll field and a segmentation network fills cloud gaps,
+ and shall report their skill against a persistence baseline rather than as absolute accuracy. &
+ Measured: next-day field skill $+0.1209$ against persistence, but \emph{negative} on the top-decile
+ bloom pixels (RMSE 0.3545 against 0.3396) --- the skill is in the bulk field, not in the extremes;
+ and gap-filling segmentation reached Dice 0.8714 against a 0.6675 threshold baseline when half the
+ pixels were masked. \cite{dlresults} & M, D\\
+FR-DEC-01 & The software shall raise a recommendation only when the risk estimate crosses the
+ operating threshold, and shall state the threshold, the reason and the deadline for action. &
+ The product is a decision, not a number. \cite{bestpipeline} & T, D\\
+FR-DEC-02 & The software shall contain no automatic actuation path: a treatment cycle shall be
+ reachable only through an explicit, recorded, authenticated human authorisation. &
+ The Feasibility Study makes operator authorisation a design principle, not a feature. & A, T\\
+FR-DEC-03 & The software shall provide an emergency-stop action that is available at all times, that
+ requires no model, and that halts any running cycle. &
+ The stop path must not depend on the component that might be failing. & T\\
+FR-DEC-04 & The software shall record every recommendation, acknowledgement, authorisation, refusal
+ and treatment cycle in an append-only log, with actor, timestamp and payload. &
+ Auditability is a regulatory and commercial requirement, and the audit trail is the evidence that
+ the operator was in control. Feasibility Study 6.2, 7. & T, A\\
+\bottomrule
+\end{longtable}
+
+\subsection{Operator interface, control and operations}
+
+\begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
+\caption{Functional requirements --- interface, control and operations}\label{tab:fr-ops}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endhead
+FR-UI-01 & The dashboard shall show, at a glance, the current risk level, the trend of the
+ monitored variables, the data-quality state, and the outstanding recommendation with its deadline. &
+ The primary user is a control-room engineer who needs an unambiguous answer, not an analysis. & T, D\\
+FR-UI-02 & The dashboard shall keep a browsable history of past alerts, the data that was available
+ when each was raised, the operator's response, and the outcome where known. &
+ This is the evidence base for every later performance claim, and the operator's audit trail. & T\\
+FR-UI-03 & The dashboard shall show the treatment log, including the parameter set used, the
+ duration, the energy consumed and the stop reason where a cycle was halted. &
+ The Feasibility Study requires the full treatment log for performance review and for safety
+ review. & T\\
+FR-CTL-01 & The software shall execute a treatment cycle only in the duty-cycled manner
+ specified, and shall record the commanded duty cycle against the measured one. &
+ Duty cycling is what makes the power budget possible, and the transducer is the dominant load.
+ Feasibility Study 5.2, hypothesis H4. & T, M\\
+FR-CTL-02 & The software shall enforce a non-lysis stop rule: the cycle shall halt when a
+ leakage or cell-integrity indicator exceeds its limit. &
+ Lysis would release toxins into the feed water and destroy the chemical-free claim. Feasibility
+ Study hypothesis H2, risk R2. & T, M\\
+FR-CTL-03 & The software shall implement the interlock and alarm set agreed with the operator, and
+ shall not start a cycle while a required interlock is open. &
+ Feasibility Study 6.2, gate 4. & T, D\\
+FR-OPS-01 & The software shall maintain a calibration schedule for each sensor, shall record each
+ calibration, and shall expose the due date to the operator. &
+ Biofouling and calibration drift are the leading operational risks; the software is the only
+ component that sees every observation and can therefore notice. Feasibility Study 5.2, risk R5. & T\\
+FR-OPS-02 & The software shall record and display the biofouling status of the sensor suite, using
+ the signals available to it, and shall raise a maintenance alert when the measurements suggest
+ fouling. &
+ Risk R5 is graded high likelihood, medium impact. & T, D\\
+FR-OPS-03 & The software shall support an incident record that can be exported for external review
+ without manual re-entry. &
+ Feasibility Study 6.2, data management. & T\\
+FR-SEC-01 & The software shall authenticate every operator and shall record the identity behind
+ every authorisation. &
+ Feasibility Study 6.2, security and control. & T, A\\
+FR-SEC-02 & The software shall apply role-based access control such that viewing, acknowledging,
+ authorising and administering are separable. &
+ The operator is not always the authoriser, and the auditor must be able to read without being able
+ to act. & T\\
+FR-SEC-03 & The software shall use the public satellite service in accordance with its terms of use,
+ and shall record the licence terms alongside the data it stores. &
+ Data licensing is a medium-priority legal item that becomes a blocker at commercial scale.
+ Feasibility Study 7. & A\\
+\bottomrule
+\end{longtable}
+
+\section{Performance Requirements}
+\label{sec:performance}
+
+\begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
+\caption{Performance requirements}\label{tab:pr}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endhead
+PR-01 & The risk model shall operate on a daily cadence, consuming one aligned daily vector per
+ site per day. &
+ The measured model's resolution is daily, and the daily in-situ series is the input with the
+ autocorrelation that makes a seven-day warning possible at all (0.830 against 0.311 for daily
+ satellite chlorophyll). A higher-cadence claim is not supported by any measurement we hold. & A, T\\
+PR-02 & The raw sensor log shall be retained at a configurable cadence, with a default of one
+ sample per fifteen minutes, and shall be decimated to daily aggregates for modelling without
+ discarding the raw record. &
+ \textbf{Assumption} --- chosen for bench work; to be set by the measured energy budget
+ (hypothesis H4). & T\\
+PR-03 & The system shall compute the risk estimate within thirty minutes of the completion of the
+ daily data update, and the recommendation within one minute of that estimate. &
+ A recommendation that arrives after the shift handover is not usable. \textbf{Assumption} on the
+ absolute values. & T\\
+PR-04 & The operator notification shall be delivered within five minutes of the recommendation. &
+ Same reasoning as PR-03. \textbf{Assumption}. & T\\
+PR-05 & At the target site, the risk model shall achieve an AUC of at least 0.85 and a PR-AUC of at
+ least 0.60 on a held-out period. &
+ \textbf{Measured} on public data at a single site: AUC 0.899, PR-AUC 0.703. The target is set
+ below the measured value because the target site's data has not been seen; it is a floor, not a
+ forecast. \cite{california} & M\\
+PR-06 & At the operating point computed by the cost-loss rule, the model shall achieve a precision
+ of at least 70\% at a recall of at least 60\%. &
+ \textbf{Measured}: precision 73.9\% at recall 61.5\% at the 9\% threshold. \cite{california} & M\\
+PR-07 & The risk model shall beat the persistence baseline over the same holdout; where it does
+ not, the software shall raise a data-quality alarm and shall suppress the recommendation. &
+ Measured on a noisy satellite-only series the model scored 0.545 against a 0.614 baseline. The
+ correct behaviour in that situation is to say so, not to publish the score. \cite{ablation} & M, T\\
+PR-08 & The median lead time between the recommendation and the onset event shall be at least seven
+ days. &
+ \textbf{Measured}: median ten days, range two to thirty. \cite{california} & M\\
+PR-09 & The continuous sensor and control load shall be sustainable from the solar supply, and the
+ transducer shall be duty-cycled so that the energy balance closes; the measured power draw shall
+ determine the final sizing. &
+ Feasibility Study hypothesis H4 and risk R6: the transducer is the dominant load and sizing
+ depends on the measured draw, not on an estimate. & M\\
+PR-10 & The telemetry link shall lose no more than one percent of transmitted records, and the
+ on-board store shall buffer at least seventy-two hours of data independently of the link. &
+ The link type depends on distance from shore and may be intermittent. \textbf{Assumption} on the
+ tolerance. & M, T\\
+PR-11 & The dashboard shall render the current state within three seconds on the operator's
+ workstation and within ten seconds on the constrained on-board terminal. &
+ \textbf{Assumption}; to be re-measured on the target hardware. & T\\
+PR-12 & Raw observations and derived records shall be retained for five years, and risk scores,
+ recommendations and treatment events shall be retained for the life of the deployed unit. &
+ Long enough to characterise a multi-year bloom cycle and to support a lifetime commercial
+ claim. \textbf{Assumption}. & A\\
+PR-13 & The software service shall be available for at least 99\% of the operating hours of the
+ plant, excluding planned maintenance. &
+ \textbf{Assumption}. A monitoring service that is down during a bloom is worse than no service. & M\\
+\bottomrule
+\end{longtable}
+
+\section{Design Constraints}
+\label{sec:design}
+
+\begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
+\caption{Design constraints}\label{tab:dc}\\
+\toprule
+\textbf{ID} & \textbf{Constraint} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{ID} & \textbf{Constraint} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endhead
+DC-01 & The software shall use only free, public, redistributable data for the satellite input. &
+ Copernicus Marine is free and public, and this is a stated key resource. Feasibility Study 5.1. & A\\
+DC-02 & The software shall implement no pathway by which it can change the plant's treatment
+ chemistry, dosing or production settings. &
+ The chemical-free claim depends on it. & A\\
+DC-03 & The authorisation, interlock and stop logic shall be deterministic and shall be testable
+ with no model, no network and no sensor present. &
+ The safety path must not depend on the parts most likely to fail. & T, A\\
+DC-04 & All thresholds, calibration parameters and operating points shall be derived from training
+ data only. &
+ Look-ahead leakage is the most common silent defect in this class of model, and the project has
+ already had to repair one. & A, T\\
+DC-05 & Validation shall use a strict temporal split; random shuffling of time-series rows is
+ prohibited. &
+ Adjacent days are not independent, so a shuffled split inflates every metric. & A, M\\
+DC-06 & Every model artefact shall carry its version, its training window, its feature list, its
+ evaluation metrics and the identity of the data it was trained on. &
+ Provenance is the difference between a reproducible claim and an assertion. & A\\
+DC-07 & The whole pipeline shall run on a general-purpose CPU without a GPU, and shall be
+ reproducible from a single command. &
+ The project has no GPU budget, and the deployed service must be cheap to run. & T\\
+DC-08 & The software shall be structured so that a multi-site model, a single-site model and a
+ baseline model can be built from the same code path, differing only in configuration. &
+ Pooling, single-site and baseline results are only comparable when the labelling and the protocol
+ are identical; mixing two labelling schemes has already produced one spurious result. & A, T\\
+DC-09 & No requirement may be satisfied by data the system synthesised. Simulated data shall be
+ labelled as simulated everywhere it appears, including inside the dashboard. &
+ Risk R10: overstated claims from a simulated demonstration. Feasibility Study 10.2, 5.4. & A, D\\
+DC-10 & The dashboard shall display the age of the underlying data and shall state plainly when it
+ is stale, incomplete or below the quality threshold. &
+ The operator must know the difference between a quiet site and a blind one. & T\\
+DC-11 & The system shall support a mode in which only the early-warning function operates, and in
+ which the treatment function is absent, with the operator informed that it is absent. &
+ The early-warning-first fallback is the documented lower-risk commercial entry. & T, D\\
+DC-12 & The treatment authorisation and interlock logic shall be implementable on the on-board
+ controller, so that loss of the communications link cannot result in an unintended cycle. &
+ Fail-safe behaviour under link loss. & A\\
+\bottomrule
+\end{longtable}
+
+\section{Software System Attributes}
+\label{sec:attributes}
+
+\begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
+\caption{Software system attributes}\label{tab:sa}\\
+\toprule
+\textbf{ID} & \textbf{Attribute and requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{ID} & \textbf{Attribute and requirement} & \textbf{Rationale and source} & \textbf{Verif.}\\
+\midrule
+\endhead
+\multicolumn{4}{@{}l}{\textit{Reliability}}\\
+SA-REL-01 & The system shall tolerate the loss of the satellite feed and shall continue to
+ operate on the in-situ record alone, marking the affected outputs as reduced-confidence. &
+ The satellite product is delayed and cloud-blind by nature; the in-situ record is the continuous
+ one. & D, T\\
+SA-REL-02 & The system shall tolerate the loss of the telemetry link and shall buffer and replay
+ records when it returns, without duplicating or dropping a record. & PR-10. & M, T\\
+SA-REL-03 & The system shall fail safe: on any internal error in the risk or control path, no
+ treatment cycle shall be in progress and the emergency stop shall be available. &
+ Deterministic fail-safe behaviour. & T\\
+\multicolumn{4}{@{}l}{\textit{Security}}\\
+SA-SEC-01 & All operator actions shall be authenticated, and all authorisations shall be
+ attributable to a named individual. & Feasibility Study 6.2, gate 4. & T, A\\
+SA-SEC-02 & The append-only audit log shall be tamper-evident, and any modification attempt shall
+ be detectable. & Gate 4 requires an audit trail. & T, A\\
+SA-SEC-03 & The service shall expose no unauthenticated endpoint that returns plant data or
+ accepts a command. & Standard practice; applies with force to a control path. & T, A\\
+SA-SEC-04 & Credentials shall be stored outside the source tree and shall never be written into a
+ file, a log or a deployment artefact. &
+ The project's standing rule; the same rule that applies to every artefact the team publishes.
+ & A\\
+\multicolumn{4}{@{}l}{\textit{Maintainability}}\\
+SA-MNT-01 & The code shall be organised so that the data pipeline, the feature construction, the
+ model, the decision rule and the dashboard are separately testable, and each shall have its own
+ test suite. & Module ownership is split across the three team members. & A, T\\
+SA-MNT-02 & A new site shall be onboardable by configuration and data, without code change. &
+ Scalability: one buoy per intake, then several per intake. & T, D\\
+SA-MNT-03 & The system shall be able to run its own end-to-end demonstration from a recorded
+ dataset with one command, for use in a defence, a pilot proposal or a handover. &
+ Feasibility Study 9, phase 9: dry runs and video backup. & D\\
+\multicolumn{4}{@{}l}{\textit{Portability}}\\
+SA-POR-01 & The software shall run on the controller's operating system and on a conventional
+ server or laptop, from the same source tree. &
+ The demonstrator runs on a laptop; the deployed unit runs on a constrained controller. & T\\
+SA-POR-02 & The telemetry bearer shall be substitutable, as required by EIR-06. & Feasibility
+ Study 5.2. & A, D\\
+\multicolumn{4}{@{}l}{\textit{Usability}}\\
+SA-USA-01 & A recommendation shall be understandable without training: it shall state what to do,
+ by when, and why, in one screen. &
+ The primary user is a plant engineer under operational pressure. & T\\
+SA-USA-02 & Every risk score shown to the operator shall be accompanied by its threshold and its
+ data-quality state, so that a number is never read without its context. & EIR-04, DC-10. & T\\
+SA-USA-03 & The interface shall be usable in Arabic, right-to-left, without a layout change. &
+ EIR-03. & T\\
+\multicolumn{4}{@{}l}{\textit{Accuracy and traceability}}\\
+SA-ACC-01 & Every published performance figure shall be reproducible from a named script against a
+ named dataset, and shall state the holdout window and the number of positives. &
+ The project's measurement discipline: a number without its protocol is not evidence. & D\\
+SA-ACC-02 & A result shall be reported only if it holds on the holdout \emph{and} on an independent
+ inner validation; a result that the inner validation contradicts shall be rejected. &
+ The long-memory feature family improved the holdout by $+0.0269$ while the paired inner
+ cross-validation moved $-0.0246$ in the opposite direction, and was therefore rejected. & M\\
+SA-ACC-03 & The evaluation shall always include the null comparison: persistence, and where
+ relevant buy-and-hold. &
+ Four of five evaluation windows in the buy-and-hold control were negative, so a strategy that
+ beats zero has not beaten anything. & M\\
+SA-ACC-04 & Every risk score emitted by the system shall be traceable to the data, the feature
+ version, the model version and the threshold in force at the moment it was produced. & DC-06,
+ EIR-04. & A\\
+SA-ACC-05 & A published figure shall be labelled as measured, modelled or estimated, and a
+ financial figure shall be labelled as an estimate until replaced by a quotation or operator data. &
+ The project's standing honesty rule, and Appendix A of the Feasibility Study. & A\\
+\multicolumn{4}{@{}l}{\textit{Verifiability}}\\
+SA-VER-01 & Each requirement shall be traceable to a source and to a verification method, and the
+ traceability matrix shall be maintained with the document. & Section~\ref{ch:traceability}. & A\\
+SA-VER-02 & A requirement whose verification depends on data that does not yet exist shall be
+ marked as such, with the gate at which it will be verified. &
+ The project has no pilot partner and no target-site data; pretending otherwise is the failure mode
+ this document exists to prevent. & A\\
+\bottomrule
+\end{longtable}
