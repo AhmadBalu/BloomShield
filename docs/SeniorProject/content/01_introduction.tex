@@ -72,6 +72,8 @@ Study \cite{feasibility}:
 \section{Definitions, Acronyms and Abbreviations}
 \label{sec:definitions}
 
+Table~\ref{tab:definitions} defines the terms and abbreviations used throughout this document.
+
 \begin{longtable}{p{0.30\textwidth} p{0.63\textwidth}}
 \caption{Definitions and abbreviations}\label{tab:definitions}\\
 \toprule
@@ -125,6 +127,46 @@ inputs, with its provenance retained.\\
 The documents listed in \cite{feasibility,bmc,gantt,ledger,schemadoc,bestpipeline,california,ablation}
 and the external literature in \cite{shuqaiq,gulf2008,missimer,berman,rawajfeh,guide,alrajabi} were
 used to derive the requirements. Section~\ref{ch:traceability} maps every requirement to its source.
+
+\section{Basis and Prior Work}
+\label{sec:priorwork}
+
+The regional scale of the problem is documented. The 2008--09 Gulf of Oman and Arabian Gulf bloom
+shut desalination plants for weeks to months and was accompanied by more than 650 tonnes of fish
+deaths \cite{gulf2008}; a bloom at the Shuqaiq plant on the Red Sea in August 2021 suspended
+reverse osmosis production and cost approximately 28\% of daily output \cite{shuqaiq}; regional
+red-tide pressure on desalination is documented separately \cite{alrajabi}. Four families of prior
+work address that exposure, and the requirement set of this document sits between them.
+
+\begin{enumerate}
+  \item \textbf{Chemical pretreatment.} Coagulation with granular media filtration is the most
+        common SWRO pretreatment today, and seawater dissolved air flotation removes in practice
+        only 40--50\% of algal biomass, well below the 90--99\% attainable in fresh water
+        \cite{guide}. A full-scale Mediterranean SWRO study measured approximately 90\% removal
+        of chlorophyll and SDI against only approximately 30\% of TEP \cite{berman}: the
+        conventional route is chemically expensive and weakest exactly where the dissolved fraction
+        matters.
+  \item \textbf{Intake design.} Subsurface intakes act as intake and pretreatment together,
+        lowering SDI by 75--90\%, removing nearly all algae and reducing SWRO operating cost by
+        5--30\% \cite{missimer}. This changes the plant rather than the warning, and it is
+        therefore a competitor to, and not a component of, \project.
+  \item \textbf{Acoustic treatment.} Non-lytic ultrasound is a commercially deployed technology
+        category at TRL 9 for lakes and reservoirs. The project Feasibility Study records it at
+        TRL 3--4 for open-coast, high-flow marine intakes, with no located validation under those
+        conditions, and identifies this as the make-or-break uncertainty of the system
+        \cite{feasibility}.
+  \item \textbf{Remote sensing.} Satellite chlorophyll-$a$ is free, public and globally
+        available, but it is blind under cloud, arrives with a delay of days and carries no in-situ
+        ground truth \cite{feasibility}.
+\end{enumerate}
+
+The gap this document addresses is the absence of a specified system that couples a validated
+in-situ and satellite forecast to a chemical-free, marine-intake-validated treatment, and the
+absence of software requirements for such a system that are traceable end to end. \project\ takes
+a deliberately narrow position: the software is specified as decision support with the operator in
+the loop, and the treatment tier is specified as conditional on bench evidence that does not yet
+exist. The requirements that follow are the software half of closing that gap, and the constraints
+that make the treatment half honest.
 
 \section{Overview}
 \label{sec:overview}

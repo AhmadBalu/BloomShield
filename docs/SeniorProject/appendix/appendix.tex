@@ -1,8 +1,8 @@
 \chapter{Glossary}
 \label{app:glossary}
 
-Terms are defined here where they are not defined in Section~\ref{sec:definitions}, or where the
-technical meaning differs from the everyday one.
+Table~\ref{tab:glossary} defines the terms used here that are either not defined in
+Section~\ref{sec:definitions} or whose technical meaning differs from the everyday one.
 
 \begin{longtable}{p{0.26\textwidth} p{0.64\textwidth}}
 \caption{Extended glossary}\label{tab:glossary}\\
@@ -67,8 +67,8 @@ TPV & Trade policy scenario: a value for the price of water, used to convert los
 \chapter{Evidence Base}
 \label{app:evidence}
 
-Every measured figure quoted in this document comes from one of the experiments below, each of
-which is recorded in the project evidence ledger with its source and its evidence grade. The
+Every measured figure quoted in this document comes from one of the experiments in
+Table~\ref{tab:evidence}, each of which is recorded in the project evidence ledger with its source and its evidence grade. The
 figures are reproduced here so that a reader can check the requirements against them without
 trusting the prose.
 
@@ -83,25 +83,25 @@ trusting the prose.
 \textbf{Ledger} & \textbf{Experiment} & \textbf{Result} & \textbf{What it supports}\\
 \midrule
 \endhead
-E20 & Shipped onset model on a terminal 572-day holdout (78 positives, 13.6\%) & AUC 0.8987,
- PR-AUC 0.7031, precision 0.738 at recall 0.615 at the 9\% operating point & PR-05, PR-06,
+E20 & Shipped onset model on a terminal 572-day holdout (78 positives, 13.6\%) & \textbf{AUC 0.8987,
+ PR-AUC 0.7031, precision 0.738 at recall 0.615 at the 9\% operating point} & PR-05, PR-06,
  FR-MOD-02\\
-E21 & Event-capture and lead-time audit of the same model & 10 of 10 major events, 2 of 2 medium
- events, 12 of 12 periods, median lead 10 days (range 2--30) & FR-MOD-04, PR-08\\
+E21 & Event-capture and lead-time audit of the same model & \textbf{10 of 10 major events, 2 of 2 medium
+ events, 12 of 12 periods, median lead 10 days (range 2--30)} & FR-MOD-04, PR-08\\
 E4 & Satellite-only series against a persistence baseline & 0.545 against 0.614 --- below the null
  & FR-MOD-03, PR-07, EIR-04, DC-10\\
-E66 & Lag-one autocorrelation of the daily series & In-situ pier 0.830; satellite box mean 0.311,
- 21.2\% valid pixels & PR-01, EIR-02, FR-DAT-02\\
+E66 & Lag-one autocorrelation of the daily series & \textbf{In-situ pier 0.830; satellite box mean 0.311,
+ 21.2\% valid pixels} & PR-01, EIR-02, FR-DAT-02\\
 E67 & Permutation importance on a frozen holdout & Rolling 90-day maximum $+0.0547$, 30-day
  anomaly $+0.0292$, log of the last observation $+0.0129$, external physical features approximately
  zero & FR-FEAT-01, FR-FEAT-03, FR-FEAT-04\\
-E62--E65 & Multi-site pooling with and without scale-invariant normalisation & Pooled AUC 0.9560
- against 0.8987, PR-AUC 0.8062 against 0.7031; pooling without normalisation 0.9248 & FR-MOD-07,
+E62--E65 & Multi-site pooling with and without scale-invariant normalisation & \textbf{Pooled AUC 0.9560
+ against 0.8987, PR-AUC 0.8062 against 0.7031; pooling without normalisation 0.9248} & FR-MOD-07,
  SA-ACC-02\\
 E63 & Paired inner cross-validation of the long-memory feature family & Holdout $+0.0269$, inner
  cross-validation $-0.0246$ --- contradiction, therefore rejected & SA-ACC-02, DC-08\\
-E67 & Convolutional recurrent next-day field prediction & RMSE 0.1670 against a persistence 0.1781,
- skill $+0.1209$; on the top-decile bloom pixels it loses (0.3545 against 0.3396) & FR-MOD-09\\
+E67 & Convolutional recurrent next-day field prediction & \textbf{RMSE 0.1670 against a persistence 0.1781,
+ skill $+0.1209$}; on the top-decile bloom pixels it loses (0.3545 against 0.3396) & FR-MOD-09\\
 E67 & Segmentation network with half the pixels masked & Dice 0.8714 against a threshold baseline
  of 0.6675; with a complete input the threshold baseline is perfect by construction & FR-MOD-09\\
 E13 & Cost-loss rule at $R=10$ & Operating threshold $p^{*}=9\%$ & FR-MOD-05\\
@@ -119,7 +119,8 @@ E2 & Full-scale Mediterranean SWRO pretreatment study & Approximately 90\% of ch
 \chapter{Requirement Index}
 \label{app:index}
 
-A one-line index of every requirement, for review against the traceability matrix.
+Table~\ref{tab:index} is a one-line index of every requirement, for review against the
+traceability matrix.
 
 \begin{longtable}{p{0.12\textwidth} p{0.80\textwidth}}
 \caption{Requirement index}\label{tab:index}\\

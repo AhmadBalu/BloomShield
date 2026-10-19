@@ -1,0 +1,111 @@
+\chapter{Conformance, Limitations and Conclusion}
+\label{ch:conclusion}
+
+\section{How conformance will be demonstrated}
+\label{sec:conformance}
+
+The requirements in Chapter~\ref{ch:specific} are not a wish list; each one names the method that
+will show it met or broken. Four methods are used, and every requirement in
+Table~\ref{tab:traceability} carries at least one of them. Table~\ref{tab:methods} states what
+each method establishes.
+
+\begin{longtable}{p{0.10\textwidth} p{0.40\textwidth} p{0.36\textwidth}}
+\caption{Verification methods and what each one establishes}\label{tab:methods}\\
+\toprule
+\textbf{Code} & \textbf{Method} & \textbf{What it establishes}\\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{Code} & \textbf{Method} & \textbf{What it establishes}\\
+\midrule
+\endhead
+T & Unit, integration or acceptance test & That the specified behaviour occurs, including the
+  cases in which it must fail.\\
+A & Analysis or inspection of code, configuration or logs & That the property holds by
+  construction rather than by luck: no actuation path, no leakage, no look-ahead, no credential in
+  an artefact.\\
+D & Demonstration against logged or replayed data & That the system produces the stated output
+  on a recorded dataset with no live hardware present.\\
+M & Measurement on a held-out period or a bench rig & That the numerical target is met under the
+  stated protocol, with the holdout window and the number of positives reported alongside it.\\
+\bottomrule
+\end{longtable}
+
+The distinction between A and M matters. A requirement verified by analysis is a statement about
+the code; a requirement verified by measurement is a statement about the world, and it can be
+falsified by new data. Every performance requirement in Section~\ref{sec:performance} is of the
+second kind, and each one is therefore tied to a holdout window and a baseline rather than to a
+pass mark.
+
+\section{Limitations}
+\label{sec:limitations}
+
+Four limitations bound what this document can be taken to promise. They are stated here, in the
+body, rather than left to the reader to discover.
+
+\begin{enumerate}
+  \item \textbf{The measured performance is not the target site's performance.} The forecasting
+        evidence in Section~\ref{sec:assumptions} comes from public data at one site, on a
+        different coastline, with different species and seasonality. It justifies setting a floor
+        for the target site; it does not forecast what that site will achieve. Closing this
+        limitation requires target-site logs under a non-disclosure agreement.
+  \item \textbf{The treatment tier is unvalidated.} Non-lytic ultrasound is a commercially proven
+        category for lakes and reservoirs at TRL 9, but no validation exists under high-flow,
+        open-coast conditions relevant to a Gulf or Red Sea intake, where it sits at TRL 3--4
+        \cite{feasibility}. Until the bench criteria in Section~\ref{sec:gates} are met, the
+        system is an early-warning product with an unproven treatment tier, and the requirements
+        are written so that it remains useful in that state (DC-11).
+  \item \textbf{Several targets are assumptions, not measurements.} Latency, telemetry loss,
+        availability, retention and the energy balance in Section~\ref{sec:performance} are
+        planning values. They are labelled as such at the point of use, and each is listed in
+        Section~\ref{sec:openissues} with the measurement that would replace it.
+  \item \textbf{The financial case is a planning case.} Every monetary figure in this document is
+        inherited from the project Feasibility Study, where it is explicitly an assumption and not
+        a supplier quotation or operator data \cite{feasibility}. It should be read as a structure
+        for the argument, not as a valuation.
+\end{enumerate}
+
+None of these limitations undermines the central claim, which is narrow: the software that turns
+public ocean-colour data and a site's own record into a calibrated, operator-reviewable
+recommendation has been built and measured, and the requirements for putting it next to a
+treatment system are specified and traceable. What remains unproven is the treatment, and the
+document says so wherever the treatment appears.
+
+\section{Conclusion and future work}
+\label{sec:conclusion}
+
+\subsection{Conclusion}
+
+\project\ specifies a software system whose function is to make a decision, not to make a
+prediction for its own sake. Ninety requirements are stated across external interfaces, functional
+behaviour, performance, design constraints and system attributes; each carries a source, a
+verification method, and --- where the number matters --- a label saying whether that number was
+measured or assumed. The measurable forecasting core already exists and performs on public data
+at an AUC of 0.899 with a median ten-day lead \cite{california}; the contribution of this document
+is to specify, traceably and without overclaiming, the software that would carry that capability
+to an operating plant, and to fix in advance the two invariants that make it acceptable there: the
+forecast is consumed rather than asserted, and no machine can act on it alone.
+
+\subsection{Future work}
+
+The next steps are concrete, and each is tied to a gate in Section~\ref{sec:gates} rather than
+left open.
+
+\begin{enumerate}
+  \item \textbf{Close the target-site gap.} Convert the pilot conversation into signed access to
+        12--24 months of intake logs, learn the site's seasonal threshold on them, and re-run the
+        protocol of Section~\ref{sec:performance} unchanged. This is the only step that can
+        promote the performance figures in this document from measured elsewhere to measured here.
+  \item \textbf{Measure the transducer.} Record the power draw at the settings the bench trials
+        identify, close the energy balance on the measured value rather than on an estimate, and
+        size the solar supply from it (hypothesis H4, PR-09).
+  \item \textbf{Resolve the treatment settings against local species.} Retune the ultrasound
+        parameters for marine cultures under simulated flow, and fix the non-lysis limit in
+        advance, so that the stop rule is a pre-agreed criterion rather than a judgement made while
+        looking at the result (hypotheses H1 and H2, FR-CTL-02).
+  \item \textbf{Convert the operator interface into a deployable service.} The requirements for
+        authentication, role separation, audit and fail-safe behaviour (Section~\ref{sec:attributes})
+        are specified but unimplemented; the demonstrator remains a simulation, and the honest
+        next step is to make it a service that can be deployed without a treatment tier attached.
+\end{enumerate}

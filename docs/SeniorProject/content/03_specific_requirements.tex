@@ -14,6 +14,8 @@ is not a requirement.
 \section{External Interface Requirements}
 \label{sec:eir}
 
+Table~\ref{tab:eir} states the external interface requirements.
+
 \begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
 \caption{External interface requirements}\label{tab:eir}\\
 \toprule
@@ -69,6 +71,8 @@ EIR-08 & The software shall export observations, derived features, risk scores, 
 
 \subsection{Data ingestion and quality control}
 
+Table~\ref{tab:fr-data} states the ingestion and quality-control requirements.
+
 \begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
 \caption{Functional requirements --- ingestion}\label{tab:fr-data}\\
 \toprule
@@ -108,7 +112,8 @@ FR-DAT-05 & The software shall detect a change in the baseline behaviour of the 
 \subsection{Feature construction}
 \label{sec:features}
 
-The feature set below is the one measured on public data. It is specified as a requirement because
+Table~\ref{tab:fr-feat} states the feature requirements. The feature set below is the one
+measured on public data. It is specified as a requirement because
 it is the part of the pipeline with a measured contribution, not because it is the only possible one.
 
 \begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
@@ -154,6 +159,8 @@ FR-FEAT-05 & The software shall record the feature list, the feature version and
 \end{longtable}
 
 \subsection{Risk model, calibration and decision}
+
+Table~\ref{tab:fr-model} states the model and decision requirements.
 
 \begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
 \caption{Functional requirements --- model and decision}\label{tab:fr-model}\\
@@ -229,6 +236,8 @@ FR-DEC-04 & The software shall record every recommendation, acknowledgement, aut
 
 \subsection{Operator interface, control and operations}
 
+Table~\ref{tab:fr-ops} states the interface, control and operations requirements.
+
 \begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
 \caption{Functional requirements --- interface, control and operations}\label{tab:fr-ops}\\
 \toprule
@@ -289,6 +298,8 @@ FR-SEC-03 & The software shall use the public satellite service in accordance wi
 \section{Performance Requirements}
 \label{sec:performance}
 
+Table~\ref{tab:pr} states the performance requirements.
+
 \begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
 \caption{Performance requirements}\label{tab:pr}\\
 \toprule
@@ -304,7 +315,7 @@ PR-01 & The risk model shall operate on a daily cadence, consuming one aligned d
  site per day. &
  The measured model's resolution is daily, and the daily in-situ series is the input with the
  autocorrelation that makes a seven-day warning possible at all (0.830 against 0.311 for daily
- satellite chlorophyll). A higher-cadence claim is not supported by any measurement we hold. & A, T\\
+ satellite chlorophyll). A higher-cadence claim is not supported by any measurement the project holds. & A, T\\
 PR-02 & The raw sensor log shall be retained at a configurable cadence, with a default of one
  sample per fifteen minutes, and shall be decimated to daily aggregates for modelling without
  discarding the raw record. &
@@ -355,6 +366,8 @@ PR-13 & The software service shall be available for at least 99\% of the operati
 
 \section{Design Constraints}
 \label{sec:design}
+
+Table~\ref{tab:dc} states the design constraints.
 
 \begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
 \caption{Design constraints}\label{tab:dc}\\
@@ -409,6 +422,8 @@ DC-12 & The treatment authorisation and interlock logic shall be implementable o
 
 \section{Software System Attributes}
 \label{sec:attributes}
+
+Table~\ref{tab:sa} states the software system attributes.
 
 \begin{longtable}{p{0.085\textwidth} p{0.385\textwidth} p{0.28\textwidth} p{0.17\textwidth}}
 \caption{Software system attributes}\label{tab:sa}\\
