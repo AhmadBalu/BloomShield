@@ -141,3 +141,72 @@ plt.close(fig)
 
 print("wrote", OUT / "deck_feature_importance.png")
 print("wrote", OUT / "deck_null_comparison.png")
+
+# ---------------------------------------------------------------- figure 3: gantt
+# Tasks and durations come from the project Gantt document (three module swimlanes) with the
+# phase durations from the Feasibility Study section 9 (13-14 week build window plus the report
+# and rehearsal tail). One task per row, label in its own column, so nothing overprints.
+LANES = [
+    ("Project-wide", [
+        ("Planning and feasibility study", 0, 2, False),
+        ("Requirements gathering and specification", 2, 4, False),
+        ("System architecture and interface design", 4, 5, False)]),
+    ("M1  ·  Data and bloom-risk model\nAhmad Balubaid", [
+        ("M1 requirements and design", 4, 6, False),
+        ("Satellite and sensor ingestion", 6, 8, False),
+        ("Fusion model and decision rule", 8, 11, True),
+        ("Unit testing and model validation", 11, 13, False)]),
+    ("M2  ·  Buoy and ultrasound\nMohammed Fouad", [
+        ("M2 requirements and design", 4, 6, False),
+        ("Procurement and rig set-up", 6, 8, True),
+        ("Firmware, logging and ultrasound control", 8, 11, True),
+        ("Bench trials and power budget", 11, 13, True)]),
+    ("M3  ·  Dashboard and business case\nFaisal Alkhalili", [
+        ("M3 requirements and design", 4, 6, False),
+        ("Dashboard: map, trends, risk score", 6, 9, False),
+        ("Alerts and operator-confirmed trigger", 9, 11, False),
+        ("Cost model and market sizing", 11, 12, False)]),
+    ("Integration and testing\nall members", [
+        ("Module integration: dashboard, model, buoy", 11, 12, False),
+        ("System testing: detect-then-respond loop", 12, 13, False),
+        ("User acceptance testing and bug fixes", 13, 14, False),
+        ("Final report, demo video and rehearsal", 14, 16, False)]),
+]
+rows = []          # (kind, text, start, end, critical)
+for lane, tasks in LANES:
+    rows.append(("lane", lane, 0, 0, False))
+    for t in tasks:
+        rows.append(("task", t[0], t[1], t[2], t[3]))
+n = len(rows)
+fig, ax = plt.subplots(figsize=(7.6, 4.9), dpi=200)
+fig.subplots_adjust(left=0.335, right=0.985, top=0.925, bottom=0.085)
+for i, (kind, text, a, b, crit) in enumerate(rows):
+    y = n - 1 - i
+    if kind == "lane":
+        ax.annotate(text, xy=(0, y), xycoords=("axes fraction", "data"), xytext=(-0.02, 0),
+                    textcoords="offset points", ha="right", va="center", fontsize=10, color=INK,
+                    fontweight="bold", family="IBM Plex Sans", annotation_clip=False)
+    else:
+        ax.barh(y, b - a, left=a, height=0.52,
+                color=AMBER if crit else CYAN, edgecolor="none", zorder=3)
+        ax.annotate(text, xy=(0, y), xycoords=("axes fraction", "data"), xytext=(-0.02, 0),
+                    textcoords="offset points", ha="right", va="center", fontsize=9.6,
+                    color=MUTED, family="IBM Plex Sans", annotation_clip=False)
+ax.set_yticks([])
+ax.set_xlim(0, 16.4)
+ax.set_ylim(-0.8, n - 0.2)
+ax.set_xticks(range(0, 17, 2))
+ax.set_xticklabels([f"wk {w}" for w in range(0, 17, 2)], fontsize=9.5, color=MUTED)
+for sp in ("top", "right", "left"):
+    ax.spines[sp].set_visible(False)
+ax.spines["bottom"].set_color(LINE)
+ax.grid(axis="x", color=LINE, lw=0.6, alpha=0.7)
+ax.set_axisbelow(True)
+fig.legend(handles=[Line2D([], [], marker="s", ls="", ms=9, color=AMBER, label="critical path"),
+                     Line2D([], [], marker="s", ls="", ms=9, color=CYAN, label="planned work")],
+           loc="upper right", bbox_to_anchor=(0.985, 0.998), frameon=False, fontsize=9.6,
+           labelcolor=INK, handletextpad=0.5, ncol=2)
+fig.savefig(OUT / "deck_gantt.png")
+plt.close(fig)
+print("wrote", OUT / "deck_gantt.png")
+

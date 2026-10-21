@@ -17,8 +17,8 @@
 | `content/05_conclusion.tex` | Verification methods, limitations, conclusion and future work. |
 | `appendix/appendix.tex` | Glossary, evidence base, requirement index. |
 | `Software Requirements.pdf` | The compiled result (44 pages, A4). |
-| `BloomShield_Senior_Project.pptx` | The defence deck, 12 slides, 16:9, built with `data/scripts/build_senior_project_deck.py`. |
-| `figures/deck_*.png` | The two deck figures, re-plotted at presentation scale from the same measured numbers. |
+| `BloomShield_Senior_Project.pptx` | The defence deck, 14 slides, 16:9, built with `data/scripts/build_senior_project_deck.py`. |
+| `figures/deck_*.png` | The three deck figures (permutation importance, the null comparison, the Gantt), re-plotted at presentation scale from the same measured numbers. |
 
 ### Build
 
@@ -93,3 +93,13 @@ computes each box's **rendered** extent with the real font metrics and flags onl
 collisions. It found the bug the eye missed: decision gates 3 and 4 on slide 8 were painted over by
 the explanatory paragraph, and three of the five requirement-count tiles on slide 7 ran under the
 side panel. Both are fixed; the checker now reports zero collisions and zero out-of-bounds shapes.
+
+### Deck structure (10-minute defence)
+
+1 Problem considered · 2 Market study · 2 Business Model Canvas · 3 Literature review ·
+4 The gap, with the SDG and Vision 2030 alignment · 5 Problem definition and the objectives of the
+software · 6 Gantt chart, requirements analysis, use cases, traceability matrix.
+
+The BCM slide is the project's own Business Model Canvas condensed to three bullets a block; the full
+canvas is in `BloomShield_BMC (1).pdf`. The Gantt is built from the project Gantt document's tasks and
+module ownership, with the durations from Feasibility Study section 9.

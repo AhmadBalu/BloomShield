@@ -1,24 +1,23 @@
 #!/usr/bin/env python3
-"""Build the BloomShield senior-project defence deck.  v2 - density and type scale fixed.
+"""Build the BloomShield senior-project defence deck (10-minute structure).
 
-WHAT v1 GOT WRONG (found by rendering all 12 slides and reading them as a designer)
--------------------------------------------------------------------------------------
-1. TYPE TOO SMALL. Body text sat at 11-13.5 pt on a 13.33 in canvas, which projects at roughly
-   4-5 pt from the back of a room. Minimum body is now 14.5 pt, card body 12.5-13 pt, table rows
-   12.5 pt, footnotes 10 pt.
-2. OVER-DENSE. Slides 3, 4, 7, 9 and 11 carried too many words at too small a size. The copy is
-   cut: every slide states one idea, and the detail that was cut lives in the SRS.
-3. THE SYSTEM DIAGRAM WAS CRAMPED AND MISALIGNED. Re-gridded as four equal columns, equal boxes,
-   one baseline, one invariant bar underneath.
-4. THE TWO RASTER FIGURES WERE ILLEGIBLE. docs/figures/*.png are research figures whose labels are
-   9 pt on a 16.5 in canvas - about 4 pt once scaled to a slide. They are replaced by two figures
-   re-plotted at presentation scale from the same measured numbers
-   (data/scripts/fig_senior_deck_figures.py).
-5. SCALE INCONSISTENCY. Oversized KPI numerals against undersized body text. Metrics and body now
-   share a scale.
+STRUCTURE REQUIRED BY THE EXAMINER
+  1  Problem considered
+  2  Market study and Business Model Canvas
+  3  Literature review - the studies whose outcomes decided the design
+  4  The gap, derived from 2 and 3, with the SDG and Vision 2030 alignment
+  5  Problem definition, then the objectives of the software
+  6  Gantt chart, requirements analysis, use cases, ending on the traceability matrix
 
-Design system: the deployed product's own tokens (frontend/src/app/globals.css), so the deck and
-bloom-shield.com are one system. Type is IBM Plex Sans, the family's own typeface.
+DESIGN (claude-design): surface is Decide/Learn - a defence talk, so one idea per slide and the
+headline states the takeaway. Tokens are lifted verbatim from the deployed product's own stylesheet
+(frontend/src/app/globals.css) so the deck and bloom-shield.com are one system. Type is IBM Plex
+Sans, the typeface the project figures are set in.
+
+EVERY NUMBER is measured, published, or labelled a planning assumption. No figure is invented, and
+no source document's excluded claims are propagated.
+
+VERIFY WITH:  python3 data/scripts/check_deck_layout.py
 """
 from __future__ import annotations
 
@@ -57,6 +56,7 @@ prs.slide_width, prs.slide_height = W, H
 BLANK = prs.slide_layouts[6]
 
 
+# ---------------------------------------------------------------- primitives
 def slide():
     s = prs.slides.add_slide(BLANK)
     bg = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, W, H)
@@ -65,7 +65,7 @@ def slide():
     return s
 
 
-def rect(s, x, y, w, h, fill=None, line=None, shape=MSO_SHAPE.RECTANGLE, radius=None):
+def rect(s, x, y, w, h, fill=None, line=None, shape=MSO_SHAPE.RECTANGLE, radius=None, lw=Pt(1)):
     sh = s.shapes.add_shape(shape, x, y, w, h)
     if fill is None:
         sh.fill.background()
@@ -74,7 +74,7 @@ def rect(s, x, y, w, h, fill=None, line=None, shape=MSO_SHAPE.RECTANGLE, radius=
     if line is None:
         sh.line.fill.background()
     else:
-        sh.line.color.rgb = line; sh.line.width = Pt(1)
+        sh.line.color.rgb = line; sh.line.width = lw
     sh.shadow.inherit = False
     if radius is not None and shape == MSO_SHAPE.ROUNDED_RECTANGLE:
         sh.adjustments[0] = radius
@@ -112,14 +112,14 @@ def text(s, x, y, w, h, runs, size=15, color=INK, font=SANS, bold=False, align=P
     return tb
 
 
-def eyebrow(s, label, y=Inches(0.58)):
-    rect(s, M, y + Inches(0.055), Inches(0.32), Inches(0.055), fill=CYAN)
-    text(s, M + Inches(0.48), y, CW - Inches(0.48), Inches(0.3), label.upper(), size=11, color=CYAN,
-         font=MONO, bold=True, spacing=1.6)
+def eyebrow(s, label):
+    rect(s, M, Inches(0.635), Inches(0.32), Inches(0.055), fill=CYAN)
+    text(s, M + Inches(0.48), Inches(0.58), CW - Inches(0.48), Inches(0.3), label.upper(), size=11,
+         color=CYAN, font=MONO, bold=True, spacing=1.6)
 
 
-def headline(s, head, y=Inches(0.95), size=31, w=None):
-    return text(s, M, y, w or CW, Inches(1.3), head, size=size, color=INK, bold=True,
+def headline(s, head, size=31, w=None, y=Inches(0.95)):
+    return text(s, M, y, w or CW, Inches(1.0), head, size=size, color=INK, bold=True,
                 line_spacing=1.12)
 
 
@@ -131,11 +131,15 @@ def footer(s, n):
 
 
 def source(s, txt, y=None, w=None, x=None):
-    text(s, x or M, y or H - Inches(0.92), w or CW, Inches(0.6), txt, size=10.5, color=MUTED,
+    text(s, x or M, y or H - Inches(0.92), w or CW, Inches(0.45), txt, size=10.5, color=MUTED,
          font=MONO, line_spacing=1.3)
 
 
-def metric(s, x, y, w, value, label, note=None, color=CYAN, h=Inches(1.40), vsize=26):
+def caption(s, x, y, w, txt):
+    text(s, x, y, w, Inches(0.5), txt, size=10.5, color=FAINT, font=MONO, line_spacing=1.3)
+
+
+def metric(s, x, y, w, value, label, note=None, color=CYAN, h=Inches(1.50), vsize=25):
     rect(s, x, y, w, h, fill=SURFACE, line=LINE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.08)
     text(s, x + Inches(0.24), y + Inches(0.18), w - Inches(0.48), Inches(0.5), value, size=vsize,
          color=color, font=MONO, bold=True)
@@ -146,24 +150,36 @@ def metric(s, x, y, w, value, label, note=None, color=CYAN, h=Inches(1.40), vsiz
              size=9.5, color=FAINT, font=MONO)
 
 
-def card(s, x, y, w, h, title, body, accent=CYAN, tsize=14, bsize=12.5):
-    rect(s, x, y, w, h, fill=SURFACE, line=LINE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
-    rect(s, x, y + Inches(0.30), Inches(0.05), Inches(0.30), fill=accent)
-    text(s, x + Inches(0.28), y + Inches(0.28), w - Inches(0.54), Inches(0.6), title, size=tsize,
-         color=INK, bold=True, line_spacing=1.14)
-    text(s, x + Inches(0.28), y + Inches(0.95), w - Inches(0.54), h - Inches(1.1), body,
-         size=bsize, color=MUTED, line_spacing=1.34)
+def panel(s, x, y, w, h, title, items, accent=CYAN, bsize=12, gap=6, title_size=10.5):
+    rect(s, x, y, w, h, fill=SURFACE, line=LINE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.06)
+    text(s, x + Inches(0.26), y + Inches(0.24), w - Inches(0.5), Inches(0.3), title.upper(),
+         size=title_size, color=accent, font=MONO, bold=True, spacing=1.4)
+    paras = [[(t, {})] for t in items]
+    text(s, x + Inches(0.26), y + Inches(0.66), w - Inches(0.52), h - Inches(0.9), paras,
+         size=bsize, color=MUTED, line_spacing=1.28, space_after=gap)
 
 
-def arrow(s, x, y, w, color):
-    a = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, x, y, w, Inches(0.30))
-    a.fill.solid(); a.fill.fore_color.rgb = color
-    a.line.fill.background(); a.shadow.inherit = False
-    return a
-
-
-def caption(s, x, y, w, txt):
-    text(s, x, y, w, Inches(0.5), txt, size=10.5, color=FAINT, font=MONO, line_spacing=1.3)
+def grid(s, x, y, w, cols, header, rows, size=11, header_size=9.5, rowh=Inches(0.46),
+         head_h=Inches(0.34)):
+    """cols: fractional widths. rows: list of rows; each cell is a string."""
+    xs, acc = [], 0.0
+    for c in cols:
+        xs.append(x + Emu(int(w * acc)))
+        acc += c
+    ws = [Emu(int(w * c)) for c in cols]
+    for i, hcell in enumerate(header):
+        text(s, xs[i] + Inches(0.10), y, ws[i] - Inches(0.16), head_h, hcell.upper(),
+             size=header_size, color=CYAN, font=MONO, bold=True, spacing=1.2, line_spacing=1.15)
+    rect(s, x, y + head_h - Inches(0.05), w, Inches(0.008), fill=CYAN)
+    yy = y + head_h + Inches(0.06)
+    for r_i, row in enumerate(rows):
+        for i, cell in enumerate(row):
+            text(s, xs[i] + Inches(0.10), yy, ws[i] - Inches(0.18), rowh, cell, size=size,
+                 color=INK if i == 0 else MUTED, line_spacing=1.22, bold=(i == 0))
+        yy += rowh
+        if r_i < len(rows) - 1:
+            rect(s, x, yy - Inches(0.055), w, Inches(0.006), fill=LINE)
+    return yy
 
 
 # ================================================================ 01 · TITLE
@@ -182,7 +198,8 @@ rect(s, M, Inches(5.53), Inches(11.63), Inches(0.012), fill=LINE)
 rect(s, M + Inches(2.2), Inches(4.95), Inches(0.05), Inches(0.60), fill=CYAN)
 o = s.shapes.add_shape(MSO_SHAPE.OVAL, M + Inches(2.11), Inches(4.32), Inches(0.24), Inches(0.24))
 o.fill.solid(); o.fill.fore_color.rgb = CYAN; o.line.fill.background(); o.shadow.inherit = False
-caption(s, M, Inches(5.72), Inches(6.4), "one buoy  ·  two tiers  ·  the operator authorises everything")
+caption(s, M, Inches(5.72), Inches(6.4),
+        "one buoy  ·  two tiers  ·  the operator authorises everything")
 text(s, M, Inches(6.38), Inches(7.0), Inches(0.95),
      [[("Ahmad Balubaid", {"bold": True, "color": INK, "size": 13.5}),
        ("     Module 1 · data and bloom-risk model", {"color": MUTED, "size": 12.5})],
@@ -197,331 +214,434 @@ text(s, W - M - Inches(4.0), Inches(6.38), Inches(4.0), Inches(0.95),
       [("19 October 2026  ·  version 1.0", {"color": FAINT, "size": 10, "font": MONO})]],
      align=PP_ALIGN.RIGHT, line_spacing=1.42)
 
-# ================================================================ 02 · PROBLEM
+# ================================================================ 02 · PROBLEM CONSIDERED
 s = slide()
-eyebrow(s, "The problem")
-headline(s, "One bloom cost a Saudi plant 28% of its daily production")
-text(s, M, Inches(2.10), Inches(6.05), Inches(2.2),
+eyebrow(s, "1 · Problem considered")
+headline(s, "A bloom can shut a desalination plant for weeks")
+text(s, M, Inches(2.05), Inches(6.05), Inches(1.6),
      "In August 2021 a bloom in the Red Sea shut the Shuqaiq seawater reverse osmosis plant. "
      "Production was suspended, pumping to the Asir and Jazan regions was cut by 30%, and roughly "
      "28% of the plant's total daily output was lost.",
-     size=15, color=MUTED, line_spacing=1.36)
-text(s, M, Inches(3.60), Inches(6.05), Inches(1.5),
+     size=15, color=MUTED, line_spacing=1.34)
+text(s, M, Inches(3.55), Inches(6.05), Inches(1.3),
      [[("The cause was pretreatment clogging, not membrane damage. ", {"color": INK, "bold": True}),
-       ("Existing media filters and coagulant dosing could not keep up with the algal load arriving "
-        "at the intake — which is why the failure was sudden and total rather than gradual.",
+       ("Media filters and coagulant dosing could not keep up with the algal load arriving at the "
+        "intake — which is why the failure was sudden and total rather than gradual.",
         {"color": MUTED})]],
-     size=15, line_spacing=1.36)
-text(s, M, Inches(5.05), Inches(6.05), Inches(1.0),
+     size=15, line_spacing=1.34)
+rect(s, M, Inches(4.95), Inches(6.05), Inches(0.012), fill=LINE)
+text(s, M, Inches(5.15), Inches(6.05), Inches(1.1),
+     [[("And operators learn late. ", {"color": INK, "bold": True}),
+       ("Satellite bulletins arrive days late and are blind under cloud; manual sampling is sparse. "
+        "There is no non-chemical option at the intake, and no way to act before the plant is already "
+        "in trouble.", {"color": MUTED})]],
+     size=14.5, line_spacing=1.32)
+metric(s, W - M - Inches(5.45), Inches(2.05), Inches(2.58), "28%",
+       "of total daily production lost", "SHUQAIQ, AUG 2021", color=RED)
+metric(s, W - M - Inches(2.65), Inches(2.05), Inches(2.65), "30%",
+       "cut in pumping to Asir and Jazan", "REGIONAL SUPPLY", color=AMBER)
+text(s, W - M - Inches(5.45), Inches(3.80), Inches(5.45), Inches(1.2),
      [[("Regionally it is not a one-off. ", {"color": INK, "bold": True}),
        ("The 2008–09 Gulf of Oman and Arabian Gulf bloom shut plants for weeks to months and was "
         "accompanied by more than 650 tonnes of fish deaths.", {"color": MUTED})]],
-     size=14.5, line_spacing=1.34)
-metric(s, W - M - Inches(5.45), Inches(2.10), Inches(2.58), "28%", "of total daily production lost",
-       "SHUQAIQ, AUG 2021", color=RED, h=Inches(1.50))
-metric(s, W - M - Inches(2.65), Inches(2.10), Inches(2.65), "30%", "cut in pumping to Asir and Jazan",
-       "REGIONAL SUPPLY", color=AMBER, h=Inches(1.50))
-text(s, W - M - Inches(5.45), Inches(3.85), Inches(5.45), Inches(1.1),
-     "One event removed more than a month of output in a single day of operation. The loss is "
-     "measured in production days, not in membranes.",
-     size=14.5, color=MUTED, line_spacing=1.34)
+     size=14, line_spacing=1.32)
 source(s, "Desal. Water Treat. 252 (2022) — evidence ledger E28.   "
-          "Gulf event: Richlen et al. (2010), Harmful Algae — E5.", y=Inches(6.45))
+          "Gulf event: Richlen et al. (2010), Harmful Algae — E5.", y=Inches(6.50))
 footer(s, 2)
 
-# ================================================================ 03 · PRIOR ART
+# ================================================================ 03 · MARKET STUDY
 s = slide()
-eyebrow(s, "Why it is still open")
-headline(s, "Operators find out late, and every existing answer is partial")
-cw, gap = Inches(2.78), Inches(0.17)
-for i, (t, b, c) in enumerate([
-        ("Satellite-only monitoring", "Blind under cloud, delayed by days.", BLUE),
-        ("Chemical pretreatment", "Seawater DAF removes only 40–50% of algae.", AMBER),
-        ("Intake design", "It works, but it changes the plant.", TEAL),
-        ("Non-lytic ultrasound", "TRL 9 for lakes; unvalidated at sea.", RED)]):
-    card(s, M + i * (cw + gap), Inches(2.20), cw, Inches(1.95), t, b, accent=c, tsize=14.5,
-         bsize=13.5)
-rect(s, M, Inches(4.70), CW, Inches(1.25), fill=SURFACE, line=LINE,
+eyebrow(s, "2 · Market study")
+headline(s, "The customer is defined; the market size is not yet measured")
+c1, c2 = Inches(3.55), Inches(4.05)
+panel(s, M, Inches(2.00), c1, Inches(2.70), "Who we serve", [
+    "Primary user: plant operations manager, in a control room",
+    "Economic buyer: the plant operator or asset owner; also IWP developers",
+    "Ideal: prior HAB exposure, satellite-or-manual monitoring only",
+    "And no non-chemical treatment at the intake today"], accent=CYAN, bsize=11.5, gap=8)
+panel(s, M + c1 + Inches(0.20), Inches(2.00), c2, Inches(2.70), "How we size it", [
+    "TAM: all SWRO intakes worldwide exposed to HAB risk",
+    "SAM: GCC and Red Sea open-coast intakes with documented exposure",
+    "SOM: intakes reachable in 3–5 years through pilot partners",
+    "The size still has to be measured: the approach is fixed, the number is not"],
+    accent=AMBER, bsize=11.5, gap=8)
+panel(s, M + c1 + c2 + Inches(0.40), Inches(2.00), c1, Inches(2.70), "Who we compete with", [
+    "LG Sonic MPC-Buoy: solar buoy, non-lytic ultrasound, TRL 9 — lakes and reservoirs",
+    "Conventional DAF and coagulation: chemical opex, acts after the bloom arrives",
+    "Satellite-only monitoring: no ground truth, no treatment, blind under cloud"],
+    accent=RED, bsize=11.5, gap=8)
+rect(s, M, Inches(4.95), CW, Inches(1.05), fill=SURFACE, line=LINE,
      shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
-text(s, M + Inches(0.36), Inches(4.95), CW - Inches(0.72), Inches(0.9),
-     [[("No system couples a validated in-situ forecast to a chemical-free, marine-intake-validated "
-        "treatment. ", {"color": INK, "bold": True}),
-       ("That is the gap — and it is a software problem before it is a hardware problem.",
-        {"color": MUTED})]],
-     size=15, line_spacing=1.34)
-source(s, "Seawater DAF 40–50%: Guide ch. 9.  Subsurface intakes: Missimer et al. 2013.  "
-          "Ultrasound TRL: Feasibility Study §4.3, §5.1.", y=Inches(6.35))
+text(s, M + Inches(0.36), Inches(5.16), CW - Inches(0.72), Inches(0.8),
+     [[("No direct competitor for a marine intake. ", {"color": INK, "bold": True}),
+       ("The main competitive threat is an incumbent adapting its reservoir product to the coast — "
+        "which is why the entry route is a pilot at one intake, and why the first product sold is "
+        "the warning rather than the hardware.", {"color": MUTED})]],
+     size=14, line_spacing=1.32)
+source(s, "Feasibility Study §4.1–§4.4; competitor data reflects publicly described "
+          "capabilities and should be re-checked before external use.", y=Inches(6.30))
 footer(s, 3)
 
-# ================================================================ 04 · THE SYSTEM
+# ================================================================ 04 · BUSINESS MODEL CANVAS
 s = slide()
-eyebrow(s, "The system")
-headline(s, "One buoy, two tiers, one human in the loop")
-bw, bgap = Inches(2.55), Inches(0.47)
-by, bh = Inches(2.05), Inches(2.80)
-boxes = [
-    ("INPUTS", CYAN, ["Satellite chlorophyll-a (Sentinel-3)",
-                      "On-buoy sensors: DO, pH, T, turbidity",
-                      "The plant's own turbidity and SDI record"]),
-    ("TIER 1 · EARLY WARNING", CYAN, ["Ingestion and quality control",
-                                      "22 features on the daily grid",
-                                      "Risk model, then the decision rule"]),
-    ("OPERATOR", TEAL, ["Reviews the risk and the recommendation",
-                        "Acknowledges, authorises or refuses",
-                        "The emergency stop never depends on the model"]),
-    ("TIER 2 · TREATMENT", AMBER, ["Duty-cycled non-lytic ultrasound on the buoy",
-                                   "Interlocks and a non-lysis stop rule",
-                                   "No chemicals added to the feed water"]),
+eyebrow(s, "2 · Business Model Canvas")
+headline(s, "Nine blocks, one revenue engine")
+bw = Inches(2.234)
+gap = Inches(0.115)
+r1y, r1h = Inches(1.95), Inches(2.18)
+r2y, r2h = Inches(4.25), Inches(2.02)
+r3y, r3h = Inches(6.40), Inches(0.46)
+top = [
+    ("Key partners", ["SWCC and GCC SWRO operators: pilot site, access",
+                      "MEDRC: desal R&D, intake engineering",
+                      "Copernicus Marine / Sentinel-3: free data",
+                      "Suppliers; Saudi regulators"]),
+    ("Key activities", ["Build the fusion risk model and dashboard",
+                        "Validate non-lytic ultrasound at intake flow",
+                        "Integrate sensors, transducer and solar on one buoy",
+                        "Secure a pilot partner; build the model"]),
+    ("Value propositions", ["Predict blooms at the intake, treat them without chemicals",
+                            "Warning fused with on-buoy DO, pH, T, turbidity",
+                            "Ultrasound: cells sink intact, no toxin release",
+                            "Solar: no shore power, remote intakes reachable"]),
+    ("Customer relationships", ["Operator-in-the-loop: the dashboard recommends, a human approves",
+                                "Subscription: dashboard, alerts, model updates",
+                                "Service: support, recalibration, antifouling"]),
+    ("Customer segments", ["Primary: mid-to-large GCC and Red Sea SWRO operators",
+                           "Also: independent water producers and IWP developers",
+                           "Ideal: prior HAB exposure, no in-situ layer today"]),
 ]
-for i, (label, c, lines) in enumerate(boxes):
-    x = M + i * (bw + bgap)
-    _fill = RGBColor(0x0D, 0x2A, 0x28) if label == "OPERATOR" else SURFACE
-    rect(s, x, by, bw, bh, fill=_fill, line=c, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
-    text(s, x + Inches(0.26), by + Inches(0.26), bw - Inches(0.5), Inches(0.3), label, size=11,
-         color=c, font=MONO, bold=True, spacing=1.4)
-    # one text frame per box: natural wrapping, no hand-placed baselines to collide with
-    text(s, x + Inches(0.26), by + Inches(0.82), bw - Inches(0.52), bh - Inches(1.0),
-         [[(ln, {})] for ln in lines], size=13, color=MUTED, line_spacing=1.24, space_after=9)
-for i, c in enumerate([CYAN, TEAL, AMBER]):
-    arrow(s, M + (i + 1) * bw + i * bgap + Inches(0.08), by + Inches(1.25), Inches(0.31), c)
-rect(s, M, Inches(5.05), CW, Inches(1.30), fill=SURFACE, line=LINE,
-     shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
-text(s, M + Inches(0.36), Inches(5.28), CW - Inches(0.72), Inches(0.95),
-     [[("The forecast is consumed, never asserted. ", {"color": INK, "bold": True}),
-       ("The software holds no automatic actuation path: a treatment cycle is reachable only through "
-        "a recorded human authorisation, and every reading, score, decision and cycle goes to an "
-        "append-only log. If the treatment tier never validates, the early-warning tier still "
-        "carries the product.", {"color": MUTED})]],
-     size=14.5, line_spacing=1.34)
-source(s, "Architecture per Feasibility Study §3.2, §5.2.  Software behaviour specified as 90 "
-          "traced requirements — docs/SeniorProject/.", y=Inches(6.55))
-footer(s, 4)
+for i, (title, items) in enumerate(top):
+    panel(s, M + i * (bw + gap), r1y, bw, r1h, title, items, accent=CYAN, bsize=9.5, gap=5,
+          title_size=9.5)
+bot = [
+    (2, "Key resources", ["Data: Sentinel-3 / CMEMS chlorophyll-a, free and public",
+                       "Hardware: sensors, transducer, solar, controller, telemetry",
+                       "Lab: bench rig, test tank, algae cultures",
+                       "IP: fusion model, dashboard, bench-to-field dataset"]),
+    (2, "Cost structure", ["Buoy capex per unit, final after bench power-draw data",
+                        "Current R&D: rig, tank, cultures, probes",
+                        "Opex: antifouling, recalibration, telemetry, boat time",
+                        "Compliance: marine and acoustic permits"]),
+    (1, "Revenue streams", ["Buoy sale or lease per intake",
+                         "Monitoring subscription and maintenance contracts",
+                         "Value anchor: avoided production loss, not chemicals"]),
+]
+bx = M
+for span, title, items in bot:
+    width = bw * span + gap * (span - 1)
+    panel(s, bx, r2y, width, r2h, title, items, accent=AMBER, bsize=9.5, gap=5, title_size=9.5)
+    bx += width + gap
+rect(s, M, r3y, CW, r3h, fill=SURFACE, line=LINE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.06)
+text(s, M + Inches(0.26), r3y + Inches(0.14), Inches(1.0), Inches(0.26), "CHANNELS", size=9.5,
+     color=TEAL, font=MONO, bold=True, spacing=1.4)
+text(s, M + Inches(1.40), r3y + Inches(0.13), Inches(10.0), Inches(0.3),
+     "Mentor and Miyahthon network  ·  direct B2B sales to operators and IWP developers  ·  pilot "
+     "demonstrations at a live intake  ·  the web dashboard as the service", size=10, color=MUTED)
+caption(s, M, Inches(6.95), CW, "Source: the project Business Model Canvas, condensed for the slide.")
 
-# ================================================================ 05 · MEASURED CORE
+# ================================================================ 05 · LITERATURE REVIEW
 s = slide()
-eyebrow(s, "What is already measured")
-headline(s, "The forecasting core reaches AUC 0.899 on a holdout")
-mw = Inches(2.20)
-for i, (v, l, n, c) in enumerate([
-        ("0.899", "AUC on the holdout", "MEASURED", CYAN),
-        ("0.703", "PR-AUC", "MEASURED", CYAN),
-        ("73.9%", "precision at 61.5% recall", "AT THE 9% THRESHOLD", TEAL),
-        ("10 days", "median lead (range 2–30)", "MEASURED", TEAL)]):
-    metric(s, M + i * (mw + Inches(0.16)), Inches(2.10), mw, v, l, n, color=c, h=Inches(1.50),
-           vsize=25)
-text(s, M, Inches(3.80), Inches(5.30), Inches(2.2),
-     [[("10 of 10 major events, 2 of 2 medium events, 12 of 12 periods", {"color": INK, "bold": True}),
-       (" captured on a 572-day holdout never inspected during development, with 78 positive days "
-        "(13.6% of the window).", {"color": MUTED})],
-      [("The strongest signals are not physical. ", {"color": INK, "bold": True}),
-       ("Permutation importance on the frozen holdout puts the plant's own memory statistics first, "
-        "while every external physical feature contributes approximately zero.", {"color": MUTED})]],
-     size=14.5, line_spacing=1.34, space_after=10)
-s.shapes.add_picture(str(FIG / "deck_feature_importance.png"), M + Inches(5.70), Inches(3.62),
-                     width=Inches(5.93))
-caption(s, M + Inches(5.70), Inches(6.55), Inches(5.93),
-        "Permutation importance, Tampa frozen holdout — the plant's own record leads.")
-source(s, "Measured on public data at one site — not a Gulf intake.", y=Inches(6.55), x=M,
-       w=Inches(5.30))
+eyebrow(s, "3 · Literature review")
+headline(s, "Six studies decided the design")
+rows = [
+    ["Berman et al. — full-scale Mediterranean SWRO",
+     "pretreatment removal of chlorophyll and SDI against TEP",
+     "~90% chlorophyll, only ~30% of TEP",
+     "the dissolved fraction is what pretreatment cannot remove"],
+    ["Desalination Guide ch. 9 (Voutchkov)",
+     "algal removal achievable in seawater DAF in practice",
+     "40–50%, against 90–99% in fresh water",
+     "chemical pretreatment is incomplete exactly where it matters"],
+    ["Missimer et al. 2013 (KAUST)",
+     "subsurface intakes as intake and pretreatment together",
+     "SDI −75–90%, nearly all algae removed, opex −5–30%",
+     "a design alternative, not a warning — so we forecast"],
+    ["Richlen et al. 2010 (Gulf of Oman)",
+     "regional bloom impact on Gulf plants",
+     "weeks-to-months of shutdowns, >650 t fish deaths",
+     "the exposure is regional and recurring, not local"],
+    ["Shuqaiq 2021 — Desal. Water Treat. 252",
+     "a Saudi production-loss event at an SWRO plant",
+     "28% of daily output lost, pumping −30%",
+     "our anchor: the loss is production, not membranes"],
+    ["Our own measurement (ledger E66)",
+     "lag-1 autocorrelation of the daily series",
+     "in-situ 0.830 against satellite 0.311, 21.2% valid pixels",
+     "in-situ data is load-bearing — so the buoy exists"],
+]
+grid(s, M, Inches(1.95), CW, [0.24, 0.27, 0.24, 0.25],
+     ["Study", "What it measured", "Outcome", "Consequence for our design"], rows,
+     size=11, rowh=Inches(0.62), head_h=Inches(0.32))
+rect(s, M, Inches(5.95), CW, Inches(0.85), fill=SURFACE, line=LINE,
+     shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
+text(s, M + Inches(0.36), Inches(6.15), CW - Inches(0.72), Inches(0.6),
+     [[("Three things the literature agrees on: ", {"color": INK, "bold": True}),
+       ("the loss is production rather than membranes; chemical pretreatment is incomplete in "
+        "seawater; and daily satellite chlorophyll cannot support a seven-day warning.",
+        {"color": MUTED})]],
+     size=13.5, line_spacing=1.30)
+source(s, "Berman et al.; Guide ch. 9; Missimer et al. 2013; Richlen et al. 2010; Desal. Water "
+          "Treat. 252 (2022); ledger E66.", y=Inches(6.78))
 footer(s, 5)
 
-# ================================================================ 06 · WHY IN SITU
+# ================================================================ 06 · GAP, SDGs, VISION 2030
 s = slide()
-eyebrow(s, "The measurement that changed the design")
-headline(s, "The in-situ record is the load-bearing input, not an enhancement")
-metric(s, M, Inches(2.10), Inches(2.60), "0.830", "lag-1 autocorrelation, daily in-situ series",
-       "MEASURED", color=CYAN, h=Inches(1.50))
-metric(s, M + Inches(2.80), Inches(2.10), Inches(2.60), "0.311", "daily satellite box mean",
-       "21.2% VALID PIXELS", color=AMBER, h=Inches(1.50))
-text(s, M, Inches(3.85), Inches(5.30), Inches(2.2),
-     [[("A seven-day warning needs a series that remembers. ", {"color": INK, "bold": True}),
-       ("Daily satellite chlorophyll does not: its day-to-day change exceeds the variance of the "
-        "series itself, so a seven-day extrapolation is noise.", {"color": MUTED})],
-      [("We also report the null. ", {"color": INK, "bold": True}),
-       ("On satellite-only data the pipeline scored 0.545 against a 0.614 persistence baseline — below "
-        "the null. The software now raises a data-quality alarm instead of publishing the score.",
+eyebrow(s, "4 · The gap, and where it sits")
+headline(s, "Nobody couples a validated forecast to a chemical-free marine treatment")
+text(s, M, Inches(1.95), Inches(5.55), Inches(0.32), "THE GAP, DERIVED FROM 2 AND 3", size=10.5,
+     color=CYAN, font=MONO, bold=True, spacing=1.5)
+gap_items = [
+    "Monitoring without ground truth: satellite products are delayed, patchy and blind under cloud.",
+    "Treatment without validation: non-lytic ultrasound is proven for lakes, not for open-coast, "
+    "high-flow intakes.",
+    "Intake design without warning: subsurface intakes work, but they are a capital project, not a "
+    "timing tool.",
+    "And no decision layer: an operator faces a cost-loss decision with no calibrated, timely, "
+    "auditable evidence behind it.",
+]
+yy = Inches(2.38)
+for g in gap_items:
+    rect(s, M, yy + Inches(0.09), Inches(0.10), Inches(0.10), fill=CYAN)
+    text(s, M + Inches(0.30), yy, Inches(5.20), Inches(0.7), g, size=13, color=MUTED,
+         line_spacing=1.30)
+    yy += Inches(0.72)
+rect(s, M, Inches(5.45), Inches(5.55), Inches(1.05), fill=SURFACE, line=CYAN,
+     shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
+text(s, M + Inches(0.30), Inches(5.66), Inches(4.95), Inches(0.7),
+     [[("So the gap is a software gap. ", {"color": INK, "bold": True}),
+       ("A treatment layer needs a decision layer that is right, timely and auditable.",
         {"color": MUTED})]],
-     size=14.5, line_spacing=1.34, space_after=10)
-s.shapes.add_picture(str(FIG / "deck_null_comparison.png"), M + Inches(5.70), Inches(2.35),
-                     width=Inches(5.93))
-caption(s, M + Inches(5.70), Inches(4.80), Inches(5.93),
-        "a  forecastability  ·  b  the null, on satellite-only data")
-source(s, "Autocorrelation and null comparisons: ledger E66, E4; Saudi Gulf case study.",
-       y=Inches(6.60), x=M, w=Inches(5.30))
+     size=13, line_spacing=1.30)
+text(s, M + Inches(6.05), Inches(1.95), Inches(6.43), Inches(0.32), "POLICY ALIGNMENT", size=10.5,
+     color=CYAN, font=MONO, bold=True, spacing=1.5)
+text(s, M + Inches(6.05), Inches(2.34), Inches(6.43), Inches(1.3),
+     [[("Saudi Vision 2030. ", {"color": INK, "bold": True}),
+       ("The National Water Programme treats water security as a national priority, and the National "
+        "Water Strategy 2030 sets the goal of a sustainable water sector by 2030 that safeguards "
+        "water, the environment and the supply of high-quality services. The Environment Vision "
+        "carries the same commitment on the resource side.", {"color": MUTED})]],
+     size=12.5, line_spacing=1.30)
+sdgs = [("SDG 6", "clean water and sanitation — secure the source, not just the plant", CYAN),
+        ("SDG 9", "resilient desalination infrastructure and innovation", BLUE),
+        ("SDG 12", "less chemical opex in the pretreatment stage", TEAL),
+        ("SDG 13", "warming seas mean more frequent blooms", AMBER),
+        ("SDG 14", "no toxin release into the sea, and no fish kill", RED)]
+yy = Inches(3.78)
+for k, v, c in sdgs:
+    rect(s, M + Inches(6.05), yy + Inches(0.055), Inches(0.66), Inches(0.28), fill=c,
+         shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.25)
+    text(s, M + Inches(6.05), yy + Inches(0.085), Inches(0.66), Inches(0.24), k, size=10, color=BG,
+         font=MONO, bold=True, align=PP_ALIGN.CENTER)
+    text(s, M + Inches(6.88), yy + Inches(0.06), Inches(5.60), Inches(0.3), v, size=12.5, color=MUTED)
+    yy += Inches(0.50)
+source(s, "Saudi Vision 2030 National Water Programme and Environment Vision; National Water "
+          "Strategy 2030 (Deputy Ministry of Water); UN Sustainable Development Goals 6, 9, 12, 13, 14.",
+       y=Inches(6.62))
 footer(s, 6)
 
-# ================================================================ 07 · THE SOFTWARE
+# ================================================================ 07 · PROBLEM DEFINITION AND OBJECTIVES
 s = slide()
-eyebrow(s, "The software")
-headline(s, "90 requirements, every one traced and verifiable")
+eyebrow(s, "5 · Problem definition and objectives")
+headline(s, "The problem, framed — and what the software must therefore do")
+rect(s, M, Inches(1.95), Inches(5.35), Inches(4.35), fill=SURFACE, line=LINE,
+     shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.06)
+text(s, M + Inches(0.30), Inches(2.20), Inches(4.75), Inches(0.3), "THE PROBLEM, FRAMED", size=10.5,
+     color=CYAN, font=MONO, bold=True, spacing=1.5)
+text(s, M + Inches(0.30), Inches(2.62), Inches(4.75), Inches(3.4),
+     [[("A Gulf or Red Sea SWRO plant cannot act on a bloom it learns about late.",
+        {"color": INK, "bold": True})],
+      [("Satellite products are delayed and blind under cloud. Pretreatment removes chlorophyll but "
+        "only about a third of the dissolved fraction that makes the fouling. No chemical-free "
+        "treatment has been validated at a marine intake. So the operator faces a cost-loss decision "
+        "with no calibrated, timely, auditable evidence behind it, and no chemical-free option to "
+        "act on.", {"color": MUTED})],
+      [("The software is the enabling layer. ", {"color": INK, "bold": True}),
+       ("If the decision layer is right, the treatment layer becomes worth buying; if the treatment "
+        "never validates, the decision layer still stands alone as a product.", {"color": MUTED})]],
+     size=13.5, line_spacing=1.32, space_after=10)
+text(s, M + Inches(5.90), Inches(1.95), Inches(6.58), Inches(0.32),
+     "WHAT THE SOFTWARE MUST CONTAIN", size=10.5, color=CYAN, font=MONO, bold=True, spacing=1.5)
+objs = [
+    ("O1", "Ingest and quality-control satellite and in-situ data with full provenance, and never "
+     "write a value it did not measure", "FR-DAT-01…05"),
+    ("O2", "Estimate bloom risk at the intake as a calibrated probability, with its uncertainty and "
+     "the baseline it must beat", "FR-MOD-01…04"),
+    ("O3", "Convert risk into a recommendation using the site's own cost and loss, not a fixed "
+     "threshold", "FR-MOD-05…06"),
+    ("O4", "Keep the operator in the loop: no actuation path, a recorded authorisation, and an "
+     "emergency stop that does not need the model", "FR-DEC-02…04"),
+    ("O5", "Make every number auditable and every claim falsifiable, including the null "
+     "comparison", "SA-ACC-01…05"),
+]
+yy = Inches(2.38)
+for k, v, reqs in objs:
+    text(s, M + Inches(5.90), yy, Inches(0.5), Inches(0.3), k, size=13, color=CYAN, font=MONO,
+         bold=True)
+    text(s, M + Inches(6.42), yy, Inches(4.55), Inches(0.7), v, size=12.5, color=MUTED,
+         line_spacing=1.26)
+    text(s, M + Inches(11.10), yy, Inches(1.38), Inches(0.3), reqs, size=10, color=FAINT, font=MONO,
+         align=PP_ALIGN.RIGHT)
+    yy += Inches(0.78)
+source(s, "Framed from the gap (slide 4) against the literature (slide 3) and the market (slide 2). "
+          "Requirement identifiers refer to the Software Requirements Specification.",
+       y=Inches(6.62))
+footer(s, 7)
+
+# ================================================================ 08 · GANTT
+s = slide()
+eyebrow(s, "6 · Plan")
+headline(s, "Three modules in parallel, and one critical path")
+s.shapes.add_picture(str(FIG / "deck_gantt.png"), M, Inches(1.95), width=Inches(7.15))
+caption(s, M, Inches(6.62), Inches(7.55),
+        "Tasks and module ownership: project Gantt document.  Durations: Feasibility Study §9.")
+panel(s, M + Inches(7.80), Inches(1.95), Inches(4.68), Inches(2.30), "The critical path", [
+    "Procurement and rig set-up",
+    "First bench trials",
+    "Parameter refinement",
+    "The cost and power model",
+    "A delay early in the chain compresses every later phase"], accent=AMBER, bsize=12, gap=7)
+panel(s, M + Inches(7.80), Inches(4.42), Inches(4.68), Inches(2.15), "What the window allows", [
+    "A 13–14 week build window, plus the report and rehearsal tail",
+    "Bench validation, and only bench validation",
+    "No sea prototype, no signed pilot, no regulatory approval",
+    "An honest partial or negative bench result is a valid outcome"], accent=CYAN, bsize=12, gap=7)
+footer(s, 8)
+
+# ================================================================ 09 · REQUIREMENTS ANALYSIS
+s = slide()
+eyebrow(s, "6 · Requirements analysis")
+headline(s, "90 requirements, and how each one is verified")
 for i, (v, l) in enumerate([("8", "external interfaces"), ("35", "functional"), ("13", "performance"),
                              ("12", "design constraints"), ("22", "system attributes")]):
     x = M + i * Inches(2.34)
-    text(s, x, Inches(2.05), Inches(2.2), Inches(0.45), v, size=27, color=CYAN, font=MONO, bold=True)
-    text(s, x, Inches(2.56), Inches(2.2), Inches(0.4), l, size=12, color=MUTED)
+    text(s, x, Inches(1.95), Inches(2.2), Inches(0.45), v, size=27, color=CYAN, font=MONO, bold=True)
+    text(s, x, Inches(2.46), Inches(2.2), Inches(0.4), l, size=12, color=MUTED)
     if i:
-        rect(s, x - Inches(0.22), Inches(2.10), Inches(0.008), Inches(0.80), fill=LINE)
-text(s, M, Inches(3.35), Inches(5.6), Inches(0.35), "FOUR WAYS A REQUIREMENT IS VERIFIED", size=10.5,
+        rect(s, x - Inches(0.22), Inches(2.00), Inches(0.008), Inches(0.80), fill=LINE)
+text(s, M, Inches(3.15), Inches(5.6), Inches(0.32), "FOUR WAYS A REQUIREMENT IS VERIFIED", size=10.5,
      color=CYAN, font=MONO, bold=True, spacing=1.5)
 vm = [("Test", "the behaviour occurs, including the cases where it must fail"),
       ("Analysis", "the property holds by construction — no actuation path, no look-ahead, no "
        "credential in an artefact"),
       ("Demonstration", "against a recorded dataset, with no live hardware present"),
       ("Measurement", "on a holdout window or a bench rig, with the protocol reported")]
-yy = Inches(3.80)
+yy = Inches(3.58)
 for k, v in vm:
     text(s, M, yy, Inches(1.6), Inches(0.4), k, size=13, color=INK, bold=True)
-    text(s, M + Inches(1.70), yy, Inches(4.05), Inches(0.6), v, size=12.5, color=MUTED, line_spacing=1.26)
-    yy += Inches(0.64)
-rect(s, M + Inches(6.15), Inches(3.20), Inches(5.48), Inches(3.32), fill=SURFACE, line=LINE,
-     shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.06)
-text(s, M + Inches(6.45), Inches(3.46), Inches(4.9), Inches(0.35), "WHAT THE SPECIFICATION FORCES",
-     size=10.5, color=CYAN, font=MONO, bold=True, spacing=1.5)
-items = [("Every number is labelled.", "Measured and reproducible, or assumption."),
-         ("Every claim has a null.", "Persistence on the same holdout, reported beside the model."),
-         ("Every requirement can fail.", "If it cannot be shown to be violated, it is not a "
-          "requirement."),
-         ("The gaps are stated.", "Nine groups cannot close in this window; each one is listed.")]
-yy = Inches(3.92)
-for k, v in items:
-    text(s, M + Inches(6.45), yy, Inches(4.9), Inches(0.3), k, size=13.5, color=INK, bold=True)
-    text(s, M + Inches(6.45), yy + Inches(0.30), Inches(4.9), Inches(0.6), v, size=12.5, color=MUTED,
-         line_spacing=1.26)
-    yy += Inches(0.70)
-source(s, "Software Requirements Specification v1.0 — 44 pages, A4, built from the supplied template "
-          "in docs/SeniorProject/.", y=Inches(6.68))
-footer(s, 7)
-
-# ================================================================ 08 · VALIDATION
-s = slide()
-eyebrow(s, "How we will know")
-headline(s, "Four hypotheses, and the bench is the critical path")
-hy = [("H1", "Non-lytic settings stay effective under marine flow",
-       "Bench rig, marine cultures, simulated current", CYAN),
-      ("H2", "Treatment does not rupture cells",
-       "Chlorophyll and protein leakage against control; a stop rule on every trial", CYAN),
-      ("H3", "Fusion improves lead time and accuracy",
-       "Back-test against historical satellite data and logged sensors", TEAL),
-      ("H4", "The power budget fits the solar supply",
-       "Measure the transducer draw, then model the energy balance", TEAL)]
-for i, (k, t, m, c) in enumerate(hy):
-    x = M + (i % 2) * Inches(5.90)
-    y = Inches(2.05) + (i // 2) * Inches(1.40)
-    rect(s, x, y, Inches(5.60), Inches(1.22), fill=SURFACE, line=LINE,
-         shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
-    text(s, x + Inches(0.26), y + Inches(0.22), Inches(0.6), Inches(0.3), k, size=13.5, color=c,
-         font=MONO, bold=True)
-    text(s, x + Inches(0.92), y + Inches(0.20), Inches(4.4), Inches(0.4), t, size=13.5, color=INK,
-         bold=True, line_spacing=1.16)
-    text(s, x + Inches(0.92), y + Inches(0.74), Inches(4.4), Inches(0.45), m, size=12, color=MUTED,
-         line_spacing=1.26)
-text(s, M, Inches(4.95), Inches(5.0), Inches(0.35), "FOUR DECISION GATES", size=10.5, color=CYAN,
-     font=MONO, bold=True, spacing=1.5)
-for i, (g, t) in enumerate([("1", "bench evidence"), ("2", "economics"), ("3", "pilot path"),
-                             ("4", "safety & compliance")]):
-    x = M + (i % 2) * Inches(2.85)
-    y = Inches(5.35) + (i // 2) * Inches(0.68)
-    rect(s, x, y, Inches(2.65), Inches(0.58), fill=SURFACE, line=LINE,
-         shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.10)
-    text(s, x + Inches(0.22), y + Inches(0.15), Inches(0.4), Inches(0.3), g, size=13.5, color=CYAN,
-         font=MONO, bold=True)
-    text(s, x + Inches(0.64), y + Inches(0.16), Inches(1.9), Inches(0.3), t, size=12, color=INK)
-text(s, M + Inches(6.75), Inches(4.95), Inches(5.73), Inches(1.5),
-     [[("An honest negative bench result is a valid outcome, and is reported as one. ",
-        {"color": INK, "bold": True}),
-       ("If the ultrasound does not work at marine flow, the project pivots to the early-warning "
-        "service and says so, rather than quietly widening the claim. The commercial case is built "
-        "to survive that pivot.", {"color": MUTED})]],
-     size=13.5, line_spacing=1.34)
-footer(s, 8)
-
-# ================================================================ 09 · FEASIBILITY
-s = slide()
-eyebrow(s, "Feasibility")
-headline(s, "USD 8,049–23,574, 13–14 weeks, and no sea deployment")
-text(s, M, Inches(2.02), Inches(6.0), Inches(0.32), "PROTOTYPE AND VALIDATION BUDGET (USD)",
-     size=10.5, color=CYAN, font=MONO, bold=True, spacing=1.5)
-rows = [("Ultrasonic transducer and signal generator", "1,500", "4,000"),
-        ("Water-quality probes (DO, pH, temperature, turbidity)", "2,000", "6,000"),
-        ("Test tank, pump and flow rig", "500", "1,500"),
-        ("Algae cultures and laboratory analysis", "1,000", "3,000"),
-        ("Controller, telemetry and wiring", "500", "1,500"),
-        ("Solar panel and battery", "500", "1,500"),
-        ("Buoy housing and mounting prototype", "1,000", "3,000"),
-        ("Contingency (15%)", "1,050", "3,075"),
-        ("Total", "8,049", "23,574")]
-yy = Inches(2.44)
-for i, (item, lo, hi) in enumerate(rows):
-    last = i == len(rows) - 1
-    if last:
-        rect(s, M, yy - Inches(0.06), Inches(6.05), Inches(0.44), fill=RGBColor(0x10, 0x26, 0x2C))
-        rect(s, M, yy - Inches(0.06), Inches(6.05), Inches(0.44), fill=None, line=CYAN)
-    text(s, M + Inches(0.08), yy, Inches(4.2), Inches(0.3), item, size=12.5,
-         color=INK if last else MUTED, bold=last)
-    text(s, M + Inches(4.32), yy, Inches(0.8), Inches(0.3), lo, size=12.5, color=MUTED, font=MONO,
-         align=PP_ALIGN.RIGHT, bold=last)
-    text(s, M + Inches(5.22), yy, Inches(0.8), Inches(0.3), hi, size=12.5,
-         color=INK if last else MUTED, font=MONO, align=PP_ALIGN.RIGHT, bold=last)
-    yy += Inches(0.395)
-    if not last:
-        rect(s, M, yy - Inches(0.06), Inches(6.05), Inches(0.008), fill=LINE)
-text(s, M + Inches(6.55), Inches(2.02), Inches(5.0), Inches(0.32), "WHAT THE WINDOW ALLOWS",
-     size=10.5, color=CYAN, font=MONO, bold=True, spacing=1.5)
-for i, (k, v, c) in enumerate([
-        ("Bench validation", "inside the window — the critical path", TEAL),
-        ("Sea prototype", "not achievable in 13–14 weeks", AMBER),
-        ("Signed pilot", "not achievable in this window", AMBER),
-        ("Regulatory approval", "permits and noise limits unresolved", RED)]):
-    y = Inches(2.48) + i * Inches(0.72)
-    rect(s, M + Inches(6.55), y + Inches(0.11), Inches(0.11), Inches(0.11), fill=c)
-    text(s, M + Inches(6.88), y, Inches(2.4), Inches(0.3), k, size=13.5, color=INK, bold=True)
-    text(s, M + Inches(9.32), y, Inches(2.2), Inches(0.45), v, size=12.5, color=MUTED, line_spacing=1.22)
-text(s, M + Inches(6.55), Inches(5.45), Inches(5.0), Inches(1.2),
-     [[("The system as a marine-intake product sits at TRL 3–4, ", {"color": INK, "bold": True}),
-       ("and every material in this project states that readiness level openly. Field deployment "
-        "follows only if the bench criteria are met.", {"color": MUTED})]],
-     size=13.5, line_spacing=1.34)
-source(s, "Feasibility Study §8.1, §9, §5.1, §11.3.  Planning assumptions, not supplier quotations.",
-       y=Inches(6.55))
+    text(s, M + Inches(1.70), yy, Inches(4.05), Inches(0.6), v, size=12, color=MUTED, line_spacing=1.26)
+    yy += Inches(0.62)
+panel(s, M + Inches(6.15), Inches(3.10), Inches(5.48), Inches(3.25), "Four analysis conclusions", [
+    "Separation of duties: the software decides, the operator disposes (DC-01, FR-DEC-02)",
+    "Every threshold is learned from training data only — no look-ahead (DC-04, FR-FEAT-02)",
+    "Validation is temporal, never a shuffled split (DC-05, FR-MOD-02)",
+    "Every artefact carries its provenance: version, window, features, metrics (DC-06, FR-FEAT-05)",
+    "Every claim is reported against its null, and a result the inner validation contradicts is "
+    "rejected (SA-ACC-02, SA-ACC-03)"], accent=TEAL, bsize=12, gap=8)
+source(s, "Full specification and the complete traceability matrix: Software Requirements "
+          "Specification v1.0, docs/SeniorProject/.", y=Inches(6.60))
 footer(s, 9)
 
-# ================================================================ 10 · BUSINESS CASE
+# ================================================================ 10 · USE CASES
 s = slide()
-eyebrow(s, "The business case")
-headline(s, "The value case is one avoided shutdown; early warning carries it alone")
-for i, (v, l, n, c) in enumerate([
-        ("100,000 m³/d", "reference plant capacity", "PLANNING CASE", CYAN),
-        ("USD 100,000", "one day of shutdown at USD 1.00/m³", "PLANNING CASE", AMBER),
-        ("USD 410,000", "five-year cost of the deployment", "2 BUOYS · 100K EACH", CYAN),
-        ("≈ 4.1 days", "of avoided shutdown to break even", "OVER FIVE YEARS", TEAL)]):
-    metric(s, M + i * Inches(2.90), Inches(2.10), Inches(2.72), v, l, n, color=c, h=Inches(1.50),
-           vsize=20)
-text(s, M, Inches(3.95), Inches(6.05), Inches(2.2),
-     [[("Revenue is three streams: ", {"color": INK, "bold": True}),
-       ("buoy sale or lease per intake, an annual subscription for the dashboard, prediction and "
-        "monitoring service, and maintenance contracts. The entry route is a pilot at one intake.",
-        {"color": MUTED})],
-      [("The economics are favourable when blooms are frequent or treatment is effective, and weak "
-        "when both are low. ", {"color": INK, "bold": True}),
-       ("That is why measured effectiveness and site-specific bloom history are the two inputs we "
-        "most need from a pilot partner.", {"color": MUTED})]],
-     size=14.5, line_spacing=1.34, space_after=10)
-rect(s, M + Inches(6.55), Inches(3.95), Inches(5.08), Inches(1.95), fill=SURFACE, line=LINE,
+eyebrow(s, "6 · Use cases")
+headline(s, "Six use cases carry the system")
+uc = [
+    ["UC-01", "Read the station log and quality-check it",
+     "Scheduler and on-board controller", "daily, on the data close", "FR-DAT-01…05"],
+    ["UC-02", "Compute the daily bloom-risk estimate", "Scheduler",
+     "daily, after the aligned data grid closes", "FR-FEAT-01…05, FR-MOD-01…04"],
+    ["UC-03", "Review, acknowledge and authorise", "Plant operations manager",
+     "risk crosses the operating threshold", "FR-DEC-01…04, FR-UI-01…02"],
+    ["UC-04", "Run an authorised treatment cycle", "On-board controller",
+     "a recorded authorisation is present", "FR-CTL-01…03, FR-DEC-02"],
+    ["UC-05", "Maintain the sensor suite", "Maintenance technician",
+     "schedule due, or fouling suspected", "FR-OPS-01…03"],
+    ["UC-06", "Audit a past decision", "Auditor, supervisor, operator",
+     "an incident or a performance review", "FR-DEC-04, SA-ACC-01…04"],
+]
+grid(s, M, Inches(1.95), CW, [0.09, 0.30, 0.21, 0.24, 0.16],
+     ["ID", "Use case", "Actor", "Trigger and outcome", "Requirements"], uc,
+     size=11.5, rowh=Inches(0.60), head_h=Inches(0.32))
+rect(s, M, Inches(5.90), CW, Inches(0.90), fill=SURFACE, line=LINE,
      shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
-text(s, M + Inches(6.85), Inches(4.22), Inches(4.4), Inches(0.3), "THE FALLBACK IS DELIBERATE",
-     size=10.5, color=CYAN, font=MONO, bold=True, spacing=1.5)
-text(s, M + Inches(6.85), Inches(4.66), Inches(4.4), Inches(1.1),
-     "If the ultrasound proves ineffective at sea, the monitoring service still carries a revenue "
-     "case at lower capex. We sell the warning first and the treatment only once it is validated.",
-     size=13, color=MUTED, line_spacing=1.34)
-source(s, "Feasibility Study §8.2–§8.4.  Every figure is a planning assumption — plant size, water "
-          "value, unit cost, operating ratio, subscription fee, 30-day avoided event — not a quotation.",
-       y=Inches(6.45))
+text(s, M + Inches(0.36), Inches(6.10), CW - Inches(0.72), Inches(0.6),
+     [[("UC-03 is the pivot of the system. ", {"color": INK, "bold": True}),
+       ("Every other use case exists to produce the evidence an operator needs in order to make the "
+        "one decision the software is not allowed to make for them.", {"color": MUTED})]],
+     size=13.5, line_spacing=1.30)
+source(s, "Use cases derived from the SRS; the requirement identifiers are the SRS identifiers.",
+       y=Inches(6.78))
 footer(s, 10)
 
-# ================================================================ 11 · LIMITS
+# ================================================================ 11 · TRACEABILITY MATRIX
 s = slide()
-eyebrow(s, "What could kill this")
+eyebrow(s, "6 · Traceability")
+headline(s, "Every requirement traces to a source, a use case and a test")
+tr = [
+    ["FR-MOD-01", "a probability with its uncertainty",
+     "E66, E20 — the measured onset model", "UC-02", "M"],
+    ["FR-MOD-03", "the persistence baseline is computed and reported",
+     "E4 — Saudi Gulf, 0.545 against 0.614", "UC-02", "M"],
+    ["PR-05", "AUC at least 0.85 on a holdout",
+     "E20 — measured 0.899 on 572 days", "UC-02", "M"],
+    ["FR-DEC-02", "no automatic actuation path",
+     "Feasibility §3.2 — operator in control", "UC-03, UC-04", "A, T"],
+    ["FR-CTL-02", "the non-lysis stop rule",
+     "H2 and risk R2 — toxin release", "UC-04", "T, M"],
+    ["FR-OPS-02", "biofouling detected and alerted",
+     "risk R5 — high likelihood", "UC-05", "T, D"],
+    ["FR-DEC-04", "the append-only decision log",
+     "Feasibility §6.2 — audit trail", "UC-06", "T, A"],
+]
+grid(s, M, Inches(1.95), CW, [0.13, 0.31, 0.30, 0.15, 0.11],
+     ["Requirement", "What it demands", "Source: study, hypothesis or risk", "Use case", "Verified by"],
+     tr, size=11.5, rowh=Inches(0.52), head_h=Inches(0.32))
+rect(s, M, Inches(5.90), CW, Inches(0.90), fill=SURFACE, line=LINE,
+     shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
+text(s, M + Inches(0.36), Inches(6.10), CW - Inches(0.72), Inches(0.6),
+     [[("This is a sample of seven rows. ", {"color": INK, "bold": True}),
+       ("The full matrix covers all 90 requirements — each with its source, use case and "
+        "verification method — in Section 4.1 of the SRS, which also records the nine groups that "
+        "cannot close inside this window.", {"color": MUTED})]],
+     size=13, line_spacing=1.30)
+source(s, "Verification codes: T test, A analysis, D demonstration, M measurement.", y=Inches(6.78))
+footer(s, 11)
+
+# ================================================================ 12 · WHAT IS MEASURED
+s = slide()
+eyebrow(s, "Evidence")
+headline(s, "The forecasting core reaches AUC 0.899 on a terminal holdout")
+mw = Inches(2.20)
+for i, (v, l, n, c) in enumerate([
+        ("0.899", "AUC on the holdout", "MEASURED", CYAN),
+        ("0.703", "PR-AUC", "MEASURED", CYAN),
+        ("73.9%", "precision at 61.5% recall", "AT THE 9% THRESHOLD", TEAL),
+        ("10 days", "median lead (range 2–30)", "MEASURED", TEAL)]):
+    metric(s, M + i * (mw + Inches(0.16)), Inches(1.95), mw, v, l, n, color=c, h=Inches(1.50),
+           vsize=25)
+text(s, M, Inches(3.70), Inches(5.30), Inches(2.2),
+     [[("10 of 10 major events, 2 of 2 medium events, 12 of 12 periods", {"color": INK, "bold": True}),
+       (" captured on a 572-day holdout never inspected during development, with 78 positive days "
+        "(13.6% of the window).", {"color": MUTED})],
+      [("The strongest signals are not physical. ", {"color": INK, "bold": True}),
+       ("Permutation importance on the frozen holdout puts the plant's own memory statistics first, "
+        "while every external physical feature contributes approximately zero.", {"color": MUTED})],
+      [("And the null is reported. ", {"color": INK, "bold": True}),
+       ("On satellite-only data the same pipeline scored 0.545 against a 0.614 persistence baseline.",
+        {"color": MUTED})]],
+     size=13.5, line_spacing=1.30, space_after=9)
+s.shapes.add_picture(str(FIG / "deck_feature_importance.png"), M + Inches(5.70), Inches(3.55),
+                     width=Inches(5.93))
+caption(s, M + Inches(5.70), Inches(6.48), Inches(5.93),
+        "Permutation importance, Tampa frozen holdout — the plant's own record leads.")
+source(s, "Measured on public data at one site — not a Gulf intake.", y=Inches(6.48), x=M,
+       w=Inches(5.30))
+footer(s, 12)
+
+# ================================================================ 13 · WHAT COULD KILL IT
+s = slide()
+eyebrow(s, "Limits")
 headline(s, "The treatment tier is unproven; the forecast is not yet local")
 risks = [("R1", "Ultrasound is ineffective at marine flow or for local species", "Medium / High",
           "Early bench trials with simulated flow; retune per species; fall back to early warning",
@@ -530,7 +650,7 @@ risks = [("R1", "Ultrasound is ineffective at marine flow or for local species",
           "Leakage checks in every trial, with a stop rule fixed in advance", AMBER),
          ("R3", "The fusion model does not beat satellite-only", "Medium / Medium",
           "Early back-testing against a simple, transparent baseline", AMBER)]
-yy = Inches(2.10)
+yy = Inches(1.95)
 for k, t, sev, mit, c in risks:
     rect(s, M, yy, Inches(7.40), Inches(1.18), fill=SURFACE, line=LINE,
          shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
@@ -543,28 +663,29 @@ for k, t, sev, mit, c in risks:
     text(s, M + Inches(0.90), yy + Inches(0.76), Inches(6.3), Inches(0.35), mit, size=12,
          color=MUTED)
     yy += Inches(1.32)
-text(s, M + Inches(7.85), Inches(2.10), Inches(4.58), Inches(0.32),
+text(s, M + Inches(7.85), Inches(1.95), Inches(4.58), Inches(0.32),
      "AND TWO THINGS WE CANNOT YET FIX", size=10.5, color=CYAN, font=MONO, bold=True, spacing=1.5)
-text(s, M + Inches(7.85), Inches(2.56), Inches(4.58), Inches(2.7),
+text(s, M + Inches(7.85), Inches(2.40), Inches(4.58), Inches(2.7),
      [[("The forecast is measured on public data at one site, ", {"color": INK, "bold": True}),
        ("on a different coastline, with different species and seasonality. It sets a floor for the "
         "target site; it does not forecast what the target site will do.", {"color": MUTED})],
       [("Permitting and underwater noise limits are unresolved, ", {"color": INK, "bold": True}),
        ("and no deployment is possible until a marine permit route and a noise assessment exist. "
         "Both are scoped before any pilot conversation.", {"color": MUTED})]],
-     size=13.5, line_spacing=1.34, space_after=12)
-rect(s, M + Inches(7.85), Inches(5.30), Inches(4.58), Inches(1.05), fill=SURFACE, line=LINE,
+     size=13, line_spacing=1.30, space_after=12)
+rect(s, M + Inches(7.85), Inches(5.15), Inches(4.58), Inches(1.05), fill=SURFACE, line=LINE,
      shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.08)
-text(s, M + Inches(8.15), Inches(5.52), Inches(3.98), Inches(0.7),
+text(s, M + Inches(8.15), Inches(5.37), Inches(3.98), Inches(0.7),
      "Readiness level is stated openly in every material: the system as a marine-intake product is "
      "at TRL 3–4.", size=13, color=INK, bold=True, line_spacing=1.30)
-source(s, "Risk register R1–R10 and readiness assessment: Feasibility Study §10, §11.3.", y=Inches(6.55))
-footer(s, 11)
+source(s, "Risk register R1–R10 and readiness assessment: Feasibility Study §10, §11.3.",
+       y=Inches(6.45))
+footer(s, 13)
 
-# ================================================================ 12 · TEAM & NEXT
+# ================================================================ 14 · TEAM AND NEXT STEPS
 s = slide()
 eyebrow(s, "Team and next steps")
-headline(s, "Three modules, thirteen weeks, one decision per step")
+headline(s, "Three modules, one decision per step")
 mods = [("Module 1", "Data and bloom-risk model", "Ahmad Balubaid",
          "Sentinel-3 and CMEMS ingestion, the fusion model, validation and back-testing", CYAN),
         ("Module 2", "Buoy hardware and ultrasound", "Mohammed Fouad",
@@ -573,35 +694,35 @@ mods = [("Module 1", "Data and bloom-risk model", "Ahmad Balubaid",
          "Operator interface, alert rules, database schema, cost model and pilot proposal", TEAL)]
 for i, (k, t, who, what, c) in enumerate(mods):
     x = M + i * Inches(3.92)
-    rect(s, x, Inches(2.10), Inches(3.72), Inches(1.95), fill=SURFACE, line=LINE,
+    rect(s, x, Inches(1.95), Inches(3.72), Inches(1.95), fill=SURFACE, line=LINE,
          shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
-    text(s, x + Inches(0.28), Inches(2.30), Inches(3.2), Inches(0.3), k.upper(), size=10, color=c,
+    text(s, x + Inches(0.28), Inches(2.15), Inches(3.2), Inches(0.3), k.upper(), size=10, color=c,
          font=MONO, bold=True, spacing=1.5)
-    text(s, x + Inches(0.28), Inches(2.64), Inches(3.2), Inches(0.4), t, size=14, color=INK,
+    text(s, x + Inches(0.28), Inches(2.49), Inches(3.2), Inches(0.4), t, size=14, color=INK,
          bold=True, line_spacing=1.14)
-    text(s, x + Inches(0.28), Inches(3.12), Inches(3.2), Inches(0.3), who, size=12.5, color=c)
-    text(s, x + Inches(0.28), Inches(3.48), Inches(3.2), Inches(0.5), what, size=11.5, color=MUTED,
+    text(s, x + Inches(0.28), Inches(2.97), Inches(3.2), Inches(0.3), who, size=12.5, color=c)
+    text(s, x + Inches(0.28), Inches(3.33), Inches(3.2), Inches(0.5), what, size=11.5, color=MUTED,
          line_spacing=1.26)
-text(s, M, Inches(4.40), Inches(6.4), Inches(0.32), "THE NEXT FOUR STEPS", size=10.5, color=CYAN,
+text(s, M, Inches(4.25), Inches(6.4), Inches(0.32), "THE NEXT FOUR STEPS", size=10.5, color=CYAN,
      font=MONO, bold=True, spacing=1.5)
 steps = ["Signed access to 12–24 months of intake logs, then re-run the same protocol on them.",
          "Measure the transducer's power draw, and close the energy balance on it.",
          "Retune the ultrasound for marine cultures, and fix the non-lysis limit in advance.",
          "Make the operator interface a deployable service, with no treatment tier attached."]
-yy = Inches(4.80)
+yy = Inches(4.65)
 for i, st in enumerate(steps):
     text(s, M, yy, Inches(0.4), Inches(0.3), f"{i+1}", size=12, color=CYAN, font=MONO, bold=True)
     text(s, M + Inches(0.45), yy, Inches(6.0), Inches(0.55), st, size=12.5, color=MUTED,
          line_spacing=1.28)
     yy += Inches(0.58)
-rect(s, M + Inches(7.05), Inches(4.40), Inches(4.58), Inches(1.85), fill=SURFACE, line=CYAN,
+rect(s, M + Inches(7.05), Inches(4.25), Inches(4.58), Inches(1.85), fill=SURFACE, line=CYAN,
      shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
-text(s, M + Inches(7.35), Inches(4.70), Inches(3.9), Inches(0.3), "WHAT TO REMEMBER", size=10.5,
+text(s, M + Inches(7.35), Inches(4.55), Inches(3.9), Inches(0.3), "WHAT TO REMEMBER", size=10.5,
      color=CYAN, font=MONO, bold=True, spacing=1.5)
-text(s, M + Inches(7.35), Inches(5.10), Inches(3.9), Inches(1.0),
+text(s, M + Inches(7.35), Inches(4.95), Inches(3.9), Inches(1.0),
      "The forecast exists. The decision is the product — and no machine makes it alone.",
      size=17, color=INK, bold=True, line_spacing=1.24)
-footer(s, 12)
+footer(s, 14)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 prs.save(str(OUT))
