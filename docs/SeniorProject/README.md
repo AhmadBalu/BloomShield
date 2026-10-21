@@ -16,7 +16,9 @@
 | `content/04_traceability.tex` | Traceability matrix, risk and hypothesis coverage, decision gates, open issues. |
 | `content/05_conclusion.tex` | Verification methods, limitations, conclusion and future work. |
 | `appendix/appendix.tex` | Glossary, evidence base, requirement index. |
-| `Software Requirements.pdf` | The compiled result (39 pages, A4). |
+| `Software Requirements.pdf` | The compiled result (44 pages, A4). |
+| `BloomShield_Senior_Project.pptx` | The defence deck, 12 slides, 16:9, built with `data/scripts/build_senior_project_deck.py`. |
+| `figures/deck_*.png` | The two deck figures, re-plotted at presentation scale from the same measured numbers. |
 
 ### Build
 
@@ -71,3 +73,23 @@ Checked against the `research-paper-writing` and `latex-document-authoring` skil
   single terminology for every recurring concept.
 - **Automated pre-compilation checks**: no duplicate `\label`, no `\ref` without a label, no
   `\cite` without a bibliography entry, and no bibliography entry that is never cited.
+
+## Defence deck
+
+```bash
+cd /root/bloomshield Latest
+python3 data/scripts/fig_senior_deck_figures.py     # re-plot the two deck figures
+python3 data/scripts/build_senior_project_deck.py    # build the 12-slide deck
+python3 data/scripts/check_deck_layout.py            # verify no text collides (exit 1 on failure)
+```
+
+Design tokens are lifted from the deployed product's own stylesheet
+(`frontend/src/app/globals.css`), so the deck and bloom-shield.com are one system. Type is IBM Plex
+Sans, the family's own typeface — install it locally or the deck will substitute.
+
+`check_deck_layout.py` exists because the naive "do two shape boxes overlap" test reports mostly
+false positives (a text box is declared with a generous height while its text is short). The checker
+computes each box's **rendered** extent with the real font metrics and flags only genuine
+collisions. It found the bug the eye missed: decision gates 3 and 4 on slide 8 were painted over by
+the explanatory paragraph, and three of the five requirement-count tiles on slide 7 ran under the
+side panel. Both are fixed; the checker now reports zero collisions and zero out-of-bounds shapes.
