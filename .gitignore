@@ -33,3 +33,6 @@ data/raw/global_sites/*.json
 data/raw/global_sites/*.csv
 
 data/raw/global_sites/*.nc
+
+# Champion data bundle for download (not source)
+data/BloomShield_champion_data.zip
