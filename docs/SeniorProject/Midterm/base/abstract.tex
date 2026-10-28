@@ -1,0 +1,29 @@
+%% ---------------------------------------------------------------------------
+%% Abstract and keywords, in the five-sentence form used in the research-paper
+%% literature: what was produced, why it is hard, how it was done, what evidence
+%% exists, and the most important number. A reader who reads nothing else should
+%% still know what this document is and what it does not claim.
+%% ---------------------------------------------------------------------------
+This document specifies the software requirements for \project, a system that protects seawater
+reverse osmosis desalination intakes from harmful algal blooms by fusing public satellite
+chlorophyll-$a$ with continuous in-situ measurements from a solar-powered buoy and converting the
+result into a decision that only the plant operator may authorise. The problem is regional and
+costly rather than hypothetical: a bloom at the Shuqaiq plant suspended reverse osmosis production
+and cost approximately 28\% of daily output \cite{shuqaiq}, and the 2008--09 Gulf of Oman event shut
+plants for weeks to months \cite{gulf2008}. The specification covers ingestion and quality control, a
+twenty-two-feature risk model, a cost-loss decision rule, the operator dashboard, and the
+interlocked, operator-authorised treatment path, and every requirement carries a rationale, a
+source and a verification method. The forecasting component is not specified on faith: the
+underlying onset model has been measured on public data, reaching an AUC of 0.899 and a PR-AUC of
+0.703 on a terminal 572-day holdout, capturing 10 of 10 major events with a median lead of ten days
+\cite{california}. Of the 90 requirements specified here, each is written so that it can fail and
+each carries a verification method, and the nine groups that cannot be closed inside the project
+window --- chief among them any target-site data and the measured ultrasound power draw --- are
+stated openly in the open-issues list of the final submission, together with the evidence that would close them,
+because the treatment tier, at TRL 3--4, remains the single make-or-break uncertainty of the
+system.
+
+\bigskip
+\noindent\textbf{Keywords:} harmful algal bloom; seawater reverse osmosis; software requirements
+specification; bloom-risk forecasting; satellite ocean colour; non-lytic ultrasound;
+operator-in-the-loop; cost-loss decision rule

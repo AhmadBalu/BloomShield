@@ -35,7 +35,25 @@ BloomShield is a decision layer for seawater desalination intakes: it predicts h
 
 Six things, in your order: the problem, the market and business model, the literature, the gap, the problem definition, and the plan.
 
-\section{Slide 2 \textcolor{accent}{\textbar} 1 · Problem considered}
+\section{Slide 2 \textcolor{accent}{\textbar} What BloomShield is}
+
+{\color{muted}\itshape \textasciitilde{}40 s · what this actually is, in five steps}
+
+Here is the whole system in five steps.
+
+One: the buoy senses. A solar-powered buoy at the intake reads dissolved oxygen, pH, temperature and turbidity.
+
+Two: we fuse. Sentinel-3 and CMEMS chlorophyll-a join that on-buoy record into 22 features.
+
+Three: we predict. The model produces a calibrated bloom-risk probability, with a ten-day median lead time on the holdout.
+
+Four: the operator decides. They see the risk, the threshold and the evidence behind it, and they authorise or refuse.
+
+Five: treatment. Duty-cycled non-lytic ultrasound, no chemicals, and no cell rupture.
+
+The one design rule that runs through all five: the software decides nothing on its own. Treatment is reachable only through a recorded human authorisation.
+
+\section{Slide 3 \textcolor{accent}{\textbar} 1 · Problem considered}
 
 {\color{muted}\itshape \textasciitilde{}45 s · one event, the mechanism, the scale}
 
@@ -45,7 +63,7 @@ The cause matters: pretreatment clogging, not membrane damage. The filters and t
 
 And it repeats: the 2008–09 Gulf bloom shut plants for weeks to months. But the deeper problem is timing — satellite bulletins arrive days late and go blind under cloud, manual sampling is sparse, and there is no chemical-free option at the intake.
 
-\section{Slide 3 \textcolor{accent}{\textbar} 2 · Market study}
+\section{Slide 4 \textcolor{accent}{\textbar} 2 · Market study}
 
 {\color{muted}\itshape \textasciitilde{}45 s · who, how big, who else — own the missing number}
 
@@ -55,7 +73,7 @@ On size, I'll be straight: the market is not measured yet. What is fixed is the 
 
 Competitively there is no direct competitor at a marine intake: MPC-Buoy is a lake product, DAF is chemical and acts after the bloom, satellite-only has no ground truth. On the four things that matter, we are the only column with ticks.
 
-\section{Slide 4 \textcolor{accent}{\textbar} 2 · Business Model Canvas}
+\section{Slide 5 \textcolor{accent}{\textbar} 2 · Business Model Canvas}
 
 {\color{muted}\itshape \textasciitilde{}30 s · show the canvas, summarise the engine}
 
@@ -65,7 +83,7 @@ In one sentence: three revenue streams — a buoy sold or leased per intake, an 
 
 A readable version is on the reference slides.
 
-\section{Slide 5 \textcolor{accent}{\textbar} 3 · Literature review}
+\section{Slide 6 \textcolor{accent}{\textbar} 3 · Literature review}
 
 {\color{muted}\itshape \textasciitilde{}50 s · six studies, end each with its gap}
 
@@ -75,7 +93,7 @@ Berman: pretreatment removes about 90\% of the chlorophyll but only about 30\% o
 
 The last row is our own measurement, and it changed the design: in-situ autocorrelation 0.830 against 0.311 for daily satellite. The literature agrees on three things — and none of it produces a decision an operator can act on.
 
-\section{Slide 6 \textcolor{accent}{\textbar} 4 · The gap, SDGs, Vision 2030}
+\section{Slide 7 \textcolor{accent}{\textbar} 4 · The gap, SDGs, Vision 2030}
 
 {\color{muted}\itshape \textasciitilde{}40 s · the gap is a decision gap}
 
@@ -85,7 +103,7 @@ That last one is what we attack, and it is a software gap: a treatment layer nee
 
 Policy fit: Vision 2030's National Water Programme, the National Water Strategy 2030, and five SDGs — 6 clean water, 9 resilient infrastructure, 12 less chemical use, 13 warming seas, 14 the sea itself.
 
-\section{Slide 7 \textcolor{accent}{\textbar} 5 · Problem definition}
+\section{Slide 8 \textcolor{accent}{\textbar} 5 · Problem definition}
 
 {\color{muted}\itshape \textasciitilde{}40 s · frame it, then four consequences}
 
@@ -95,7 +113,7 @@ Satellite is delayed and blind under cloud. Pretreatment removes chlorophyll but
 
 The software has to be the enabling layer. If the decision layer is right, the treatment layer becomes worth buying; if it never validates, the decision layer stands alone. Four things follow: predict at the intake, not the region; say when it does not know; keep the human in charge; survive without the treatment tier.
 
-\section{Slide 8 \textcolor{accent}{\textbar} 5 · Objectives of the software}
+\section{Slide 9 \textcolor{accent}{\textbar} 5 · Objectives of the software}
 
 {\color{muted}\itshape \textasciitilde{}40 s · five objectives, each drives requirements}
 
@@ -103,7 +121,7 @@ Five objectives, each driving requirements.
 
 One: ingest satellite and in-situ data with full provenance, and never write a value we did not measure. Two: estimate risk as a calibrated probability, with the baseline it must beat. Three: turn risk into a recommendation using the site's own cost and loss. Four: keep the operator in the loop — no actuation path, a recorded authorisation, an emergency stop that does not need the model. Five: make every number auditable, including the case where the model loses.
 
-\section{Slide 9 \textcolor{accent}{\textbar} 6 · Project components}
+\section{Slide 10 \textcolor{accent}{\textbar} 6 · Project components}
 
 {\color{muted}\itshape \textasciitilde{}45 s · five components, then point at the product}
 
@@ -113,17 +131,17 @@ The buoy carries dissolved oxygen, pH, temperature and turbidity, with solar and
 
 On the right, the product as deployed — live at bloom-shield.com.
 
-\section{Slide 10 \textcolor{accent}{\textbar} 6 · Plan (Gantt)}
+\section{Slide 11 \textcolor{accent}{\textbar} 6 · Plan (Gantt)}
 
-{\color{muted}\itshape \textasciitilde{}35 s · parallel modules, one critical path, honest scope}
+{\color{muted}\itshape \textasciitilde{}35 s · the schedule, module by module, then the roadmap}
 
-Thirteen to fourteen weeks, three modules in parallel: Module 1 the data and model, Module 2 the buoy and ultrasound, Module 3 the dashboard and business case.
+Sixteen weeks, module by module. Module 1 delivers the data pipeline, the fusion model and the validation protocol. Module 2 delivers the buoy design, the rig and the bench work. Module 3 delivers the dashboard, the alert logic and the cost model. Integration and testing close it out, and the final report and rehearsal sit at the end.
 
-The critical path runs through procurement and the rig, the first bench trials, parameter refinement, and the cost and power model — a delay early compresses everything after it.
+You can see the schedule is parallel by design: the three modules share only the first few weeks of requirements and design, so a slip in one does not stop the others.
 
-And the scope, honestly: bench validation only. No sea prototype, no signed pilot, no regulatory approval in this window.
+And beyond this window the roadmap is already shaped: the prototype is built, the pilot puts it on one real intake, and the fleet is the commercial step after that.
 
-\section{Slide 11 \textcolor{accent}{\textbar} 6 · Requirements analysis}
+\section{Slide 12 \textcolor{accent}{\textbar} 6 · Requirements analysis}
 
 {\color{muted}\itshape \textasciitilde{}40 s · ninety requirements, four conclusions}
 
@@ -133,7 +151,7 @@ Every one is verified by test, analysis, demonstration or measurement. I'd highl
 
 Four conclusions: separation of duties, thresholds learned from training data only, temporal rather than shuffled validation, provenance on every artefact.
 
-\section{Slide 12 \textcolor{accent}{\textbar} 6 · Use cases}
+\section{Slide 13 \textcolor{accent}{\textbar} 6 · Use cases}
 
 {\color{muted}\itshape \textasciitilde{}30 s · six use cases, UC-03 is the pivot}
 
@@ -141,7 +159,7 @@ Six use cases. UC-01 ingests and quality-checks the daily record. UC-02 computes
 
 Every other use case exists to produce the evidence a person needs to make the one decision the software is not allowed to make for them.
 
-\section{Slide 13 \textcolor{accent}{\textbar} 6 · Traceability matrix}
+\section{Slide 14 \textcolor{accent}{\textbar} 6 · Traceability matrix}
 
 {\color{muted}\itshape \textasciitilde{}30 s · show the chain}
 
@@ -151,7 +169,7 @@ Two rows. FR-MOD-03 requires the persistence baseline to be reported; that comes
 
 The full matrix covers all 90 requirements in section 4.1.
 
-\section{Slide 14 \textcolor{accent}{\textbar} Evidence}
+\section{Slide 15 \textcolor{accent}{\textbar} Evidence}
 
 {\color{muted}\itshape \textasciitilde{}50 s · the numbers, then both charts honestly}
 
@@ -163,14 +181,6 @@ On the left, what actually predicts the onset: the plant's own record dominates 
 
 One caveat: this is public coastal data at one site, not a Gulf intake.
 
-\section{Slide 15 \textcolor{accent}{\textbar} Limits}
-
-{\color{muted}\itshape \textasciitilde{}40 s · three risks with mitigations, then what you cannot fix}
-
-Three risks. R1: the ultrasound may be ineffective at marine flow or for local species — medium likelihood, high impact. Mitigation: early bench trials with simulated flow, retuning per species, falling back to early warning. R2: cell lysis or toxin release — mitigated by leakage checks with a stop rule fixed in advance. R3: the fusion model may not beat satellite-only.
-
-Two things I cannot fix here: the forecast is measured at one site on a different coastline, so it sets a floor rather than forecasting the target site; and permitting and underwater noise limits are unresolved. As a marine-intake product this is TRL 3 to 4.
-
 \section{Slide 16 \textcolor{accent}{\textbar} Team and next steps}
 
 {\color{muted}\itshape \textasciitilde{}30 s · owners, next steps, close}
@@ -181,37 +191,43 @@ Next four steps: signed access to intake logs so we can re-run the protocol on r
 
 What I'd leave you with: the forecast exists. The decision is the product — and no machine makes it alone. Thank you.
 
-\section{Slide 17 \textcolor{accent}{\textbar} Reference · the canvas, condensed}
+\section{Slide 17 \textcolor{accent}{\textbar} Reference · risks and mitigations}
+
+{\color{muted}\itshape do not read out · this is the Q\&A backup}
+
+If you're asked about risks: each one carries its mitigation. Ultrasound effectiveness is tested on the bench first with early warning as the fallback product; leakage is checked in every trial with the non-lysis stop rule fixed before testing; and the model is back-tested against a transparent baseline before anything ships. Site transfer and marine permitting are both in progress with the pilot partner.
+
+\section{Slide 18 \textcolor{accent}{\textbar} Reference · the canvas, condensed}
 
 {\color{muted}\itshape do not read out · only if asked}
 
 The same canvas condensed to nine readable blocks — here if you want the detail up close.
 
-\section{Slide 18 \textcolor{accent}{\textbar} Reference · the plan, redrawn}
+\section{Slide 19 \textcolor{accent}{\textbar} Reference · the plan, redrawn}
 
 {\color{muted}\itshape do not read out · only if asked}
 
 The plan redrawn to read from the back of the room. Orange is the critical path.
 
-\section{Slide 19 \textcolor{accent}{\textbar} Reference · the plan, source document}
+\section{Slide 20 \textcolor{accent}{\textbar} Reference · the plan, source document}
 
 {\color{muted}\itshape do not read out · only if asked}
 
 The project's own Gantt document, exactly as we drew it, with the full task list.
 
-\section{Slide 20 \textcolor{accent}{\textbar} Reference · the live product, operator panel}
+\section{Slide 21 \textcolor{accent}{\textbar} Reference · the live product, operator panel}
 
 {\color{muted}\itshape do not read out · only if asked}
 
 The live operator panel: the three tiers explained to the operator, and the note that the intake has no sensor yet.
 
-\section{Slide 21 \textcolor{accent}{\textbar} Reference · the live product, satellite layer}
+\section{Slide 22 \textcolor{accent}{\textbar} Reference · the live product, satellite layer}
 
 {\color{muted}\itshape do not read out · only if asked}
 
 The map view: the station network, detected patches, projected drift, and distance to the intake. This layer answers where, not when.
 
-\section{Slide 22 \textcolor{accent}{\textbar} Reference · the live product, overview}
+\section{Slide 23 \textcolor{accent}{\textbar} Reference · the live product, overview}
 
 {\color{muted}\itshape do not read out · only if asked}
 

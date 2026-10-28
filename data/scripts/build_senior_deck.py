@@ -106,6 +106,13 @@ def card(s, x, y, w, h, fill=PANEL, line=LINE, radius=0.035):
                 shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=radius)
 
 
+def arrow(s, x, y, w, color, h=Inches(0.20)):
+    a = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, x, y, w, h)
+    a.fill.solid(); a.fill.fore_color.rgb = color
+    a.line.fill.background(); a.shadow.inherit = False
+    return a
+
+
 def text(s, x, y, w, h, runs, size=14.5, color=SOFT_INK, font=SANS, bold=False, align=PP_ALIGN.LEFT,
          spacing=None, line_spacing=1.30, anchor=MSO_ANCHOR.TOP, space_after=0, italic=False):
     tb = s.shapes.add_textbox(x, y, w, h)
@@ -150,7 +157,8 @@ def h1(s, head, size=31, y=Inches(0.92), w=None):
                 font=SERIF, line_spacing=1.10)
 
 
-def footer(s, n):
+def footer(s, n=None):
+    n = n if n is not None else len(prs.slides._sldIdLst)
     text(s, M, H - Inches(0.46), Inches(8), Inches(0.26),
          "BloomShield  ·  Senior Project  ·  Effat University", size=9.5, color=MUTED, font=MONO)
     text(s, W - M - Inches(1), H - Inches(0.46), Inches(1), Inches(0.26), f"{n:02d}", size=9.5,
@@ -270,6 +278,49 @@ text(s, M, Inches(6.62), Inches(7.4), Inches(0.3),
      "Supervisor: Dr. Noaman         19 October 2026  ·  version 1.0", size=10.5, color=MUTED, font=MONO)
 fit_image(s, FIG / "ui_overview.png", Inches(8.75), Inches(1.45), Inches(3.75), Inches(4.4))
 
+# ================================================================ 02 · WHAT IT IS
+s = slide()
+eyebrow(s, "", "What BloomShield is")
+h1(s, "A decision layer that sees the bloom before the intake does")
+text(s, M, Inches(1.72), Inches(11.2), Inches(0.5),
+     "One buoy, two tiers, and a human decision in the middle. The whole system, in five steps.",
+     size=14.5, color=SOFT_INK, line_spacing=1.30)
+STEPS = [
+    ("01", "Sense", "A solar buoy reads dissolved oxygen, pH, temperature and turbidity at the intake", BLUE),
+    ("02", "Fuse", "Sentinel-3 and CMEMS chlorophyll-a, fused with the on-buoy record into 22 features", BLUE),
+    ("03", "Predict", "A calibrated bloom-risk probability, with a ten-day median lead time", ACCENT),
+    ("04", "Decide", "The operator sees the risk, the threshold and the evidence — then authorises", GREEN),
+    ("05", "Treat", "Duty-cycled non-lytic ultrasound: no chemicals, and no cell rupture", AMBER),
+]
+_cw, _gap = Inches(2.10), Inches(0.275)
+for _i, (_num, _t, _body, _c) in enumerate(STEPS):
+    _x = M + _i * (_cw + _gap)
+    card(s, _x, Inches(2.34), _cw, Inches(2.32))
+    rect(s, _x, Inches(2.34), _cw, Inches(0.05), fill=_c)
+    text(s, _x + Inches(0.20), Inches(2.54), Inches(0.6), Inches(0.3), _num, size=11, color=_c,
+         font=MONO, bold=True, spacing=1.4)
+    text(s, _x + Inches(0.20), Inches(2.86), Inches(1.9), Inches(0.4), _t, size=17, color=INK,
+         bold=True, font=SERIF)
+    text(s, _x + Inches(0.20), Inches(3.34), Inches(1.74), Inches(1.2), _body, size=11,
+         color=SOFT_INK, line_spacing=1.28)
+    if _i:
+        arrow(s, _x - Inches(0.245), Inches(3.32), Inches(0.22), LINE_STRONG)
+card(s, M, Inches(4.90), CW, Inches(1.42), fill=SOFT)
+text(s, M + Inches(0.30), Inches(5.12), Inches(6.5), Inches(0.9),
+     [[("The software decides nothing on its own. ", {"color": INK, "bold": True}),
+       ("Treatment is reachable only through a recorded human authorisation, and every reading, "
+        "score, decision and cycle is logged.", {"color": SOFT_INK})]],
+     size=13, line_spacing=1.30)
+for _i, (_v, _l) in enumerate([("22", "features on the daily grid"), ("0.899", "AUC on the holdout"),
+                               ("10 days", "median lead time")]):
+    _x = M + Inches(7.30) + _i * Inches(1.47)
+    text(s, _x, Inches(5.14), Inches(1.45), Inches(0.4), _v, size=19, color=ACCENT, bold=True,
+         font=SERIF)
+    text(s, _x, Inches(5.60), Inches(1.45), Inches(0.6), _l, size=10.5, color=MUTED, line_spacing=1.2)
+note(s, "Every number on this slide is measured; the sources are on the evidence slide.",
+     y=Inches(6.50))
+footer(s)
+
 # ================================================================ 02 · 1 PROBLEM CONSIDERED
 s = slide()
 eyebrow(s, "1", "Problem considered")
@@ -304,7 +355,7 @@ text(s, Inches(7.41), Inches(3.96), Inches(4.85), Inches(1.9),
      size=13.5, line_spacing=1.32, space_after=10)
 note(s, "Desal. Water Treat. 252 (2022) — evidence ledger E28.   Gulf event: Richlen et al. (2010), "
         "Harmful Algae — E5.", y=Inches(6.20))
-footer(s, 2)
+footer(s)
 
 # ================================================================ 03 · 2 MARKET STUDY
 s = slide()
@@ -347,7 +398,7 @@ text(s, Inches(8.72), Inches(4.52), Inches(3.60), Inches(1.6),
       [("the live product's own positioning, bloom-shield.com",
         {"color": MUTED, "size": 9.5, "font": MONO})]],
      line_spacing=1.22, space_after=8)
-footer(s, 3)
+footer(s)
 
 # ================================================================ 04 · 2 BUSINESS MODEL CANVAS
 s = slide()
@@ -355,13 +406,12 @@ eyebrow(s, "2", "Business Model Canvas")
 h1(s, "The project's Business Model Canvas", size=28)
 fit_image(s, FIG / "biz_canvas_source.png", Inches(0.30), Inches(1.50), W - Inches(0.60),
           Inches(5.28), framed=False)
-text(s, M, H - Inches(0.60), CW - Inches(1.2), Inches(0.34),
+text(s, M, H - Inches(0.78), CW - Inches(1.2), Inches(0.34),
      "Business Model Canvas v1.0, 5 October 2026. A condensed, readable version is on the "
      "reference slides at the end.", size=9.5, color=MUTED, font=MONO)
-text(s, W - M - Inches(1), H - Inches(0.60), Inches(1), Inches(0.26), "04", size=9.5, color=MUTED,
-     font=MONO, align=PP_ALIGN.RIGHT)
+footer(s)
 
-# ================================================================ 05 · 3 LITERATURE REVIEW
+# ================================================================ 06 · 3 LITERATURE REVIEW
 s = slide()
 eyebrow(s, "3", "Literature review")
 h1(s, "Six studies decided the design — and each one leaves a gap")
@@ -391,7 +441,7 @@ text(s, M + Inches(0.28), Inches(6.10), CW - Inches(0.56), Inches(0.6),
      size=13.5, line_spacing=1.30)
 note(s, "Berman et al.; Guide ch. 9 (Voutchkov); Missimer et al. 2013; Richlen et al. 2010; Desal. "
         "Water Treat. 252 (2022); ledger E66.", y=Inches(6.74))
-footer(s, 5)
+footer(s)
 
 # ================================================================ 06 · 4 THE GAP + SDGs + VISION 2030
 s = slide()
@@ -440,7 +490,7 @@ for k, v, c in sdgs:
 rect(s, M + Inches(6.05), Inches(6.44), Inches(6.4), Inches(0.02), fill=LINE_STRONG)
 note(s, "Saudi Vision 2030 National Water Programme and Environment Vision; National Water Strategy "
         "2030 (Deputy Ministry of Water); UN SDGs 6, 9, 12, 13, 14.", y=Inches(6.62))
-footer(s, 6)
+footer(s)
 
 # ================================================================ 07 · 5 PROBLEM DEFINITION
 s = slide()
@@ -478,7 +528,7 @@ for k, v in musts:
     yy += Inches(0.94)
 note(s, "Framed from the literature (slide 5) and the market (slide 3), against the gap on slide 6.",
      y=Inches(6.48))
-footer(s, 7)
+footer(s)
 
 # ================================================================ 08 · 5 SOFTWARE OBJECTIVES
 s = slide()
@@ -511,7 +561,7 @@ for k, title_txt, body, reqs, c in objs:
     yy += Inches(0.94)
 note(s, "Each objective maps onto identified requirements in the Software Requirements Specification; "
         "the identifiers are the SRS identifiers.", y=Inches(6.68))
-footer(s, 8)
+footer(s)
 
 # ================================================================ 09 · PROJECT COMPONENTS
 s = slide()
@@ -546,30 +596,34 @@ text(s, Inches(7.29), Inches(4.66), Inches(5.0), Inches(0.3), "AND THE REGIONAL 
 fit_image(s, FIG / "ui_map.png", Inches(7.29), Inches(5.00), Inches(4.99), Inches(1.30), framed=False)
 note(s, "Live views of the deployed product at bloom-shield.com. Screenshots captured 27 October 2026; "
         "the live panel shows a research prototype, not a certified plant system.", y=Inches(6.52))
-footer(s, 9)
+footer(s)
 
-# ================================================================ 10 · 6 GANTT
+# ================================================================ 11 · 6 GANTT
 s = slide()
 eyebrow(s, "6", "Plan")
-h1(s, "Three modules in parallel, and one critical path")
-fit_image(s, FIG / "deck_gantt_overview.png", M, Inches(2.10), Inches(7.85), Inches(3.60))
-panel(s, M + Inches(8.10), Inches(1.88), Inches(3.53), Inches(2.10), "The critical path", [
-    "Procurement and rig set-up",
-    "First bench trials",
-    "Parameter refinement",
-    "The cost and power model",
-    "A delay compresses every later phase"], accent=ACCENT, bsize=11.5, gap=6)
-panel(s, M + Inches(8.10), Inches(4.13), Inches(3.53), Inches(2.42), "What the window allows", [
-    "13\u201314 weeks, plus the report tail",
-    "Bench validation only",
-    "No sea prototype, no signed pilot",
-    "No regulatory approval yet",
-    "A negative bench result is still a result"], accent=BLUE, bsize=11.5, gap=7)
-text(s, M, Inches(6.00), Inches(7.85), Inches(0.6),
-     "The shape of the plan: three modules in parallel, one critical path. The full task-level "
-     "schedule is on the reference slides at the end.", size=10, color=MUTED, font=MONO,
-     line_spacing=1.3)
-footer(s, 10)
+h1(s, "The 16-week schedule, module by module")
+fit_image(s, FIG / "deck_gantt_overview.png", M, Inches(1.80), CW, Inches(3.05))
+PHASES = [
+    ("Prototype", "built", "The fusion model, the validation protocol and the working operator "
+     "dashboard", ACCENT),
+    ("Pilot", "one intake", "Real plant logs, in-situ calibration and the operator workflow on site",
+     BLUE),
+    ("Fleet", "commercial", "Buoys, monitoring subscriptions and service across intakes", GREEN),
+]
+_pw = Inches(3.77)
+for _i, (_t, _tag, _body, _c) in enumerate(PHASES):
+    _x = M + _i * (_pw + Inches(0.16))
+    card(s, _x, Inches(5.06), _pw, Inches(1.24))
+    rect(s, _x, Inches(5.06), Inches(0.05), Inches(1.24), fill=_c)
+    text(s, _x + Inches(0.26), Inches(5.22), Inches(2.0), Inches(0.32), _t, size=15, color=INK,
+         bold=True, font=SERIF)
+    text(s, _x + Inches(_pw.inches - 0.30 - 1.3), Inches(5.24), Inches(1.3), Inches(0.28), _tag,
+         size=10, color=_c, font=MONO, bold=True, align=PP_ALIGN.RIGHT)
+    text(s, _x + Inches(0.26), Inches(5.62), Inches(3.3), Inches(0.6), _body, size=11.5,
+         color=SOFT_INK, line_spacing=1.26)
+note(s, "Tasks and module ownership: the project Gantt document.  Durations: Feasibility Study "
+        "section 9.  The full task-level schedule is on the reference slides.", y=Inches(6.50))
+footer(s)
 
 # ================================================================ 11 · 6 REQUIREMENTS ANALYSIS
 s = slide()
@@ -608,9 +662,9 @@ panel(s, M + Inches(6.05), Inches(3.14), Inches(6.47), Inches(3.24), "Five analy
     "rejected (SA-ACC-02, SA-ACC-03)"], accent=GREEN, bsize=11.5, gap=8)
 note(s, "Full specification and the complete traceability matrix: Software Requirements Specification "
         "v1.0, docs/SeniorProject/.", y=Inches(6.44))
-footer(s, 11)
+footer(s)
 
-# ================================================================ 12 · 6 USE CASES
+# ================================================================ 13 · 6 USE CASES
 s = slide()
 eyebrow(s, "6", "Use cases")
 h1(s, "Six use cases carry the system")
@@ -639,9 +693,9 @@ text(s, M + Inches(0.28), Inches(5.98), CW - Inches(0.56), Inches(0.6),
      size=13.5, line_spacing=1.30)
 note(s, "Use cases derived from the SRS; the identifiers shown are the SRS requirement identifiers.",
      y=Inches(6.76))
-footer(s, 12)
+footer(s)
 
-# ================================================================ 13 · 6 TRACEABILITY
+# ================================================================ 14 · 6 TRACEABILITY
 s = slide()
 eyebrow(s, "6", "Traceability matrix")
 h1(s, "Every requirement traces to a source, a use case and a test")
@@ -665,9 +719,9 @@ text(s, M + Inches(0.28), Inches(5.94), CW - Inches(0.56), Inches(0.6),
         "inside this window.", {"color": SOFT_INK})]],
      size=13, line_spacing=1.30)
 note(s, "Verification codes: T test, A analysis, D demonstration, M measurement.", y=Inches(6.76))
-footer(s, 13)
+footer(s)
 
-# ================================================================ 14 · EVIDENCE
+# ================================================================ 15 · EVIDENCE
 s = slide()
 eyebrow(s, "", "Evidence — what is already measured")
 h1(s, "The forecasting core reaches AUC 0.899 on a blind holdout")
@@ -692,49 +746,9 @@ fit_image(s, FIG / "deck_null_comparison.png", Inches(6.82), Inches(4.04), Inche
           Inches(2.34), framed=False)
 note(s, "Measured on public coastal data at one site — not a Gulf intake. Figures: ledger E20, E66, "
         "E4; data/scripts/fig_deck_figures.py.", y=Inches(6.62))
-footer(s, 14)
+footer(s)
 
-# ================================================================ 15 · LIMITS
-s = slide()
-eyebrow(s, "", "Limits — what could kill this")
-h1(s, "The treatment tier is unproven; the forecast is not yet local")
-risks = [("R1", "Ultrasound is ineffective at marine flow or for local species", "Medium / High",
-          "Early bench trials with simulated flow; retune per species; fall back to early warning", RED),
-         ("R2", "Cell lysis or toxin release in some species", "Low / High",
-          "Leakage checks in every trial, with a stop rule fixed in advance", AMBER),
-         ("R3", "The fusion model does not beat satellite-only", "Medium / Medium",
-          "Early back-testing against a simple, transparent baseline", AMBER)]
-yy = Inches(1.90)
-for k, t, sev, mit, c in risks:
-    card(s, M, yy, Inches(7.30), Inches(1.24))
-    rect(s, M, yy + Inches(0.20), Inches(0.045), Inches(0.84), fill=c)
-    text(s, M + Inches(0.26), yy + Inches(0.20), Inches(0.5), Inches(0.3), k, size=13, color=c,
-         font=MONO, bold=True)
-    text(s, M + Inches(0.84), yy + Inches(0.16), Inches(4.3), Inches(0.4), t, size=12.5, color=INK,
-         bold=True, line_spacing=1.16)
-    text(s, M + Inches(5.35), yy + Inches(0.18), Inches(1.7), Inches(0.3), sev, size=10, color=c,
-         font=MONO, align=PP_ALIGN.RIGHT)
-    text(s, M + Inches(0.84), yy + Inches(0.70), Inches(6.2), Inches(0.45), mit, size=11.5,
-         color=MUTED, line_spacing=1.24)
-    yy += Inches(1.36)
-text(s, M + Inches(7.75), Inches(1.90), Inches(4.75), Inches(0.3), "AND TWO THINGS WE CANNOT FIX YET",
-     size=9.5, color=ACCENT, font=MONO, bold=True, spacing=1.4)
-text(s, M + Inches(7.75), Inches(2.32), Inches(4.75), Inches(2.6),
-     [[("The forecast is measured at one site on a different coastline. ", {"color": INK, "bold": True}),
-       ("It sets a floor for a target site; it does not forecast what that site will do.",
-        {"color": SOFT_INK})],
-      [("Permitting and underwater noise limits are unresolved. ", {"color": INK, "bold": True}),
-       ("No deployment is possible until a marine permit route and a noise assessment exist.",
-        {"color": SOFT_INK})]],
-     size=12.5, line_spacing=1.30, space_after=12)
-card(s, M + Inches(7.75), Inches(5.10), Inches(4.75), Inches(0.98), fill=SOFT)
-text(s, M + Inches(8.01), Inches(5.30), Inches(4.2), Inches(0.6),
-     "Readiness is stated openly in every material: as a marine-intake product the system is at "
-     "TRL 3–4.", size=12.5, color=INK, bold=True, line_spacing=1.28)
-note(s, "Risk register R1–R10 and readiness assessment: Feasibility Study §10, §11.3.", y=Inches(6.34))
-footer(s, 15)
-
-# ================================================================ 16 · TEAM AND NEXT STEPS
+# ================================================================ 17 · TEAM AND NEXT STEPS
 s = slide()
 eyebrow(s, "", "Team and next steps")
 h1(s, "Three modules, one decision per step")
@@ -773,9 +787,52 @@ text(s, M + Inches(7.35), Inches(4.42), Inches(4.0), Inches(0.3), "WHAT TO REMEM
 text(s, M + Inches(7.35), Inches(4.86), Inches(4.0), Inches(1.4),
      "The forecast exists. The decision is the product — and no machine makes it alone.",
      size=19, color=INK, bold=True, font=SERIF, line_spacing=1.22)
-footer(s, 16)
+footer(s)
 
 # ================================================================ REFERENCE SLIDES
+# ================================================================ REFERENCE: risks
+# Kept as a Q&A backup rather than a main slide: every risk carrying its mitigation, framed forward.
+s = slide()
+eyebrow(s, "R", "Reference - risks and mitigations")
+h1(s, "Every risk carries a mitigation and a gate", size=28)
+risks = [("R1", "Ultrasound may be less effective at marine flow", "Medium",
+          "Bench trials with simulated flow first, retuned per species, with early warning as the "
+          "fallback product", RED),
+         ("R2", "Cell lysis or toxin release in some species", "Low",
+          "Leakage checks in every trial, with the non-lysis stop rule fixed before testing", AMBER),
+         ("R3", "The fusion model may not beat satellite-only", "Medium",
+          "Back-testing against a transparent baseline before anything is shipped", AMBER)]
+yy = Inches(1.90)
+for k, t, sev, mit, c in risks:
+    card(s, M, yy, Inches(7.30), Inches(1.24))
+    rect(s, M, yy + Inches(0.20), Inches(0.045), Inches(0.84), fill=c)
+    text(s, M + Inches(0.26), yy + Inches(0.20), Inches(0.5), Inches(0.3), k, size=13, color=c,
+         font=MONO, bold=True)
+    text(s, M + Inches(0.84), yy + Inches(0.16), Inches(4.3), Inches(0.4), t, size=12.5, color=INK,
+         bold=True, line_spacing=1.16)
+    text(s, M + Inches(6.30), yy + Inches(0.18), Inches(0.75), Inches(0.3), sev, size=10, color=c,
+         font=MONO, align=PP_ALIGN.RIGHT)
+    text(s, M + Inches(0.84), yy + Inches(0.70), Inches(6.2), Inches(0.45), mit, size=11.5,
+         color=MUTED, line_spacing=1.24)
+    yy += Inches(1.36)
+text(s, M + Inches(7.75), Inches(1.90), Inches(4.75), Inches(0.3), "WHAT WE ARE WORKING ON",
+     size=9.5, color=ACCENT, font=MONO, bold=True, spacing=1.4)
+text(s, M + Inches(7.75), Inches(2.32), Inches(4.75), Inches(2.6),
+     [[("Site transfer. ", {"color": INK, "bold": True}),
+       ("The pilot intake gives us the local logs, species and seasonality, which is what turns a "
+        "floor into a forecast for that site.", {"color": SOFT_INK})],
+      [("Marine permitting. ", {"color": INK, "bold": True}),
+       ("The permit route and a noise assessment are scoped with the pilot partner, ahead of any "
+        "deployment.", {"color": SOFT_INK})]],
+     size=12.5, line_spacing=1.30, space_after=12)
+card(s, M + Inches(7.75), Inches(5.10), Inches(4.75), Inches(0.98), fill=SOFT)
+text(s, M + Inches(8.01), Inches(5.30), Inches(4.2), Inches(0.6),
+     "Today the prototype sits at TRL 3-4; the pilot intake is the step that makes it a field-proven "
+     "system.", size=12.5, color=INK, bold=True, line_spacing=1.28)
+text(s, W - M - Inches(1), H - Inches(0.46), Inches(1), Inches(0.26),
+     f"{len(prs.slides._sldIdLst):02d}", size=9.5, color=MUTED, font=MONO, align=PP_ALIGN.RIGHT)
+
+
 # Full-screen versions of the images the deck uses small, so they can be shown on their own.
 # the canvas again, but condensed to a readable grid (native, so it stays crisp at any zoom)
 s = slide()

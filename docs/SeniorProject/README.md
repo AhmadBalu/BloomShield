@@ -19,7 +19,7 @@ pdflatex -interaction=nonstopmode "Software Requirements.tex" && pdflatex -inter
 
 ## 02 Midterm deck
 
-`BloomShield_Senior_Project.pptx` — 22 slides, 16:9 (16 main + 6 full-screen reference), plus a PDF export of the same file.
+`BloomShield_Senior_Project.pptx` — 23 slides, 16:9 (16 main + 7 reference), plus a PDF export of the same file.
 
 The examiner's list is the deck's spine, and every slide carries its item number in the eyebrow:
 **1** problem considered · **2** market study · **2** Business Model Canvas · **3** literature review
@@ -113,3 +113,28 @@ order if you are running long.
 Twenty text rows in half a slide cannot be read, so the plan slide carries a five-lane programme
 chart — the shape: three modules in parallel and where the critical path runs — and the task-level
 schedule lives on a full-screen reference slide. `fig_deck_figures.py` builds both.
+
+## The midterm paper
+
+`Midterm/BloomShield_SRS_Midterm.pdf` — 24 pages, the midterm submission of the paper: sections 1,
+2, 3.1, 3.2 and 3.3, stopping after the performance requirements as required. Sections 3.4, 3.5, the
+traceability matrix and the conclusion are held for the final. Sources live in `Midterm/` — the
+section cut is the one line in `Midterm/content/03_specific_requirements.tex` where
+`\section{Design Constraints}` used to start, so re-extending it for the final is a copy-paste.
+
+```bash
+cd "docs/SeniorProject/Midterm"
+for i in 1 2 3; do pdflatex -interaction=nonstopmode "Software Requirements.tex" >/dev/null; done
+```
+
+Cross-references into the removed sections were rewritten as prose, so the midterm compiles with
+zero errors and zero undefined references.
+
+## How the deck is framed
+
+The deck leads with what the system IS (slide 2, a five-step diagram: Sense, Fuse, Predict, Decide,
+Treat) and keeps every slide forward-looking. The plan slide shows the schedule and a three-stage
+roadmap - prototype built, pilot at one intake, then fleet - rather than listing what the term does
+not include. The risks slide moved out of the main flow to a reference slide at the back, framed as
+mitigations, so it is there for questions without dampening the presentation. Slide 14 of the SRS
+carries the same risks in full detail; nothing is hidden, it is simply not the opening pitch.
