@@ -28,15 +28,18 @@ and limitations, and the evidence appendix.
 Build: `pdflatex` three passes (LaTeX is required; see the source README for the package notes).
 
 ### 02 - Defence Presentation
-`BloomShield_Senior_Project_Defence.pptx` and the same file as `.pdf` — 14 slides, 16:9.
+`BloomShield_Senior_Project_Defence.pptx` and the same file as `.pdf` — 16 slides, 16:9.
 
-Built to the 10-minute examination structure: problem considered · market study · Business Model
-Canvas · literature review · the gap with the SDG and Vision 2030 alignment · problem definition and
-the objectives of the software · Gantt chart · requirements analysis · use cases · traceability
-matrix, plus the measured evidence, the limits and the team.
+Built to the 10-minute examination structure, with the examiner's item number in every eyebrow:
+problem considered · market study · Business Model Canvas · literature review (the studies' outcomes
+and the gap each leaves) · the gap with the SDG and Saudi Vision 2030 alignment · problem definition ·
+objectives of the software · project components · Gantt chart · requirements analysis · use cases ·
+traceability matrix, plus the measured evidence, the limits and the team.
 
-Type is IBM Plex Sans so the deck matches the product's own styling, and the slide colours are taken
-from the deployed site's stylesheet.
+The design system is the deployed product's own: the light warm palette from
+`webapp/src/app/globals.css` (bg #faf9f5, terracotta accent #c96442, warm rules) and the product's
+own serif headings (P052, i.e. the Palatino the product falls back to), with IBM Plex Sans for body.
+Three slides carry live screenshots of bloom-shield.com.
 
 `figures/` holds the three deck charts (feature importance, the null comparison, the Gantt), drawn at
 presentation scale.

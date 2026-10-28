@@ -32,13 +32,21 @@ FILES = {
     ("IBM Plex Mono", False): "IBMPlexMono-Regular.ttf",
     ("IBM Plex Mono", True): "IBMPlexMono-Medium.ttf",
 }
+# P052 is a system font (URW Palatino) not under ~/.fonts, so resolve it by absolute path
+ABSOLUTE = {
+    ("P052", False): "/usr/share/fonts/opentype/urw-base35/P052-Roman.otf",
+    ("P052", True): "/usr/share/fonts/opentype/urw-base35/P052-Bold.otf",
+}
 _cache: dict = {}
 
 
 def face(name, bold):
     key = (name, bool(bold))
     if key not in _cache:
-        path = FONT_DIR / FILES.get(key, FILES[("IBM Plex Sans", False)])
+        if key in ABSOLUTE:
+            path = Path(ABSOLUTE[key])
+        else:
+            path = FONT_DIR / FILES.get(key, FILES[("IBM Plex Sans", False)])
         _cache[key] = ImageFont.truetype(str(path), 400) if path.exists() else None
     return _cache[key]
 

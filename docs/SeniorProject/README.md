@@ -1,105 +1,93 @@
-# BloomShield — Senior Project documents
+# BloomShield — Senior Project (SRS + midterm deck)
 
-## Software Requirements Specification (SRS)
+Everything for the senior-project deliverables, and how to rebuild each one.
 
-| File | What it is |
-|---|---|
-| `Software Requirements.tex` | The main document. Built on the supplied `Software Requirements.tex` template; see the deviation note in its header. |
-| `base/metadata.tex` | Title, team, supervisor, version, date. |
-| `base/abstract.tex` | Abstract (five-sentence form) and keywords. |
-| `base/history.tex` | Version history (the `vhistory` package). |
-| `base/javainputstyle.tex` | `listings` code styles (Java and Python). |
-| `base/sources.tex` | The bibliography, 17 entries. |
-| `content/01_introduction.tex` | Purpose, scope, definitions, references, overview. |
-| `content/02_overall_description.tex` | Product perspective, functions, users, constraints, assumptions. |
-| `content/03_specific_requirements.tex` | EIR, functional, performance, design-constraint and system-attribute requirements. |
-| `content/04_traceability.tex` | Traceability matrix, risk and hypothesis coverage, decision gates, open issues. |
-| `content/05_conclusion.tex` | Verification methods, limitations, conclusion and future work. |
-| `appendix/appendix.tex` | Glossary, evidence base, requirement index. |
-| `Software Requirements.pdf` | The compiled result (44 pages, A4). |
-| `BloomShield_Senior_Project.pptx` | The defence deck, 14 slides, 16:9, built with `data/scripts/build_senior_project_deck.py`. |
-| `figures/deck_*.png` | The three deck figures (permutation importance, the null comparison, the Gantt), re-plotted at presentation scale from the same measured numbers. |
+## 01 Term paper — the Software Requirements Specification
 
-### Build
+`Software Requirements.pdf` — 44 pages, A4. Written against the supplied template and held to a
+research-paper standard: abstract and keywords, related-work positioning, 90 uniquely identified
+requirements each with rationale, source and verification method, a traceability matrix, conformance
+and limitations, an evidence appendix and a bibliography.
+
+Sources live in `Software Requirements.tex` + `base/`, `content/`, `appendix/`.
+Build (LaTeX is required, `pdflatex`, three passes):
 
 ```bash
-cd docs/SeniorProject
-pdflatex -interaction=nonstopmode "Software Requirements.tex"   # x3 for the TOC and page numbers
+cd "/root/bloomshield Latest/docs/SeniorProject"
+pdflatex -interaction=nonstopmode "Software Requirements.tex" && pdflatex -interaction=nonstopmode "Software Requirements.tex" && pdflatex -interaction=nonstopmode "Software Requirements.tex"
 ```
 
-Three passes are needed: the first writes the `.toc`, the second resolves the page numbers, the
-third settles the cross-references. The build is clean — no errors, no undefined references, and a
-single 1.8 pt overfull line, which is invisible.
+## 02 Midterm deck
 
-### Template deviations
+`BloomShield_Senior_Project.pptx` — 16 slides, 16:9, plus a PDF export of the same file.
 
-Five packages the template loads are not present in this TeX Live installation and were removed:
-`complexity`, `tarray`, `qtree`, `skmath`, `inconsolata`. `fancyhdr` was **added**, because the
-template itself calls `\newpagestyle` and `\chaptertitle`, which fancyhdr provides. The `layout`
-package was removed because it and fancyhdr both define `\headrule` and cannot coexist. Each
-deviation is documented in the header of `Software Requirements.tex`.
+The examiner's list is the deck's spine, and every slide carries its item number in the eyebrow:
+**1** problem considered · **2** market study · **2** Business Model Canvas · **3** literature review
+(the studies' outcomes *and the gap each one leaves*) · **4** the gap with the SDG and Saudi Vision
+2030 alignment · **5** problem definition · **5** objectives of the software · **6** project
+components · **6** plan (Gantt) · **6** requirements analysis · **6** use cases · **6** traceability
+matrix · evidence · limits · team.
 
-### Figures
+### Design system
 
-`Figure 2.1` is `docs/figures/best_hab_pipeline.png`, pulled in through `\graphicspath` and placed
-on its own landscape page (the template loads `pdflscape`) because the diagram is too dense to
-read at portrait width.
+Taken from the deployed product's own stylesheet, `webapp/src/app/globals.css` — which is a **light,
+warm, editorial theme**, not the dark one this deck was first built with:
 
-### Honesty rule for this document
+| token | value | use |
+|---|---|---|
+| `--bg` | `#faf9f5` | slide background |
+| `--panel` | `#ffffff` | cards |
+| `--panel-soft` | `#f5f3ee` | quiet callouts |
+| `--line` | `#e7e4da` | hairlines |
+| `--text` | `#1f1e1d` | headings |
+| `--muted` | `#6f6d66` | body, notes |
+| `--accent` | `#c96442` | the one accent (terracotta) |
+| `--blue` `--green` `--amber` `--red` | `#3f6d9e` `#4a7a5c` `#b07d2b` `#a8443a` | categories |
 
-Every numeric target is labelled as **measured** (produced by an experiment already run on public
-data, reproducible from a named script) or **assumption** (a planning value inherited from the
-Feasibility Study, not a measurement). Financial figures are estimates until replaced by a
-supplier quotation or operator data. Section 4.4 lists the requirements that cannot be closed
-inside the project window, and why.
+Type matches the product too: the product sets headings in
+`"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif`, so headings here are **P052**
+(URW's Palatino, installed at `/usr/share/fonts/opentype/urw-base35/`), body is **IBM Plex Sans** and
+numbers are **IBM Plex Mono**.
 
-### Academic-writing standards applied
+### Rebuild
 
-Checked against the `research-paper-writing` and `latex-document-authoring` skills:
-
-- **Abstract** in the five-sentence form: what was produced, why it is hard, how, what evidence
-  exists, and the decisive number. Followed by a keyword line.
-- **Prior work positioned methodologically**, not paper by paper: chemical pretreatment, intake
-  design, acoustic treatment and remote sensing, each with its own citation, followed by the gap
-  this specification addresses.
-- **Limitations stated in the body** (Section 5.2), not left for the reader to find, with an
-  explanation of why they do not undermine the central claim.
-- **Every table referenced in the running text** — the audit that produced this document found
-  twenty-two tables that no sentence pointed at, which no research paper would ship.
-- **Every claim traced**: 90 requirements, each with a source, a rationale and one of four
-  verification methods (test, analysis, demonstration, measurement). Every number labelled
-  *measured* or *assumption*.
-- **No first person**, no hedging where a number is known, consistent requirement subjects, and a
-  single terminology for every recurring concept.
-- **Automated pre-compilation checks**: no duplicate `\label`, no `\ref` without a label, no
-  `\cite` without a bibliography entry, and no bibliography entry that is never cited.
-
-## Defence deck
+Run with the project venv — the system python has no python-pptx or matplotlib, and the Hermes
+sandbox's `PYTHONPATH` leaks a broken PIL into subprocesses, so always clear it:
 
 ```bash
-cd /root/bloomshield Latest
-python3 data/scripts/fig_senior_deck_figures.py     # re-plot the two deck figures
-python3 data/scripts/build_senior_project_deck.py    # build the 12-slide deck
-python3 data/scripts/check_deck_layout.py            # verify no text collides (exit 1 on failure)
+cd "/root/bloomshield Latest"
+env -u PYTHONPATH /root/venv/bin/python data/scripts/fig_deck_figures.py     # the three charts
+env -u PYTHONPATH /root/venv/bin/python data/scripts/build_senior_deck.py    # the 16-slide deck
+env -u PYTHONPATH /root/venv/bin/python data/scripts/check_deck_layout.py    # exits 1 on a collision
 ```
 
-Design tokens are lifted from the deployed product's own stylesheet
-(`frontend/src/app/globals.css`), so the deck and bloom-shield.com are one system. Type is IBM Plex
-Sans, the family's own typeface — install it locally or the deck will substitute.
+`figures/` holds everything the deck places: the three re-plotted charts (`deck_*.png`), three live
+product screenshots (`ui_overview`, `ui_plant`, `ui_map`), and two source artifacts (`biz_canvas_source`,
+`gantt_source`).
 
-`check_deck_layout.py` exists because the naive "do two shape boxes overlap" test reports mostly
-false positives (a text box is declared with a generous height while its text is short). The checker
-computes each box's **rendered** extent with the real font metrics and flags only genuine
-collisions. It found the bug the eye missed: decision gates 3 and 4 on slide 8 were painted over by
-the explanatory paragraph, and three of the five requirement-count tiles on slide 7 ran under the
-side panel. Both are fixed; the checker now reports zero collisions and zero out-of-bounds shapes.
+### Why the layout checker exists
 
-### Deck structure (10-minute defence)
+The naive "do two shape boxes overlap" test reports mostly false positives — a text box is declared
+with a generous height while its text is short. `check_deck_layout.py` computes each box's **rendered**
+extent with the real font metrics and flags only genuine collisions, and asserts every shape is inside
+the slide. It caught what the eye missed: decision gates painted over by a paragraph, count tiles
+running under a side panel, a headline colliding with a table label, and the objectives slide placing
+its requirement codes on top of the body text. It reports **zero collisions and zero out-of-bounds**
+for the current deck. Note it cannot see rectangle-over-text overlaps — the canvas thumbnail covering
+the Channels strip was found by reading the render.
 
-1 Problem considered · 2 Market study · 2 Business Model Canvas · 3 Literature review ·
-4 The gap, with the SDG and Vision 2030 alignment · 5 Problem definition and the objectives of the
-software · 6 Gantt chart, requirements analysis, use cases, traceability matrix.
+## 03–06 Source documents
 
-The BCM slide is the project's own Business Model Canvas condensed to three bullets a block; the full
-canvas is in `BloomShield_BMC (1).pdf`. The Gantt is built from the project Gantt document's tasks and
-module ownership, with the durations from Feasibility Study section 9.
+- `BloomShield_Business_Model_Canvas.pdf` — the project's own canvas, v1.0.
+- `BloomShield_Feasibility_Study.pdf` — the academic system definition, 16 pages.
+- `BloomShield_Gantt_Chart.pdf` — the project schedule.
+- `Senior_Project_Report_Template.tex` — the template for the next stage.
+
+## Known gaps, stated rather than hidden
+
+- The market size is not measured; the approach is fixed and the deck says so.
+- Every monetary figure is a planning assumption, not a quotation.
+- The forecast is measured on public coastal data at one site, not a Gulf intake.
+- The treatment tier is unproduced; as a marine-intake product the system is at TRL 3–4.
+- **The Feasibility Study and the Business Model Canvas still contain one excluded third-party
+  reference** that the SRS and the deck do not carry. Fix them at source before external use.
