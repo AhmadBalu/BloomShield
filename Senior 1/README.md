@@ -71,3 +71,25 @@ buoy, the two tiers, the risk register and the readiness assessment.
   product is at TRL 3–4.
 - **The Feasibility Study and the Business Model Canvas still contain one excluded third-party
   reference** that the SRS and the deck do not carry. They should be corrected before external use.
+
+## The spoken script
+
+`BloomShield_Defence_Script.pdf` — the full script, one entry per slide, with a timing target on each.
+
+It is generated from `data/scripts/deck_script.py`, which is ALSO the source of the speaker notes
+embedded in the .pptx. One source, so the printout and the notes cannot drift:
+
+```bash
+env -u PYTHONPATH /root/venv/bin/python data/scripts/build_senior_deck.py        # notes into the pptx
+env -u PYTHONPATH /root/venv/bin/python data/scripts/build_deck_script_pdf.py    # the printout
+```
+
+Slides 1-16 are the spoken presentation and total about 1,450 words — roughly ten minutes at 140
+words a minute. Slides 17-22 are reference slides and are not read out. The script names the cut
+order if you are running long.
+
+## The plan appears twice, on purpose
+
+Twenty text rows in half a slide cannot be read, so the plan slide carries a five-lane programme
+chart — the shape: three modules in parallel and where the critical path runs — and the task-level
+schedule lives on a full-screen reference slide. `fig_deck_figures.py` builds both.

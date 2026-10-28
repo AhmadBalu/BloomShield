@@ -552,7 +552,7 @@ footer(s, 9)
 s = slide()
 eyebrow(s, "6", "Plan")
 h1(s, "Three modules in parallel, and one critical path")
-fit_image(s, FIG / "deck_gantt.png", M, Inches(1.88), Inches(7.85), Inches(4.40))
+fit_image(s, FIG / "deck_gantt_overview.png", M, Inches(2.10), Inches(7.85), Inches(3.60))
 panel(s, M + Inches(8.10), Inches(1.88), Inches(3.53), Inches(2.10), "The critical path", [
     "Procurement and rig set-up",
     "First bench trials",
@@ -565,9 +565,10 @@ panel(s, M + Inches(8.10), Inches(4.13), Inches(3.53), Inches(2.42), "What the w
     "No sea prototype, no signed pilot",
     "No regulatory approval yet",
     "A negative bench result is still a result"], accent=BLUE, bsize=11.5, gap=7)
-text(s, M, Inches(6.66), Inches(7.85), Inches(0.3),
-     "Tasks and module ownership from the project Gantt document; durations from Feasibility "
-     "Study \u00a79.", size=9.5, color=MUTED, font=MONO)
+text(s, M, Inches(6.00), Inches(7.85), Inches(0.6),
+     "The shape of the plan: three modules in parallel, one critical path. The full task-level "
+     "schedule is on the reference slides at the end.", size=10, color=MUTED, font=MONO,
+     line_spacing=1.3)
 footer(s, 10)
 
 # ================================================================ 11 · 6 REQUIREMENTS ANALYSIS
@@ -842,6 +843,20 @@ full_slide("R", "Reference — the live product",
            FIG / "ui_overview.png",
            caption="bloom-shield.com/Live, Overview: status, onset probability and predicted peak.")
 
+# ---------------------------------------------------------------- speaker notes
+# One script, one source: data/scripts/deck_script.py feeds both the .pptx notes and the printout.
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from deck_script import NOTES as _NOTES
+
+_attached = 0
+for _i, _sl in enumerate(prs.slides, start=1):
+    if _i in _NOTES:
+        _title, _cue, _body = _NOTES[_i]
+        _sl.notes_slide.notes_text_frame.text = f"{_title}\n[ {_cue} ]\n\n{_body}"
+        _attached += 1
+
 OUT.parent.mkdir(parents=True, exist_ok=True)
 prs.save(str(OUT))
+print("speaker notes attached to", _attached, "slides")
 print("wrote", OUT, "| slides:", len(prs.slides._sldIdLst))

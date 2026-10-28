@@ -169,19 +169,19 @@ LANES = [
         ("Planning and feasibility study", 0, 2, False),
         ("Requirements and specs", 2, 4, False),
         ("Architecture and interfaces", 4, 5, False)]),
-    ("M1  \u00b7  Data and bloom-risk model\nAhmad Balubaid", [
+    ("M1  \u00b7  Data and bloom-risk model  \u00b7  Balubaid", [
         ("Requirements and ingestion", 4, 7, False),
         ("Fusion model and decision rule", 7, 11, True),
         ("Validation and back-testing", 11, 13, False)]),
-    ("M2  \u00b7  Buoy and ultrasound\nMohammed Fouad", [
+    ("M2  \u00b7  Buoy and ultrasound  \u00b7  Fouad", [
         ("Design and rig set-up", 4, 8, True),
         ("Firmware and ultrasound control", 8, 11, True),
         ("Bench trials and power budget", 11, 13, True)]),
-    ("M3  \u00b7  Dashboard and business case\nFaisal Alkhalili", [
+    ("M3  \u00b7  Dashboard and business  \u00b7  Alkhalili", [
         ("Requirements and dashboard", 4, 9, False),
         ("Alerts and operator trigger", 9, 11, False),
         ("Cost model and market sizing", 11, 12, False)]),
-    ("Integration and testing\nall members", [
+    ("Integration and testing  \u00b7  all members", [
         ("Module integration and testing", 11, 13, False),
         ("Acceptance testing and fixes", 13, 14, False),
         ("Final report and rehearsal", 14, 16, False)]),
@@ -192,8 +192,8 @@ for lane, tasks in LANES:
     for t in tasks:
         rows.append(("task", t[0], t[1], t[2], t[3]))
 n = len(rows)
-fig, ax = plt.subplots(figsize=(8.3, 4.3), dpi=200)
-fig.subplots_adjust(left=0.335, right=0.985, top=0.885, bottom=0.082)
+fig, ax = plt.subplots(figsize=(8.8, 3.9), dpi=200)
+fig.subplots_adjust(left=0.40, right=0.995, top=0.975, bottom=0.135)
 # lane banding, so the three module swimlanes read as groups
 band_y, li = [], 0
 for i, (kind, text, a, b, crit) in enumerate(rows):
@@ -204,7 +204,7 @@ for i, (kind, text, a, b, crit) in enumerate(rows):
         band_y[-1][1] = y
 for top_y, bot_y in band_y:
     li += 1
-    ax.axhspan(bot_y - 0.42, top_y + 0.42, color=SOFT if li % 2 else "#fbfaf7", zorder=0)
+    ax.axhspan(bot_y - 0.40, top_y + 0.44, color=SOFT if li % 2 else "#fdfcfa", zorder=0)
 for i, (kind, text, a, b, crit) in enumerate(rows):
     y = n - 1 - i
     if kind == "lane":
@@ -212,23 +212,61 @@ for i, (kind, text, a, b, crit) in enumerate(rows):
                     textcoords="offset points", ha="right", va="center",
                     fontproperties=SERIF_B, fontsize=11.5, color=INK, annotation_clip=False)
     else:
-        ax.barh(y, b - a, left=a, height=0.52, color=ACCENT if crit else BLUE, edgecolor="none", zorder=3)
+        ax.barh(y, b - a, left=a, height=0.44, color=ACCENT if crit else BLUE, edgecolor="none", zorder=3)
         ax.annotate(text, xy=(0, y), xycoords=("axes fraction", "data"), xytext=(-0.05, 0),
                     textcoords="offset points", ha="right", va="center", fontsize=11.5,
                     color=MUTED, annotation_clip=False)
 ax.set_yticks([])
-ax.set_xlim(0, 16.4); ax.set_ylim(-0.8, n + 1.15)
-ax.set_xticks(range(0, 17, 2))
-ax.set_xticklabels([f"wk {w}" for w in range(0, 17, 2)], fontsize=10.5, color=MUTED)
+ax.set_xlim(0, 16.4); ax.set_ylim(-0.75, n - 0.25)
+ax.set_xticks([0, 4, 8, 12, 16])
+ax.set_xticklabels([str(w) for w in (0, 4, 8, 12, 16)], fontsize=11, color=MUTED)
+ax.set_xlabel("weeks from the start of the build window", fontsize=10.5, color=MUTED, labelpad=6)
 for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
 ax.spines["bottom"].set_color(LINE)
 ax.grid(axis="x", color=LINE, lw=0.7); ax.set_axisbelow(True)
-ax.text(0, n + 0.62, "16-week plan — three modules in parallel, one critical path",
-        fontproperties=SERIF_B, fontsize=12, color=INK, ha="left", va="center")
+
 ax.legend(handles=[Line2D([], [], marker="s", ls="", ms=8, color=ACCENT, label="critical path"),
                    Line2D([], [], marker="s", ls="", ms=8, color=BLUE, label="planned work")],
-          loc="lower right", frameon=False, fontsize=9.4, labelcolor=SOFT_INK,
-          handletextpad=0.45, ncol=2, bbox_to_anchor=(1.0, 1.0))
+          loc="upper right", frameon=False, fontsize=10, labelcolor=SOFT_INK,
+          handletextpad=0.45, ncol=2)
 fig.savefig(OUT / "deck_gantt.png")
 plt.close(fig)
 print("wrote", OUT / "deck_gantt.png")
+
+
+# ================================================================ figure 4: programme overview
+# Five lanes, one bar each - the SHAPE of the plan, for the slide. The full task-level chart
+# (deck_gantt.png) is the full-screen reference.
+PROGRAMME = [
+    ("Project-wide\nplanning and design", 0, 5, None),
+    ("M1  \u00b7  Data and bloom-risk model", 4, 13, (7, 11)),
+    ("M2  \u00b7  Buoy and ultrasound", 4, 13, (4, 13)),
+    ("M3  \u00b7  Dashboard and business case", 4, 12, None),
+    ("Integration and testing", 11, 16, None),
+]
+fig, ax = plt.subplots(figsize=(8.6, 3.5), dpi=200)
+fig.subplots_adjust(left=0.385, right=0.985, top=0.86, bottom=0.20)
+for i, (name, a, b, crit) in enumerate(PROGRAMME):
+    y = len(PROGRAMME) - 1 - i
+    ax.barh(y, b - a, left=a, height=0.46, color=BLUE, edgecolor="none", zorder=3)
+    if crit:
+        ax.barh(y, crit[1] - crit[0], left=crit[0], height=0.46, color=ACCENT, edgecolor="none",
+                zorder=4)
+    ax.annotate(name, xy=(0, y), xycoords=("axes fraction", "data"), xytext=(-0.03, 0),
+                textcoords="offset points", ha="right", va="center", fontsize=11.5,
+                color=INK, annotation_clip=False)
+ax.set_yticks([])
+ax.set_xlim(0, 16.4); ax.set_ylim(-0.7, len(PROGRAMME) - 0.3)
+ax.set_xticks([0, 4, 8, 12, 16])
+ax.set_xticklabels([str(w) for w in (0, 4, 8, 12, 16)], fontsize=12, color=MUTED)
+ax.set_xlabel("weeks from the start of the build window", fontsize=11, color=MUTED, labelpad=6)
+for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
+ax.spines["bottom"].set_color(LINE)
+ax.grid(axis="x", color=LINE, lw=0.8); ax.set_axisbelow(True)
+ax.legend(handles=[Line2D([], [], marker="s", ls="", ms=9, color=ACCENT, label="critical path"),
+                   Line2D([], [], marker="s", ls="", ms=9, color=BLUE, label="planned work")],
+          loc="lower right", frameon=False, fontsize=11, labelcolor=SOFT_INK,
+          handletextpad=0.5, ncol=2, bbox_to_anchor=(1.0, 1.0))
+fig.savefig(OUT / "deck_gantt_overview.png")
+plt.close(fig)
+print("wrote", OUT / "deck_gantt_overview.png")
