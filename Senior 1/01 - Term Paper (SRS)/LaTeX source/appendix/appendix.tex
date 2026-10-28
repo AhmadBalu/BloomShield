@@ -1,0 +1,227 @@
+\chapter{Glossary}
+\label{app:glossary}
+
+Table~\ref{tab:glossary} defines the terms used here that are either not defined in
+Section~\ref{sec:definitions} or whose technical meaning differs from the everyday one.
+
+\begin{longtable}{p{0.26\textwidth} p{0.64\textwidth}}
+\caption{Extended glossary}\label{tab:glossary}\\
+\toprule
+\textbf{Term} & \textbf{Meaning}\\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{Term} & \textbf{Meaning}\\
+\midrule
+\endhead
+Algal biomass & The total mass of algal cells in a water body, estimated in the ocean by
+  satellite through the chlorophyll-$a$ proxy and in situ by counting cells.\\
+Anomaly & The difference between a value and the value that is normal for that place and time of
+  year. In this project the normal value is the site's own seasonal threshold.\\
+Baseline & The reference the model is compared against. Two baselines are used: the persistence
+  baseline (tomorrow equals today) and the site's own historical record.\\
+Bloom event & A day on which the measured series at a site exceeds that site's seasonal
+  threshold. Severity is graded by how far the threshold is exceeded and for how long.\\
+Buoy & A floating, moored, self-powered instrument platform. In \project\ one buoy carries the
+  sensor suite, the controller, the telemetry link and the ultrasonic transducer.\\
+Cloud-blind & A condition in which the satellite cannot see the water, so no chlorophyll value is
+  produced. A region can be cloud-blind for days.\\
+Duty cycle & The fraction of a period during which a device is switched on. The treatment tier
+  runs at a low duty cycle because the transducer dominates the power budget.\\
+Fleet & A set of buoys deployed at one site.\\
+Intake & The structure through which seawater enters the plant, and the water immediately around
+  it. This is where the system acts and where the risk is measured.\\
+Lysis & The rupture of a cell, which releases its contents. Non-lytic treatment is designed to
+  avoid it, because a ruptured harmful cell releases its toxin into the feed water.\\
+Medium event & A bloom event that exceeds the seasonal threshold but is smaller than a major
+  event.\\
+Major event & A bloom event large enough to cause a production interruption at the affected
+  plant.\\
+Model artefact & The file that contains a trained model together with the metadata needed to
+  interpret it: feature list, training window, version and metrics.\\
+Operating point & The probability threshold at which a recommendation is raised, and the
+  precision and recall that follow from it.\\
+Persistence & The naive forecast that tomorrow's value equals today's.\\
+Pooled model & A model trained on several sites at once, with features made scale-invariant so
+  that a site with a high natural chlorophyll level does not dominate.\\
+Pretreatment & The treatment of seawater before it reaches the membranes: coagulation, dissolved
+  air flotation, media filtration. It is what the bloom overloads.\\
+Reverberation \& stand-off & The relationship between the acoustic output of the transducer and the
+  flow conditions at the intake, which determines whether cells are disrupted at all.\\
+Scale-invariant & A feature that carries the same information regardless of the absolute level of
+  the site, so that sites can be pooled.\\
+Sea state & Wave height and current conditions; open-coast conditions are more severe than the
+  calm-water conditions that existing ultrasonic products target.\\
+Sentinel-3 OLCI & The ocean and land colour instrument on the European Sentinel-3 satellite, whose
+  chlorophyll-a products are distributed through CMEMS.\\
+Silt Density Index & An index of the colloidal and particulate load in feed water, and the most
+  practical pretreatment target for an operator.\\
+Threshold (seasonal) & The level above which the value is unusual for that site and that time of
+  year. Learned from training data only.\\
+TPV & Trade policy scenario: a value for the price of water, used to convert lost production into
+  a monetary figure.\\
+\bottomrule
+\end{longtable}
+
+\chapter{Evidence Base}
+\label{app:evidence}
+
+Every measured figure quoted in this document comes from one of the experiments in
+Table~\ref{tab:evidence}, each of which is recorded in the project evidence ledger with its source and its evidence grade. The
+figures are reproduced here so that a reader can check the requirements against them without
+trusting the prose.
+
+\begin{longtable}{p{0.09\textwidth} p{0.19\textwidth} p{0.19\textwidth} p{0.43\textwidth}}
+\caption{Measured results cited in this document}\label{tab:evidence}\\
+\toprule
+\textbf{Ledger} & \textbf{Experiment} & \textbf{Result} & \textbf{What it supports}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{Ledger} & \textbf{Experiment} & \textbf{Result} & \textbf{What it supports}\\
+\midrule
+\endhead
+E20 & Shipped onset model on a terminal 572-day holdout (78 positives, 13.6\%) & \textbf{AUC 0.8987,
+ PR-AUC 0.7031, precision 0.738 at recall 0.615 at the 9\% operating point} & PR-05, PR-06,
+ FR-MOD-02\\
+E21 & Event-capture and lead-time audit of the same model & \textbf{10 of 10 major events, 2 of 2 medium
+ events, 12 of 12 periods, median lead 10 days (range 2--30)} & FR-MOD-04, PR-08\\
+E4 & Satellite-only series against a persistence baseline & 0.545 against 0.614 --- below the null
+ & FR-MOD-03, PR-07, EIR-04, DC-10\\
+E66 & Lag-one autocorrelation of the daily series & \textbf{In-situ pier 0.830; satellite box mean 0.311,
+ 21.2\% valid pixels} & PR-01, EIR-02, FR-DAT-02\\
+E67 & Permutation importance on a frozen holdout & Rolling 90-day maximum $+0.0547$, 30-day
+ anomaly $+0.0292$, log of the last observation $+0.0129$, external physical features approximately
+ zero & FR-FEAT-01, FR-FEAT-03, FR-FEAT-04\\
+E62--E65 & Multi-site pooling with and without scale-invariant normalisation & \textbf{Pooled AUC 0.9560
+ against 0.8987, PR-AUC 0.8062 against 0.7031; pooling without normalisation 0.9248} & FR-MOD-07,
+ SA-ACC-02\\
+E63 & Paired inner cross-validation of the long-memory feature family & Holdout $+0.0269$, inner
+ cross-validation $-0.0246$ --- contradiction, therefore rejected & SA-ACC-02, DC-08\\
+E67 & Convolutional recurrent next-day field prediction & \textbf{RMSE 0.1670 against a persistence 0.1781,
+ skill $+0.1209$}; on the top-decile bloom pixels it loses (0.3545 against 0.3396) & FR-MOD-09\\
+E67 & Segmentation network with half the pixels masked & Dice 0.8714 against a threshold baseline
+ of 0.6675; with a complete input the threshold baseline is perfect by construction & FR-MOD-09\\
+E13 & Cost-loss rule at $R=10$ & Operating threshold $p^{*}=9\%$ & FR-MOD-05\\
+E28 & Shuqaiq, Red Sea, August 2021 & RO production suspended, approximately 28\% of daily
+ production lost, pumping to Asir and Jazan cut 30\% & Problem justification, Section 1\\
+E5 & 2008--09 Gulf of Oman and Arabian Gulf event & Weeks to months of shutdowns, more than 650
+ tonnes of fish deaths & Problem justification, Section 1\\
+E29 & Subsurface intakes as intake and pretreatment & SDI down 75--90\%, nearly all algae removed,
+ SWRO operating cost down 5--30\% & Competitive and constraint analysis\\
+E2 & Full-scale Mediterranean SWRO pretreatment study & Approximately 90\% of chlorophyll and SDI
+ removed against approximately 30\% of TEP & Competitive analysis\\
+\bottomrule
+\end{longtable}
+
+\chapter{Requirement Index}
+\label{app:index}
+
+Table~\ref{tab:index} is a one-line index of every requirement, for review against the
+traceability matrix.
+
+\begin{longtable}{p{0.12\textwidth} p{0.80\textwidth}}
+\caption{Requirement index}\label{tab:index}\\
+\toprule
+\textbf{ID} & \textbf{Requirement in brief}\\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{ID} & \textbf{Requirement in brief}\\
+\midrule
+\endhead
+EIR-01 & Retrieve satellite chlorophyll at native resolution, validity flags retained.\\
+EIR-02 & Acquire the on-buoy suite with instrument quality flags.\\
+EIR-03 & Arabic and English interface, right-to-left.\\
+EIR-04 & Show the threshold, operating point, data age and quality state with every score.\\
+EIR-05 & Accept only a fully attributed authorisation for treatment.\\
+EIR-06 & Abstract the telemetry bearer from the application logic.\\
+EIR-07 & Reproduce every published figure from a recorded dataset with no live feed.\\
+EIR-08 & Export observations, features, scores and events in a documented format.\\
+FR-DAT-01 & Record provenance on every observation; never write an unobserved value.\\
+FR-DAT-02 & Compute and expose the satellite valid-pixel fraction.\\
+FR-DAT-03 & Flag implausible sensor values rather than remove them.\\
+FR-DAT-04 & Align the sources to a common daily grid and record the rule.\\
+FR-DAT-05 & Detect baseline drift and alarm without silently changing the model.\\
+FR-FEAT-01 & Build the twenty-two measured features.\\
+FR-FEAT-02 & Learn seasonal thresholds on training data only.\\
+FR-FEAT-03 & Retain the plant's own record as a first-class input.\\
+FR-FEAT-04 & Report weak feature groups as weak.\\
+FR-FEAT-05 & Carry the feature and model version with every score.\\
+FR-MOD-01 & Return a probability with a stated horizon and its uncertainty.\\
+FR-MOD-02 & Evaluate on a terminal time-ordered holdout and report the full metric set.\\
+FR-MOD-03 & Compute and report the persistence baseline.\\
+FR-MOD-04 & Report performance by event severity and the lead-time distribution.\\
+FR-MOD-05 & Apply a cost-loss rule whose threshold comes from the site's own cost and loss.\\
+FR-MOD-06 & Expose and record the cost and loss values.\\
+FR-MOD-07 & Support multi-site training with scale-invariant features.\\
+FR-MOD-08 & Keep the artefact byte-reproducible between training and serving.\\
+FR-MOD-09 & Support the deep-learning spatial mode, reported against persistence.\\
+FR-DEC-01 & Raise a recommendation only on threshold crossing, with a deadline.\\
+FR-DEC-02 & Contain no automatic actuation path.\\
+FR-DEC-03 & Provide an always-available, model-free emergency stop.\\
+FR-DEC-04 & Keep an append-only log of every decision and action.\\
+FR-UI-01 & Show risk, trend, data quality and the outstanding recommendation.\\
+FR-UI-02 & Keep a browsable alert history with the data available at the time.\\
+FR-UI-03 & Show the treatment log with parameters, duration, energy and stop reason.\\
+FR-CTL-01 & Execute duty-cycled treatment and record commanded against measured.\\
+FR-CTL-02 & Enforce the non-lysis stop rule.\\
+FR-CTL-03 & Honour the operator's interlocks; never start with an interlock open.\\
+FR-OPS-01 & Maintain and expose a calibration schedule.\\
+FR-OPS-02 & Detect biofouling from the available signals and raise a maintenance alert.\\
+FR-OPS-03 & Export an incident record without manual re-entry.\\
+FR-SEC-01 & Authenticate every operator and attribute every authorisation.\\
+FR-SEC-02 & Separate viewing, acknowledging, authorising and administering by role.\\
+FR-SEC-03 & Record the satellite data licence with the data.\\
+PR-01 & Operate the risk model on a daily cadence.\\
+PR-02 & Retain the raw log at a configurable cadence, default fifteen minutes.\\
+PR-03 & Compute the risk within thirty minutes of the daily update.\\
+PR-04 & Deliver the notification within five minutes.\\
+PR-05 & Reach AUC at least 0.85 and PR-AUC at least 0.60 on a holdout.\\
+PR-06 & Reach precision at least 70\% at recall at least 60\% at the operating point.\\
+PR-07 & Beat persistence, or alarm and suppress the recommendation.\\
+PR-08 & Reach a median lead time of at least seven days.\\
+PR-09 & Close the energy balance on the measured power draw.\\
+PR-10 & Lose at most one percent of transmitted records; buffer seventy-two hours.\\
+PR-11 & Render the dashboard within three seconds, ten on the constrained terminal.\\
+PR-12 & Retain raw and derived records for five years.\\
+PR-13 & Be available for at least 99\% of operating hours.\\
+DC-01 & Use only free, public satellite data.\\
+DC-02 & Provide no pathway to change plant chemistry, dosing or production.\\
+DC-03 & Keep the safety logic deterministic and testable with no model present.\\
+DC-04 & Derive every threshold and operating point from training data only.\\
+DC-05 & Validate on a strict temporal split; never shuffle time-series rows.\\
+DC-06 & Carry version, window, features, metrics and data identity on every artefact.\\
+DC-07 & Run on a CPU and reproduce from a single command.\\
+DC-08 & Build pooled, single-site and baseline models from one code path.\\
+DC-09 & Label simulated data as simulated wherever it appears.\\
+DC-10 & Show data age and quality plainly.\\
+DC-11 & Support an early-warning-only mode and make the absence of treatment visible.\\
+DC-12 & Implement authorisation and interlocks on-board so link loss cannot cause a cycle.\\
+SA-REL-01 & Continue on the in-situ record alone when the satellite feed is lost.\\
+SA-REL-02 & Buffer and replay across a link outage without loss or duplication.\\
+SA-REL-03 & Fail safe on any internal error.\\
+SA-SEC-01 & Authenticate and attribute every operator action.\\
+SA-SEC-02 & Make the audit log tamper-evident.\\
+SA-SEC-03 & Expose no unauthenticated endpoint that returns data or accepts a command.\\
+SA-SEC-04 & Keep credentials out of the source tree and every artefact.\\
+SA-MNT-01 & Keep the pipeline, features, model, decision and dashboard separately testable.\\
+SA-MNT-02 & Onboard a new site by configuration alone.\\
+SA-MNT-03 & Run the full demonstration from a recorded dataset with one command.\\
+SA-POR-01 & Run the same source tree on the controller and on a server.\\
+SA-POR-02 & Substitute the telemetry bearer without changing the application logic.\\
+SA-USA-01 & Make a recommendation understandable in one screen: what, when, why.\\
+SA-USA-02 & Never show a score without its threshold and data-quality state.\\
+SA-USA-03 & Usable in Arabic, right-to-left, without a layout change.\\
+SA-ACC-01 & Make every published figure reproducible from a named script and dataset.\\
+SA-ACC-02 & Reject a result that the inner cross-validation contradicts.\\
+SA-ACC-03 & Always include the null comparisons.\\
+SA-ACC-04 & Trace every score to its data, features, model and threshold.\\
+SA-ACC-05 & Label every figure as measured, modelled or estimated.\\
+SA-VER-01 & Trace every requirement to a source and a verification method.\\
+SA-VER-02 & Mark requirements whose verification needs data that does not yet exist.\\
+\bottomrule
+\end{longtable}

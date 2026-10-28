@@ -1,0 +1,179 @@
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Purpose}
+\label{sec:purpose}
+
+This document specifies the software requirements for \project, a system that protects the intake of a
+seawater reverse osmosis (SWRO) desalination plant from harmful algal bloom (HAB) events. \project
+consists of a solar-powered buoy moored near an intake and a software chain that fuses public
+satellite chlorophyll-a data with continuous in-situ measurements from the buoy, converts them into a
+bloom-risk estimate for the intake, and presents that estimate to the plant operator, who alone
+authorises any treatment action.
+
+This document is written for four audiences: the project team, who implement and test it; the academic
+supervisor and examiners, who assess it; the plant operator, who will ultimately authorise or refuse
+its recommendations; and any future maintainer, who must be able to tell what the software is
+contracted to do and, equally, what it is not.
+
+The document is a \emph{requirements} specification, not a design. It states what the software shall
+do, how each requirement will be verified, and where each requirement comes from. Where a numeric
+target is given, its source is stated and labelled: a figure marked \textbf{measured} was produced by
+an experiment already run on public data and is reproducible; a figure marked \textbf{assumption} is a
+planning value inherited from the project Feasibility Study and is not a measurement.
+
+\section{Scope}
+\label{sec:scope}
+
+\subsection{In scope}
+
+The software scope of \project is:
+
+\begin{itemize}
+  \item \textbf{Ingestion.} Retrieval and quality control of satellite chlorophyll-a products
+        (Sentinel-3 OLCI, distributed by the Copernicus Marine Environment Monitoring Service,
+        CMEMS) and of the on-buoy sensor suite (dissolved oxygen, pH, temperature, turbidity).
+  \item \textbf{Feature engineering.} Construction of the feature vector consumed by the risk model
+        from the ingested time series, including the plant's own historical record.
+  \item \textbf{Risk model.} A model that estimates the probability of a bloom event at the intake
+        over a defined horizon, together with the calibration and baseline comparisons needed to
+        judge whether it is worth anything.
+  \item \textbf{Decision rule.} A cost-loss rule that converts the risk estimate into a
+        recommendation to act or to wait, and a demonstration that the operator remains the only
+        party able to authorise physical action.
+  \item \textbf{Operator interface.} A dashboard showing risk level, trends and alert history, and
+        providing acknowledgement, authorisation and emergency-stop controls.
+  \item \textbf{On-board control interface.} The software interface between the risk engine and the
+        buoy controller that executes a duty-cycled treatment cycle, together with the logging,
+        interlock and audit functions around it.
+\end{itemize}
+
+\subsection{Out of scope}
+
+The following are explicitly excluded, following the scope statement of the project Feasibility
+Study \cite{feasibility}:
+
+\begin{itemize}
+  \item adaptive-depth intakes, microbubble flotation with chitosan polishing, and biomass
+        valorisation;
+  \item multi-buoy networking and fully autonomous treatment (the first release assumes one buoy per
+        intake and operator authorisation for every cycle);
+  \item the mechanical design of the hull and mooring, the power system's detailed electrical
+        design, and the physical acoustics of the transducer. These are specified here only as
+        \emph{interfaces} that the software depends on;
+  \item marine permitting, underwater-noise approval and environmental compliance. These are
+        preconditions for deployment, not software functions, and they are tracked as constraints in
+        Section~\ref{sec:constraints};
+  \item any sea deployment, signed pilot or regulatory approval. None of these is achievable inside
+        the project window, and the software must therefore be demonstrable in simulation and on
+        logged data.
+\end{itemize}
+
+\section{Definitions, Acronyms and Abbreviations}
+\label{sec:definitions}
+
+Table~\ref{tab:definitions} defines the terms and abbreviations used throughout this document.
+
+\begin{longtable}{p{0.30\textwidth} p{0.63\textwidth}}
+\caption{Definitions and abbreviations}\label{tab:definitions}\\
+\toprule
+\textbf{Term} & \textbf{Meaning}\\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
+\toprule
+\textbf{Term} & \textbf{Meaning}\\
+\midrule
+\endhead
+HAB & Harmful algal bloom: a rapid growth of algae severe enough to disrupt water treatment or
+aquatic ecosystems.\\
+SWRO & Seawater reverse osmosis desalination: the process this system protects.\\
+CMEMS & Copernicus Marine Environment Monitoring Service: the public service that distributes
+satellite ocean-colour products.\\
+Chlorophyll-$a$ & The pigment used as a satellite proxy for algal biomass.\\
+Non-lytic & Acting without rupturing cells, so that toxins are not released into the feed water.\\
+DAF & Dissolved air flotation: the conventional chemical pretreatment that \project is intended to
+reduce reliance on.\\
+SDI & Silt Density Index: a measure of the particulate load that can foul a reverse osmosis
+membrane.\\
+TEP & Tryptophan-like Extracellular Products: dissolved organic compounds released by algae; the
+fraction that conventional pretreatment removes far less efficiently than it removes chlorophyll.\\
+TRL & Technology Readiness Level, on the standard 1--9 scale.\\
+Duty cycle & The share of elapsed time during which a device is actively operating.\\
+Onset & The first day on which the measured in-situ series exceeds the site's own seasonal
+threshold.\\
+AUC & Area under the precision--recall independent ROC curve: the probability that a randomly
+chosen event day is ranked above a randomly chosen non-event day.\\
+PR-AUC & Area under the precision--recall curve, which is the meaningful area for an imbalanced
+problem such as bloom onset.\\
+Holdout & A terminal block of the time series that was never inspected during development, used
+once to measure generalisation.\\
+Persistence baseline & The naive model that predicts tomorrow's chlorophyll equals today's; the
+minimum a forecast must beat to be useful.\\
+Cost-loss rule & The decision rule that trades the cost of acting against the cost of failing to
+act, and yields an optimal probability threshold.\\
+$p^{*}$ & The optimal operating threshold produced by the cost-loss rule.\\
+CUSUM & Cumulative sum: a drift-detection statistic used to detect a change in the baseline
+behaviour of a monitored series.\\
+On-board controller & The microcontroller on the buoy that logs sensor data, runs the trigger
+logic, and executes authorised treatment cycles.\\
+Fused risk estimate & The single probability produced by combining the satellite and in-situ
+inputs, with its provenance retained.\\
+\end{longtable}
+
+\section{References}
+\label{sec:references}
+
+The documents listed in \cite{feasibility,bmc,gantt,ledger,schemadoc,bestpipeline,california,ablation}
+and the external literature in \cite{shuqaiq,gulf2008,missimer,berman,rawajfeh,guide,alrajabi} were
+used to derive the requirements. Section~\ref{ch:traceability} maps every requirement to its source.
+
+\section{Basis and Prior Work}
+\label{sec:priorwork}
+
+The regional scale of the problem is documented. The 2008--09 Gulf of Oman and Arabian Gulf bloom
+shut desalination plants for weeks to months and was accompanied by more than 650 tonnes of fish
+deaths \cite{gulf2008}; a bloom at the Shuqaiq plant on the Red Sea in August 2021 suspended
+reverse osmosis production and cost approximately 28\% of daily output \cite{shuqaiq}; regional
+red-tide pressure on desalination is documented separately \cite{alrajabi}. Four families of prior
+work address that exposure, and the requirement set of this document sits between them.
+
+\begin{enumerate}
+  \item \textbf{Chemical pretreatment.} Coagulation with granular media filtration is the most
+        common SWRO pretreatment today, and seawater dissolved air flotation removes in practice
+        only 40--50\% of algal biomass, well below the 90--99\% attainable in fresh water
+        \cite{guide}. A full-scale Mediterranean SWRO study measured approximately 90\% removal
+        of chlorophyll and SDI against only approximately 30\% of TEP \cite{berman}: the
+        conventional route is chemically expensive and weakest exactly where the dissolved fraction
+        matters.
+  \item \textbf{Intake design.} Subsurface intakes act as intake and pretreatment together,
+        lowering SDI by 75--90\%, removing nearly all algae and reducing SWRO operating cost by
+        5--30\% \cite{missimer}. This changes the plant rather than the warning, and it is
+        therefore a competitor to, and not a component of, \project.
+  \item \textbf{Acoustic treatment.} Non-lytic ultrasound is a commercially deployed technology
+        category at TRL 9 for lakes and reservoirs. The project Feasibility Study records it at
+        TRL 3--4 for open-coast, high-flow marine intakes, with no located validation under those
+        conditions, and identifies this as the make-or-break uncertainty of the system
+        \cite{feasibility}.
+  \item \textbf{Remote sensing.} Satellite chlorophyll-$a$ is free, public and globally
+        available, but it is blind under cloud, arrives with a delay of days and carries no in-situ
+        ground truth \cite{feasibility}.
+\end{enumerate}
+
+The gap this document addresses is the absence of a specified system that couples a validated
+in-situ and satellite forecast to a chemical-free, marine-intake-validated treatment, and the
+absence of software requirements for such a system that are traceable end to end. \project\ takes
+a deliberately narrow position: the software is specified as decision support with the operator in
+the loop, and the treatment tier is specified as conditional on bench evidence that does not yet
+exist. The requirements that follow are the software half of closing that gap, and the constraints
+that make the treatment half honest.
+
+\section{Overview}
+\label{sec:overview}
+
+Chapter~\ref{ch:overall} describes the product in system terms: where the software sits, what it
+does, who uses it, and what constrains it. Chapter~\ref{ch:specific} states the requirements
+themselves, separated into external interface requirements, functional requirements, performance
+requirements, design constraints and software system attributes. Chapter~\ref{ch:traceability} gives
+the traceability matrix and the open issues. The appendices hold the glossary, the full requirement
+index, and the evidence that the measured figures quoted in this document rest on.

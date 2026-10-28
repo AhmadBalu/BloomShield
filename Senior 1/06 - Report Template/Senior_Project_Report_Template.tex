@@ -1,0 +1,138 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{setspace}
+
+% Title and Author (adjust the spacing as needed)
+\title{\LARGE \textbf{PROJECT TITLE}}
+\author{}
+\date{\large On: \today}
+
+% Begin Document
+\begin{document}
+
+% Title Page
+\makeatletter
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+       { \includegraphics[width=6cm]{images (2).png}}\\[1cm]
+
+    {\LARGE \textbf{PROJECT TITLE}}\\[1cm]
+    Presented\\[1cm]
+    
+    To the Faculty of Effat University,\\
+    Jeddah, Kingdom of Saudi Arabia\\[1.0cm]
+    
+    In Partial Fulfillment of the Requirements\\
+    ofor the Degree of Bachelor of Science in\\[0.5cm]
+    
+    Computer Science\\[1.5cm]
+    Track 
+    \textbf{Supervised By:}\\[1cm]
+    
+    \textbf{Written By:}\\[1cm]
+    \date{\large Date Last Edited: \today}
+    {\@date\\}
+\end{titlepage}
+\makeatother
+% Abstract
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Project Title\\
+A summary of your project in no more than 350 characters.
+
+% Acknowledgements
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+[Cite contributions that helped in the project finalization]
+
+% Table of Contents
+\tableofcontents
+
+% List of Tables
+\listoftables
+
+% List of Figures
+\listoffigures
+
+% Chapters
+\chapter{Introduction}
+\section{Problem Statement}
+\section{Scope}
+{Say what the scope of the project is.}
+
+\section{Outcomes/Objectives}
+{What is expected at the end of the project?}
+
+\section{Market Study}
+{Approach followed and decisions made on how to do the project}
+
+\section{Feasibility Study}
+{Approach followed and decisions made on how to do the project}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{images.png}
+    \caption{Business Canvas}
+    \label{fig:placeholder}
+\end{figure}
+\chapter{Background and Review of Literature}
+\section{Related Work}
+{Review of previous work related to the project}
+
+\chapter{Analysis and Design}
+\subsection{Problem Statement}
+
+\section{User Stories }
+{Documentation of the analysis or specification...}
+
+\section{Requirements Analysis}
+\subsection{Functional Requirement}
+\subsection{Non-Functional Requirement}
+\subsection{Traceability matrix }
+List the Use Cases and ad the Traceability matrix table.
+
+
+\section{Design}
+
+\subsection{Use cases}
+\subsection{Design Diagrams}
+\subsection{Architectural Diagram}
+
+
+\chapter{Implementation}
+{How the design was implemented...}
+\section{Hw and Sw Requirements}
+\section{Data Details}
+\section{ML Method}
+\section{Evaluation Measures}
+
+\chapter{Results and Evaluation}
+{Description of the results followed by their review...}
+
+\chapter{Prototype}
+UIUX and screens of the prototype
+
+\chapter{Conclusions}
+{A summary of the project as a whole. Lesson learned...}
+\section{Achievements}
+\section{Recommendations}
+\section{Future Work}
+
+% References
+\bibliographystyle{plain}
+\bibliography{references}
+
+% Appendices
+\appendix
+\chapter{Pattern-Description Template}
+% Content for Appendix A
+
+\chapter{Navigational Data Model}
+% Content for Appendix B
+
+\end{document}

@@ -1,0 +1,103 @@
+%% ---------------------------------------------------------------------------
+%% References.
+%% The project-internal documents are cited first; the external literature follows.
+%% Every external citation below is one the project's own evidence ledger has
+%% verified, and the ledger entry identifier is given so that the claim can be
+%% traced back to it.
+%% ---------------------------------------------------------------------------
+\begin{thebibliography}{99}
+
+\bibitem{feasibility}
+BloomShield --- \emph{Feasibility Study}, version 1.0, 1 October 2026. Internal project document,
+supervised by Dr. Noaman. Sections cited: 2.2 (scope), 3.2 (components and operator control),
+4.2--4.4 (market), 5.1--5.4 (technical feasibility, architecture, hypotheses, demonstrator),
+6.1--6.3 (operational), 7 (legal and environmental), 8 (financial), 9 (schedule), 10 (risk
+register), 11 (conclusions and gates), Appendix A (assumptions).
+
+\bibitem{bmc}
+BloomShield --- \emph{Business Model Canvas}. Internal project document. Key partners, key
+activities, value propositions, customer segments, cost structure and revenue streams.
+
+\bibitem{gantt}
+BloomShield --- \emph{Project Gantt chart}. Internal project document, three modules: M1 data and
+bloom-risk model, M2 buoy and ultrasound, M3 dashboard and business case.
+
+\bibitem{ledger}
+BloomShield --- \emph{Evidence Ledger}. Internal project document recording every external claim
+used in the project with its source, its evidence grade (A, B or C) and its verification state.
+Entries cited: E2 (pretreatment removal efficiency), E4 (satellite-only versus persistence),
+E5 (2008--09 Gulf event), E13 (decision rule and operating point), E20--E21 (shipped model and
+holdout evaluation), E28 (Shuqaiq 2021), E29 (subsurface intakes), E62--E67 (feature, pooling,
+autocorrelation and deep-learning studies), E66 (forecastability and autocorrelation).
+
+\bibitem{schemadoc}
+BloomShield --- \emph{Feature Schema} (workbook, SQL and CSV templates). Internal project document
+defining the data model, the derivation rules and the strength classification of every column.
+
+\bibitem{bestpipeline}
+BloomShield --- \emph{The Best Pipeline for Predicting HABs}. Internal project architecture
+document: two questions with two physics, the measured feature order, the validation rule that
+both the holdout and the inner cross-validation must agree, and the decision rule.
+
+\bibitem{california}
+BloomShield --- \emph{Case Study: California}. Internal project document. The measured evaluation
+of the shipped onset model: 572-day holdout, 78 positives, AUC 0.8987, PR-AUC 0.7031, precision
+0.738 at recall 0.615 at the 9\% operating point, 10 of 10 major events, 2 of 2 medium events, 12
+of 12 periods, median lead 10 days (range 2--30).
+
+\bibitem{ablation}
+BloomShield --- \emph{Feature Ablation and Transfer Tests}. Internal project document. Permutation
+importance on a frozen holdout, the wind correction, the satellite autocorrelation measurement, and
+the multi-site labelling-scheme failure that was repaired.
+
+\bibitem{pooling}
+BloomShield --- \emph{Multi-Site Pooling Gain}. Internal project document. The pooled model reaches
+AUC 0.9560 and PR-AUC 0.8062 on the same holdout, and the long-memory feature family is rejected
+because the inner cross-validation contradicts the holdout.
+
+\bibitem{dlresults}
+BloomShield --- \emph{Deep Learning on HABs}. Internal project document. Convolutional recurrent
+next-day field prediction and a segmentation network for cloud gaps, with the honest finding that
+the recurrent model loses to persistence on the top-decile bloom pixels.
+
+\bibitem{shuqaiq}
+Review of the August 2021 harmful algal bloom at Shuqaiq, Red Sea, and its effect on seawater
+reverse osmosis production. \emph{Desalination and Water Treatment}, vol.~252 (2022). Cited in the
+project evidence ledger as E28: RO production suspended, approximately 28\% of total daily
+production lost, pumping to Asir and Jazan cut by 30\%.
+
+\bibitem{gulf2008}
+Richlen, M. et al. (2010). The 2008--2009 bloom in the Arabian Gulf and Gulf of Oman: weeks to
+months of plant shutdowns and more than 650 tonnes of fish deaths. \emph{Harmful Algae}. Cited in
+the project evidence ledger as E5, evidence grade A/B.
+
+\bibitem{missimer}
+Missimer, M. et al. (2013). Subsurface intakes as intake and pretreatment: SDI reduced by
+75--90\%, nearly all algae removed, biopolymers and polysaccharides that cause organic membrane
+biofouling virtually eliminated, SWRO operating cost reduced by 5--30\%.
+\emph{Desalination}, vol.~322, pp.~37--51. doi:10.1016/j.desal.2013.04.021. Cited in the project
+evidence ledger as E29, evidence grade A.
+
+\bibitem{berman}
+Berman, T. et al. Full-scale 300{,}000 m$^3$/d Mediterranean seawater reverse osmosis plant study:
+conventional full-scale pretreatment removes approximately 90\% of chlorophyll and SDI but only
+approximately 30\% of TEP. \emph{Desalination and Water Treatment}. Cited in the project evidence
+ledger as E2, evidence grade A; the site is described generically in the source.
+
+\bibitem{rawajfeh}
+Al-Rawajfeh, T. et al. (2023). Sharjah thermal plant shut for under 24 hours on product-water odour,
+addressed by increased chlorination. \emph{Desalination and Water Treatment}, vol.~290 (2023),
+pp.~46--55.
+
+\bibitem{guide}
+Water Treatment --- \emph{Guide}. Chapter 9, sections 9.5.4, 9.5.6 and 9.6.1, pp.~277--278
+(seawater dissolved air flotation algal removal of 40--50\%; coagulation with granular media
+filtration as the most common pretreatment today), with Gustalli et al. (2013) and Voutchkov (2013)
+as the underlying sources. Cited in the project evidence ledger as E31 and E32, evidence grade B.
+
+\bibitem{alrajabi}
+Al-Rajabi, E. et al. Regional red tide and its impact on desalination plants in the Arabian Gulf.
+\emph{Desalination and Water Treatment}, vol.~245 (2022). Cited in the project evidence ledger as
+a supporting regional source, evidence grade B.
+
+\end{thebibliography}

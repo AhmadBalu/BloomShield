@@ -1,0 +1,54 @@
+%% ---------------------------------------------------------------------------
+%% Code listing styles.
+%% The supplied template names this file "javainputstyle". The BloomShield
+%% software is written in Python, so a Python style is defined alongside the
+%% Java one; both use the template's own colour scheme (pblue, pgreen, pred,
+%% pgrey, all defined in the main preamble).
+%% ---------------------------------------------------------------------------
+\usepackage{textcomp}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{pblue}\bfseries,
+  identifierstyle=\color{black},
+  commentstyle=\color{pgrey}\itshape,
+  stringstyle=\color{pgreen},
+  numbers=left,
+  numberstyle=\tiny\color{pgrey},
+  numbersep=8pt,
+  frame=leftline,
+  rulecolor=\color{pgrey},
+  breaklines=true,
+  breakatwhitespace=true,
+  showstringspaces=false,
+  tabsize=4,
+  columns=fullflexible,
+  upquote=true,
+  literate={á}{{\'a}}1
+            {é}{{\'e}}1
+            {í}{{\'i}}1
+            {ó}{{\'o}}1
+            {ú}{{\'u}}1
+            {ñ}{{\~n}}1
+}
+
+\lstdefinestyle{javastyle}{
+  language=Java,
+  morecomment=[l]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]',
+  sensitive=true
+}
+
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  morekeywords={self,None,True,False,as,with,from,import,def,class,lambda,global,nonlocal,assert,yield},
+  morecomment=[l]{\#},
+  morestring=[b]",
+  morestring=[b]',
+  sensitive=true
+}
+
+%% Convenience environments
+\lstnewenvironment{javacode}{\lstset{style=javastyle}}{}
+\lstnewenvironment{pythoncode}{\lstset{style=pythonstyle}}{}
