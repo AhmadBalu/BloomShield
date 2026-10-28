@@ -28,7 +28,7 @@ and limitations, and the evidence appendix.
 Build: `pdflatex` three passes (LaTeX is required; see the source README for the package notes).
 
 ### 02 - Defence Presentation
-`BloomShield_Senior_Project_Defence.pptx` and the same file as `.pdf` — 16 slides, 16:9.
+`BloomShield_Senior_Project_Defence.pptx` and the same file as `.pdf` — 22 slides, 16:9 (16 main + 6 full-screen reference).
 
 Built to the 10-minute examination structure, with the examiner's item number in every eyebrow:
 problem considered · market study · Business Model Canvas · literature review (the studies' outcomes

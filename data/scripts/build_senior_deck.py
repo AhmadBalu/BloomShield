@@ -202,6 +202,22 @@ def fit_image(s, path, x, y, max_w, max_h, framed=True, pad=Inches(0.10)):
     return x2, y2, w, h
 
 
+def full_slide(num, label, title, path, caption=None, title_size=26):
+    """A slide that exists to show one image as large as the slide allows."""
+    sl = slide()
+    eyebrow(sl, num, label)
+    h1(sl, title, size=title_size, y=Inches(0.86))
+    top = Inches(1.52)
+    avail_h = H - top - Inches(0.62)
+    fit_image(sl, path, Inches(0.28), top, W - Inches(0.56), avail_h, framed=False)
+    if caption:
+        text(sl, M, H - Inches(0.62), CW - Inches(1.2), Inches(0.34), caption, size=9.5,
+             color=MUTED, font=MONO)
+    text(sl, W - M - Inches(1), H - Inches(0.46), Inches(1), Inches(0.26),
+         f"{len(prs.slides._sldIdLst):02d}", size=9.5, color=MUTED, font=MONO, align=PP_ALIGN.RIGHT)
+    return sl
+
+
 def grid(s, x, y, w, cols, header, rows, size=12, header_size=9.5, rowh=Inches(0.46),
          head_h=Inches(0.30), first_bold=True, colors=None):
     xs, acc = [], 0.0
@@ -336,49 +352,14 @@ footer(s, 3)
 # ================================================================ 04 · 2 BUSINESS MODEL CANVAS
 s = slide()
 eyebrow(s, "2", "Business Model Canvas")
-h1(s, "Nine blocks, one revenue engine", size=29)
-# left: the canvas condensed to a 3x3 grid, each block three short bullets
-bw, bgap = Inches(2.45), Inches(0.125)
-rows3 = [
-    [("Key partners", ["SWCC / GCC SWRO operators", "MEDRC: desal R&D, intakes",
-                       "Copernicus: free chlorophyll-a"]),
-     ("Key activities", ["Fusion risk model", "Validate the ultrasound",
-                         "Integrate the buoy"]),
-     ("Value propositions", ["Predict blooms early", "No chemicals, no lysis",
-                             "Solar, no shore power"])],
-    [("Key resources", ["Sentinel-3 / CMEMS data", "Bench rig and cultures",
-                        "Model and dataset IP"]),
-     ("Customer relationships", ["The operator approves", "Monitoring subscription",
-                                 "Support and servicing"]),
-     ("Customer segments", ["GCC / Red Sea operators", "IWP developers",
-                            "Prior bloom exposure"])],
-    [("Cost structure", ["Buoy capex per unit", "R&D: rig, tank, probes",
-                         "Opex: antifouling, boat time"]),
-     ("Revenue streams", ["Buoy sale or lease", "Monitoring subscription",
-                          "Avoided production loss"]),
-     ("Channels", ["Mentor / Miyahthon network", "Direct B2B sales",
-                   "Pilot demos, dashboard"])],
-]
-for r_i, row in enumerate(rows3):
-    for c_i, (t, items) in enumerate(row):
-        panel(s, M + c_i * (bw + bgap), Inches(1.86) + r_i * Inches(1.62), bw, Inches(1.50), t,
-              items, accent=ACCENT if r_i < 2 else AMBER, bsize=10, gap=6, title_size=9.5)
-text(s, M, Inches(6.82), Inches(7.6), Inches(0.3),
-     "Condensed from the project's Business Model Canvas. Full canvas in the submission bundle.",
-     size=9.5, color=MUTED, font=MONO)
-# right: the author's own canvas, at a size where its structure reads
-card(s, Inches(8.60), Inches(1.86), Inches(3.92), Inches(2.50))
-fit_image(s, FIG / "biz_canvas_source.png", Inches(8.72), Inches(1.98), Inches(3.68), Inches(2.26),
-          framed=False)
-text(s, Inches(8.60), Inches(4.48), Inches(3.92), Inches(0.3), "THE PROJECT'S OWN CANVAS",
-     size=9.5, color=ACCENT, font=MONO, bold=True, spacing=1.4)
-card(s, Inches(8.60), Inches(4.86), Inches(3.92), Inches(1.86), fill=SOFT)
-text(s, Inches(8.86), Inches(5.06), Inches(3.42), Inches(1.5),
-     [[("One revenue engine, three streams. ", {"color": INK, "bold": True}),
-       ("A buoy sold or leased per intake, an annual monitoring subscription, and maintenance. The "
-        "value anchor is an avoided shutdown — not the chemicals saved.", {"color": SOFT_INK})]],
-     size=12, line_spacing=1.30)
-footer(s, 4)
+h1(s, "The project's Business Model Canvas", size=28)
+fit_image(s, FIG / "biz_canvas_source.png", Inches(0.30), Inches(1.50), W - Inches(0.60),
+          Inches(5.28), framed=False)
+text(s, M, H - Inches(0.60), CW - Inches(1.2), Inches(0.34),
+     "Business Model Canvas v1.0, 5 October 2026. A condensed, readable version is on the "
+     "reference slides at the end.", size=9.5, color=MUTED, font=MONO)
+text(s, W - M - Inches(1), H - Inches(0.60), Inches(1), Inches(0.26), "04", size=9.5, color=MUTED,
+     font=MONO, align=PP_ALIGN.RIGHT)
 
 # ================================================================ 05 · 3 LITERATURE REVIEW
 s = slide()
@@ -792,6 +773,74 @@ text(s, M + Inches(7.35), Inches(4.86), Inches(4.0), Inches(1.4),
      "The forecast exists. The decision is the product — and no machine makes it alone.",
      size=19, color=INK, bold=True, font=SERIF, line_spacing=1.22)
 footer(s, 16)
+
+# ================================================================ REFERENCE SLIDES
+# Full-screen versions of the images the deck uses small, so they can be shown on their own.
+# the canvas again, but condensed to a readable grid (native, so it stays crisp at any zoom)
+s = slide()
+eyebrow(s, "R", "Reference — the canvas, condensed")
+h1(s, "The same nine blocks, at a readable size", size=28)
+RGRID = [
+    [("Key partners", ["SWCC / GCC SWRO operators: pilot site",
+                       "MEDRC: desal R&D, intake engineering",
+                       "Copernicus / Sentinel-3: free data"]),
+     ("Key activities", ["Build the fusion risk model and dashboard",
+                         "Validate non-lytic ultrasound at intake flow",
+                         "Integrate sensors, transducer and solar"]),
+     ("Value propositions", ["Predict blooms, treat without chemicals",
+                             "Warning fused with on-buoy DO, pH, T",
+                             "Ultrasound: cells sink intact, no toxin"])],
+    [("Key resources", ["Sentinel-3 / CMEMS chlorophyll-a, free data",
+                        "Hardware: sensors, transducer, solar",
+                        "Lab: bench rig, test tank, cultures"]),
+     ("Customer relationships", ["Operator-in-the-loop: a human approves",
+                                 "Subscription: dashboard, alerts, updates",
+                                 "Service: support, recalibration, antifouling"]),
+     ("Customer segments", ["Mid-to-large GCC and Red Sea operators",
+                            "Also independent water producers",
+                            "Ideal: prior bloom exposure, no in-situ layer"])],
+    [("Cost structure", ["Buoy capex per unit, after bench data",
+                         "R&D: rig, tank, cultures, probes",
+                         "Opex: antifouling, telemetry, boat time"]),
+     ("Revenue streams", ["Buoy sale or lease per intake",
+                          "Monitoring subscription and maintenance",
+                          "Value anchor: avoided production loss"]),
+     ("Channels", ["Mentor and Miyahthon network",
+                   "Direct B2B sales to operators",
+                   "Pilot demos, then the web dashboard"])],
+]
+_rbw, _rgap = Inches(3.98), Inches(0.16)
+for _ri, _row in enumerate(RGRID):
+    for _ci, (_t, _items) in enumerate(_row):
+        panel(s, M + _ci * (_rbw + _rgap), Inches(1.68) + _ri * Inches(1.66), _rbw, Inches(1.54),
+              _t, _items, accent=ACCENT if _ri < 2 else AMBER, bsize=11.5, gap=6, title_size=9.5)
+text(s, M, H - Inches(0.60), CW - Inches(1.2), Inches(0.34),
+     "Condensed from the project's Business Model Canvas; the full version is on slide 4.",
+     size=9.5, color=MUTED, font=MONO)
+text(s, W - M - Inches(1), H - Inches(0.60), Inches(1), Inches(0.26),
+     f"{len(prs.slides._sldIdLst):02d}", size=9.5, color=MUTED, font=MONO, align=PP_ALIGN.RIGHT)
+full_slide("R", "Reference — the plan, redrawn",
+           "The 16-week plan, readable from the back of the room",
+           FIG / "deck_gantt.png",
+           caption="Redrawn from the project Gantt document; durations from Feasibility Study "
+                   "section 9. Orange marks the critical path.")
+full_slide("R", "Reference — the plan, source document",
+           "The project's own Gantt document",
+           FIG / "gantt_source.png",
+           caption="Tasks, module ownership and months exactly as drawn in the project Gantt "
+                   "document.", title_size=24)
+full_slide("R", "Reference — the live product",
+           "The operator panel, as deployed",
+           FIG / "ui_plant.png",
+           caption="bloom-shield.com/Live, Plant view, captured 27 October 2026.")
+full_slide("R", "Reference — the live product",
+           "The satellite layer and the station network",
+           FIG / "ui_map.png",
+           caption="bloom-shield.com/Live, Map view: detected patches, trajectories and the intake.")
+full_slide("R", "Reference — the live product",
+           "The live panel, status and forecast",
+           FIG / "ui_overview.png",
+           caption="bloom-shield.com/Live, Overview: status, onset probability and predicted peak.")
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 prs.save(str(OUT))

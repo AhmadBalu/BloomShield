@@ -19,7 +19,7 @@ pdflatex -interaction=nonstopmode "Software Requirements.tex" && pdflatex -inter
 
 ## 02 Midterm deck
 
-`BloomShield_Senior_Project.pptx` — 16 slides, 16:9, plus a PDF export of the same file.
+`BloomShield_Senior_Project.pptx` — 22 slides, 16:9 (16 main + 6 full-screen reference), plus a PDF export of the same file.
 
 The examiner's list is the deck's spine, and every slide carries its item number in the eyebrow:
 **1** problem considered · **2** market study · **2** Business Model Canvas · **3** literature review
