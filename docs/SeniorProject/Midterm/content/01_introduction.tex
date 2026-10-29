@@ -9,7 +9,7 @@ seawater reverse osmosis (SWRO) desalination plant from harmful algal bloom (HAB
 consists of a solar-powered buoy moored near an intake and a software chain that fuses public
 satellite chlorophyll-a data with continuous in-situ measurements from the buoy, converts them into a
 bloom-risk estimate for the intake, and presents that estimate to the plant operator, who alone
-authorises any treatment action.
+authorises any response.
 
 This document is written for four audiences: the project team, who implement and test it; the academic
 supervisor and examiners, who assess it; the plant operator, who will ultimately authorise or refuse
@@ -43,9 +43,6 @@ The software scope of \project is:
         party able to authorise physical action.
   \item \textbf{Operator interface.} A dashboard showing risk level, trends and alert history, and
         providing acknowledgement, authorisation and emergency-stop controls.
-  \item \textbf{On-board control interface.} The software interface between the risk engine and the
-        buoy controller that executes a duty-cycled treatment cycle, together with the logging,
-        interlock and audit functions around it.
 \end{itemize}
 
 \subsection{Out of scope}
@@ -56,10 +53,10 @@ Study \cite{feasibility}:
 \begin{itemize}
   \item adaptive-depth intakes, microbubble flotation with chitosan polishing, and biomass
         valorisation;
-  \item multi-buoy networking and fully autonomous treatment (the first release assumes one buoy per
-        intake and operator authorisation for every cycle);
+  \item multi-buoy networking and any autonomous actuation (the first release assumes one buoy per intake
+        and operator authorisation for every response);
   \item the mechanical design of the hull and mooring, the power system's detailed electrical
-        design, and the physical acoustics of the transducer. These are specified here only as
+        design. These are specified here only as
         \emph{interfaces} that the software depends on;
   \item marine permitting, underwater-noise approval and environmental compliance. These are
         preconditions for deployment, not software functions, and they are tracked as constraints in
@@ -91,7 +88,6 @@ SWRO & Seawater reverse osmosis desalination: the process this system protects.\
 CMEMS & Copernicus Marine Environment Monitoring Service: the public service that distributes
 satellite ocean-colour products.\\
 Chlorophyll-$a$ & The pigment used as a satellite proxy for algal biomass.\\
-Non-lytic & Acting without rupturing cells, so that toxins are not released into the feed water.\\
 DAF & Dissolved air flotation: the conventional chemical pretreatment that \project is intended to
 reduce reliance on.\\
 SDI & Silt Density Index: a measure of the particulate load that can foul a reverse osmosis
@@ -115,8 +111,8 @@ act, and yields an optimal probability threshold.\\
 $p^{*}$ & The optimal operating threshold produced by the cost-loss rule.\\
 CUSUM & Cumulative sum: a drift-detection statistic used to detect a change in the baseline
 behaviour of a monitored series.\\
-On-board controller & The microcontroller on the buoy that logs sensor data, runs the trigger
-logic, and executes authorised treatment cycles.\\
+On-board controller & The microcontroller on the buoy that logs sensor data, runs the telemetry
+and quality-control logic, and holds no actuation path.\\
 Fused risk estimate & The single probability produced by combining the satellite and in-situ
 inputs, with its provenance retained.\\
 \end{longtable}
@@ -150,7 +146,7 @@ work address that exposure, and the requirement set of this document sits betwee
         lowering SDI by 75--90\%, removing nearly all algae and reducing SWRO operating cost by
         5--30\% \cite{missimer}. This changes the plant rather than the warning, and it is
         therefore a competitor to, and not a component of, \project.
-  \item \textbf{Acoustic treatment.} Non-lytic ultrasound is a commercially deployed technology
+  \item \textbf{In-situ ground truth.} Shore-station and buoy instrumentation is commercially
         category at TRL 9 for lakes and reservoirs. The project Feasibility Study records it at
         TRL 3--4 for open-coast, high-flow marine intakes, with no located validation under those
         conditions, and identifies this as the make-or-break uncertainty of the system
@@ -160,13 +156,13 @@ work address that exposure, and the requirement set of this document sits betwee
         ground truth \cite{feasibility}.
 \end{enumerate}
 
-The gap this document addresses is the absence of a specified system that couples a validated
-in-situ and satellite forecast to a chemical-free, marine-intake-validated treatment, and the
+The gap this document addresses is the absence of a specified system that couples a calibrated
+in-situ and satellite forecast to the decision an intake operator actually has to make, and the
 absence of software requirements for such a system that are traceable end to end. \project\ takes
-a deliberately narrow position: the software is specified as decision support with the operator in
-the loop, and the treatment tier is specified as conditional on bench evidence that does not yet
-exist. The requirements that follow are the software half of closing that gap, and the constraints
-that make the treatment half honest.
+a deliberately narrow position: the software is specified as decision support, with the operator in
+the loop and no actuation path of its own. The requirements that follow specify the forecast, the
+decision surface and the audit trail, and the constraints that keep the software honest about what
+it does and does not know.
 
 \section{Overview}
 \label{sec:overview}

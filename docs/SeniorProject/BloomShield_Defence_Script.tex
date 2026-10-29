@@ -37,9 +37,9 @@ Six things, in your order: the problem, the market and business model, the liter
 
 \section{Slide 2 \textcolor{accent}{\textbar} What BloomShield is}
 
-{\color{muted}\itshape \textasciitilde{}40 s · what this actually is, in five steps}
+{\color{muted}\itshape \textasciitilde{}40 s · what this actually is, in four steps}
 
-Here is the whole system in five steps.
+Here is the whole system in four steps.
 
 One: the buoy senses. A solar-powered buoy at the intake reads dissolved oxygen, pH, temperature and turbidity.
 
@@ -47,11 +47,7 @@ Two: we fuse. Sentinel-3 and CMEMS chlorophyll-a join that on-buoy record into 2
 
 Three: we predict. The model produces a calibrated bloom-risk probability, with a ten-day median lead time on the holdout.
 
-Four: the operator decides. They see the risk, the threshold and the evidence behind it, and they authorise or refuse.
-
-Five: treatment. Duty-cycled non-lytic ultrasound, no chemicals, and no cell rupture.
-
-The one design rule that runs through all five: the software decides nothing on its own. Treatment is reachable only through a recorded human authorisation.
+Four: the operator decides. They see the risk, the threshold and the evidence behind it, and they authorise the response or refuse it.
 
 \section{Slide 3 \textcolor{accent}{\textbar} 1 · Problem considered}
 
@@ -61,7 +57,7 @@ Start with one event. August 2021, the Shuqaiq plant on the Red Sea. A bloom arr
 
 The cause matters: pretreatment clogging, not membrane damage. The filters and the coagulant dosing could not keep up with the algal load, so the failure was sudden and total.
 
-And it repeats: the 2008–09 Gulf bloom shut plants for weeks to months. But the deeper problem is timing — satellite bulletins arrive days late and go blind under cloud, manual sampling is sparse, and there is no chemical-free option at the intake.
+And it repeats: the 2008–09 Gulf bloom shut plants for weeks to months. But the deeper problem is timing — satellite bulletins arrive days late and go blind under cloud, manual sampling is sparse, and there is no in-situ ground truth at the intake.
 
 \section{Slide 4 \textcolor{accent}{\textbar} 2 · Market study}
 
@@ -97,11 +93,11 @@ The last row is our own measurement, and it changed the design: in-situ autocorr
 
 {\color{muted}\itshape \textasciitilde{}40 s · the gap is a decision gap}
 
-So here is the gap. Monitoring without ground truth. Treatment without validation — ultrasound is proven for lakes, not for open-coast intakes. Intake design without warning — a capital project, not a timing tool. And no decision layer at all.
+So here is the gap. Monitoring without ground truth. Prediction without local evidence — a model trained on another coastline does not transfer without the site's own record. Intake design without warning — a capital project, not a timing tool. And no decision layer at all.
 
-That last one is what we attack, and it is a software gap: a treatment layer needs a decision layer that is right, timely and auditable.
+That last one is what we attack, and it is a software gap: the operator needs a forecast that is calibrated, timely and auditable before anyone can act on a bloom.
 
-Policy fit: Vision 2030's National Water Programme, the National Water Strategy 2030, and five SDGs — 6 clean water, 9 resilient infrastructure, 12 less chemical use, 13 warming seas, 14 the sea itself.
+Policy fit: Vision 2030's National Water Programme, the National Water Strategy 2030, and five SDGs — 6 clean water, 9 resilient infrastructure, 12 responsible production, 13 warming seas, 14 protecting marine life.
 
 \section{Slide 8 \textcolor{accent}{\textbar} 5 · Problem definition}
 
@@ -109,9 +105,9 @@ Policy fit: Vision 2030's National Water Programme, the National Water Strategy 
 
 Framed properly: a Gulf or Red Sea SWRO plant cannot act on a bloom it learns about late.
 
-Satellite is delayed and blind under cloud. Pretreatment removes chlorophyll but only about a third of the dissolved fraction. No chemical-free treatment is validated at a marine intake — so the operator faces a cost-loss decision with no calibrated, timely, auditable evidence.
+Satellite is delayed and blind under cloud. Pretreatment removes chlorophyll but only about a third of the dissolved fraction. And there is no in-situ ground truth at the intake — so the operator faces a cost-loss decision with no calibrated, timely, auditable evidence.
 
-The software has to be the enabling layer. If the decision layer is right, the treatment layer becomes worth buying; if it never validates, the decision layer stands alone. Four things follow: predict at the intake, not the region; say when it does not know; keep the human in charge; survive without the treatment tier.
+The software has to be the enabling layer. A calibrated, timely, auditable forecast is what turns an unavoidable cost into a managed one. Four things follow: predict at the intake, not the region; say when it does not know; keep the human in charge; and be worth buying on its own.
 
 \section{Slide 9 \textcolor{accent}{\textbar} 5 · Objectives of the software}
 
@@ -127,7 +123,7 @@ One: ingest satellite and in-situ data with full provenance, and never write a v
 
 Five components, two tiers.
 
-The buoy carries dissolved oxygen, pH, temperature and turbidity, with solar and battery. Ingestion fuses Sentinel-3 and CMEMS chlorophyll-a with that on-buoy record. The risk model uses 22 features and produces a calibrated probability with a cost-loss threshold — and always computes a persistence baseline beside it. The dashboard gives the operator the map, trends, risk score and a recorded authorisation. Tier two is duty-cycled non-lytic ultrasound, interlocked, with a non-lysis stop rule.
+The buoy carries dissolved oxygen, pH, temperature and turbidity, with solar and battery. Ingestion fuses Sentinel-3 and CMEMS chlorophyll-a with that on-buoy record. The risk model uses 22 features and produces a calibrated probability with a cost-loss threshold — and always computes a persistence baseline beside it. The dashboard gives the operator the map, trends, risk score and a recorded authorisation. And every artefact carries provenance, in an append-only decision log.
 
 On the right, the product as deployed — live at bloom-shield.com.
 
@@ -145,7 +141,7 @@ And beyond this window the roadmap is already shaped: the prototype is built, th
 
 {\color{muted}\itshape \textasciitilde{}40 s · ninety requirements, four conclusions}
 
-Ninety requirements, each traced to a source and a verification method: 8 external interfaces, 35 functional, 13 performance, 12 design constraints, 22 system attributes.
+Eighty-six requirements, each traced to a source and a verification method: 8 external interfaces, 31 functional, 13 performance, 12 design constraints, 22 system attributes.
 
 Every one is verified by test, analysis, demonstration or measurement. I'd highlight analysis — some properties hold by construction: no actuation path, no look-ahead in the features, no credential in any artefact.
 
@@ -167,7 +163,7 @@ A sample of the traceability matrix — every requirement traces to a source, a 
 
 Two rows. FR-MOD-03 requires the persistence baseline to be reported; that comes from our Gulf null result, where the model scored 0.545 against 0.614. FR-DEC-02 forbids an automatic actuation path, verified by analysis and test.
 
-The full matrix covers all 90 requirements in section 4.1.
+The full matrix covers all 86 requirements in section 4.1.
 
 \section{Slide 15 \textcolor{accent}{\textbar} Evidence}
 
@@ -185,9 +181,9 @@ One caveat: this is public coastal data at one site, not a Gulf intake.
 
 {\color{muted}\itshape \textasciitilde{}30 s · owners, next steps, close}
 
-Three modules, three owners: Ahmad on the data and model, Mohammed on the buoy and ultrasound, Faisal on the dashboard and business case.
+Three modules, three owners: Ahmad on the data and model, Mohammed on the buoy and sensing hardware, Faisal on the dashboard and business case.
 
-Next four steps: signed access to intake logs so we can re-run the protocol on real data; the transducer's power draw, to close the energy balance; retuning the ultrasound for marine cultures; and making the operator interface a deployable service.
+Next four steps: signed access to intake logs so we can re-run the protocol on real data; closing the power budget on the buoy's sensor suite; extending the model to a second coastline and publishing the transfer test; and making the operator interface a deployable service.
 
 What I'd leave you with: the forecast exists. The decision is the product — and no machine makes it alone. Thank you.
 
@@ -195,7 +191,7 @@ What I'd leave you with: the forecast exists. The decision is the product — an
 
 {\color{muted}\itshape do not read out · this is the Q\&A backup}
 
-If you're asked about risks: each one carries its mitigation. Ultrasound effectiveness is tested on the bench first with early warning as the fallback product; leakage is checked in every trial with the non-lysis stop rule fixed before testing; and the model is back-tested against a transparent baseline before anything ships. Site transfer and marine permitting are both in progress with the pilot partner.
+If you're asked about risks: each one carries its mitigation. Site transfer is handled by the pilot intake, which supplies the local logs. A gap in a live feed raises a data-quality alarm rather than a silent score. And the model is back-tested against a transparent persistence baseline before anything ships. Marine permitting is in progress with the pilot partner.
 
 \section{Slide 18 \textcolor{accent}{\textbar} Reference · the canvas, condensed}
 

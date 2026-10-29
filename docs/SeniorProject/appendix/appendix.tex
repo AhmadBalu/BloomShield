@@ -24,16 +24,14 @@ Baseline & The reference the model is compared against. Two baselines are used: 
 Bloom event & A day on which the measured series at a site exceeds that site's seasonal
   threshold. Severity is graded by how far the threshold is exceeded and for how long.\\
 Buoy & A floating, moored, self-powered instrument platform. In \project\ one buoy carries the
-  sensor suite, the controller, the telemetry link and the ultrasonic transducer.\\
+  sensor suite, the controller and the telemetry link.\\
 Cloud-blind & A condition in which the satellite cannot see the water, so no chlorophyll value is
   produced. A region can be cloud-blind for days.\\
-Duty cycle & The fraction of a period during which a device is switched on. The treatment tier
-  runs at a low duty cycle because the transducer dominates the power budget.\\
+Duty cycle & The fraction of a period during which a device is switched on. The buoy runs at a
+  low duty cycle so that the sensing load stays inside the solar budget.\\
 Fleet & A set of buoys deployed at one site.\\
 Intake & The structure through which seawater enters the plant, and the water immediately around
   it. This is where the system acts and where the risk is measured.\\
-Lysis & The rupture of a cell, which releases its contents. Non-lytic treatment is designed to
-  avoid it, because a ruptured harmful cell releases its toxin into the feed water.\\
 Medium event & A bloom event that exceeds the seasonal threshold but is smaller than a major
   event.\\
 Major event & A bloom event large enough to cause a production interruption at the affected
@@ -47,13 +45,12 @@ Pooled model & A model trained on several sites at once, with features made scal
   that a site with a high natural chlorophyll level does not dominate.\\
 Pretreatment & The treatment of seawater before it reaches the membranes: coagulation, dissolved
   air flotation, media filtration. It is what the bloom overloads.\\
-Reverberation \& stand-off & The relationship between the acoustic output of the transducer and the
-  flow conditions at the intake, which determines whether cells are disrupted at all.\\
 Scale-invariant & A feature that carries the same information regardless of the absolute level of
   the site, so that sites can be pooled.\\
-Sea state & Wave height and current conditions; open-coast conditions are more severe than the
-  calm-water conditions that existing ultrasonic products target.\\
+Sea state & Wave height and current conditions; open-coast conditions are more severe
+  than the calm-water conditions of a lake or reservoir.\\
 Sentinel-3 OLCI & The ocean and land colour instrument on the European Sentinel-3 satellite, whose
+  chlorophyll-a products are distributed through CMEMS.\\
   chlorophyll-a products are distributed through CMEMS.\\
 Silt Density Index & An index of the colloidal and particulate load in feed water, and the most
   practical pretreatment target for an operator.\\
@@ -137,7 +134,7 @@ EIR-01 & Retrieve satellite chlorophyll at native resolution, validity flags ret
 EIR-02 & Acquire the on-buoy suite with instrument quality flags.\\
 EIR-03 & Arabic and English interface, right-to-left.\\
 EIR-04 & Show the threshold, operating point, data age and quality state with every score.\\
-EIR-05 & Accept only a fully attributed authorisation for treatment.\\
+EIR-05 & Accept only a fully attributed authorisation, with the score that was displayed.\\
 EIR-06 & Abstract the telemetry bearer from the application logic.\\
 EIR-07 & Reproduce every published figure from a recorded dataset with no live feed.\\
 EIR-08 & Export observations, features, scores and events in a documented format.\\
@@ -166,9 +163,6 @@ FR-DEC-03 & Provide an always-available, model-free emergency stop.\\
 FR-DEC-04 & Keep an append-only log of every decision and action.\\
 FR-UI-01 & Show risk, trend, data quality and the outstanding recommendation.\\
 FR-UI-02 & Keep a browsable alert history with the data available at the time.\\
-FR-UI-03 & Show the treatment log with parameters, duration, energy and stop reason.\\
-FR-CTL-01 & Execute duty-cycled treatment and record commanded against measured.\\
-FR-CTL-02 & Enforce the non-lysis stop rule.\\
 FR-CTL-03 & Honour the operator's interlocks; never start with an interlock open.\\
 FR-OPS-01 & Maintain and expose a calibration schedule.\\
 FR-OPS-02 & Detect biofouling from the available signals and raise a maintenance alert.\\
@@ -199,7 +193,7 @@ DC-07 & Run on a CPU and reproduce from a single command.\\
 DC-08 & Build pooled, single-site and baseline models from one code path.\\
 DC-09 & Label simulated data as simulated wherever it appears.\\
 DC-10 & Show data age and quality plainly.\\
-DC-11 & Support an early-warning-only mode and make the absence of treatment visible.\\
+DC-11 & Support a forecast-only mode and make the absence of target-site data visible.\\
 DC-12 & Implement authorisation and interlocks on-board so link loss cannot cause a cycle.\\
 SA-REL-01 & Continue on the in-situ record alone when the satellite feed is lost.\\
 SA-REL-02 & Buffer and replay across a link outage without loss or duplication.\\

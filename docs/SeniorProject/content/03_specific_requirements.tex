@@ -47,12 +47,12 @@ EIR-04 & The dashboard shall display, for every risk score, the threshold it was
  A probability without its threshold and its evidence is not actionable, and the project's own
  finding is that a score without a baseline comparison is uninterpretable: 0.545 against a 0.614
  persistence baseline was a data-quality finding, not a geography finding. & T, A\\
-EIR-05 & The treatment interface shall accept only an authorisation that carries an authenticated
- identity, a timestamp, the treatment parameter set, and the risk score that justified it. &
- The Feasibility Study requires server-side authorisation, an audit record and command
- acknowledgement before any real equipment is controlled. & T, A\\
+EIR-05 & The authorisation interface shall accept only a decision that carries an authenticated
+ identity, a timestamp, the risk score that was displayed, and the operator's explicit decision. &
+ The Feasibility Study requires server-side authorisation and an audit record before any response
+ is initiated. & T, A\\
 EIR-06 & The telemetry interface shall be abstracted from the application logic, so that cellular,
- LoRa and satellite bearers can be substituted without change to the ingestion, model or control
+ LoRa and satellite bearers can be substituted without change to the ingestion, model or decision
  code. &
  Link choice and cost depend on distance from shore. Feasibility Study 5.2. & A, D\\
 EIR-07 & The software shall be able to ingest a recorded, time-stamped data set and to reproduce
@@ -60,7 +60,7 @@ EIR-07 & The software shall be able to ingest a recorded, time-stamped data set 
  The demonstrator is a simulation and no sea deployment is possible inside the project window;
  reproducibility from logs is therefore the primary verification route. Feasibility Study 5.4, 9.1. & D, T\\
 EIR-08 & The software shall export observations, derived features, risk scores, recommendations,
- authorisations and treatment events in a documented, non-proprietary, machine-readable format. &
+ authorisations and responses in a documented, non-proprietary, machine-readable format. &
  The research and performance-review audience needs the data with its provenance; incident
  investigation needs the same. Feasibility Study 6.2, 4.2. & T\\
 \bottomrule
@@ -255,21 +255,6 @@ FR-UI-01 & The dashboard shall show, at a glance, the current risk level, the tr
 FR-UI-02 & The dashboard shall keep a browsable history of past alerts, the data that was available
  when each was raised, the operator's response, and the outcome where known. &
  This is the evidence base for every later performance claim, and the operator's audit trail. & T\\
-FR-UI-03 & The dashboard shall show the treatment log, including the parameter set used, the
- duration, the energy consumed and the stop reason where a cycle was halted. &
- The Feasibility Study requires the full treatment log for performance review and for safety
- review. & T\\
-FR-CTL-01 & The software shall execute a treatment cycle only in the duty-cycled manner
- specified, and shall record the commanded duty cycle against the measured one. &
- Duty cycling is what makes the power budget possible, and the transducer is the dominant load.
- Feasibility Study 5.2, hypothesis H4. & T, M\\
-FR-CTL-02 & The software shall enforce a non-lysis stop rule: the cycle shall halt when a
- leakage or cell-integrity indicator exceeds its limit. &
- Lysis would release toxins into the feed water and destroy the chemical-free claim. Feasibility
- Study hypothesis H2, risk R2. & T, M\\
-FR-CTL-03 & The software shall implement the interlock and alarm set agreed with the operator, and
- shall not start a cycle while a required interlock is open. &
- Feasibility Study 6.2, gate 4. & T, D\\
 FR-OPS-01 & The software shall maintain a calibration schedule for each sensor, shall record each
  calibration, and shall expose the due date to the operator. &
  Biofouling and calibration drift are the leading operational risks; the software is the only
@@ -342,11 +327,10 @@ PR-07 & The risk model shall beat the persistence baseline over the same holdout
 PR-08 & The median lead time between the recommendation and the onset event shall be at least seven
  days. &
  \textbf{Measured}: median ten days, range two to thirty. \cite{california} & M\\
-PR-09 & The continuous sensor and control load shall be sustainable from the solar supply, and the
- transducer shall be duty-cycled so that the energy balance closes; the measured power draw shall
- determine the final sizing. &
- Feasibility Study hypothesis H4 and risk R6: the transducer is the dominant load and sizing
- depends on the measured draw, not on an estimate. & M\\
+PR-09 & The continuous sensor load shall be sustainable from the solar supply; the measured power
+ draw shall determine the final sizing. &
+ Feasibility Study hypothesis H4 and risk R6: sizing depends on the measured draw, not on an
+ estimate. & M\\
 PR-10 & The telemetry link shall lose no more than one percent of transmitted records, and the
  on-board store shall buffer at least seventy-two hours of data independently of the link. &
  The link type depends on distance from shore and may be intermittent. \textbf{Assumption} on the

@@ -263,14 +263,14 @@ text(s, M, Inches(2.72), Inches(7.4), Inches(1.2),
      size=23, color=SOFT_INK, font=SERIF, line_spacing=1.24)
 text(s, M, Inches(4.15), Inches(7.4), Inches(0.9),
      "A decision layer for seawater reverse osmosis intakes: predict harmful algal blooms and treat "
-     "them without chemicals — with the plant operator in the loop, always.",
+     "the decision — with the plant operator in the loop, always.",
      size=14.5, color=MUTED, line_spacing=1.34)
 rect(s, M, Inches(5.15), Inches(7.4), Inches(0.012), fill=LINE_STRONG)
 text(s, M, Inches(5.35), Inches(7.4), Inches(1.3),
      [[("Ahmad Balubaid   ", {"bold": True, "color": INK, "size": 13}),
        ("Module 1 · data and bloom-risk model", {"color": MUTED, "size": 12.5})],
       [("Mohammed Fouad   ", {"bold": True, "color": INK, "size": 13}),
-       ("Module 2 · buoy hardware and ultrasonic treatment", {"color": MUTED, "size": 12.5})],
+       ("Module 2 · buoy and sensing hardware", {"color": MUTED, "size": 12.5})],
       [("Faisal Alkhalili   ", {"bold": True, "color": INK, "size": 13}),
        ("Module 3 · dashboard, business case and market", {"color": MUTED, "size": 12.5})]],
      line_spacing=1.42)
@@ -283,16 +283,15 @@ s = slide()
 eyebrow(s, "", "What BloomShield is")
 h1(s, "A decision layer that sees the bloom before the intake does")
 text(s, M, Inches(1.72), Inches(11.2), Inches(0.5),
-     "One buoy, two tiers, and a human decision in the middle. The whole system, in five steps.",
+     "One buoy, one decision layer, and a human in the middle. The whole system, in four steps.",
      size=14.5, color=SOFT_INK, line_spacing=1.30)
 STEPS = [
     ("01", "Sense", "A solar buoy reads dissolved oxygen, pH, temperature and turbidity at the intake", BLUE),
     ("02", "Fuse", "Sentinel-3 and CMEMS chlorophyll-a, fused with the on-buoy record into 22 features", BLUE),
     ("03", "Predict", "A calibrated bloom-risk probability, with a ten-day median lead time", ACCENT),
     ("04", "Decide", "The operator sees the risk, the threshold and the evidence — then authorises", GREEN),
-    ("05", "Treat", "Duty-cycled non-lytic ultrasound: no chemicals, and no cell rupture", AMBER),
 ]
-_cw, _gap = Inches(2.10), Inches(0.275)
+_cw, _gap = Inches(2.68), Inches(0.30)
 for _i, (_num, _t, _body, _c) in enumerate(STEPS):
     _x = M + _i * (_cw + _gap)
     card(s, _x, Inches(2.34), _cw, Inches(2.32))
@@ -308,8 +307,8 @@ for _i, (_num, _t, _body, _c) in enumerate(STEPS):
 card(s, M, Inches(4.90), CW, Inches(1.42), fill=SOFT)
 text(s, M + Inches(0.30), Inches(5.12), Inches(6.5), Inches(0.9),
      [[("The software decides nothing on its own. ", {"color": INK, "bold": True}),
-       ("Treatment is reachable only through a recorded human authorisation, and every reading, "
-        "score, decision and cycle is logged.", {"color": SOFT_INK})]],
+       ("Response is reachable only through a recorded human authorisation, and every reading, "
+        "score and decision is logged.", {"color": SOFT_INK})]],
      size=13, line_spacing=1.30)
 for _i, (_v, _l) in enumerate([("22", "features on the daily grid"), ("0.899", "AUC on the holdout"),
                                ("10 days", "median lead time")]):
@@ -338,7 +337,7 @@ card(s, M, Inches(4.55), Inches(6.0), Inches(1.45))
 text(s, M + Inches(0.26), Inches(4.75), Inches(5.5), Inches(1.1),
      [[("And operators learn late. ", {"color": INK, "bold": True}),
        ("Satellite bulletins arrive days late and are blind under cloud; manual sampling is sparse. "
-        "There is no non-chemical option at the intake, and no way to act before the plant is already "
+        "There is no in-situ ground truth at the intake, and no way to act before the plant is already "
         "in trouble.", {"color": SOFT_INK})]],
      size=13.5, line_spacing=1.30)
 stat(s, Inches(7.15), Inches(2.02), Inches(2.62), "28%", "of total daily production lost",
@@ -365,7 +364,7 @@ c1 = Inches(3.77)
 panel(s, M, Inches(1.94), c1, Inches(2.26), "Who we serve", [
     "Primary user: the plant operations manager",
     "Economic buyer: the operator or asset owner",
-    "Ideal: prior bloom exposure, no in-situ layer, and no non-chemical option today"],
+    "Ideal: prior bloom exposure and no in-situ layer today"],
     accent=BLUE, bsize=11, gap=7)
 panel(s, M + c1 + Inches(0.16), Inches(1.94), c1, Inches(2.26), "How we size it", [
     "TAM: SWRO intakes worldwide",
@@ -374,7 +373,7 @@ panel(s, M + c1 + Inches(0.16), Inches(1.94), c1, Inches(2.26), "How we size it"
     "The size is not measured yet — the approach is fixed, the number is not"],
     accent=AMBER, bsize=11, gap=7)
 panel(s, M + 2 * (c1 + Inches(0.16)), Inches(1.94), c1, Inches(2.26), "Who we compete with", [
-    "LG Sonic MPC-Buoy: solar ultrasound for lakes",
+    "LG Sonic MPC-Buoy: solar-powered, for lakes",
     "Conventional DAF and coagulation: chemical opex",
     "Satellite-only monitoring: no ground truth on the water"],
     accent=RED, bsize=11, gap=7)
@@ -383,7 +382,7 @@ text(s, M, Inches(4.32), Inches(7.4), Inches(0.3), "HOW WE ARE BETTER — THE TH
 rows = [
     ["At a marine intake", "\u2717", "\u2717", "\u2717", "\u2713"],
     ["Ground truth on the buoy", "\u2717", "\u2717", "\u2717", "\u2713"],
-    ["No chemicals added", "\u2717", "\u2717", "\u2713", "\u2713"],
+    ["Cost-loss decision logic", "\u2717", "\u2717", "\u2717", "\u2713"],
     ["A validated onset forecast", "\u2717", "\u2717", "\u2717", "\u2713"],
 ]
 grid(s, M, Inches(4.64), Inches(7.40), [0.34, 0.165, 0.165, 0.165, 0.165],
@@ -446,12 +445,12 @@ footer(s)
 # ================================================================ 06 · 4 THE GAP + SDGs + VISION 2030
 s = slide()
 eyebrow(s, "4", "The gap, and where it sits")
-h1(s, "Nobody couples a validated forecast to a chemical-free marine treatment")
+h1(s, "Nobody gives the intake operator a calibrated forecast to decide on")
 text(s, M, Inches(1.90), Inches(5.5), Inches(0.3), "THE GAP, DERIVED FROM 2 AND 3", size=9.5,
      color=ACCENT, font=MONO, bold=True, spacing=1.4)
 gap_items = [
     ("Monitoring without ground truth", "satellite products are delayed, patchy and blind under cloud."),
-    ("Treatment without validation", "non-lytic ultrasound is proven for lakes, not for open-coast, high-flow intakes."),
+    ("Prediction without local evidence", "a model trained on another coastline is not transferable without the site's own record."),
     ("Intake design without warning", "subsurface intakes work, but they are a capital project, not a timing tool."),
     ("And no decision layer", "a cost-loss decision with no calibrated, timely, auditable evidence behind it."),
 ]
@@ -475,9 +474,9 @@ text(s, M + Inches(6.29), Inches(2.48), Inches(5.9), Inches(1.1),
      size=12, line_spacing=1.30)
 sdgs = [("SDG 6", "clean water and sanitation — secure the source, not just the plant", GREEN),
         ("SDG 9", "resilient desalination infrastructure and innovation", BLUE),
-        ("SDG 12", "less chemical use in the pretreatment stage", AMBER),
+        ("SDG 12", "responsible production: act on evidence, not precaution", AMBER),
         ("SDG 13", "warming seas mean more frequent blooms", ACCENT),
-        ("SDG 14", "no toxin release into the sea, and no fish kill", RED)]
+        ("SDG 14", "earlier warning protects marine life, not only the plant", RED)]
 yy = Inches(3.92)
 for k, v, c in sdgs:
     rect(s, M + Inches(6.05), yy, Inches(0.72), Inches(0.30), fill=c,
@@ -503,13 +502,12 @@ text(s, M + Inches(0.30), Inches(2.62), Inches(5.9), Inches(3.4),
      [[("A Gulf or Red Sea SWRO plant cannot act on a bloom it learns about late.",
         {"color": INK, "bold": True, "size": 17, "font": SERIF})],
       [("Satellite products are delayed and blind under cloud. Pretreatment removes chlorophyll but "
-        "only about a third of the dissolved fraction that causes the fouling. No chemical-free "
-        "treatment has been validated at a marine intake. So the operator faces a cost-loss decision "
-        "with no calibrated, timely, auditable evidence behind it, and no chemical-free option to act "
-        "on.", {"color": SOFT_INK})],
+        "only about a third of the dissolved fraction that causes the fouling. And there is no "
+        "in-situ ground truth at the intake, so the operator faces a cost-loss decision with no "
+        "calibrated, timely, auditable evidence behind it.", {"color": SOFT_INK})],
       [("The software is the enabling layer. ", {"color": INK, "bold": True}),
-       ("If the decision layer is right, the treatment layer becomes worth buying; if the treatment "
-        "never validates, the decision layer still stands alone as a product.", {"color": SOFT_INK})]],
+       ("A calibrated, timely, auditable forecast is what turns an unavoidable cost into a managed "
+        "one — and it is what the rest of this project builds.", {"color": SOFT_INK})]],
      size=14, line_spacing=1.34, space_after=12)
 text(s, M + Inches(6.95), Inches(1.98), Inches(5.5), Inches(0.3), "THEREFORE THE PROJECT MUST",
      size=9.5, color=ACCENT, font=MONO, bold=True, spacing=1.4)
@@ -517,7 +515,7 @@ musts = [
     ("Predict at the intake, not the region", "the decision is local and the evidence has to be local too."),
     ("Say when it does not know", "a below-null result must raise a data-quality alarm, never a score."),
     ("Keep the human in charge", "the software recommends; a person authorises, and it is recorded."),
-    ("Survive without the treatment tier", "the warning must stand on its own as a product."),
+    ("Stand alone as a product", "the forecast has to be worth buying on its own."),
 ]
 yy = Inches(2.38)
 for k, v in musts:
@@ -566,13 +564,13 @@ footer(s)
 # ================================================================ 09 · PROJECT COMPONENTS
 s = slide()
 eyebrow(s, "6", "Project components")
-h1(s, "Five components, two tiers, one human decision")
+h1(s, "Five components, one decision, one operator in the loop")
 comps = [
     ("Buoy and sensors", "DO, pH, temperature, turbidity, solar and battery, telemetry", BLUE),
     ("Data and ingestion", "Sentinel-3 / CMEMS chlorophyll-a fused with the on-buoy record", BLUE),
     ("Risk model", "22 features, calibrated probability, cost-loss threshold, persistence baseline", ACCENT),
     ("Operator dashboard", "map, trends, risk score, alerts, and a recorded authorisation", GREEN),
-    ("Ultrasound tier", "duty-cycled non-lytic treatment, interlocked, non-lysis stop rule", AMBER),
+    ("Audit and provenance", "an append-only decision log, with provenance on every artefact", AMBER),
 ]
 yy = Inches(1.95)
 for i, (t, body, c) in enumerate(comps):
@@ -628,10 +626,10 @@ footer(s)
 # ================================================================ 11 · 6 REQUIREMENTS ANALYSIS
 s = slide()
 eyebrow(s, "6", "Requirements analysis")
-h1(s, "90 requirements, and how each one is verified")
+h1(s, "86 requirements, and how each one is verified")
 tw, tg = Inches(1.85), Inches(0.11)
-for i, (v, l, c) in enumerate([("90", "requirements in total", ACCENT),
-                               ("8", "external interfaces", BLUE), ("35", "functional", ACCENT),
+for i, (v, l, c) in enumerate([("86", "requirements in total", ACCENT),
+                               ("8", "external interfaces", BLUE), ("31", "functional", ACCENT),
                                ("13", "performance", ACCENT), ("12", "design constraints", AMBER),
                                ("22", "system attributes", GREEN)]):
     x = M + i * (tw + tg)
@@ -675,8 +673,8 @@ uc = [
      "daily, after the aligned data grid closes", "FR-FEAT-01…05, FR-MOD-01…04"],
     ["UC-03", "Review, acknowledge and authorise", "Plant operations manager",
      "risk crosses the operating threshold", "FR-DEC-01…04, FR-UI-01…02"],
-    ["UC-04", "Run an authorised treatment cycle", "On-board controller",
-     "a recorded authorisation is present", "FR-CTL-01…03, FR-DEC-02"],
+    ["UC-04", "Record the authorised response and its outcome", "Plant operations manager",
+     "an authorisation has been given", "FR-DEC-03…04, SA-ACC-03"],
     ["UC-05", "Maintain the sensor suite", "Maintenance technician",
      "schedule due, or fouling suspected", "FR-OPS-01…03"],
     ["UC-06", "Audit a past decision", "Auditor, supervisor, operator",
@@ -704,7 +702,7 @@ tr = [
     ["FR-MOD-03", "the persistence baseline is computed and reported", "E4 — Saudi Gulf, 0.545 against 0.614", "UC-02", "M"],
     ["PR-05", "AUC at least 0.85 on a holdout", "E20 — measured 0.899 on 572 days", "UC-02", "M"],
     ["FR-DEC-02", "no automatic actuation path", "Feasibility §3.2 — operator in control", "UC-03, UC-04", "A, T"],
-    ["FR-CTL-02", "the non-lysis stop rule", "H2 and risk R2 — toxin release", "UC-04", "T, M"],
+    ["FR-DAT-02", "a value that was not measured is never written", "SA-ACC-01 — provenance", "UC-01", "T, A"],
     ["FR-OPS-02", "biofouling detected and alerted", "risk R5 — high likelihood", "UC-05", "T, D"],
     ["FR-DEC-04", "the append-only decision log", "Feasibility §6.2 — audit trail", "UC-06", "T, A"],
 ]
@@ -714,7 +712,7 @@ grid(s, M, Inches(1.90), CW, [0.13, 0.31, 0.30, 0.15, 0.11],
 card(s, M, Inches(5.74), CW, Inches(0.94), fill=SOFT)
 text(s, M + Inches(0.28), Inches(5.94), CW - Inches(0.56), Inches(0.6),
      [[("A sample of seven rows. ", {"color": INK, "bold": True}),
-       ("The full matrix covers all 90 requirements — each with its source, use case and verification "
+       ("The full matrix covers all 86 requirements — each with its source, use case and verification "
         "method — in Section 4.1 of the SRS, which also records the nine groups that cannot close "
         "inside this window.", {"color": SOFT_INK})]],
      size=13, line_spacing=1.30)
@@ -754,8 +752,8 @@ eyebrow(s, "", "Team and next steps")
 h1(s, "Three modules, one decision per step")
 mods = [("Module 1", "Data and bloom-risk model", "Ahmad Balubaid",
          "Sentinel-3 and CMEMS ingestion, the fusion model, validation and back-testing", ACCENT),
-        ("Module 2", "Buoy hardware and ultrasound", "Mohammed Fouad",
-         "Sensors, power budget, hull and solar, the transducer rig and duty cycling", AMBER),
+        ("Module 2", "Buoy and sensing hardware", "Mohammed Fouad",
+         "Sensors, power budget, hull and solar, telemetry and duty cycling", AMBER),
         ("Module 3", "Dashboard, business case and market", "Faisal Alkhalili",
          "Operator interface, alert rules, database schema, cost model and pilot proposal", BLUE)]
 for i, (k, t, who, what, c) in enumerate(mods):
@@ -772,9 +770,9 @@ for i, (k, t, who, what, c) in enumerate(mods):
 text(s, M, Inches(4.14), Inches(6.4), Inches(0.3), "THE NEXT FOUR STEPS", size=9.5, color=ACCENT,
      font=MONO, bold=True, spacing=1.4)
 steps = ["Signed access to 12–24 months of intake logs, then re-run the same protocol on them.",
-         "Measure the transducer's power draw, and close the energy balance on it.",
-         "Retune the ultrasound for marine cultures, and fix the non-lysis limit in advance.",
-         "Make the operator interface a deployable service, with no treatment tier attached."]
+         "Close the power budget on the buoy's sensor suite.",
+         "Extend the model to a second coastline and publish the transfer test.",
+         "Make the operator interface a deployable service."]
 yy = Inches(4.54)
 for i, st in enumerate(steps):
     text(s, M, yy, Inches(0.4), Inches(0.3), f"{i+1}", size=12, color=ACCENT, font=MONO, bold=True)
@@ -795,13 +793,15 @@ footer(s)
 s = slide()
 eyebrow(s, "R", "Reference - risks and mitigations")
 h1(s, "Every risk carries a mitigation and a gate", size=28)
-risks = [("R1", "Ultrasound may be less effective at marine flow", "Medium",
-          "Bench trials with simulated flow first, retuned per species, with early warning as the "
-          "fallback product", RED),
-         ("R2", "Cell lysis or toxin release in some species", "Low",
-          "Leakage checks in every trial, with the non-lysis stop rule fixed before testing", AMBER),
-         ("R3", "The fusion model may not beat satellite-only", "Medium",
-          "Back-testing against a transparent baseline before anything is shipped", AMBER)]
+risks = [("R1", "The model may not transfer to the target coastline", "Medium",
+          "The pilot intake supplies the local logs, and the transfer test is published either way",
+          RED),
+         ("R2", "Gaps in a live feed could quietly degrade the forecast", "Medium",
+          "Every value carries provenance; a gap raises a data-quality alarm instead of a score",
+          AMBER),
+         ("R3", "The fusion model may not beat a simple baseline", "Medium",
+          "Back-tested against a transparent persistence baseline before anything is shipped",
+          AMBER)]
 yy = Inches(1.90)
 for k, t, sev, mit, c in risks:
     card(s, M, yy, Inches(7.30), Inches(1.24))
@@ -843,13 +843,13 @@ RGRID = [
                        "MEDRC: desal R&D, intake engineering",
                        "Copernicus / Sentinel-3: free data"]),
      ("Key activities", ["Build the fusion risk model and dashboard",
-                         "Validate non-lytic ultrasound at intake flow",
-                         "Integrate sensors, transducer and solar"]),
+                         "Validate the risk model on local data",
+                         "Integrate sensors, solar and telemetry"]),
      ("Value propositions", ["Predict blooms, treat without chemicals",
                              "Warning fused with on-buoy DO, pH, T",
-                             "Ultrasound: cells sink intact, no toxin"])],
+                             "Solar and self-contained: no shore power"])],
     [("Key resources", ["Sentinel-3 / CMEMS chlorophyll-a, free data",
-                        "Hardware: sensors, transducer, solar",
+                        "Hardware: sensor suite, solar, telemetry",
                         "Lab: bench rig, test tank, cultures"]),
      ("Customer relationships", ["Operator-in-the-loop: a human approves",
                                  "Subscription: dashboard, alerts, updates",

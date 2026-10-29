@@ -36,8 +36,8 @@ Two structural decisions follow from this position and are enforced throughout t
 First, \textbf{the software never claims to control the fouling load}. It produces a forecast and a
 decision; it does not write to the plant's control system, and it holds no path that could. The
 requirement FR-DEC-02 exists for this purpose: the software shall contain no automatic actuation
-path, and the treatment command shall be reachable only after a human authorisation that the software
-itself records.
+path, and the response shall be initiated only by a human authorisation that the software itself
+records.
 
 Second, \textbf{the forecast is consumed, never asserted}. Every risk figure the software emits is
 accompanied by the threshold it was compared against, the baseline it must beat to be worth using,
@@ -52,12 +52,12 @@ Table~\ref{tab:functions} summarises the product functions and the tier each bel
 \begin{longtable}{p{0.16\textwidth} p{0.50\textwidth} p{0.24\textwidth}}
 \caption{Summary of product functions}\label{tab:functions}\\
 \toprule
-\textbf{Function} & \textbf{Description} & \textbf{Tier}\\
+\textbf{Function} & \textbf{Description} & \textbf{Part}\\
 \midrule
 \endfirsthead
 \multicolumn{3}{@{}l}{\textit{Table \thetable\ continued from previous page}}\\
 \toprule
-\textbf{Function} & \textbf{Description} & \textbf{Tier}\\
+\textbf{Function} & \textbf{Description} & \textbf{Part}\\
 \midrule
 \endhead
 Satellite ingestion & Retrieval of ocean-colour chlorophyll-$a$ for the region of interest, with
@@ -81,23 +81,21 @@ Decision rule & Conversion of the risk estimate into ``act'' or ``wait'' using a
 Operator dashboard & Risk level, trends, alert history, data-quality state, and the current
   recommendation with its deadline. & Early warning\\
 Acknowledgement and authorisation & Explicit operator steps, each timestamped and attributable, plus
-  a permanently available emergency stop. & Treatment\\
-Treatment control & Execution of an authorised, duty-cycled ultrasound cycle, with interlocks, a
-  stop rule and a full log of the cycle. & Treatment\\
+  a permanently available emergency stop. & Decision\\
 Logging and audit & An append-only record of every observation, risk score, recommendation,
-  authorisation and treatment event. & Both\\
+  authorisation and response event. & All\\
 Maintenance support & Calibration reminders, biofouling status, incident history and export for
   performance review. & Both\\
 \bottomrule
 \end{longtable}
 
-Tier 1 (early warning) is deliverable within the project window with components at TRL 8--9. Tier 2
-(treatment) is not: the Feasibility Study \cite{feasibility} records the technology as commercially
-proven for lakes and reservoirs (TRL 9) but with no known validation under high-flow, open-coast
-marine intake conditions (TRL 3--4), and identifies it as the single make-or-break uncertainty.
-The requirement set therefore specifies Tier 2 rigorously while requiring the system to remain fully
-useful if Tier 2 never validates, which is the early-warning-first fallback the Feasibility Study
-describes as the lower-risk commercial entry point.
+The forecast and the decision layer are deliverable within the project window, with the model,
+the ingestion chain and the operator interface all at a working prototype stage. What the window
+cannot deliver is target-site validation: the model is measured on public coastal data from another
+coastline, so it sets a floor rather than forecasting a given intake. The requirement set therefore
+separates the two concerns explicitly: the mechanism is specified and verified now, and the
+performance requirements are written against the target site with the protocol fixed in advance, so
+that the pilot intake is a measurement rather than a redesign.
 
 \section{User Characteristics}
 
@@ -130,9 +128,9 @@ Research or marine-monitoring analyst & University, MEDRC, or a monitoring body 
   and derived data with full provenance, and the ability to reproduce any published figure.\\
 System administrator & Operator or service provider & Needs authenticated accounts, an audit trail
   of who authorised what, and role-based access.\\
-Safety and environmental reviewer & Regulator, or the operator's HSE function & Needs the
-  ultrasonic emission characteristics, the stop rule, the treatment log, and evidence that no
-  chemical is added to the feed water.\\
+Safety and environmental reviewer & Regulator, or the operator's HSE function & Needs the data
+  behind each recommendation, the provenance of every reading, and the record of who authorised
+  what.\\
 \bottomrule
 \end{longtable}
 
@@ -156,10 +154,10 @@ consequence it has for the requirements that follow.
 No shore power and no cabling & Feasibility Study, Section 3.2. The software on the buoy must be
   capable of intermittent, duty-cycled operation, and must tolerate being powered down and resumed
   without data loss beyond the stated logging tolerance.\\
-No chemicals in the treatment path & Feasibility Study, Section 3.2. The software shall never
-  command a dosing action; the only actuation it may request is the non-lytic ultrasound cycle.\\
-Operator authorisation is mandatory & Feasibility Study, Section 3.2. No treatment cycle may begin
-  without a recorded human authorisation, and an emergency stop shall be available at all times.\\
+No actuation by the software & Feasibility Study, Section 3.2. The software shall never command a
+  dosing action or any other actuation: it recommends, and a human authorises.\\
+Operator authorisation is mandatory & Feasibility Study, Section 3.2. No response may begin without
+  a recorded human authorisation, and an emergency stop shall be available at all times.\\
 Satellite data is free and public but incomplete & Feasibility Study, Section 4.3. The software
   shall function, with reduced confidence, when the satellite product is missing or cloud-contaminated,
   and shall say so in the output rather than silently degrading.\\

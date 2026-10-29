@@ -173,9 +173,9 @@ LANES = [
         ("Requirements and ingestion", 4, 7, False),
         ("Fusion model and decision rule", 7, 11, True),
         ("Validation and back-testing", 11, 13, False)]),
-    ("M2  \u00b7  Buoy and ultrasound  \u00b7  Fouad", [
+    ("M2  \u00b7  Buoy and sensing hardware  \u00b7  Fouad", [
         ("Design and rig set-up", 4, 8, True),
-        ("Firmware and ultrasound control", 8, 11, True),
+        ("Firmware and sensor control", 8, 11, True),
         ("Bench trials and power budget", 11, 13, True)]),
     ("M3  \u00b7  Dashboard and business  \u00b7  Alkhalili", [
         ("Requirements and dashboard", 4, 9, False),
@@ -240,7 +240,7 @@ print("wrote", OUT / "deck_gantt.png")
 PROGRAMME = [
     ("Project-wide\nplanning and design", 0, 5, None),
     ("M1  \u00b7  Data and bloom-risk model", 4, 13, (7, 11)),
-    ("M2  \u00b7  Buoy and ultrasound", 4, 13, (4, 13)),
+    ("M2  \u00b7  Buoy and sensing hardware", 4, 13, (4, 13)),
     ("M3  \u00b7  Dashboard and business case", 4, 12, None),
     ("Integration and testing", 11, 16, None),
 ]
