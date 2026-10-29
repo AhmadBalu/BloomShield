@@ -278,6 +278,46 @@ text(s, M, Inches(6.62), Inches(7.4), Inches(0.3),
      "Supervisor: Dr. Noaman         19 October 2026  ·  version 1.0", size=10.5, color=MUTED, font=MONO)
 fit_image(s, FIG / "ui_overview.png", Inches(8.75), Inches(1.45), Inches(3.75), Inches(4.4))
 
+# ================================================================ 02 · 1 PROBLEM CONSIDERED
+s = slide()
+eyebrow(s, "1", "Problem considered")
+h1(s, "One bloom took 28% of daily production from a Saudi plant")
+text(s, M, Inches(2.05), Inches(6.0), Inches(1.5),
+     "In August 2021 a bloom in the Red Sea shut the Shuqaiq seawater reverse osmosis plant. "
+     "Production was suspended and pumping to the Asir and Jazan regions was cut by 30%.",
+     size=15, color=SOFT_INK, line_spacing=1.36)
+text(s, M, Inches(3.30), Inches(6.0), Inches(1.3),
+     [[("The cause was pretreatment clogging, not membrane damage. ", {"color": INK, "bold": True}),
+       ("Media filters and coagulant dosing could not keep up with the algal load at the intake — so "
+        "the failure was sudden and total rather than gradual.", {"color": SOFT_INK})]],
+     size=14.5, line_spacing=1.34)
+card(s, M, Inches(4.55), Inches(6.0), Inches(1.45))
+text(s, M + Inches(0.26), Inches(4.75), Inches(5.5), Inches(1.1),
+     [[("And operators learn late. ", {"color": INK, "bold": True}),
+       ("Satellite bulletins arrive days late and are blind under cloud; manual sampling is sparse. "
+        "There is no in-situ ground truth at the intake, and no way to act before the plant is already "
+        "in trouble.", {"color": SOFT_INK})]],
+     size=13.5, line_spacing=1.30)
+stat(s, Inches(7.15), Inches(2.02), Inches(2.62), "28%", "of total daily production lost",
+     "SHUQAIQ, AUG 2021", color=ACCENT)
+stat(s, Inches(9.92), Inches(2.02), Inches(2.60), "30%", "cut in pumping to Asir and Jazan",
+     "REGIONAL SUPPLY", color=AMBER)
+try:
+    s.shapes.add_picture(str(FIG / "problem_shuqaiq.png"), Inches(7.15), Inches(1.58),
+                         width=Inches(5.37))
+except: pass
+card(s, Inches(7.15), Inches(3.76), Inches(5.37), Inches(2.24))
+text(s, Inches(7.41), Inches(3.96), Inches(4.85), Inches(1.9),
+     [[("Regionally it is not a one-off. ", {"color": INK, "bold": True}),
+       ("The 2008–09 Gulf of Oman and Arabian Gulf bloom shut plants for weeks to months and was "
+        "accompanied by more than 650 tonnes of fish deaths.", {"color": SOFT_INK})],
+      [("The exposure is recurring and regional, ", {"color": INK, "bold": True}),
+       ("and it lands on plants that are already running at capacity.", {"color": SOFT_INK})]],
+     size=13.5, line_spacing=1.32, space_after=10)
+note(s, "Desal. Water Treat. 252 (2022) — evidence ledger E28.   Gulf event: Richlen et al. (2010), "
+        "Harmful Algae — E5.", y=Inches(6.20))
+footer(s)
+
 # ================================================================ 02 · WHAT IT IS
 s = slide()
 eyebrow(s, "", "What BloomShield is")
@@ -320,45 +360,6 @@ note(s, "Every number on this slide is measured; the sources are on the evidence
      y=Inches(6.50))
 footer(s)
 
-# ================================================================ 02 · 1 PROBLEM CONSIDERED
-s = slide()
-eyebrow(s, "1", "Problem considered")
-h1(s, "One bloom took 28% of daily production from a Saudi plant")
-text(s, M, Inches(2.05), Inches(6.0), Inches(1.5),
-     "In August 2021 a bloom in the Red Sea shut the Shuqaiq seawater reverse osmosis plant. "
-     "Production was suspended and pumping to the Asir and Jazan regions was cut by 30%.",
-     size=15, color=SOFT_INK, line_spacing=1.36)
-text(s, M, Inches(3.30), Inches(6.0), Inches(1.3),
-     [[("The cause was pretreatment clogging, not membrane damage. ", {"color": INK, "bold": True}),
-       ("Media filters and coagulant dosing could not keep up with the algal load at the intake — so "
-        "the failure was sudden and total rather than gradual.", {"color": SOFT_INK})]],
-     size=14.5, line_spacing=1.34)
-card(s, M, Inches(4.55), Inches(6.0), Inches(1.45))
-text(s, M + Inches(0.26), Inches(4.75), Inches(5.5), Inches(1.1),
-     [[("And operators learn late. ", {"color": INK, "bold": True}),
-       ("Satellite bulletins arrive days late and are blind under cloud; manual sampling is sparse. "
-        "There is no in-situ ground truth at the intake, and no way to act before the plant is already "
-        "in trouble.", {"color": SOFT_INK})]],
-     size=13.5, line_spacing=1.30)
-stat(s, Inches(7.15), Inches(2.02), Inches(2.62), "28%", "of total daily production lost",
-     "SHUQAIQ, AUG 2021", color=ACCENT)
-stat(s, Inches(9.92), Inches(2.02), Inches(2.60), "30%", "cut in pumping to Asir and Jazan",
-     "REGIONAL SUPPLY", color=AMBER)
-try:
-    s.shapes.add_picture(str(FIG / "problem_shuqaiq.png"), Inches(7.15), Inches(1.58),
-                         width=Inches(5.37))
-except: pass
-card(s, Inches(7.15), Inches(3.76), Inches(5.37), Inches(2.24))
-text(s, Inches(7.41), Inches(3.96), Inches(4.85), Inches(1.9),
-     [[("Regionally it is not a one-off. ", {"color": INK, "bold": True}),
-       ("The 2008–09 Gulf of Oman and Arabian Gulf bloom shut plants for weeks to months and was "
-        "accompanied by more than 650 tonnes of fish deaths.", {"color": SOFT_INK})],
-      [("The exposure is recurring and regional, ", {"color": INK, "bold": True}),
-       ("and it lands on plants that are already running at capacity.", {"color": SOFT_INK})]],
-     size=13.5, line_spacing=1.32, space_after=10)
-note(s, "Desal. Water Treat. 252 (2022) — evidence ledger E28.   Gulf event: Richlen et al. (2010), "
-        "Harmful Algae — E5.", y=Inches(6.20))
-footer(s)
 
 # ================================================================ 03 · 2 MARKET STUDY
 s = slide()
@@ -404,6 +405,49 @@ text(s, Inches(8.72), Inches(4.52), Inches(3.60), Inches(1.6),
 footer(s)
 
 # ================================================================ 04 · 2 BUSINESS MODEL CANVAS
+s = slide()
+eyebrow(s, "2", "Business model summary")
+h1(s, "The project's Business Model Canvas, condensed", size=28)
+RGRID = [
+    [("Key partners", ["SWCC / GCC SWRO operators: pilot site",
+                       "MEDRC: desal R&D, intake engineering",
+                       "Copernicus / Sentinel-3: free data"]),
+     ("Key activities", ["Build the fusion risk model and dashboard",
+                         "Validate the risk model on local data",
+                         "Integrate sensors, solar and telemetry"]),
+     ("Value propositions", ["Predict blooms, treat without chemicals",
+                             "Warning fused with on-buoy DO, pH, T",
+                             "Solar and self-contained: no shore power"])],
+    [("Key resources", ["Sentinel-3 / CMEMS chlorophyll-a, free data",
+                        "Hardware: sensor suite, solar, telemetry",
+                        "Lab: bench rig, test tank, cultures"]),
+     ("Customer relationships", ["Operator-in-the-loop: a human approves",
+                                 "Subscription: dashboard, alerts, updates",
+                                 "Service: support, recalibration, antifouling"]),
+     ("Customer segments", ["Mid-to-large GCC and Red Sea operators",
+                            "Also independent water producers",
+                            "Ideal: prior bloom exposure, no in-situ layer"])],
+    [("Cost structure", ["Buoy capex per unit, after bench data",
+                         "R&D: rig, tank, cultures, probes",
+                         "Opex: antifouling, telemetry, boat time"]),
+     ("Revenue streams", ["Buoy sale or lease per intake",
+                          "Monitoring subscription and maintenance",
+                          "Value anchor: avoided production loss"]),
+     ("Channels", ["Mentor and Miyahthon network",
+                   "Direct B2B sales to operators",
+                   "Pilot demos, then the web dashboard"])],
+]
+_rbw, _rgap = Inches(3.98), Inches(0.16)
+for _ri, _row in enumerate(RGRID):
+    for _ci, (_t, _items) in enumerate(_row):
+        panel(s, M + _ci * (_rbw + _rgap), Inches(1.68) + _ri * Inches(1.66), _rbw, Inches(1.54),
+              _t, _items, accent=ACCENT if _ri < 2 else AMBER, bsize=11.5, gap=6, title_size=9.5)
+text(s, M, H - Inches(0.60), CW - Inches(1.2), Inches(0.34),
+     "Condensed from the project's Business Model Canvas; the full version is on slide 4.",
+     size=9.5, color=MUTED, font=MONO)
+text(s, W - M - Inches(1), H - Inches(0.60), Inches(1), Inches(0.26),
+     f"{len(prs.slides._sldIdLst):02d}", size=9.5, color=MUTED, font=MONO, align=PP_ALIGN.RIGHT)
+
 s = slide()
 eyebrow(s, "2", "Business Model Canvas")
 h1(s, "The project's Business Model Canvas", size=28)
@@ -600,33 +644,6 @@ note(s, "Live views of the deployed product at bloom-shield.com. Screenshots cap
         "the live panel shows a research prototype, not a certified plant system.", y=Inches(6.52))
 footer(s)
 
-# ================================================================ 11 · 6 GANTT
-s = slide()
-eyebrow(s, "6", "Plan")
-h1(s, "The 16-week schedule, module by module")
-fit_image(s, FIG / "deck_gantt_overview.png", M, Inches(1.72), CW, Inches(3.12))
-PHASES = [
-    ("Prototype", "built", "The fusion model, the validation protocol and the working operator "
-     "dashboard", ACCENT),
-    ("Pilot", "one intake", "Real plant logs, in-situ calibration and the operator workflow on site",
-     BLUE),
-    ("Fleet", "commercial", "Buoys, monitoring subscriptions and service across intakes", GREEN),
-]
-_pw = Inches(3.77)
-for _i, (_t, _tag, _body, _c) in enumerate(PHASES):
-    _x = M + _i * (_pw + Inches(0.16))
-    card(s, _x, Inches(5.06), _pw, Inches(1.24))
-    rect(s, _x, Inches(5.06), Inches(0.05), Inches(1.24), fill=_c)
-    text(s, _x + Inches(0.26), Inches(5.22), Inches(2.0), Inches(0.32), _t, size=15, color=INK,
-         bold=True, font=SERIF)
-    text(s, _x + Inches(_pw.inches - 0.30 - 1.3), Inches(5.24), Inches(1.3), Inches(0.28), _tag,
-         size=10, color=_c, font=MONO, bold=True, align=PP_ALIGN.RIGHT)
-    text(s, _x + Inches(0.26), Inches(5.62), Inches(3.3), Inches(0.6), _body, size=11.5,
-         color=SOFT_INK, line_spacing=1.26)
-note(s, "Tasks and module ownership: the project Gantt document.  Durations: Feasibility Study "
-        "section 9.  The full task-level schedule is on the reference slides.", y=Inches(6.50))
-footer(s)
-
 # ================================================================ 11 · 6 REQUIREMENTS ANALYSIS
 s = slide()
 eyebrow(s, "6", "Requirements analysis")
@@ -791,94 +808,6 @@ text(s, M + Inches(7.35), Inches(4.86), Inches(4.0), Inches(1.4),
      size=19, color=INK, bold=True, font=SERIF, line_spacing=1.22)
 footer(s)
 
-# ================================================================ REFERENCE SLIDES
-# ================================================================ REFERENCE: risks
-# Kept as a Q&A backup rather than a main slide: every risk carrying its mitigation, framed forward.
-s = slide()
-eyebrow(s, "R", "Reference - risks and mitigations")
-h1(s, "Every risk carries a mitigation and a gate", size=28)
-risks = [("R1", "The model may not transfer to the target coastline", "Medium",
-          "The pilot intake supplies the local logs, and the transfer test is published either way",
-          RED),
-         ("R2", "Gaps in a live feed could quietly degrade the forecast", "Medium",
-          "Every value carries provenance; a gap raises a data-quality alarm instead of a score",
-          AMBER),
-         ("R3", "The fusion model may not beat a simple baseline", "Medium",
-          "Back-tested against a transparent persistence baseline before anything is shipped",
-          AMBER)]
-yy = Inches(1.90)
-for k, t, sev, mit, c in risks:
-    card(s, M, yy, Inches(7.30), Inches(1.24))
-    rect(s, M, yy + Inches(0.20), Inches(0.045), Inches(0.84), fill=c)
-    text(s, M + Inches(0.26), yy + Inches(0.20), Inches(0.5), Inches(0.3), k, size=13, color=c,
-         font=MONO, bold=True)
-    text(s, M + Inches(0.84), yy + Inches(0.16), Inches(4.3), Inches(0.4), t, size=12.5, color=INK,
-         bold=True, line_spacing=1.16)
-    text(s, M + Inches(6.30), yy + Inches(0.18), Inches(0.75), Inches(0.3), sev, size=10, color=c,
-         font=MONO, align=PP_ALIGN.RIGHT)
-    text(s, M + Inches(0.84), yy + Inches(0.70), Inches(6.2), Inches(0.45), mit, size=11.5,
-         color=MUTED, line_spacing=1.24)
-    yy += Inches(1.36)
-text(s, M + Inches(7.75), Inches(1.90), Inches(4.75), Inches(0.3), "WHAT WE ARE WORKING ON",
-     size=9.5, color=ACCENT, font=MONO, bold=True, spacing=1.4)
-text(s, M + Inches(7.75), Inches(2.32), Inches(4.75), Inches(2.6),
-     [[("Site transfer. ", {"color": INK, "bold": True}),
-       ("The pilot intake gives us the local logs, species and seasonality, which is what turns a "
-        "floor into a forecast for that site.", {"color": SOFT_INK})],
-      [("Marine permitting. ", {"color": INK, "bold": True}),
-       ("The permit route and a noise assessment are scoped with the pilot partner, ahead of any "
-        "deployment.", {"color": SOFT_INK})]],
-     size=12.5, line_spacing=1.30, space_after=12)
-card(s, M + Inches(7.75), Inches(5.10), Inches(4.75), Inches(0.98), fill=SOFT)
-text(s, M + Inches(8.01), Inches(5.30), Inches(4.2), Inches(0.6),
-     "Today the prototype sits at TRL 3-4; the pilot intake is the step that makes it a field-proven "
-     "system.", size=12.5, color=INK, bold=True, line_spacing=1.28)
-text(s, W - M - Inches(1), H - Inches(0.46), Inches(1), Inches(0.26),
-     f"{len(prs.slides._sldIdLst):02d}", size=9.5, color=MUTED, font=MONO, align=PP_ALIGN.RIGHT)
-
-
-# Full-screen versions of the images the deck uses small, so they can be shown on their own.
-# the canvas again, but condensed to a readable grid (native, so it stays crisp at any zoom)
-s = slide()
-eyebrow(s, "R", "Reference — the canvas, condensed")
-h1(s, "The same nine blocks, at a readable size", size=28)
-RGRID = [
-    [("Key partners", ["SWCC / GCC SWRO operators: pilot site",
-                       "MEDRC: desal R&D, intake engineering",
-                       "Copernicus / Sentinel-3: free data"]),
-     ("Key activities", ["Build the fusion risk model and dashboard",
-                         "Validate the risk model on local data",
-                         "Integrate sensors, solar and telemetry"]),
-     ("Value propositions", ["Predict blooms, treat without chemicals",
-                             "Warning fused with on-buoy DO, pH, T",
-                             "Solar and self-contained: no shore power"])],
-    [("Key resources", ["Sentinel-3 / CMEMS chlorophyll-a, free data",
-                        "Hardware: sensor suite, solar, telemetry",
-                        "Lab: bench rig, test tank, cultures"]),
-     ("Customer relationships", ["Operator-in-the-loop: a human approves",
-                                 "Subscription: dashboard, alerts, updates",
-                                 "Service: support, recalibration, antifouling"]),
-     ("Customer segments", ["Mid-to-large GCC and Red Sea operators",
-                            "Also independent water producers",
-                            "Ideal: prior bloom exposure, no in-situ layer"])],
-    [("Cost structure", ["Buoy capex per unit, after bench data",
-                         "R&D: rig, tank, cultures, probes",
-                         "Opex: antifouling, telemetry, boat time"]),
-     ("Revenue streams", ["Buoy sale or lease per intake",
-                          "Monitoring subscription and maintenance",
-                          "Value anchor: avoided production loss"]),
-     ("Channels", ["Mentor and Miyahthon network",
-                   "Direct B2B sales to operators",
-                   "Pilot demos, then the web dashboard"])],
-]
-_rbw, _rgap = Inches(3.98), Inches(0.16)
-for _ri, _row in enumerate(RGRID):
-    for _ci, (_t, _items) in enumerate(_row):
-        panel(s, M + _ci * (_rbw + _rgap), Inches(1.68) + _ri * Inches(1.66), _rbw, Inches(1.54),
-              _t, _items, accent=ACCENT if _ri < 2 else AMBER, bsize=11.5, gap=6, title_size=9.5)
-text(s, M, H - Inches(0.60), CW - Inches(1.2), Inches(0.34),
-     "Condensed from the project's Business Model Canvas; the full version is on slide 4.",
-     size=9.5, color=MUTED, font=MONO)
 text(s, W - M - Inches(1), H - Inches(0.60), Inches(1), Inches(0.26),
      f"{len(prs.slides._sldIdLst):02d}", size=9.5, color=MUTED, font=MONO, align=PP_ALIGN.RIGHT)
 full_slide("R", "Reference — the plan, redrawn",
