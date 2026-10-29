@@ -282,7 +282,7 @@ fit_image(s, FIG / "ui_overview.png", Inches(8.75), Inches(1.45), Inches(3.75), 
 s = slide()
 eyebrow(s, "", "What BloomShield is")
 h1(s, "A decision layer that sees the bloom before the intake does")
-text(s, M, Inches(1.72), Inches(11.2), Inches(0.5),
+text(s, M, Inches(1.68), Inches(11.2), Inches(0.52),
      "One buoy, one decision layer, and a human in the middle. The whole system, in four steps.",
      size=14.5, color=SOFT_INK, line_spacing=1.30)
 STEPS = [
@@ -291,19 +291,19 @@ STEPS = [
     ("03", "Predict", "A calibrated bloom-risk probability, with a ten-day median lead time", ACCENT),
     ("04", "Decide", "The operator sees the risk, the threshold and the evidence — then authorises", GREEN),
 ]
-_cw, _gap = Inches(2.68), Inches(0.30)
+_cw, _gap = Inches(2.64), Inches(0.32)
 for _i, (_num, _t, _body, _c) in enumerate(STEPS):
     _x = M + _i * (_cw + _gap)
     card(s, _x, Inches(2.34), _cw, Inches(2.32))
     rect(s, _x, Inches(2.34), _cw, Inches(0.05), fill=_c)
-    text(s, _x + Inches(0.20), Inches(2.54), Inches(0.6), Inches(0.3), _num, size=11, color=_c,
+    text(s, _x + Inches(0.22), Inches(2.54), Inches(0.6), Inches(0.3), _num, size=11, color=_c,
          font=MONO, bold=True, spacing=1.4)
-    text(s, _x + Inches(0.20), Inches(2.86), Inches(1.9), Inches(0.4), _t, size=17, color=INK,
+    text(s, _x + Inches(0.22), Inches(2.86), Inches(2.2), Inches(0.4), _t, size=16.5, color=INK,
          bold=True, font=SERIF)
-    text(s, _x + Inches(0.20), Inches(3.34), Inches(1.74), Inches(1.2), _body, size=11,
-         color=SOFT_INK, line_spacing=1.28)
+    text(s, _x + Inches(0.22), Inches(3.24), Inches(2.22), Inches(1.4), _body, size=10.5,
+         color=MUTED, line_spacing=1.32)
     if _i:
-        arrow(s, _x - Inches(0.245), Inches(3.32), Inches(0.22), LINE_STRONG)
+        arrow(s, _x - Inches(0.255), Inches(3.32), Inches(0.24), LINE_STRONG)
 card(s, M, Inches(4.90), CW, Inches(1.42), fill=SOFT)
 text(s, M + Inches(0.30), Inches(5.12), Inches(6.5), Inches(0.9),
      [[("The software decides nothing on its own. ", {"color": INK, "bold": True}),
@@ -323,7 +323,7 @@ footer(s)
 # ================================================================ 02 · 1 PROBLEM CONSIDERED
 s = slide()
 eyebrow(s, "1", "Problem considered")
-h1(s, "One bloom took 28% of a Saudi plant's daily production")
+h1(s, "One bloom took 28% of daily production from a Saudi plant")
 text(s, M, Inches(2.05), Inches(6.0), Inches(1.5),
      "In August 2021 a bloom in the Red Sea shut the Shuqaiq seawater reverse osmosis plant. "
      "Production was suspended and pumping to the Asir and Jazan regions was cut by 30%.",
@@ -344,6 +344,10 @@ stat(s, Inches(7.15), Inches(2.02), Inches(2.62), "28%", "of total daily product
      "SHUQAIQ, AUG 2021", color=ACCENT)
 stat(s, Inches(9.92), Inches(2.02), Inches(2.60), "30%", "cut in pumping to Asir and Jazan",
      "REGIONAL SUPPLY", color=AMBER)
+try:
+    s.shapes.add_picture(str(FIG / "problem_shuqaiq.png"), Inches(7.15), Inches(1.58),
+                         width=Inches(5.37))
+except: pass
 card(s, Inches(7.15), Inches(3.76), Inches(5.37), Inches(2.24))
 text(s, Inches(7.41), Inches(3.96), Inches(4.85), Inches(1.9),
      [[("Regionally it is not a one-off. ", {"color": INK, "bold": True}),
@@ -600,7 +604,7 @@ footer(s)
 s = slide()
 eyebrow(s, "6", "Plan")
 h1(s, "The 16-week schedule, module by module")
-fit_image(s, FIG / "deck_gantt_overview.png", M, Inches(1.80), CW, Inches(3.05))
+fit_image(s, FIG / "deck_gantt_overview.png", M, Inches(1.72), CW, Inches(3.12))
 PHASES = [
     ("Prototype", "built", "The fusion model, the validation protocol and the working operator "
      "dashboard", ACCENT),
