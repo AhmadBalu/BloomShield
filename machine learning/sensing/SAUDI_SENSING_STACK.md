@@ -47,12 +47,12 @@ TEP (Villacorte 2013) and LC-OCD biopolymers (Salinas Rodríguez / IHE Delft) le
 
 ## 3. The instrument stack — ideal / budget / free
 
-| # | Instrument | IDEAL (street est.) | BUDGET alternative | FREE? | Plant already has? |
+| # | Instrument | IDEAL (street est.) | BUDGET alternative | FREE? | At the plant? (UNVERIFIED — audit first) |
 |---|---|---|---|---|---|
 | 1 | **Chl-a fluorometer** (core signal) | Turner **Cyclops-6K** ~$6–7k (⚠️ Cyclops-7F discontinued Apr 2025); packaged TDH-CF-200 intake monitor ~$10–20k | Seapoint ~$3.8k; **DIY open-source builds: $59–150** (Park et al. 2023 / Leeuw & Boss 2013, 0.1 ppb functional resolution) | — | ❌ **No** (the gap BloomShield fills) |
-| 2 | Turbidity | inline ISO7027 ~$2–4k | cheap NTU logger $300–1.5k | — | ✅ **Yes** — piggyback via SCADA |
-| 3 | CTD/salinity | AML-3 ~$7–12k | **OpenCTD $370–600 build** (±0.1 °C, 1% salinity) | — | ✅ conductivity/T at intake |
-| 4 | pH + DO | Hach flow assembly $2–5k | — | — | ✅ mostly present |
+| 2 | Turbidity | inline ISO7027 ~$2–4k | cheap NTU logger $300–1.5k | — | ❓ **assumed, not confirmed** — likely via SCADA |
+| 3 | CTD/salinity | AML-3 ~$7–12k | **OpenCTD $370–600 build** (±0.1 °C, 1% salinity) | — | ❓ **assumed, not confirmed** |
+| 4 | pH + DO | Hach flow assembly $2–5k | — | — | ❓ **assumed, not confirmed** |
 | 5 | fDOM/CDOM | Cyclops-6K FDOM channel ~$7k | piggyback same body — near-free marginal | — | ❌ |
 | 6 | Offshore node | turnkey buoy $25–80k | **shore-cable mooring: $5–15k** (weighted line, 50–100 m offshore, plant power + SCADA) — the realistic Saudi choice | — | — |
 | 7 | Nutrients (precursor) | SUNA V2 nitrate $20–30k (ISEs <$2k exist but drift badly at 40 PSU — trend only); phosphate: no good cheap in-situ | **weekly lab sampling $20–75/sample ≈ $2.5–4k/yr** — cheaper than any analyzer, standard at SWCC/KAUST labs | ~ | ❌ |

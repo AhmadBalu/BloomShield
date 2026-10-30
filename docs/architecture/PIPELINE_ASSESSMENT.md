@@ -22,9 +22,10 @@ is Case-2 (turbid, CDOM-rich) water, the worst case for ocean colour.
 NOAA's Lake Erie HAB Tracker works). Not a detection product at plant scale.
 
 **1b. In-situ — the strong half, and the cheapest ask we have.**
-- **Turbidity and SDI are already instrumented at every SWRO plant.** Our data ask requires **no new
-  hardware** — only access to logs the plant already keeps. That is the wedge, and it is the single
-  most important sentence in this document.
+- **Turbidity and SDI are conventional at SWRO intakes — but we have NOT confirmed that any given
+  plant records them at the intake.** Treat this as a hypothesis to test in the free SCADA audit, not
+  as a fact to assert. **Where** a plant's records do include them, our data ask needs **no new
+  hardware** — only access to logs it keeps. That conditional is the wedge.
 - Caveat: turbidity also responds to sediment resuspension and storms, so it is not algae-specific.
   But it *is* the fouling-relevant signal — which is what the plant is actually buying protection
   from.
@@ -99,7 +100,7 @@ proven — the exact failure mode this project has documented and retracted befo
 
 | component | tier |
 |---|---|
-| turbidity / SDI at the intake | **already installed at every SWRO plant** — the ask is data, not hardware |
+| turbidity / SDI at the intake | **expected at most SWRO intakes, unconfirmed per site** — where present, the ask is data, not hardware |
 | fluorometer | commodity commercial sensor (In-Situ Aqua TROLL class) |
 | eDNA | **≈ $250/sample** metabarcoding package (CALeDNA 30-sample tier) |
 | IFCB | capital instrument, **price on application** (McLane Labs) |

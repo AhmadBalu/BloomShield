@@ -148,8 +148,8 @@ of truth for every number** (this doc set points to it rather than keeping a sec
 
 ## 4. The one-line v4 thesis
 
-> **BloomShield is a predict-then-decide system — it predicts the site's risk, consumes the forecast
-> the plant already has and decides which response, when, and at what confidence.**
+> **BloomShield is a predict-then-decide system — it predicts the site's risk, consumes any bloom
+> forecast the plant receives and decides which response, when, and at what confidence.**
 >
 > A bloom does not have to kill your membranes to cost you money. It costs you when the
 > response is **wrong for the species** — or arrives after the load. Saudi Arabia already

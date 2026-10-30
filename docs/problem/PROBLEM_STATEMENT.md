@@ -270,7 +270,7 @@ the species detected and the confidence it arrives**. Full specification:
 
 ## 4. The controller: a forecast alert and a risk-and-cost decision layer
 
-BloomShield adds two capabilities on top of the forecast and the hardware the plant already owns.
+BloomShield adds two capabilities on top of the plant's own instrumentation and any forecast it receives — both to be established in the site audit, not assumed here.
 Everything below is **software-only** — it moves a tap and a dose, nothing physical.
 
 ### 4.1 Forecast alert — lead time and probability

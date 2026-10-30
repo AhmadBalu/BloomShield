@@ -52,10 +52,13 @@ the plant's procurement reality. The rest of this document is the evidence for b
 
 ---
 
-## 1. WHAT SWCC / SWA ALREADY RUN
+## 1. WHAT BLOOM-RELEVANT PRETREATMENT IS DOCUMENTED AT GULF PLANTS
 
-The single most important fact for viability is that **the buyer already owns the equipment a bloom
-response needs**. We do not sell treatment; we would sequence treatment the plant already has.
+The viability argument rests on documented cases, not on an assumption about every buyer: **at the
+plants in the table below, the equipment a bloom response needs is built and documented** (grades A/B,
+named sources). We do not sell treatment; we would sequence a treatment stage that these plants
+operate. **Outside these documented cases this is unverified — do not generalise it to "the plant
+already has it."**
 
 ### 1.1 The installed pretreatment
 

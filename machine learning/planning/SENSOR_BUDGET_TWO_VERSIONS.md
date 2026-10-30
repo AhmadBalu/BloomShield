@@ -11,7 +11,7 @@
 | Item | What / model example | Cost (est.) | Why it's on this list |
 |---|---|---|---|
 | 1 | Intake chl-a fluorometer (Turner Cyclops-6K class, or Seapoint) | **$4,000–7,000** | THE core sensor: kills the distance tax; trains the model on the intake's own water |
-| 2 | Turbidity — already in plant SCADA (NWC spec) | **$0** (integration only) | Ground-truth link to pretreatment load |
+| 2 | Turbidity — **where the plant's SCADA exposes it** (unconfirmed; audit first) | **$0 if present**, else $300–1,500 logger | Ground-truth link to pretreatment load |
 | 3 | Shore-cable mooring line for the fluorometer 50–100 m offshore (weighted line + junction box + comms piggyback on plant SCADA) | **$5,000–10,000** | Deploy without a buoy; plant power/comms already there |
 | 4 | Antifouling: copper/UV wiper for the sensor face | **$1,000–2,000** | 40°C, 40 PSU, high-UV — without this the sensor dies in months |
 | 5 | Weekly lab sampling: TEP + microscopy species ID (SWCC/KAUST labs) | **$3,000–8,000 /yr** | Label upgrade — the only lever that fixes the proxy-label ceiling |

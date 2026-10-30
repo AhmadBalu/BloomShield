@@ -54,7 +54,7 @@ The workbook's `Feature_Dictionary` is the authoritative list. This file is the 
 - `lab_species.species` + `cells_per_L` — species counts are the label type where feature engineering
   paid (Tampa +0.040 AUC)
 - `intake_turb_NTU`, `sdi15`, `cip_event`, `coag_dose_mgL`, `production_m3`
-  *(the plant already logs these — the data ask needs no new hardware)*
+  *(if the plant's intake records expose these — to be confirmed in the SCADA audit; where they do, the data ask needs no new hardware)*
 
 ---
 

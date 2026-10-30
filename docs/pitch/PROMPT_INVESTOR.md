@@ -30,8 +30,8 @@ converts to recurring software, and an honest ceiling with a real exit path.**
 ## What BloomShield is (get this exactly right)
 
 BloomShield is a **forecast-aware adaptive pretreatment controller** — a **software decision
-layer** for seawater reverse-osmosis (SWRO) desalination plants. It sits **on top of** bloom
-forecasting the plant already has, and answers the two questions the forecast does not:
+layer** for seawater reverse-osmosis (SWRO) desalination plants. It sits **on top of** any bloom
+forecast the plant receives, and answers the two questions the forecast does not:
 
 1. **Act or wait?** A risk-and-cost decision layer that weighs the cost of a false alarm against
    the cost of being hit, and thresholds the forecast probability against them.
