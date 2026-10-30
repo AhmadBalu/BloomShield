@@ -103,10 +103,10 @@ open field question (maps to INDEX Q2, operator conversations).
    act/wait decision support at a desalination intake is empty *in what we could reach* — a
    negative finding, grade D, not a novelty claim). The competition for the decision layer is
    **operator judgement plus whatever internal SWCC/O&M procedures are not public (X)**.
-2. **We are formalising a judgement process that today runs on experience.** The plant side
-   already owns the levers (E41/E42: DAF + dual-media installed, DAF bypassed by default),
-   already knows the trigger data it trusts (SDI — D1, A), and already knows the severe-case
-   action set (E35, B). What is missing is the *when* — an explicit act/wait rule with the
+2. **We are formalising a judgement process that today runs on experience.** At the *documented*
+   plants the levers exist (E41/E42: DAF + dual-media installed, DAF bypassed by default) — this is
+   evidence about named plants, **not a claim about every Saudi plant**; the same applies to the
+   trigger data (SDI — D1, A) and the severe-case action set (E35, B). What is missing is the *when* — an explicit act/wait rule with the
    plant's own false-alarm and hit costs — and the *recall* — turning scattered fragments
    (G3) into one record (G5). That is exactly the modelled decision layer we sell
    (`p* = 1/(1+R)`, grade D, MODELLED — validity condition R ≥ 9 per ledger E38).

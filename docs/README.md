@@ -152,8 +152,9 @@ of truth for every number** (this doc set points to it rather than keeping a sec
 > forecast the plant receives and decides which response, when, and at what confidence.**
 >
 > A bloom does not have to kill your membranes to cost you money. It costs you when the
-> response is **wrong for the species** — or arrives after the load. Saudi Arabia already
-> forecasts blooms 24–72 h ahead and already owns the treatment hardware. We sell the
+> response is **wrong for the species** — or arrives after the load. Saudi Arabia already runs
+> regional bloom monitoring (E25/E26), and at the documented plants the bloom-relevant
+> pretreatment is built (E41/E42). We sell the
 > **decision**: which method, for *this* species, at what confidence and what cost — priced in
 > fouling-$, not in cells removed.
 
