@@ -44,8 +44,8 @@ plants. **Two layers, both ours:**
   and are free in this market. We do **not** claim day-level *event*-forecast skill — our own
   prediction is the measured **onset** model above; the satellite-only Gulf replication of that
   method was an honest **no-skill** (holdout AUC 0.545, below the 0.614 persistence baseline).
-- **We add no chemicals and nothing to the treatment path** — the plant already owns every piece of
-  treatment equipment. **We propose no physical TREATMENT device.**
+- **We add no chemicals and nothing to the treatment path** — the response stages are the plant's
+  existing documented set (E29–E35). **We propose no physical TREATMENT device.**
 - **P3 — water-quality sensing — is offered** (sensors for the customer's own buoy, or a complete
   buoy) for sites with **no monitoring network**, where the sensor enables the prediction layer.
   Sensing **measures**; it never treats. Never conflate the two.

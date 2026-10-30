@@ -288,7 +288,7 @@ step.
   installed.
 - **Adoptable on existing plants without new construction.** Every lever in the response set —
   subsurface intake, coagulation + DAF, coagulation + GMF, coagulation + UF/MF, containment — is
-  equipment the plant already owns or can design in itself (E29–E35). The controller sequences
+  drawn from the conventional documented set at Gulf plants, or can be designed in (E29–E35). The controller sequences
   what exists. A national programme can deploy software to operating plants at a speed no
   construction project can match.
 - **Local-content positive by construction.** An in-Kingdom software layer, hosted and maintained

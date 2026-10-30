@@ -44,8 +44,8 @@ forecast the plant receives, and answers the two questions the forecast does not
   first warning median **10 days** (range 2–30). The satellite-only Gulf replication of the same method was an honest
   **no-skill** (holdout AUC 0.545, below the 0.614 persistence baseline) — which is why the intake
   fluorometer is the load-bearing sensor.
-- **Not** hardware — the plant already owns every piece of equipment. **We propose no physical
-  treatment device — nothing to buy, nothing to build.**
+- **Not** hardware — the response stages are the conventional, documented plant set (E29–E35).
+  **We propose no physical treatment device — nothing to buy, nothing to build.**
 - **Core is software** (P0–P2; 85–90% gross margin), **plus an optional sensing line (P3)** — sensors for the customer's own buoy, or a complete buoy, for plants with no monitoring coverage. No chemicals, nothing in the treatment path.
 - **Never name or compare any physical treatment device or add-on technology.**
 **Prior art exists — name it, never deny it.** **SEAWATCH® (Fugro)** sells 7-day desalination

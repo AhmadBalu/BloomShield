@@ -87,7 +87,8 @@ What that means, stated without inflation:
    DAF, the bypass line, the flocculation and the coagulation already exist (Al-Zawrah, grade B; Ras Al
    Khair DAF+GMF, grade A). We would move a **tap** and a **dose** through software.
 3. **It reframes the sale honestly.** We are not selling a treatment and not selling a forecast. We are
-   selling a **timing-and-method decision** on equipment the plant already owns.
+   selling a **timing-and-method decision** on treatment stages the documented plants already
+   operate.
 
 **Honest limit on this section.** The Al-Zawrah bypass fact is from a **UAE** plant (FEWA), not a Saudi
 one — it is the best-documented instance of the operating pattern, not proof that every SWCC plant

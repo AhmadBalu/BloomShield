@@ -84,8 +84,8 @@ train — we propose no physical device:
 
 **Oxidative lysis (chlorination, copper, ferrate) is the rejected counterfactual** — the guide
 states that broken cells release AOM and that **the AOM matters more than the intact cells**. The
-plant already owns every lever the controller chooses among, which is why this is software rather
-than a hardware sale.
+levers the controller chooses among are conventional, documented plant stages (E29–E35), which is
+why this is software rather than a hardware sale.
 
 **The measured evidence — what we actually built and tested.** On California's own free public
 data we trained and validated a bloom-onset model (HistGradientBoosting on one pier's daily

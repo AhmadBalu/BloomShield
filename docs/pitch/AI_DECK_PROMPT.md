@@ -30,7 +30,8 @@ plants. **Two layers, both ours:**
   (holdout AUC 0.545, below the 0.614 persistence baseline) — which is why the intake fluorometer is
   the load-bearing sensor.
 - It is **not** a treatment device and adds **no chemicals and nothing to the treatment path**.
-- **Software is the core (P0–P2).** The plant already owns every piece of treatment equipment.
+- **Software is the core (P0–P2).** The treatment stages it sequences are the conventional
+  documented set (E29–E35) — not new equipment.
 - **P3 — water-quality sensing — is offered** (sensors for the customer's own buoy, or a complete
   buoy) for sites with **no monitoring network**, where the sensor is the enabling step for the
   prediction layer. The one hardware fence that still stands is: **we propose no physical
