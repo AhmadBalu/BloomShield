@@ -36,3 +36,11 @@ data/raw/global_sites/*.nc
 
 # Champion data bundle for download (not source)
 data/BloomShield_champion_data.zip
+
+# ---- credential env files: never commit ----
+# Any file matching *_env.sh may hold real credentials. Keep an .example.sh
+# variant with placeholder values for reference instead.
+*_env.sh
+!*_env.example.sh
+ncm_env.sh
+cmems_env.sh
