@@ -34,7 +34,7 @@
 | Component | What it is | Market range (USD) | SAR ≈ (×3.75) | Reference vendors |
 |---|---|---|---|---|
 | Multiparameter sonde | turbidity, DO, pH, salinity, temperature in one probe | $8,000 – 20,000 | 30k – 75k | YSI EXO2/EXO3s, In-Situ Aqua TROLL 600, Eureka Manta |
-| Chlorophyll-a optical sensor | biomass proxy — the bloom quantity signal | $3,000 – 8,000 | 11k – 30k | YSI EXO, Turner Cyclops-7 |
+| Chlorophyll-a optical sensor | biomass proxy — the bloom quantity signal | $3,000 – 8,000 | 11k – 30k | YSI EXO, In-Situ Aqua TROLL, Seapoint SCF — **⚠️ the Turner Cyclops-7F was discontinued 28 Apr 2025; do not order a Cyclops part number** |
 | Phycocyanin sensor | cyanobacteria-specific pigment | $3,000 – 8,000 | 11k – 30k | same platforms |
 | Buoy hull + solar + mooring + nav light | float, battery/solar, anchor chain | $10,000 – 35,000 | 38k – 130k | Fondriest/DataBuoy-class systems |
 | Telemetry + logger + cloud feed | GSM/satellite modem, logger, dashboard | $2,000 – 8,000 | 8k – 30k | Sutron, Campbell Scientific |
