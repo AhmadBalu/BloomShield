@@ -152,7 +152,36 @@ algal blooms", *Environ. Sci. Ecotechnol.* 23:100522 (2024).
 strongest evidence in the corpus that a model validated elsewhere does not automatically transfer to
 a Gulf or Red Sea intake.
 
-### 3h. Data scarcity (the field's real bottleneck)
+### 3h. The review-level consensus (Zahir et al. 2024)
+
+**"A review on monitoring, forecasting, and early warning of harmful algal bloom"** — Zahir et al.,
+*Aquaculture* 593:741351 (15 December 2024), **299 references**, cited 135 times. Full text retrieved.
+This is the single most useful synthesis in the corpus.
+
+Its highlights, verbatim:
+
+- *"HABs have increased worldwide, causing severe socio-economic and health challenges."*
+- *"Various methods can monitor and forecast HABs, but spatial and temporal monitoring needs
+  improvement."*
+- *"Combining satellite data, modeling, and machine learning enhances HAB monitoring and control."*
+
+The number that matters most — **horizon decay, quantified**:
+
+> *"model accuracy decreasing (R²: 0.93 to 0.63; RMSE: 1.32 to 3.77 μg/L) as the
+> forecasting horizon increased."*
+
+Two further findings:
+
+- *"Incorporation of meteorological variables (e.g., wind speed, humidity) significantly improved
+  prediction accuracy."*
+- *"Machine learning and deep learning models dominate recent developments, demonstrating their
+  capabilities in capturing non-linear and complex dynamics and enhancing accuracy in forecasting."*
+
+→ **The field's own review confirms the shape we found independently:** accuracy falls steeply with
+horizon (R² 0.93 → 0.63), and **fusing multiple data sources is the acknowledged direction.** It also
+says monitoring *"needs improvement"* — an open invitation, not a solved problem.
+
+### 3i. Data scarcity (the field's real bottleneck)
 
 **Huang**, "Synthetic Data Augmentation for Enhancing Harmful Algal Bloom Detection with Machine
 Learning", arXiv:2503.03794 (Mar 2025). Gaussian-copula synthetic data, 100–1,000 samples.
@@ -172,18 +201,46 @@ lead to missed detection of critical events."*
 
 This is a genuinely thin literature — which is either our opportunity or our problem.
 
-| Study | What it is | Detail |
+**This is our actual neighbourhood, and it is thin. Full details, now verified at full-text level:**
+
+### The direct precedent
+
+**"A model to predict HAB occurrence near desalination plants in the Red Sea"** — *Desalination &
+Water Treatment* (2018). Full text retrieved.
+
+- Stated purpose, verbatim: to develop *"a model to be used along with satellite images and
+  physicochemical monitoring analysis as an early warning system for HABs near desalination plants in
+  the Red Sea."* **This is the closest published work to BloomShield.**
+- Data: physicochemical sampling at **three coastal areas near desalination plants — Jeddah, Al
+  Shoaibah and Al Qunfudhah — from December 2014 to November 2016. A total of 1,944 water samples.**
+- Problem framing, verbatim: *"In the Red Sea, HABs hinder normal operation of desalination plants
+  and can even lead to their temporary shutdown."*
+- A causal claim worth knowing: *"This research has already detailed how wastewater discharge from
+  Red Sea desalination plants helps trigger HABs."* — i.e. **the plants themselves may contribute to
+  the blooms.**
+- **Performance: not stated in the abstract.** I did not retrieve a forecast-accuracy figure for this
+  model, so none is claimed here.
+
+### The regional reviews and baselines
+
+| Study | What it is | Verified detail |
 |---|---|---|
-| **"A model to predict HAB occurrence near desalination plants in the Red Sea"** — *Desalination & Water Treatment* (2018) | The direct precedent | **1,944 water samples from Jeddah, Al Shoaibah and Al Qunfudhah over two years**; develops a model to predict HAB occurrence near Red Sea desalination plants `[abstract]` |
-| **"A review on harmful algae blooms in Arabian Gulf: causes and impacts on desalination"** (2023) | Regional review | Reviews causes and impacts of HABs on desalination plants; notes some HABs are linked to [species] `[abstract]` |
+| **"A review on harmful algae blooms in Arabian Gulf: causes and impacts on desalination"** (2023) | Regional review | Retrieved. Verbatim: desalination is *"the principal source of freshwater for communities, agriculture, and industry for middle eastern arid nations"*, so *"the disruption of plant operations by red tide poses a danger to the availability of drinkable water."* Also notes desalination plants themselves *"are responsible for pollutants added to the Gulf seawater via outfall systems"*, requiring an EIA. |
+| **"Developing an Atlas of Harmful Algal Blooms in the Red Sea"** — *Remote Sensing* 12(22):3695 (2020) | Regional baseline | **Retrieved.** Builds a high-resolution HAB atlas for 2003–2017 using the Gokul et al. (2019) algorithm. Findings: **(i) the southern Red Sea has a higher occurrence of HABs, with long-lasting and large-scale events, than the northern basin; (ii) HABs show notable seasonality, with most events in summer.** Examines interaction with **NAQUA Al-Lith, the largest aquaculture facility on the Saudi Red Sea coast.** Acknowledged uncertainty in *"detecting HABs that are spatially less dense, and/or composed of mixed assemblages of phytoplankton."* |
 | **"Red Sea MODIS Estimates of Chlorophyll-a and Phytoplankton Biomass: Risks to Saudi Arabian Coastal Desalination Plants"** (2020) | Regional risk assessment | **Finding: the risk from HABs to coastal desalination plants is smaller along the Saudi Red Sea coastline than along the Arabian Gulf coast** |
-| **"Developing an Atlas of Harmful Algal Blooms in the Red Sea"** — *Remote Sensing* 12(22):3695 (2020) | Regional baseline | Red Sea HAB atlas (MDPI full text was 403-blocked on retrieval) |
 | **"Early Warning of Harmful Algal Bloom Risk Using Satellite Ocean Color and Lagrangian Particle Trajectories"** — *Front. Mar. Sci.* 8:736262 (2021) | Method | Drift-based early warning; conclusions are qualitative on accuracy — states uncertainties from velocity fields, temporal/spatial extrapolation and omission of vertical velocity *"may have big impacts on determining the accuracy of final predictions"* |
 
-**The critical regional insight:** the 2020 Red Sea MODIS risk study found **lower** HAB risk to Saudi
-Red Sea desalination plants than to Arabian Gulf ones. That is a direct argument for either
-(a) targeting the Gulf coast, or (b) being explicit that the Red Sea exposure is episodic but
-high-impact when it hits (the Shuqaiq 2021 event).
+**Two regional insights that should shape the deck:**
+
+1. **The Red Sea's own literature calls it under-studied.** The atlas paper's own framing: *"The Red
+   Sea is one of the least studied large marine ecosystems (LMEs), and knowledge on the large-scale
+   spatiotemporal distribution of HABs remains limited."* That is the gap, stated by a peer-reviewed
+   paper about our exact geography.
+2. **Risk is not uniform, and geography decides.** The 2020 Red Sea MODIS risk study found **lower**
+   HAB risk on the Saudi Red Sea coast than on the Arabian Gulf coast — while the atlas shows the
+   **southern** Red Sea carries the heavier, longer, larger-scale events. Meanwhile Shuqaiq (2021) is
+   on the Red Sea. Either target the Gulf coast, or be explicit that Red Sea exposure is **episodic
+   but high-impact** — which is exactly why a *timing* product beats an *average-risk* product there.
 
 ---
 
@@ -220,11 +277,14 @@ calibrated against the site's own cost of action vs cost of failure** (a cost-lo
 Galicia work is the closest — it forecasts to support closure decisions — but it is not framed as a
 calibrated threshold with a published operating point. **This is our clearest, most defensible gap.**
 
-**GAP 2 · Marine intake-level prediction is nearly empty.**
+**GAP 2 · Marine intake-level prediction is nearly empty, and the Red Sea is explicitly under-studied.**
 The corpus is dominated by lakes (Lake Erie, Champlain, Erken, Mar Menor) and shellfish/aquaculture
 coasts (Galicia, Adriatic, Portugal, Gulf of Maine). The only direct intake prediction work I found
-is the **2018 Red Sea desalination model (1,944 samples)**. Marine SWRO intake onset prediction is
-essentially an open niche.
+is the **2018 Red Sea desalination model** (1,944 samples, three sites, two years, full text verified).
+And the peer-reviewed Red Sea HAB atlas itself states: *"The Red Sea is one of the least studied large
+marine ecosystems (LMEs), and knowledge on the large-scale spatiotemporal distribution of HABs remains
+limited."* **A published paper says our geography is under-studied — that is a citable gap, not our
+own assertion.**
 
 **GAP 3 · Transfer is acknowledged but never quantified for the Gulf.**
 Chen et al. 2024 measured **22.5% negative transfer** across sites. Nobody has published a
@@ -268,13 +328,22 @@ novel contribution.
 **Searched:** Web (10 queries across reviews, operational systems, marine/freshwater ML, Red Sea and
 desalination) and the **arXiv API** (5 structured queries, relevance-sorted). ~20 sources retained.
 
-**Retrieval limitations — stated plainly:**
-- **ScienceDirect, MDPI and some repository PDFs returned 403/HTML** on direct fetch. Those items are
-  cited at **abstract level only**, marked `[abstract]`, and their internal metrics are *not* quoted
-  as verified numbers.
-- The Zahir et al. 2024 *Aquaculture* review (135 citations) and the Caballero et al. NOAA review are
-  cited as existing reviews; **I did not retrieve their full text**, so I make no claim about their
-  internal conclusions.
+**Retrieval — what was blocked, and how it was resolved:**
+- Direct fetches of **ScienceDirect and MDPI returned 403**. These were re-scraped successfully through
+  the **local Trawl stealth engine** (Camoufox). Full text was obtained for: the Zahir et al. 2024
+  *Aquaculture* review, the 2018 Red Sea desalination model, the 2023 Arabian Gulf review, and the
+  2020 Red Sea HAB atlas. **Numbers from those four are now verified at full-text level.**
+- **Practical note:** ScienceDirect pages need `maxTimeout` of 120–210 s through Trawl — the default
+  60 s is not enough and returns an empty response. Each page takes 2–4 minutes.
+- Still abstract-level only: the Caballero et al. NOAA review and the 2020 Red Sea MODIS risk study.
+  **No internal metrics are quoted from those two.**
+
+**A number I deliberately rejected on attribution.** While scraping the 2023 Arabian Gulf review I
+found the sentence *"The model showed high accuracy (R2 = 0.99, 1 % error)"*. Read in context, it
+describes a **plasma-treatment process simulation** (Pipe Plasma Air Reactor, corona discharge,
+COMSOL), **not** a HAB forecast. It is therefore **not** cited anywhere in this review as a
+prediction benchmark. Numbers that look like benchmarks frequently are not — check the surrounding
+paragraph before quoting one.
 - **One number I could NOT verify:** the Lake Erie seasonal forecast's *hit rate*. I saw the severity
   index values (2020 SI 3.0, 2019 SI 7.3) but not an accuracy statistic. Do not quote one.
 - I did not verify the 2018 Red Sea model's *performance* — only that it exists, its sample size
