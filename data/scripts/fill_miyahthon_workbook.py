@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Fill slide 7 (احتياجات المشروع) of the MiyahThon bootcamp workbook.
+"""Fill slides 6 and 7 of the MiyahThon bootcamp workbook.
+
+Slide 6 — خارطة الطريق (5 phases: name / goal / need / expected output)
+Slide 7 — احتياجات المشروع (7-row needs table)
 
 Rebuilds from the pristine template every run:
     docs/templates/19 - BloomShield.pptx  ->  docs/Miyahthon/19 - BloomShield.pptx
 
-Only slide 7 is touched. Cell text is written into the existing first run so the
+No other slide is touched. Text is written into the existing first run so the
 template's font, size, alignment and RTL bidi are preserved. Values are kept
-either fully Arabic or fully Latin per cell (never mixed) to avoid bidi reordering.
+either fully Arabic or fully Latin per cell (never mixed): a Latin token inside an
+RTL string reorders, and a leading digit jumps to the end of the line.
 """
 import pathlib
 import sys
@@ -17,11 +21,26 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "docs/templates/19 - BloomShield.pptx"
 OUT = ROOT / "docs/Miyahthon/19 - BloomShield.pptx"
 
-# --- slide 7 content ---------------------------------------------------------
+# --- slide 6: the five phases ------------------------------------------------
+# Boxes are 2.0in x 0.26in at 12pt with shrink-to-fit, so each value stays short
+# (~25 chars) to remain legible. Columns run right-to-left: phase 1 rightmost.
+PHASES = [
+    # (ids: phase name, الهدف, الاحتياج, المخرج المتوقع), (values...)
+    ((63, 66, 68, 70), ("تثبيت النطاق والبيانات", "قفل النطاق وفتح البيانات",
+                        "حساب الأرصاد ورد المحطة", "طلب بيانات رسمي")),
+    ((53, 56, 58, 60), ("خط أنابيب قابل للتكرار", "إعادة الإنتاج بخط أساس",
+                        "بيانات الأرصاد والسجلات", "دقة مع فاصل ثقة")),
+    ((43, 46, 48, 50), ("طبقة القرار والتكلفة", "تحويل الاحتمال إلى قرار",
+                        "تكلفة الإنذار والخسارة", "عتبة القرار ومحاكاة")),
+    ((33, 36, 38, 40), ("جاهزية التجربة الميدانية", "لوحة تعمل على سجل محطة",
+                        "سجلات المحطة ومهندس", "لوحة تجريبية جاهزة")),
+    ((23, 26, 28, 30), ("التسليم والعرض النهائي", "تقديم نتيجة مقاسة",
+                        "مراجعة المرشد والعرض", "عرض وتقرير أثر")),
+]
+
+# --- slide 7: the needs table ------------------------------------------------
 # columns, RTL reading order: الفئة | الاحتياج | الكمية أو المواصفات | المصدر | موعد الاحتياج | الحالة
-# shape ids per row, in that same order (verified from the template dump)
 ROWS = [
-    # (shape ids: category, need, spec, source, due, status)
     ((17, 15, 14, 13, 12, 11),
      ("بيانات", "عوامات رصد جودة المياه", "وصول لسجلات العوامات الساحلية", "NCEC", "20 نوفمبر", "قيد الطلب")),
     ((25, 23, 22, 21, 20, 19),
@@ -38,6 +57,8 @@ ROWS = [
      ("خبرات", "مهندس تشغيل تحلية", "مراجعة 4 ساعات أسبوعياً", "محطة رابغ", "20 نوفمبر", "قيد التنسيق")),
 ]
 
+PLACEHOLDERS = {"--", "---"}
+
 
 def set_text(shape, value):
     """Write into the first run so font/size/colour/bidi survive; blank the rest."""
@@ -48,53 +69,55 @@ def set_text(shape, value):
     para.runs[0].text = value
     for extra in para.runs[1:]:
         extra.text = ""
-    # drop any additional paragraphs that were just placeholders
     for p in tf.paragraphs[1:]:
         for r in p.runs:
             r.text = ""
+
+
+def fill(slide, groups):
+    by_id = {sh.shape_id: sh for sh in slide.shapes}
+    n = 0
+    for ids, values in groups:
+        for sid, val in zip(ids, values):
+            sh = by_id.get(sid)
+            if sh is None:
+                sys.exit(f"shape id {sid} not found")
+            set_text(sh, val)
+            n += 1
+    return n
+
+
+def verify(path):
+    prs = Presentation(str(path))
+    problems = []
+    for slide_no, groups in ((6, PHASES), (7, ROWS)):
+        slide = prs.slides[slide_no - 1]
+        by_id = {sh.shape_id: sh for sh in slide.shapes}
+        for ids, values in groups:
+            for sid, val in zip(ids, values):
+                got = by_id[sid].text_frame.text.strip()
+                if got != val:
+                    problems.append(f"slide {slide_no} id {sid}: expected {val!r} got {got!r}")
+        for sh in slide.shapes:
+            if sh.has_text_frame and sh.text_frame.text.strip() in PLACEHOLDERS:
+                problems.append(f"slide {slide_no} leftover id={sh.shape_id}")
+    return problems
 
 
 def main():
     if not SRC.exists():
         sys.exit(f"template missing: {SRC}")
     prs = Presentation(str(SRC))
-    slide = prs.slides[6]  # slide 7, 1-based
-    by_id = {sh.shape_id: sh for sh in slide.shapes}
-
-    filled = 0
-    for ids, values in ROWS:
-        for sid, val in zip(ids, values):
-            sh = by_id.get(sid)
-            if sh is None:
-                sys.exit(f"shape id {sid} not found on slide 7")
-            set_text(sh, val)
-            filled += 1
-
+    total = fill(prs.slides[5], PHASES) + fill(prs.slides[6], ROWS)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(OUT))
-    print(f"wrote {OUT} ({filled} cells)")
+    print(f"wrote {OUT} ({total} fields)")
 
-    # --- verify against the SAVED file, not the in-memory objects -------------
-    chk = Presentation(str(OUT))
-    s7 = chk.slides[6]
-    chk_by_id = {sh.shape_id: sh for sh in s7.shapes}
-    problems = []
-    for ids, values in ROWS:
-        for sid, val in zip(ids, values):
-            got = chk_by_id[sid].text_frame.text.strip()
-            if got != val:
-                problems.append(f"id {sid}: expected {val!r} got {got!r}")
-    leftovers = [
-        (sh.shape_id, sh.text_frame.text.strip())
-        for sh in s7.shapes
-        if sh.has_text_frame and sh.text_frame.text.strip() in {"--", "---"}
-    ]
-    print(f"verify: mismatches={len(problems)} leftover placeholders={len(leftovers)}")
+    problems = verify(OUT)
+    print(f"verify: {len(problems)} problem(s)")
     for p in problems:
-        print("  MISMATCH", p)
-    for sid, txt in leftovers:
-        print(f"  LEFTOVER id={sid} {txt!r}")
-    if problems or leftovers:
+        print("  ", p)
+    if problems:
         sys.exit(1)
     print("OK")
 
