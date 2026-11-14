@@ -1,13 +1,17 @@
-# The case for BloomShield — ten documented failures and the one thing every plant is missing
+# The case for BloomShield — documented failures, and the one thing every plant is missing
 
 **Prepared:** 30 October 2026
 **Purpose:** the evidence base for the problem slide. Every incident here is real and sourced.
 **Rule:** the *framing* in this document is deliberately forceful. The *numbers* are not — each carries
-a grade, and §8 lists the figures that must never reach a slide.
+a grade, and §10 lists the figures that must never reach a slide.
 
-**Grading** (carried from `docs/research/EVIDENCE_LEDGER.md`):
+**Grading** (from `docs/research/EVIDENCE_LEDGER.md`):
 **A** = peer-reviewed or primary, verified · **B** = credible institutional / trade / news, verified ·
 **C** = secondary, plausible but unverified · **X** = never quote as fact
+
+> **Answer to "this happens once a decade, so why pay for it?"** — see §4. Measured on a Gulf box over
+> 28 years: **about 3.1 bloom events per year, every year, all of them between November and April.**
+> Not decadal. Seasonal.
 
 ---
 
@@ -18,12 +22,13 @@ moment the plant has to **choose between producing water and protecting the plan
 is made today from a chlorine reading and a hunch. In August 2021 the Shuqaiq plant on the Saudi Red
 Sea suspended RO production and cut pumping to Asir and Jazan by 30% because of a bloom. In 2008–09 a
 single dinoflagellate species shut desalination capacity across the Arabian Gulf for weeks to months.
-Every plant in every one of those cases had the **equipment** to respond. None of them had the
-**timing**.
+**In August 2023 a marine heatwave on that same Saudi Red Sea coast killed close to a thousand fish
+along 60 km of shoreline.** Every plant in every one of those cases had the **equipment** to respond.
+None of them had the **timing**.
 
 ---
 
-## 2. Ten documented cases
+## 2. Ten documented cases — 2008 to 2021
 
 ### Case 1 — The Arabian Gulf, 2008–09: the event that changed the industry's equipment
 
@@ -34,9 +39,9 @@ Every plant in every one of those cases had the **equipment** to respond. None o
   The 2022 *Desalination* review records the sector response: *"the increasing trend in the operation
   of dissolved air flotation and ultrafiltration systems since severe HABs in the Middle East from 2008
   to 2009."*
-- **Sources:** Richlen et al. 2010, *Harmful Algae* (**A**); Springer *Estuaries and Coasts* 2013 on the
-  Omani bloom (**A**); *Desalination* 2022 historical review (**A**); The National, Feb 2010, "eight
-  months from August 2008 … water desalination plants incurred large losses" (**B**).
+- **Sources:** Richlen et al. 2010, *Harmful Algae* (**A**); *Estuaries and Coasts* 2013 on the Omani
+  bloom (**A**); *Desalination* 2022 historical review (**A**); The National, Feb 2010, "eight months
+  from August 2008 … water desalination plants incurred large losses" (**B**).
 - **What was missing:** no plant knew the bloom was arriving until it was at the intake.
 
 ### Case 2 — Fujairah, November 2008: a brand-new plant shut by a bloom
@@ -81,7 +86,7 @@ Every plant in every one of those cases had the **equipment** to respond. None o
   levels in Cockburn Sound**.
 - **Source:** ABC News, 18 April 2008 (**B**).
 - **Why it is in this list:** nobody labelled it a red tide. The plant was throttled by a **water-quality
-  event it did not forecast** — which is exactly the class of failure the industry does not count.
+  event it did not forecast** — exactly the class of failure the industry does not count.
 
 ### Case 7 — Kuwait, Shuwaikh SWRO: the counter-example, and what it proves
 
@@ -101,13 +106,13 @@ Every plant in every one of those cases had the **equipment** to respond. None o
 - **Source:** Neumann et al., IDRA World Congress 2024, Abu Dhabi (DuPont; Sohar and Jamnagar pilots)
   (**B** — named sites and raw data, vendor-authored).
 - **What it proves:** the equipment works **when it is configured for the bloom**. The difference between
-  the working train and the collapsed one was **0.5 mg/L of coagulant applied in time**.
+  the working train and the collapsed one was **0.5 mg/L of coagulant, applied in time**.
 
 ### Case 9 — Tampa Bay, Florida, 2018: a $2.7 billion regional bill, and a forecast that does not exist
 
 - **What happened:** a *Karenia brevis* red tide ran through 2018. NOAA puts the **total economic impact
-  at $2.7 billion** — tourism, fisheries, cleanup, health. *(That is a regional economy figure, NOT a
-  desalination cost. Do not present it as a plant number.)*
+  at $2.7 billion** — tourism, fisheries, cleanup, health. *(A regional economy figure, NOT a desalination
+  cost. Do not present it as a plant number.)*
 - **Source:** NOAA National Centers for Coastal Ocean Science (**A**).
 - **And the technical finding, which is ours:** satellite chlorophyll versus *K. brevis* cell counts at
   Tampa Bay, 1,515 matched days, 157 bloom days — box-mean chlorophyll **AUC 0.651**; lagged to a
@@ -127,7 +132,73 @@ Every plant in every one of those cases had the **equipment** to respond. None o
 
 ---
 
-## 3. The pattern across all ten
+## 3. The last three years — this is not history
+
+The cases above span 2008–2021, and someone will say *"that was a decade ago."* Here is the counter, and
+all of it is recent.
+
+### Case 11 — Saudi Red Sea, late August 2023: a mass fish kill on our own coastline
+
+- **What happened:** an **intense marine heatwave** coincided with a mass fish-kill event on the **Saudi
+  Arabian coast of the central Red Sea**. **Close to 1,000 fish washed ashore along a 60-kilometre
+  stretch north of Thuwal.**
+- **Source:** Tietbohl et al. 2025, *Science of the Total Environment* (**A**, peer-reviewed, recent);
+  King Abdullah University of Science and Technology release (**B**).
+- **Why it is the most important case on this list:** same sea, same coast, 2023 — and the trigger was a
+  **marine heatwave**, now a recurring summer condition rather than a freak. It turns "that happens in
+  the Gulf" into a local statement.
+
+### Case 12 — Kuwait, May 2025: the environmental authority blames a bloom
+
+- **What happened:** Kuwait's **Environment Public Authority (EPA)** attributed fish deaths along parts
+  of the Kuwaiti coast to a **phytoplankton bloom**, and linked the **increase** in red tide and fish
+  deaths to **rising sea surface temperatures**.
+- **Source:** Times Kuwait, 9 May 2025 (**B**); Kuwait Local, 11 May 2025 (**B**).
+- **Why it matters:** a national regulator, in 2025, on a desalination-dependent coastline, stating that
+  bloom frequency is **increasing** — not that it is a rare event.
+
+### Case 13 — Florida, 2024–2025: it happens every single year
+
+- **What happened:** in the week of 8 November 2024, *K. brevis* was detected in **56 samples** along
+  Florida's Gulf Coast at bloom concentrations above **100,000 cells/L**. In **February 2025** a swath of
+  red tide ran from Tampa Bay to Key West. Florida's FWC issues **weekly** red-tide status bulletins —
+  a standing programme, because the bloom recurs annually.
+- **Source:** Florida FWC Red Tide Status bulletins (**A**, government); WGCU / WUSF, 2 February 2025
+  (**B**); FWC 2025 preliminary manatee mortality report (**A**).
+- **Why it matters:** in a comparable warm-coast setting this is an **annual operating condition** — not
+  a tail risk to insure against, but a season to manage.
+
+---
+
+## 4. Frequency: seasonal, not decadal
+
+**Our own measurement** — Copernicus L3 multi-sensor daily chlorophyll, Fujairah box (56.8–57.6°E,
+24.8–25.6°N), **1998-01-01 → 2026-10-03**:
+
+| Measure | Value |
+|---|---|
+| Valid days | **6,714 of 10,503** (63.9% coverage) |
+| Bloom days above 5 µg/L | **2.84%** of observed days |
+| Events per year | **≈ 3.13** |
+| Median event length | 1 day |
+| Seasonal window | **Every bloom day falls in November–April.** May–October records zero |
+| Record single-pixel maximum | 63.1 µg/L (6 March 2003) |
+
+**The honest frequency statement: roughly three events a year, every year, confined to a six-month
+season — not one event a decade.**
+
+This is also the economic argument for a forecast rather than a permanent switch. **You cannot run DAF,
+coagulation and elevated CIP for six months a year "just in case" — that costs more than the event.**
+You need to know *which weeks in the season*, and that is exactly what a forecast provides and a
+chlorine reading does not.
+
+The literature agrees on direction: HABs are *"predicted to grow in recurrence and distribution"*
+(*Desalination* review, 2022, **A**), and the sector's historical review names *"intelligent monitoring
+and prediction of HABs"* as the stated next step (**A**).
+
+---
+
+## 5. The pattern across all thirteen
 
 | | What the plant had | What it lacked |
 |---|---|---|
@@ -136,8 +207,9 @@ Every plant in every one of those cases had the **equipment** to respond. None o
 | 6 | Standard intake screening | Any forecast of water-quality deterioration |
 | 7 | Pretreatment **run in bloom mode** | A reason to switch it on early — and it worked |
 | 8 | UF, coagulation, DAF | The trigger to dose 0.5 mg/L **before** the bloom |
-| 9 | Monitoring | A predictive signal that survives cloud cover |
+| 9, 13 | Monitoring | A predictive signal that survives cloud cover |
 | 10 | Everything money can buy | A forecast |
+| 11, 12 | Coastal monitoring | Any link between a heatwave and the intake |
 
 **Every failure above is a timing failure.** Not one of them is an equipment failure. That is the single
 most important sentence in this document, and it is what makes BloomShield a software product rather
@@ -145,7 +217,7 @@ than another capital line item.
 
 ---
 
-## 4. What a desalination plant already has
+## 6. What a desalination plant already has
 
 This is the installed base we are selling *into*, not replacing:
 
@@ -170,23 +242,22 @@ throw them.**
 
 ---
 
-## 5. What all that equipment cannot do
+## 7. What all that equipment cannot do
 
-1. **It cannot see the bloom coming.** A chlorophyll value at the intake is a measurement of *now*.
+1. **It cannot see the bloom coming.** A chlorophyll value at the intake measures *now*.
 2. **It cannot tell you whether to spend.** DAF, coagulation and CIP all cost money per hour of
-   operation. Running them "just in case" all season is its own loss.
-3. **It cannot resolve the trade-off.** Every bloom response has a cost of action *and* a cost of
-   inaction, and the two are not symmetric — a false alarm spends chemicals; a miss spends the day's
-   production.
-4. **It cannot be switched fast enough by hand.** The Al-Zawrah design exists precisely because the
-   switch is slow and expensive to get wrong.
+   operation. Running them "just in case" for a six-month season is its own loss.
+3. **It cannot resolve the trade-off.** Every response has a cost of action *and* a cost of inaction,
+   and they are not symmetric — a false alarm spends chemicals; a miss spends the day's production.
+4. **It cannot be switched fast enough by hand.** The Al-Zawrah bypass design exists precisely because
+   the switch is slow and expensive to get wrong.
 5. **It cannot use the satellite.** Our own measurements: Gulf satellite-only onset **AUC 0.545 against a
    0.614 persistence baseline** — worse than assuming tomorrow looks like today. Tampa Bay, 7-day
-   lagged: **0.584** with **21%** pixel validity.
+   lagged: **0.584**, with **21%** pixel validity.
 
 ---
 
-## 6. What BloomShield adds
+## 8. What BloomShield adds
 
 **A probability, a price, and a recommendation — one layer above the blender, not in the treatment path.**
 
@@ -207,10 +278,10 @@ operator decides; the plant SOP governs.
 
 ---
 
-## 7. Where the money actually is
+## 9. Where the money actually is
 
-The honest cost stack during a moderate bloom at a 100,000 m³/day plant (modelled, not measured at any
-named plant — label it as modelled):
+Modelled cost stack during a moderate bloom at a 100,000 m³/day plant (not measured at a named plant —
+label it modelled):
 
 | Cost item | Share | Addressable? |
 |---|---|---|
@@ -220,56 +291,65 @@ named plant — label it as modelled):
 | Energy penalty | ~2% | Marginal |
 
 **The addressable core is the CIP count and the response timing — roughly half the bill.** That is what
-a forecast can actually move, and it is why the product is priced against avoided response cost rather
-than against the whole event.
+a forecast can move, and it is why the product is priced against avoided response cost rather than
+against the whole event.
 
 ---
 
-## 8. Numbers you must NOT use
+## 10. Numbers you must NOT use
 
 These circulate widely and are tempting. They are unverified or mis-scoped.
 
-- ❌ **"$100,000–270,000 per avoided shutdown day"** — our own ledger grades this **X**. Never quote
-  until it is sourced per plant.
-- ❌ **"70+ plants offline, >$200,000 per plant per day, emergency water imports"** for 2008–09 — this is
-  **grade C, from a secondary enthusiast source**, not a government record. May be described as
-  *"reports circulated"* in speech; **must not appear on a slide**.
-- ❌ **The $2.7 billion Tampa Bay figure is a regional economy impact**, not a desalination cost. Say
-  "regional" or do not say it.
-- ❌ **No Saudi accuracy number exists.** Do not imply 0.899 is Saudi. It is California, public pier data.
-- ❌ **Do not say "already in the plant."** We have verified named plants' *designs* (Ras Al Khair, Al-Zawrah,
-  Ghallilah); we have not verified any plant's instrumentation.
+- ❌ **"$100,000–270,000 per avoided shutdown day"** — graded **X** in our ledger. Never quote until
+  sourced per plant.
+- ❌ **"70+ plants offline, >$200,000 per plant per day, emergency water imports"** for 2008–09 — **grade
+  C**, from a secondary enthusiast source, not a government record. Sayable as *"reports circulated"* in
+  speech; **must not appear on a slide**.
+- ❌ **The $2.7 billion Tampa Bay figure is a regional economy impact**, not a desalination cost.
+- ❌ **No Saudi accuracy number exists.** 0.899 is California, public pier data — never imply otherwise.
+- ❌ **Do not say "already in the plant."** We have verified named plants' *designs* (Ras Al Khair,
+  Al-Zawrah, Ghallilah); we have not verified any plant's instrumentation.
+- ❌ **Do not convert the 2.84% bloom-day share into a SAR figure** by multiplying it with an event cost.
+  It is a frequency, not a loss.
 
 ---
 
-## 9. Source table
+## 11. Source table
 
-| # | Event | Key figure | Source | Grade |
-|---|---|---|---|---|
-| 1 | Arabian Gulf 2008–09 | weeks–months of shutdowns; >650 t fish | Richlen et al. 2010 *Harmful Algae*; *Desalination* 2022 review | **A** |
-| 2 | Fujairah, Nov 2008 | plant shut when red tide arrived | Gulf News 17 Nov 2008 | **B** |
-| 3 | Ras Al Khaimah, Mar 2009 | plant sealed off; DAF later designed in | trade press 2009; WaterWorld/Aquatech | **B** / **A/B** |
-| 4 | **Shuqaiq, Aug 2021** | **28% of daily production lost; pumping cut 30%** | *Desal. Water Treat.* 252 (2022) | **A** |
-| 5 | Sea of Oman 2008–09 | basin-scale bloom, satellite-tracked | *Estuaries and Coasts* 2013 | **A** |
-| 6 | Perth/Kwinana, Apr 2008 | output slashed on low oxygen | ABC News 18 Apr 2008 | **B** |
-| 7 | Kuwait Shuwaikh | avoided shutdown via pretreatment | WaterWorld 13 Nov 2012 | **B/C** |
-| 8 | Sohar + Jamnagar pilots | UF non-sustainable; 0.5 mg/L Fe restored permeability | Neumann et al., IDRA WC 2024 | **B** |
-| 9 | Tampa Bay 2018 | $2.7 B regional; sat AUC 0.651 → 0.584 at 7 d | NOAA NCCOS; our computation | **A** / **D** |
-| 10 | Carlsbad | plant funding bloom research with LBNL | Poseidon/Carlsbad release; USC Caron lab | **B** / **A** |
+| # | Event | Year | Key figure | Source | Grade |
+|---|---|---|---|---|---|
+| 1 | Arabian Gulf | 2008–09 | weeks–months of shutdowns; >650 t fish | Richlen 2010 *Harmful Algae*; *Desalination* 2022 | **A** |
+| 2 | Fujairah | Nov 2008 | new plant shut on red-tide arrival | Gulf News, 17 Nov 2008 | **B** |
+| 3 | Ras Al Khaimah | Mar 2009 | plant sealed off; DAF later designed in | trade press 2009; WaterWorld/Aquatech | **B** / **A/B** |
+| 4 | **Shuqaiq (Saudi)** | **Aug 2021** | **28% of daily production lost; pumping cut 30%** | *Desal. Water Treat.* 252 (2022) | **A** |
+| 5 | Sea of Oman | 2008–09 | basin-scale bloom, satellite-tracked | *Estuaries and Coasts* 2013 | **A** |
+| 6 | Perth/Kwinana | Apr 2008 | output slashed on low oxygen | ABC News, 18 Apr 2008 | **B** |
+| 7 | Kuwait Shuwaikh | 2012 | avoided shutdown via pretreatment | WaterWorld, 13 Nov 2012 | **B/C** |
+| 8 | Sohar + Jamnagar | 2024 | UF non-sustainable; 0.5 mg/L Fe restored permeability | Neumann et al., IDRA WC 2024 | **B** |
+| 9 | Tampa Bay | 2018 | $2.7 B regional; sat AUC 0.651 → 0.584 at 7 d | NOAA NCCOS; our computation | **A** / **D** |
+| 10 | Carlsbad | — | plant funding bloom research with LBNL | Poseidon/Carlsbad; USC Caron lab | **B** / **A** |
+| 11 | **Saudi Red Sea (Thuwal)** | **Aug 2023** | **~1,000 fish over 60 km after a marine heatwave** | Tietbohl et al. 2025, *Sci. Total Environ.* | **A** |
+| 12 | **Kuwait coast** | **May 2025** | **EPA links fish deaths to a bloom; frequency rising** | Times Kuwait 9 May 2025; Kuwait Local 11 May 2025 | **B** |
+| 13 | **Florida** | **2024–25** | **56 samples, >100,000 cells/L; annual recurrence** | FWC Red Tide Status; WGCU/WUSF 2 Feb 2025 | **A** / **B** |
+| — | Frequency measurement | 1998–2026 | **≈3.13 events/yr, all Nov–Apr, 2.84% of days** | our computation on Copernicus L3 CHL | **A** source / **D** derived |
 
-**Supporting plant design evidence:** Ras Al Khair Enflo-DAF + dual media (**A**, IWA *Water Practice &
+**Supporting plant-design evidence:** Ras Al Khair Enflo-DAF + dual media (**A**, IWA *Water Practice &
 Technology* 7(4)); Al-Zawrah DAF bypassed by default (**B**, IDA paper); IOC/UNESCO–IDA Guide No. 78 Ch. 9
 (**B**, sector consensus) for the no-chlorination rule, coagulation dosing and the consented operator
 actions.
 
 ---
 
-## 10. The one-slide version
+## 12. The one-slide version
 
-> **2008–09:** blooms shut desalination capacity across the Arabian Gulf for weeks to months; 650 tonnes
-> of fish died.
+> **2023:** a marine heatwave killed close to **1,000 fish along 60 km** of the Saudi Red Sea coast.
+> **2025:** Kuwait's environment authority linked coastal fish deaths to a bloom — and said frequency is
+> **rising**.
 > **2021:** Shuqaiq lost **28% of a day's production** — to *clogged pretreatment*, not broken membranes.
-> **2018:** Florida's red tide cost the regional economy **$2.7 billion**.
+> **2008–09:** blooms shut desalination capacity across the Arabian Gulf for weeks to months.
+>
+> And it is not rare: measured over 28 years on a Gulf box, **≈3.1 bloom events per year, every year, all
+> between November and April.**
 >
 > Every one of those plants had the equipment. **None of them had the timing.**
 >
