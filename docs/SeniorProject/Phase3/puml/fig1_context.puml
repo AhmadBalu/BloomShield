@@ -1,0 +1,40 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam componentStyle rectangle
+skinparam rectangle {
+  BackgroundColor #FAF9F5
+  BorderColor #6F6D66
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #C96442
+}
+
+actor "Plant Operator" as OP
+actor "Data Steward" as DS
+actor "Regulator /\nManagement" as RG
+
+rectangle "Plant SCADA / Historian" as SCADA
+rectangle "National Center for\nMeteorology (NCM)" as NCM
+rectangle "Copernicus Marine\nService (CMEMS)" as CMEMS
+rectangle "NCEC\nWater-Quality Buoys" as NCEC
+rectangle "Pretreatment Control\nDAF · Coagulation · CIP" as PRE
+
+rectangle "**BloomShield**\nForecast & Decision Service\n\nAdvisory only —\nno write path to plant control" as BS #FFF4EF
+
+SCADA --> BS : intake record\n(chlorophyll, turbidity, SDI, temp)
+NCM --> BS : wind, waves, SST,\ndust / AOD
+CMEMS --> BS : satellite chlorophyll,\nSST, currents
+NCEC --> BS : buoy water-quality\nrecords
+
+BS --> OP : risk level, probability,\nact/wait recommendation,\nlead time
+OP --> BS : acknowledgement,\noverride + reason,\ncost parameters
+
+BS --> PRE : recommendation (read only)
+BS --> RG : decision audit report
+DS --> BS : source configuration,\nquality thresholds
+
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontSize 17
+skinparam dpi 200
+skinparam defaultFontName Helvetica
+title Scenario S3 — Operator overrides a recommendation and the reason is recorded
+
+actor Operator as OP
+participant "Dashboard" as UI
+participant "Decision\nEngine" as DEC
+database "Decision\nLog" as LOG
+
+DEC --> UI : PREPARE — 34% onset risk, act/wait = ACT
+UI --> OP : show recommendation + rationale\n(p, p*, lead time, drivers)
+OP -> UI : override: WAIT
+UI -> UI : require reason (mandatory field)
+OP -> UI : reason: "intake turbidity already high;\nCIP in progress, DAF unavailable"
+UI -> DEC : submit override(timestamp, reason, operator id)
+activate DEC
+DEC -> LOG : append override record\n(recommendation, override, reason, cost pair at time)
+DEC --> UI : confirmed and locked
+deactivate DEC
+UI --> OP : "Decision recorded in audit trail"
+note over LOG : The override is the evidence the decision layer\nis used and governed — not an AI acting alone.
+@enduml

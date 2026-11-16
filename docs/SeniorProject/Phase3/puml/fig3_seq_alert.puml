@@ -1,0 +1,51 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontSize 17
+skinparam dpi 200
+skinparam defaultFontName Helvetica
+skinparam sequenceMessageAlign left
+title Scenario S1 — Daily forecast cycle raises an alert and the operator acts
+
+actor Operator as OP
+participant "BloomShield\nScheduler" as SCH
+participant "Ingest\nService" as ING
+participant "Risk\nModel" as MDL
+participant "Decision\nEngine" as DEC
+participant "Notification\nService" as NOT
+database "Decision\nLog" as LOG
+
+SCH -> ING : run daily cycle (06:00 local)
+activate ING
+ING -> ING : pull intake record (SCADA)
+ING -> ING : pull NCM / CMEMS / NCEC
+ING -> ING : validate + quality-flag
+ING --> SCH : feature set, gap report
+deactivate ING
+
+SCH -> MDL : score(feature set)
+activate MDL
+MDL --> SCH : p(onset in 7 days) = 0.34
+deactivate MDL
+
+SCH -> DEC : evaluate(p, cost pair)
+activate DEC
+DEC -> DEC : threshold p* = 0.09
+DEC -> DEC : p > p*  =>  ACT
+DEC -> LOG : write decision (p, p*, level, rationale)
+DEC --> SCH : level = PREPARE, action = begin coagulation + DAF standby
+deactivate DEC
+
+SCH -> NOT : notify(operator)
+activate NOT
+NOT --> OP : PREPARE — 34% onset risk, lead ~9 days\nrecommend: enable DAF standby and dosing
+deactivate NOT
+
+OP -> DEC : acknowledge + record action taken
+activate DEC
+DEC -> LOG : append operator acknowledgement
+DEC --> OP : logged
+deactivate DEC
+
+note over OP : Recommendation is advisory.\nThe plant SOP and operator own the action.
+@enduml

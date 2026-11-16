@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam linetype ortho
+skinparam rectangle {
+  BackgroundColor #FAF9F5
+  BorderColor #6F6D66
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #C96442
+}
+title Data Flow Diagram — Level 2 (decomposition of process 4)
+
+rectangle "4.1\nAssemble\nfeature row" as P41
+rectangle "4.2\nCompute derived\nfeatures" as P42
+rectangle "4.3\nScore model\n(probability)" as P43
+rectangle "4.4\nApply calibration\nand gap mask" as P44
+
+database "D3 Validated\ninputs" as D3
+database "D6 Model\nartifacts" as D6
+database "D7 Derived\nfeature cache" as D7
+
+D3 --> P41 : validated daily row
+P41 --> P42 : base features
+P42 --> P42 : lags, rolling means,\nslopes, seasonality
+P42 --> D7 : derived feature row
+D7 --> P43 : feature vector
+D6 --> P43 : trained model
+P43 --> P44 : raw probability
+P44 --> P44 : calibrate + apply\ncoverage mask
+P44 --> D6 : scored output\n(p, version, timestamp)
+P44 --> P41 : provenance\n(data version, params)
+
+@enduml

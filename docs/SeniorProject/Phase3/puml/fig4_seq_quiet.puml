@@ -1,0 +1,32 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontSize 17
+skinparam dpi 200
+skinparam defaultFontName Helvetica
+title Scenario S2 — Quiet day: model scores below threshold and stays silent
+
+actor Operator as OP
+participant "Scheduler" as SCH
+participant "Ingest\nService" as ING
+participant "Risk\nModel" as MDL
+participant "Decision\nEngine" as DEC
+database "Decision\nLog" as LOG
+
+SCH -> ING : run daily cycle
+activate ING
+ING --> SCH : feature set (all sources present)
+deactivate ING
+SCH -> MDL : score(feature set)
+activate MDL
+MDL --> SCH : p = 0.02
+deactivate MDL
+SCH -> DEC : evaluate(p, cost pair)
+activate DEC
+DEC -> DEC : p (0.02) < p* (0.09)  =>  WAIT
+DEC -> LOG : write decision (no alert)
+DEC --> SCH : level = QUIET
+deactivate DEC
+SCH --> OP : dashboard shows QUIET (no push notification)
+note over OP : Silence is a product feature:\nno alert fatigue, no unnecessary chemical spend.
+@enduml

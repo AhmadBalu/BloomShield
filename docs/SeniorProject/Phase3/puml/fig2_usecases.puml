@@ -1,0 +1,62 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam usecase {
+  BackgroundColor #FAF9F5
+  BorderColor #6F6D66
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #C96442
+}
+skinparam packageStyle rectangle
+
+actor "Plant Operator" as OP
+actor "Data Steward" as DS
+actor "Regulator /\nManagement" as RG
+actor "SCADA" as SCADA
+actor "NCM / CMEMS /\nNCEC" as ENV
+
+rectangle "BloomShield" {
+  package "Forecast pipeline" {
+    usecase "UC-01 Ingest intake record" as UC01
+    usecase "UC-02 Ingest environmental forcing" as UC02
+    usecase "UC-03 Validate and quality-flag" as UC03
+    usecase "UC-04 Compute bloom-onset risk" as UC04
+    usecase "UC-05 Raise staged alert" as UC05
+    usecase "UC-06 Recommend act or wait" as UC06
+  }
+  package "Operator functions" {
+    usecase "UC-07 Record decision" as UC07
+    usecase "UC-08 View risk dashboard" as UC08
+    usecase "UC-09 Review event history" as UC09
+    usecase "UC-10 Configure cost parameters" as UC10
+    usecase "UC-11 Configure alert thresholds" as UC11
+  }
+  package "Data governance" {
+    usecase "UC-12 Manage data sources" as UC12
+    usecase "UC-13 Monitor model performance" as UC13
+    usecase "UC-14 Export audit report" as UC14
+  }
+}
+
+SCADA --> UC01
+ENV --> UC02
+OP --> UC06
+OP --> UC07
+OP --> UC08
+OP --> UC10
+DS --> UC11
+DS --> UC12
+DS --> UC13
+RG --> UC14
+RG --> UC09
+
+UC06 ..> UC05 : <<include>>
+UC05 ..> UC04 : <<include>>
+UC04 ..> UC03 : <<include>>
+UC07 ..> UC06 : <<extend>>
+
+@enduml

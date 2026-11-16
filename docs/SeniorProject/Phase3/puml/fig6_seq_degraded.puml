@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontSize 17
+skinparam dpi 200
+skinparam defaultFontName Helvetica
+title Scenario S4 — Source failure: degraded mode, no silent guess
+
+participant "Scheduler" as SCH
+participant "Ingest\nService" as ING
+participant "Quality\nGate" as QA
+participant "Risk\nModel" as MDL
+participant "Decision\nEngine" as DEC
+actor Operator as OP
+
+SCH -> ING : run daily cycle
+activate ING
+ING --> ING : NCM returns HTTP error / timeout
+ING -> QA : feature set with 1 of 3 sources missing
+activate QA
+QA -> QA : check coverage < minimum
+QA --> ING : REJECT — insufficient coverage
+deactivate QA
+ING --> SCH : degraded flag + which source failed
+deactivate ING
+SCH -> MDL : score? (blocked)
+MDL --> SCH : not scored — coverage requirement unmet
+SCH -> DEC : build degraded notice
+activate DEC
+DEC --> OP : DEGRADED — forecast unavailable\nmissing: NCM wind/wave\nlast good run: yesterday 06:00
+deactivate DEC
+note over OP : No number is shown when the inputs are not good enough.\nAn unavailable forecast is honest; a fabricated one is not.
+@enduml

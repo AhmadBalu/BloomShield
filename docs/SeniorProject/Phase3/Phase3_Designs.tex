@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{pdflscape}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\newcommand{\figblock}[3]{%
+  \begin{figure}[H]\centering
+    \includegraphics[width=#1\linewidth]{#2}
+    \caption{#3}
+  \end{figure}}
+
+\definecolor{accent}{HTML}{C96442}
+\definecolor{ink}{HTML}{1F1E1D}
+\definecolor{muted}{HTML}{6F6D66}
+
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\renewcommand{\arraystretch}{1.25}
+
+
+\title{\textbf{BloomShield}\\[0.4em]
+\large Phase 3 --- Designs\\[0.3em]
+\normalsize Context diagram · Use cases · Scenario diagrams · Data flow diagrams}
+\author{Senior Project I --- Effat University\\[0.2em]
+\normalsize Ahmad Balubaid · Ahmad Hakeem · Mohammed Fouad · Faisal Khalili}
+\date{30 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This document is the design submission for Phase 3 of BloomShield, a software system that
+forecasts harmful-algal-bloom onset at a seawater-reverse-osmosis (SWRO) intake and converts that
+forecast into an act-or-wait recommendation for the plant operator. It contains the four artefacts
+required by the assignment: the context diagram, the use-case model, the scenario diagrams, and the
+data-flow diagrams. Every artefact is traceable to the functional requirements in the Software
+Requirements Specification. The design is deliberately advisory: the system has no write path to plant
+control, and that constraint is visible in the boundary drawn in Section~\ref{sec:context}.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------------------
+\section{Purpose and scope}
+\label{sec:purpose}
+
+This document specifies \emph{how} BloomShield is structured, at the level of the system boundary, the
+actors it serves, the scenarios it must support, and the data it moves. It does not restate the
+requirements (see the SRS) and it does not specify implementation detail such as class design or
+database schema.
+
+The four artefacts map to the four parts of the assignment brief:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Brief item & Artefact & Section \\
+\midrule
+a & Context diagram & \ref{sec:context} \\
+b & Use cases & \ref{sec:usecases} \\
+c & Scenario diagrams & \ref{sec:scenarios} \\
+d & Data flow diagrams & \ref{sec:dfd} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The design stance}
+
+Three constraints shape every diagram in this document, and each is stated once here so it does not
+have to be repeated on every page:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.35em]
+  \item \textbf{Advisory only.} BloomShield produces a probability, a price and a recommendation. It
+        never actuates a valve, a dosing pump or a treatment train. The plant's SOP governs every
+        conflict (FR-DEC-02).
+  \item \textbf{Degraded, never fabricated.} If the inputs do not meet a coverage requirement, the
+        system reports that the forecast is unavailable. It does not interpolate its way to a number
+        (see Scenario S4).
+  \item \textbf{The plant's own record is the load-bearing input.} Public satellite and meteorological
+        data provide context and forcing; the intake record supplies the signal
+        (FR-FEAT-03).
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Context diagram (4a)}
+\label{sec:context}
+
+The context diagram fixes the system boundary. BloomShield sits \emph{beside} the desalination plant,
+not inside its control loop: it consumes emissions from five data sources and two human roles, and it
+emits advice to the operator, an audit trail to management, and a read-only recommendation toward
+pretreatment.
+
+\figblock{0.92}{figures/fig1_context.png}{Context diagram --- BloomShield and its eight external entities. The annotation on
+the system boundary records the design constraint that the system has no write path to plant control.}
+
+\subsection{External entities}
+
+\begin{longtable}{@{}p{0.22\linewidth}p{0.13\linewidth}p{0.29\linewidth}p{0.26\linewidth}@{}}
+\toprule
+\textbf{Entity} & \textbf{Type} & \textbf{Data into BloomShield} & \textbf{Data out} \\
+\midrule
+\endhead
+Plant SCADA / Historian & System & Intake chlorophyll, turbidity, SDI, temperature; historical record & --- \\
+National Center of Meteorology (NCM) & System & Wind (10 m), significant wave height and period, SST, salinity, currents, dust and AOD & --- \\
+Copernicus Marine Service (CMEMS) & System & Satellite chlorophyll, SST, surface currents, ocean colour products & --- \\
+NCEC water-quality buoys & System & Coastal buoy records where available & --- \\
+Pretreatment control (DAF, coagulation, CIP) & System & --- & Read-only recommendation \\
+Plant Operator & Human & Acknowledgement, override with reason, cost parameters & Risk level, probability, recommendation, lead time \\
+Data Steward & Human & Source configuration, quality thresholds, model monitoring & Data-quality status, model performance \\
+Regulator / Management & Human & --- & Decision audit report \\
+\bottomrule
+\end{longtable}
+
+\subsection{What the boundary deliberately excludes}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=0.3em]
+  \item \textbf{No actuation interface.} There is no arrow from BloomShield to a valve, pump or dosing
+        controller. The single arrow toward pretreatment control is labelled \emph{read only} because
+        the operator reads the recommendation and acts; the software does not.
+  \item \textbf{No treatment module.} An earlier design iteration included an ultrasound/oxidation
+        response tier. It was removed: the response menu belongs to the plant, and an unvalidated
+        treatment claim weakens the evidence base rather than strengthening it.
+  \item \textbf{No forecasting of the forecast.} Where a plant already receives a regional bloom
+        forecast (for example from a national meteorological service), BloomShield consumes it as one
+        more input. It does not claim to replace it.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Use cases (4b)}
+\label{sec:usecases}
+
+\subsection{Actors}
+
+\begin{center}
+\begin{tabular}{@{}llp{0.55\linewidth}@{}}
+\toprule
+\textbf{Actor} & \textbf{Kind} & \textbf{Responsibility} \\
+\midrule
+Plant Operator & Primary, human & Consumes the recommendation, acknowledges or overrides it, and owns the operational action \\
+Data Steward & Primary, human & Owns data sources, quality thresholds, model monitoring and calibration \\
+Regulator / Management & Secondary, human & Consumes audit reports and event history; does not operate the system \\
+SCADA / Historian & Supporting, system & Supplies the intake record \\
+NCM / CMEMS / NCEC & Supporting, system & Supply meteorological, satellite and buoy forcing \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Use-case diagram}
+
+\figblock{0.98}{figures/fig2_usecases.png}{Use-case model. The fourteen use cases are grouped into the forecast pipeline, the
+operator functions and data governance. The pipeline is chained by \texttt{<<include>>}: recommending
+an action includes raising an alert, which includes scoring risk, which includes validating inputs.}
+
+\subsection{Use-case catalogue}
+
+\begin{longtable}{@{}p{0.09\linewidth}p{0.31\linewidth}p{0.18\linewidth}p{0.34\linewidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Use case} & \textbf{Primary actor} & \textbf{Goal} \\
+\midrule
+\endhead
+UC-01 & Ingest intake record & SCADA & Acquire and store the plant's daily intake record with provenance \\
+UC-02 & Ingest environmental forcing & NCM / CMEMS / NCEC & Acquire meteorological, satellite and buoy data for the site \\
+UC-03 & Validate and quality-flag & System & Check coverage, range and rate of change; flag rather than delete \\
+UC-04 & Compute bloom-onset risk & System & Produce a calibrated onset probability for a stated horizon \\
+UC-05 & Raise staged alert & System & Map the probability onto a staged risk level \\
+UC-06 & Recommend act or wait & Operator & Convert probability into an act/wait recommendation against the plant's own costs \\
+UC-07 & Record operator decision & Operator & Capture the decision, the reason and the identity behind it \\
+UC-08 & View risk dashboard & Operator & Show current risk, trend and the drivers behind it \\
+UC-09 & Review event history & Regulator / Operator & Browse past alerts with the data that was available at the time \\
+UC-10 & Configure cost parameters & Operator & Maintain the false-alarm and missed-day costs that set the threshold \\
+UC-11 & Configure alert thresholds & Data Steward & Set the operating point and notification rules \\
+UC-12 & Manage data sources & Data Steward & Register sources, credentials and calibration schedules \\
+UC-13 & Monitor model performance & Data Steward & Track holdout performance, drift and baseline comparison \\
+UC-14 & Export audit report & Regulator & Export the decision log for external review \\
+\bottomrule
+\end{longtable}
+
+\subsection{Fully-dressed descriptions}
+
+\subsubsection*{UC-04 --- Compute bloom-onset risk}
+
+\begin{center}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+Actor & System (time-triggered) \\
+Goal & Estimate the probability that a bloom event begins at the intake within a stated horizon \\
+Precondition & A validated feature row exists for the site and day; a model artefact is registered \\
+Trigger & Daily scheduled cycle \\
+Main flow & (1) Assemble the feature row from D3. (2) Compute derived features --- lags, rolling means,
+slopes, seasonal position. (3) Load the registered model and calibration. (4) Score. (5) Apply the
+calibration and the coverage mask. (6) Emit \{$p$, horizon, model version, data version\} \\
+Alternate flow & A1: coverage below the minimum $\rightarrow$ return \emph{degraded}, no probability \\
+Postcondition & A scored output is written with full provenance \\
+Requirements & FR-MOD-01, FR-FEAT-01, FR-FEAT-02, FR-MOD-02, FR-DAT-02 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{UC-06 --- Recommend act or wait}
+
+\begin{center}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+Actor & Plant Operator \\
+Goal & Turn a probability into a defensible operational decision \\
+Precondition & A probability exists for the site and day; a cost pair is configured \\
+Trigger & Completion of UC-05 \\
+Main flow & (1) Read the probability and the configured cost pair. (2) Compute the cost-loss threshold
+$p^*$. (3) If $p > p^*$, recommend ACT; otherwise WAIT. (4) Attach the drivers and the lead time.
+(5) Present the recommendation. (6) Wait for UC-07 \\
+Alternate flow & A1: no cost pair configured $\rightarrow$ present probability only, with an explicit
+notice that no decision threshold is available \\
+Postcondition & A recommendation is displayed and queued for acknowledgement \\
+Requirements & FR-DEC-01, FR-DEC-02, FR-MOD-03 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{UC-07 --- Record operator decision}
+
+\begin{center}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.72\linewidth}@{}}
+\toprule
+Actor & Plant Operator \\
+Goal & Record what was actually done, and why, so the decision is auditable \\
+Precondition & A recommendation exists \\
+Trigger & Operator acknowledges or overrides \\
+Main flow & (1) Display the recommendation with its rationale. (2) Accept or override. (3) If overridden,
+require a free-text reason. (4) Write \{timestamp, operator identity, recommendation, decision, reason,
+cost pair in force, model version\}. (5) Confirm and lock the record \\
+Alternate flow & A1: no reason supplied on override $\rightarrow$ reject the submission \\
+Postcondition & An immutable audit entry exists; the record cannot be edited, only superseded \\
+Requirements & FR-SEC-01, FR-SEC-02, FR-UI-02, FR-OPS-03 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\section{Scenario diagrams (4c)}
+\label{sec:scenarios}
+
+Four scenarios are specified. They are chosen to cover the states that matter operationally: an alert,
+deliberate silence, a human override, and a failure of the inputs.
+
+\subsection{S1 --- Daily cycle raises an alert}
+
+\figblock{0.99}{figures/fig3_seq_alert.png}{The nominal alert path: ingest, score, apply the decision rule, notify, record.}
+
+The sequence shows the two numbers a decision needs. The model returns $p = 0.34$; the decision engine
+computes $p^* = 0.09$ from the plant's cost pair; because $p > p^*$ the recommendation is ACT. The
+decision record is written \emph{before} the operator is notified, so an unacknowledged alert is still
+evidenced. Note the closing note: the recommendation is advisory.
+
+\clearpage
+\subsection{S2 --- Quiet day}
+
+\figblock{0.99}{figures/fig4_seq_quiet.png}{The no-alert path. Silence is a designed outcome, not an absence of function.}
+
+This scenario exists because a forecast that alerts constantly is as useless as one that never does.
+At $p = 0.02$ against $p^* = 0.09$ the system returns QUIET and sends no push notification. The
+dashboard still shows the state. The economic argument is the same one that justifies the product:
+running DAF and coagulation ``just in case'' across a six-month season costs more than the events it
+would catch.
+
+\clearpage
+\subsection{S3 --- Operator overrides the recommendation}
+
+\figblock{0.99}{figures/fig5_seq_override.png}{Override path. The override is a first-class, auditable event.}
+
+The operator may know something the model does not: a CIP is in progress, the DAF is already committed,
+the intake is already loaded. The design does not argue with that. It forces a reason, writes the
+recommendation \emph{alongside} the override and the cost pair in force, and locks the record. This is
+the difference between a decision-support tool and an unsupervised optimiser.
+
+\clearpage
+\subsection{S4 --- Source failure: degraded, not guessed}
+
+\figblock{0.99}{figures/fig6_seq_degraded.png}{Failure path. The forecast is withdrawn rather than approximated.}
+
+When one of three sources fails, the quality gate rejects the feature set on coverage. The model is not
+scored. The operator receives a DEGRADED notice naming the missing source and the last good run. This
+is a deliberate design choice: an unavailable forecast is defensible, a fabricated one is not.
+
+% ---------------------------------------------------------------------------
+\section{Data flow diagrams (4d)}
+\label{sec:dfd}
+
+\subsection{Level 0 --- the context view}
+
+The level-0 diagram is the context diagram of Section~\ref{sec:context}: one process (BloomShield), the
+eight external entities, and the flows across the boundary. It is reproduced here so that the DFD set is
+complete and self-contained.
+
+\begin{center}
+\fbox{\parbox{0.88\linewidth}{\small\itshape
+Level 0 is identical to Figure~1 (Section~\ref{sec:context}). No separate drawing is used, because a
+second, near-identical diagram adds no information and invites inconsistency between two versions of
+the same boundary.}}
+\end{center}
+
+\subsection{Level 1 --- the main processes}
+
+\begin{landscape}
+\figblock{0.98}{figures/fig7_dfd1.png}{Data flow diagram, level 1. Seven processes, five data stores, three external
+entities. The main chain runs left to right: acquire $\rightarrow$ validate $\rightarrow$ score
+$\rightarrow$ decide $\rightarrow$ present $\rightarrow$ log.}
+
+\vspace{0.4em}
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Process} & \textbf{Responsibility} \\
+\midrule
+1 Acquire intake record & Pull the plant's daily intake record and store it raw \\
+2 Acquire environmental data & Pull NCM, CMEMS and NCEC products for the site box \\
+3 Validate and quality-flag & Coverage, range and rate-of-change checks; flag, never delete \\
+4 Build features and score risk & Assemble the feature vector, compute derived features, score the model \\
+5 Apply decision rule & Compute $p^*$ from the cost pair and map $p$ to a staged level \\
+6 Present and notify & Dashboard state plus push notification when the level warrants it \\
+7 Log and report & Write the audit entry, accept the operator's decision, export reports \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{landscape}
+
+\subsection{Level 2 --- decomposition of process 4}
+
+\figblock{0.62}{figures/fig8_dfd2.png}{Level-2 decomposition of process 4 (build features and score risk).}
+
+\subsection{Data stores}
+
+\begin{center}
+\begin{tabular}{@{}llp{0.58\linewidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Store} & \textbf{Contents and retention} \\
+\midrule
+D1 & Intake records & Raw daily intake observations with source and acquisition time \\
+D2 & Environmental data & Raw NCM / CMEMS / NCEC products, with valid-pixel fraction per acquisition \\
+D3 & Feature store & Validated, versioned feature rows --- one per site per day \\
+D4 & Decision log & Immutable audit entries: recommendation, decision, reason, actor, versions \\
+D5 & Model registry and configuration & Registered model artefacts, calibration, cost pair, thresholds \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\section{Traceability}
+\label{sec:trace}
+
+Every use case maps to functional requirements in the SRS. The mapping is many-to-many by design: a
+requirement such as FR-DEC-02 (\emph{no automatic actuation path}) is a constraint on the whole system
+rather than the responsibility of a single use case.
+
+\begin{longtable}{@{}p{0.09\linewidth}p{0.30\linewidth}p{0.52\linewidth}@{}}
+\toprule
+\textbf{UC} & \textbf{Use case} & \textbf{Requirements} \\
+\midrule
+\endhead
+UC-01 & Ingest intake record & FR-FEAT-03, FR-DAT-01 \\
+UC-02 & Ingest environmental forcing & FR-DAT-01, FR-DAT-02, FR-SEC-03 \\
+UC-03 & Validate and quality-flag & FR-DAT-02, FR-DAT-03 \\
+UC-04 & Compute bloom-onset risk & FR-MOD-01, FR-FEAT-01, FR-FEAT-02, FR-MOD-02 \\
+UC-05 & Raise staged alert & FR-DEC-01 \\
+UC-06 & Recommend act or wait & FR-DEC-01, FR-DEC-02, FR-MOD-03 \\
+UC-07 & Record operator decision & FR-SEC-01, FR-SEC-02, FR-UI-02 \\
+UC-08 & View risk dashboard & FR-UI-01 \\
+UC-09 & Review event history & FR-UI-02, FR-OPS-03 \\
+UC-10 & Configure cost parameters & FR-DEC-01 \\
+UC-11 & Configure alert thresholds & FR-DEC-01, FR-UI-01 \\
+UC-12 & Manage data sources & FR-DAT-01, FR-OPS-01 \\
+UC-13 & Monitor model performance & FR-MOD-02, FR-MOD-03 \\
+UC-14 & Export audit report & FR-OPS-03, FR-SEC-01 \\
+\bottomrule
+\end{longtable}
+
+% ---------------------------------------------------------------------------
+\section{Design rationale}
+
+\begin{description}[leftmargin=0em,style=nextline,itemsep=0.6em]
+  \item[Why the system has no actuation path.]
+  A forecast that can act on its own carries the cost of its own errors. With a false alarm the plant
+  spends chemicals; with a miss it loses production. Both are operational decisions with an accountable
+  owner, and the plant's SOP already defines the sanctioned actions. The design keeps the human on the
+  decision and makes the software responsible for the number, the price and the record.
+
+  \item[Why failures degrade rather than interpolate.]
+  The system's value rests on the calibration of its probability. A number produced from an incomplete
+  feature row is not calibrated, and presenting it as if it were destroys the only property that makes
+  the decision rule meaningful. S4 therefore withdraws the forecast.
+
+  \item[Why the decision record is written before notification.]
+  An alert that is never seen is still a fact about what the system believed at the time. Writing the
+  record first means the audit trail is complete even when the operator is unavailable --- which is
+  exactly when the record matters most.
+
+  \item[Why the override is first-class.]
+  Operators hold local knowledge the model cannot see. Treating the override as an exception to be
+  minimised would push that knowledge out of the record. Here it is captured with its reason, and it is
+  the evidence that the decision layer is governed rather than autonomous.
+\end{description}
+
+% ---------------------------------------------------------------------------
+\section{What to submit}
+
+Upload two things to the Phase 3 submission box:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.45em]
+  \item \textbf{This PDF} --- \texttt{Phase3\_Designs.pdf} (four artefacts, traceability, rationale).
+  \item \textbf{The diagram set} --- \texttt{Phase3\_Diagrams.zip}, containing the eight figures at
+        full resolution plus the editable \texttt{.puml} sources, so the diagrams can be corrected
+        rather than redrawn.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{File} & \textbf{Content} & \textbf{Brief item} \\
+\midrule
+Figure 1 & Context diagram & a \\
+Figure 2 & Use-case diagram & b \\
+Figure 3--6 & Scenario diagrams S1--S4 & c \\
+Figure 7 & Data flow diagram, level 1 & d \\
+Figure 8 & Data flow diagram, level 2 & d \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.8em}
+\noindent\textbf{Note for the marker.} The Level-0 data flow diagram is the context diagram (Figure 1)
+and is referenced rather than duplicated, for the reason given in Section~\ref{sec:dfd}. If a separately
+drawn Level-0 diagram is required by the rubric, it is a one-line change to duplicate Figure 1 on its own
+page.
+
+\end{document}
