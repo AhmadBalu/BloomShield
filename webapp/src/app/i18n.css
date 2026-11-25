@@ -1,0 +1,61 @@
+/* Arabic / RTL layer — loaded after globals.css. Scoped to html[data-lang="ar"]. */
+
+html[data-lang="ar"] body,
+html[data-lang="ar"] button,
+html[data-lang="ar"] input,
+html[data-lang="ar"] select {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+html[data-lang="ar"] .eyebrow,
+html[data-lang="ar"] .chip,
+html[data-lang="ar"] .navcta,
+html[data-lang="ar"] .metricl {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-lang="ar"] h1,
+html[data-lang="ar"] h2,
+html[data-lang="ar"] h3 {
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+html[data-lang="ar"] p,
+html[data-lang="ar"] li {
+  line-height: 1.9;
+}
+
+/* Latin fragments inside Arabic sentences must not be reordered. */
+html[data-lang="ar"] .mono,
+html[data-lang="ar"] .metricv,
+html[data-lang="ar"] small {
+  unicode-bidi: plaintext;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+
+.lang-toggle:hover { opacity: 1; }
+.lang-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* The flow chips read right-to-left; keep the arrows consistent. */
+html[data-lang="ar"] .flow i {
+  transform: scaleX(-1);
+  display: inline-block;
+}
