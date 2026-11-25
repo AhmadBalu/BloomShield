@@ -1,0 +1,86 @@
+/* ------------------------------------------------------------------
+   Arabic / RTL layer. Loaded after v4.css so these rules win.
+   Scoped to html[data-lang="ar"] — the English site is untouched.
+   ------------------------------------------------------------------ */
+
+html[data-lang="ar"] body,
+html[data-lang="ar"] button,
+html[data-lang="ar"] input,
+html[data-lang="ar"] select,
+html[data-lang="ar"] textarea {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+/* Arabic has no case and no tracking; both look wrong when inherited. */
+html[data-lang="ar"] .eyebrow,
+html[data-lang="ar"] .rule-tag,
+html[data-lang="ar"] .tier-num,
+html[data-lang="ar"] .response-num {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-lang="ar"] h1,
+html[data-lang="ar"] h2,
+html[data-lang="ar"] h3,
+html[data-lang="ar"] h4 {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+html[data-lang="ar"] p,
+html[data-lang="ar"] li {
+  line-height: 1.85;
+}
+
+/* Latin fragments inside Arabic sentences (citations, units, model names)
+   must not be reordered or letter-spaced. */
+html[data-lang="ar"] small,
+html[data-lang="ar"] .grade,
+html[data-lang="ar"] code {
+  unicode-bidi: plaintext;
+  letter-spacing: 0;
+}
+
+/* Nav: language toggle + CTA sit in their own flex group so the order
+   reverses cleanly under dir="rtl". */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.lang-toggle:hover {
+  opacity: 1;
+}
+
+.lang-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .nav-actions {
+    gap: 0.4rem;
+  }
+  .lang-toggle span {
+    display: none;
+  }
+}

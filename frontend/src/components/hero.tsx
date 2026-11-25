@@ -1,56 +1,50 @@
 "use client";
 import { ArrowRight, Play } from "@phosphor-icons/react";
+import { useI18n } from "@/lib/i18n";
 
 export function Hero() {
+  const { t } = useI18n();
   return (
     <section className="hero" id="top">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <span className="eyebrow">Bloom-cost control layer · Miyahthon 3 · v4</span>
+          <span className="eyebrow">{t("hero.eyebrow")}</span>
           <h1 className="hero-title">
-            Price the bloom.
+            {t("hero.title1")}
             <br />
-            <span className="accent">Stay ahead of it.</span>
+            <span className="accent">{t("hero.title2")}</span>
           </h1>
           <p className="hero-lede">
-            A bloom does not have to destroy a membrane to cost an operator money. In
-            August 2021 it cost Shuqaiq&rsquo;s RO system its uptime on Saudi Arabia&rsquo;s
-            own Red Sea coast — <strong>~28% of daily production</strong>, with pretreatment
-            clogging the recorded cause. BloomShield turns a bloom into a{" "}
-            <strong>cost number</strong> and sequences a response that keeps the
-            pretreatment train ahead of it — <strong>without ever adding lysis</strong>.
+            {t("hero.lede1")} <strong>{t("hero.ledeStrong1")}</strong>
+            {t("hero.lede2")} <strong>{t("hero.ledeStrong2")}</strong> {t("hero.lede3")}
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="/demo">
-              <Play size={16} weight="fill" /> Run the response demo
+              <Play size={16} weight="fill" /> {t("hero.cta1")}
             </a>
             <a className="btn btn-ghost" href="#number">
-              See the number <ArrowRight size={16} />
+              {t("hero.cta2")} <ArrowRight size={16} />
             </a>
           </div>
           <ul className="hero-facts">
             <li>
-              <strong>~28%</strong>
-              <span>of Shuqaiq&rsquo;s daily production lost, Aug 2021</span>
+              <strong>{t("hero.fact1v")}</strong>
+              <span>{t("hero.fact1l")}</span>
             </li>
             <li>
-              <strong>~30%</strong>
-              <span>of TEP removed by conventional pretreatment</span>
+              <strong>{t("hero.fact2v")}</strong>
+              <span>{t("hero.fact2l")}</span>
             </li>
             <li>
-              <strong>Zero oxidant</strong>
-              <span>lysing cells adds the foulant</span>
+              <strong>{t("hero.fact3v")}</strong>
+              <span>{t("hero.fact3l")}</span>
             </li>
           </ul>
         </div>
 
-        <figure className="hero-viz" aria-label="Bloom response diagram">
+        <figure className="hero-viz" aria-label={t("hero.figLabel")}>
           <HeroDiagram />
-          <figcaption>
-            The bloom approaches the intake (left). BloomShield prices it, draws the clean
-            depth, and sequences the plant&rsquo;s own unit processes — while the oxidant
-            stays where it is.
-          </figcaption>
+          <figcaption>{t("hero.caption")}</figcaption>
         </figure>
       </div>
     </section>
@@ -58,6 +52,7 @@ export function Hero() {
 }
 
 function HeroDiagram() {
+  const { t } = useI18n();
   return (
     <svg viewBox="0 0 560 420" className="hero-svg" role="img" aria-hidden="true">
       <defs>
@@ -73,7 +68,7 @@ function HeroDiagram() {
 
       <rect x="0" y="0" width="560" height="420" rx="16" fill="url(#sea)" />
       <line x1="0" y1="150" x2="560" y2="150" className="hv-line" />
-      <text x="18" y="140" className="hv-above">SURFACE</text>
+      <text x="18" y="140" className="hv-above">{t("hero.svg.surface")}</text>
 
       <g className="hv-bloom">
         {[
@@ -83,19 +78,19 @@ function HeroDiagram() {
           <circle key={i} cx={cx} cy={cy} r={10 + (i % 3) * 4} />
         ))}
       </g>
-      <text x="330" y="66" className="hv-bloom-label">HAB bloom · drifting in</text>
+      <text x="330" y="66" className="hv-bloom-label">{t("hero.svg.bloom")}</text>
 
       <rect x="40" y="300" width="480" height="80" rx="10" className="hv-clean" />
-      <text x="60" y="330" className="hv-clean-label">CLEAN LAYER · drawn</text>
-      <text x="60" y="352" className="hv-clean-sub">bloom stays out of the plant</text>
+      <text x="60" y="330" className="hv-clean-label">{t("hero.svg.clean")}</text>
+      <text x="60" y="352" className="hv-clean-sub">{t("hero.svg.cleanSub")}</text>
 
       <rect x="250" y="150" width="60" height="230" rx="8" className="hv-intake" />
       <path d="M280 322 V250" className="hv-draw" />
-      <text x="322" y="262" className="hv-intake-label">dispatch this draw, no more</text>
+      <text x="322" y="262" className="hv-intake-label">{t("hero.svg.draw")}</text>
 
       <rect x="360" y="300" width="150" height="80" rx="10" className="hv-plant" />
-      <text x="435" y="334" textAnchor="middle" className="hv-plant-label">RO PLANT</text>
-      <text x="435" y="356" textAnchor="middle" className="hv-plant-sub">production retained</text>
+      <text x="435" y="334" textAnchor="middle" className="hv-plant-label">{t("hero.svg.plant")}</text>
+      <text x="435" y="356" textAnchor="middle" className="hv-plant-sub">{t("hero.svg.plantSub")}</text>
 
       <g transform="translate(456 40)">
         <path

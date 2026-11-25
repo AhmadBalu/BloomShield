@@ -1,22 +1,23 @@
 "use client";
 import { ArrowRight, ShieldCheck } from "@phosphor-icons/react";
+import { useI18n } from "@/lib/i18n";
 
 export function SiteFooter() {
+  const { t } = useI18n();
+  const links = t("footer.links").split("|");
+  const hrefs = ["#problem", "#system", "#number", "#evidence"];
+
   return (
     <footer className="footer">
       <div className="wrap">
         <div className="footer-cta">
           <div>
-            <span className="eyebrow">The ask</span>
-            <h2>One plant&rsquo;s records turns this from a model into a product.</h2>
-            <p>
-              Twelve to twenty-four months of production, dosing, CIP and turbidity records —
-              under NDA, aggregated, nothing raw leaving the site. In return: a retrospective
-              on what the last bloom actually cost, free, with our assumptions on page one.
-            </p>
+            <span className="eyebrow">{t("footer.eyebrow")}</span>
+            <h2>{t("footer.title")}</h2>
+            <p>{t("footer.body")}</p>
           </div>
           <a className="btn btn-primary" href="#number">
-            See the number <ArrowRight size={16} />
+            {t("footer.cta")} <ArrowRight size={16} />
           </a>
         </div>
 
@@ -25,14 +26,13 @@ export function SiteFooter() {
             <ShieldCheck size={18} weight="duotone" />
             Bloom<em>Shield</em>
           </span>
-          <span className="footer-note">
-            v4 · Miyahthon 3 · Jeddah, Dec 2026 — all demo figures simulated and labelled.
-          </span>
+          <span className="footer-note">{t("footer.note")}</span>
           <span className="footer-links">
-            <a href="#problem">Problem</a>
-            <a href="#system">System</a>
-            <a href="#number">Number</a>
-            <a href="#evidence">Evidence</a>
+            {links.map((l, i) => (
+              <a key={hrefs[i]} href={hrefs[i]}>
+                {l}
+              </a>
+            ))}
           </span>
         </div>
       </div>

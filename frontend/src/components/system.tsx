@@ -1,6 +1,7 @@
 "use client";
 import { Broadcast, Drop, Funnel, ShieldWarning, Waves } from "@phosphor-icons/react";
 import { RESPONSES } from "@/data/bloomshield";
+import { useI18n } from "@/lib/i18n";
 
 const ICONS: Record<string, React.ReactNode> = {
   intercept: <Waves size={20} weight="duotone" />,
@@ -10,64 +11,59 @@ const ICONS: Record<string, React.ReactNode> = {
 };
 
 export function System() {
+  const { t } = useI18n();
   return (
     <section className="section" id="system">
       <div className="wrap">
         <div className="section-head">
-          <span className="eyebrow">The system</span>
-          <h2>An intelligence layer, and the response it sequences.</h2>
-          <p>
-            We do not build unit processes, and we do not treat m³/s of water. We build the
-            layer that prices the bloom and decides the order of operations — then hands the
-            plant a recommendation with its reasoning attached.
-          </p>
+          <span className="eyebrow">{t("system.eyebrow")}</span>
+          <h2>{t("system.title")}</h2>
+          <p>{t("system.lede")}</p>
         </div>
 
         <div className="tiers">
           <article className="tier">
             <div className="tier-top">
-              <span className="tier-num">LAYER A</span>
+              <span className="tier-num">{t("system.layerA")}</span>
               <Broadcast size={20} weight="duotone" />
-              <h3>Price &amp; decide</h3>
+              <h3>{t("system.layerAName")}</h3>
             </div>
-            <span className="tier-role">Software · the product</span>
+            <span className="tier-role">{t("system.layerARole")}</span>
             <ul>
-              <li>Bloom signal → exposure index, with confidence</li>
-              <li>Fouling-Cost Impact in riyals, per candidate response</li>
-              <li>Recommended mode, dose and timing — with the reasoning shown</li>
-              <li>Auditable event log → the post-event retrospective</li>
+              <li>{t("system.a1")}</li>
+              <li>{t("system.a2")}</li>
+              <li>{t("system.a3")}</li>
+              <li>{t("system.a4")}</li>
             </ul>
-            <p className="tier-out">Output: a decision and the evidence for it.</p>
+            <p className="tier-out">{t("system.aOut")}</p>
           </article>
 
           <div className="tier-bridge" aria-hidden="true">
             <span className="tier-bridge-line" />
-            <span className="tier-bridge-gate">sequences</span>
+            <span className="tier-bridge-gate">{t("system.sequences")}</span>
             <span className="tier-bridge-line" />
           </div>
 
           <article className="tier">
             <div className="tier-top">
-              <span className="tier-num">LAYER B</span>
+              <span className="tier-num">{t("system.layerB")}</span>
               <ShieldWarning size={20} weight="duotone" />
-              <h3>Act</h3>
+              <h3>{t("system.layerBName")}</h3>
             </div>
-            <span className="tier-role">Existing plant kit · we sequence it</span>
+            <span className="tier-role">{t("system.layerBRole")}</span>
             <ul>
-              <li>Depth-selective draw, where the column stratifies</li>
-              <li>Gentle coagulation + DAF — low shear, no oxidant</li>
-              <li>UF with in-line coagulation as the polish step</li>
-              <li>Controlled throttle as the last resort</li>
+              <li>{t("system.b1")}</li>
+              <li>{t("system.b2")}</li>
+              <li>{t("system.b3")}</li>
+              <li>{t("system.b4")}</li>
             </ul>
-            <p className="tier-out">
-              Output: the plant&rsquo;s own train, responding on time.
-            </p>
+            <p className="tier-out">{t("system.bOut")}</p>
           </article>
         </div>
 
         <div className="responses-head">
-          <span className="eyebrow">Layer B · the response menu</span>
-          <h3>Four ways to answer a bloom — plus the one that makes it worse.</h3>
+          <span className="eyebrow">{t("system.menuEyebrow")}</span>
+          <h3>{t("system.menuTitle")}</h3>
         </div>
         <div className="responses">
           {RESPONSES.filter((r) => !r.naive).map((r) => (
@@ -76,17 +72,17 @@ export function System() {
                 <span className="response-icon">{ICONS[r.key]}</span>
                 <span className="response-num">{r.n}</span>
               </span>
-              <h4>{r.name}</h4>
-              <span className="response-tagline">{r.tagline}</span>
-              <p>{r.does}</p>
+              <h4>{t(`resp.${r.key}.name`)}</h4>
+              <span className="response-tagline">{t(`resp.${r.key}.tagline`)}</span>
+              <p>{t(`resp.${r.key}.does`)}</p>
               <dl className="response-specs">
                 <div>
-                  <dt>Lysis risk</dt>
-                  <dd>{r.lysis}</dd>
+                  <dt>{t("system.lysis")}</dt>
+                  <dd>{t(`resp.${r.key}.lysis`)}</dd>
                 </div>
                 <div>
-                  <dt>Cost</dt>
-                  <dd>{r.cost}</dd>
+                  <dt>{t("system.cost")}</dt>
+                  <dd>{t(`resp.${r.key}.cost`)}</dd>
                 </div>
               </dl>
             </article>
@@ -94,12 +90,9 @@ export function System() {
         </div>
 
         <div className="problem-callout">
-          <span className="rule-tag">WHAT WE DON&rsquo;T BUILD</span>
+          <span className="rule-tag">{t("system.notBuildTag")}</span>
           <p>
-            No hardware, no chambers, no chemicals of our own. Plant-scale physical treatment
-            of bloom water was ruled out on throughput grounds and documented in the repo, and
-            patented routes are deliberately avoided. Our contribution is the{" "}
-            <em>decision layer: the metric, the species-to-method selection and the record</em>.
+            {t("system.notBuild1")} <em>{t("system.notBuildEm")}</em>{t("system.notBuild2")}
           </p>
         </div>
       </div>

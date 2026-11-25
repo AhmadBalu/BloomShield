@@ -7,8 +7,10 @@ import {
   type ResponseKey,
   type ScenarioKey,
 } from "@/data/bloomshield";
+import { useI18n } from "@/lib/i18n";
 
 export function ResponseDemo() {
+  const { t } = useI18n();
   const [scenarioKey, setScenarioKey] = useState<ScenarioKey>("warning");
   const [choice, setChoice] = useState<ResponseKey>("capture");
 
@@ -23,29 +25,24 @@ export function ResponseDemo() {
 
   const isRecommended = chosen.key === scenario.recommended;
   const verdict = chosen.naive
-    ? "This is what most plants do today — and exactly why the membrane fouls."
+    ? t("demo.verdictNaive")
     : isRecommended
-      ? "This matches the system's recommendation for the current conditions."
-      : "A valid choice — but not what the system would recommend right now.";
+      ? t("demo.verdictMatch")
+      : t("demo.verdictOther");
 
   return (
     <section className="section" id="demo">
       <div className="wrap">
         <div className="section-head">
-          <span className="eyebrow">Live demo</span>
-          <h2>Pick a bloom. Pick a response. See the membrane.</h2>
-          <p>
-            A bloom develops on the left. Choose how the plant answers it, and watch the
-            TEP load that reaches the membrane — and the production you keep. All values
-            are modelled.
-          </p>
+          <span className="eyebrow">{t("demo.eyebrow")}</span>
+          <h2>{t("demo.title")}</h2>
+          <p>{t("demo.lede")}</p>
         </div>
 
         <div className="demo">
-          {/* Scenario column */}
           <div className="demo-col">
-            <span className="demo-label">1 · Bloom conditions</span>
-            <div className="seg" role="radiogroup" aria-label="Bloom conditions">
+            <span className="demo-label">{t("demo.step1")}</span>
+            <div className="seg" role="radiogroup" aria-label={t("demo.bloomConditions")}>
               {SCENARIOS.map((s) => (
                 <button
                   key={s.key}
@@ -55,37 +52,34 @@ export function ResponseDemo() {
                   className={`seg-btn ${s.key === scenarioKey ? "on" : ""}`}
                   onClick={() => setScenarioKey(s.key)}
                 >
-                  {s.label}
+                  {t(`scen.${s.key}.label`)}
                 </button>
               ))}
             </div>
 
             <div className="risk-meter">
               <div className="risk-meter-top">
-                <span>Intake risk</span>
+                <span>{t("demo.intakeRisk")}</span>
                 <strong>{scenario.risk}%</strong>
               </div>
               <div className="risk-track">
                 <span style={{ width: `${scenario.risk}%` }} />
               </div>
-              <p className="demo-note">{scenario.note}</p>
+              <p className="demo-note">{t(`scen.${scenario.key}.note`)}</p>
             </div>
 
             <div className="rec">
               <Info size={15} weight="duotone" />
               <span>
-                System recommendation:{" "}
-                <strong>
-                  {RESPONSES.find((r) => r.key === scenario.recommended)?.name}
-                </strong>
+                {t("demo.recommend")}{" "}
+                <strong>{t(`resp.${scenario.recommended}.name`)}</strong>
               </span>
             </div>
           </div>
 
-          {/* Choice column */}
           <div className="demo-col">
-            <span className="demo-label">2 · Response</span>
-            <div className="choice-list" role="radiogroup" aria-label="Response">
+            <span className="demo-label">{t("demo.step2")}</span>
+            <div className="choice-list" role="radiogroup" aria-label={t("demo.response")}>
               {RESPONSES.map((r) => (
                 <button
                   key={r.key}
@@ -97,8 +91,8 @@ export function ResponseDemo() {
                 >
                   <span className="choice-num">{r.n}</span>
                   <span className="choice-body">
-                    <strong>{r.name}</strong>
-                    <small>{r.tagline}</small>
+                    <strong>{t(`resp.${r.key}.name`)}</strong>
+                    <small>{t(`resp.${r.key}.tagline`)}</small>
                   </span>
                   <span className="choice-radio" aria-hidden="true" />
                 </button>
@@ -106,13 +100,12 @@ export function ResponseDemo() {
             </div>
           </div>
 
-          {/* Outcome column */}
           <div className="demo-col demo-outcome">
-            <span className="demo-label">3 · Outcome</span>
+            <span className="demo-label">{t("demo.step3")}</span>
 
             <div className="outcome">
               <div className="outcome-row">
-                <span className="outcome-name">TEP reaching membrane</span>
+                <span className="outcome-name">{t("demo.tepOut")}</span>
                 <span className={`outcome-val ${barTone(chosen.tepToMembrane, true)}`}>
                   {chosen.tepToMembrane}%
                 </span>
@@ -127,7 +120,7 @@ export function ResponseDemo() {
 
             <div className="outcome">
               <div className="outcome-row">
-                <span className="outcome-name">Production kept</span>
+                <span className="outcome-name">{t("demo.prodOut")}</span>
                 <span className={`outcome-val ${barTone(chosen.uptime, false)}`}>
                   {chosen.uptime}%
                 </span>
@@ -152,16 +145,13 @@ export function ResponseDemo() {
             </div>
 
             <p className="demo-note">
-              Lysis: <strong>{chosen.lysis}</strong>. The shared rule — never add lysis —
-              is what keeps the first bar low.
+              {t("demo.lysis1")} <strong>{t(`resp.${chosen.key}.lysis`)}</strong>
+              {t("demo.lysis2")}
             </p>
           </div>
         </div>
 
-        <p className="demo-disclaimer">
-          Illustration only. Figures are modelled targets pending one plant&rsquo;s real
-          bloom and membrane records.
-        </p>
+        <p className="demo-disclaimer">{t("demo.disclaimer")}</p>
       </div>
     </section>
   );
