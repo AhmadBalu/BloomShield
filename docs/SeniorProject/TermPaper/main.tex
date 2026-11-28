@@ -1,0 +1,541 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{balance}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{BloomShield: A Cost-Aware Decision Layer for Harmful Algal Bloom\\Response at Seawater Desalination Intakes}
+
+\author{
+\IEEEauthorblockN{Ahmad Balubaid, Mohammed Fouad, Faisal Alkhalili}
+\IEEEauthorblockA{Department of Computer Science\\
+Effat University, Jeddah, Saudi Arabia\\
+\{ahmad, mohammed, faisal\}@effat.edu.sa}
+}
+
+\maketitle
+
+\begin{abstract}
+Harmful algal blooms (HABs) do not have to destroy a reverse-osmosis membrane to
+cost a desalination operator money: the modal loss is lost production while the
+pretreatment train is overwhelmed. Free bloom forecasts already exist, and
+national services publish them, yet none of them answers the question an operator
+actually faces during an event --- what will this cost, and is it worth acting now
+rather than waiting. This paper presents BloomShield, a decision layer that
+consumes an existing intake record and free public ocean data, estimates the
+probability of bloom onset at the intake, and converts that probability into a
+single act-or-wait recommendation through a cost--loss rule. We report a full
+system analysis --- stakeholders, 86 specified requirements, 14 use cases, and a
+context and data-flow model --- and evaluate the forecasting component under a
+strict temporal holdout in which the final 572 days were never used for any
+model or threshold choice. The model reaches AUC 0.899 and 73.9\% precision at
+61.5\% recall, flagging 10 of 10 major episodes with a median first warning of
+10 days. We also report the results that failed, including a satellite-only
+replication on Gulf water that returned no skill, and we argue that publishing
+such negatives is a requirement for a system whose output is a recommendation
+rather than a measurement. Finally, we describe the interface design and its
+Arabic right-to-left localization.
+\end{abstract}
+
+\begin{IEEEkeywords}
+harmful algal blooms, desalination, decision support, cost--loss analysis,
+time-series forecasting, software requirements, user interface design
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Seawater desalination supplies a large and growing share of municipal water in
+the Gulf, and the plants that supply it draw from a water column that is
+seasonally populated by harmful algae. The engineering consequence is well
+documented: algal organic matter, and in particular transparent exopolymer
+particles (TEP), pass conventional pretreatment and foul reverse-osmosis (RO)
+membranes even when chlorophyll removal looks adequate~\cite{meng2020,li2016}.
+What is less well documented, and what this paper is concerned with, is the
+\emph{operational} consequence: a bloom does not usually destroy membranes, it
+removes uptime.
+
+Two facts frame the design space. First, bloom forecasting is an active research
+field with published systems ranging from satellite-driven convolutional models
+to transformer-based sequence models, and national programmes already issue
+advisory forecasts~\cite{zahir2024,noaa}. Second, and less comfortably, none of
+those systems is a decision system. They report a probability, a risk class or a
+map. An operator standing at an intake at 06:00 needs something else: an
+assessment of what the next several days will cost, an ordering of responses,
+and a defensible answer to the question ``do we act now or wait''. That is a
+different artefact, and it is the artefact we build.
+
+This paper makes four contributions:
+\begin{itemize}
+\item A system analysis of a decision layer for HAB response at desalination
+intakes, comprising stakeholder analysis, 86 specified requirements, 14 use
+cases, a context model and a data-flow model (Section~III).
+\item A forecasting component evaluated under a strict temporal holdout with no
+threshold tuning on the test period, reaching AUC 0.899 and 73.9\% precision at
+61.5\% recall, with all ten major episodes detected before onset
+(Section~V-A).
+\item A cost--loss formulation that converts the probability into an operating
+decision without requiring the plant to accept an automated control path
+(Section~IV-E).
+\item A negative-result discipline: we report four failed modelling directions
+and a satellite-only replication that returned no skill, and we argue this is
+not optional for an advisory system (Sections~V-C, V-D).
+\end{itemize}
+
+\section{Related Work}
+
+\subsection{Bloom forecasting models}
+Recent work has moved from index-based regression to deep sequence models.
+Zahir \emph{et al.} survey the field and report a consistent, quantified pattern:
+forecast skill decays with horizon, with $R^2$ falling from 0.93 at short lead to
+0.63 at longer lead and RMSE rising from 1.32 to 3.77~$\mu$g/L~\cite{zahir2024}.
+Sequence architectures such as transformer--BiLSTM hybrids report F1 of 89.5\%,
+86.4\% and 85.5\% at one, two and three days, degrading to 78.9\% at fourteen
+days~\cite{adil2025}. Graph-based approaches that encode spatial relationships
+among stations reach $R^2$ 0.906, and drop only to 0.882 when restricted to 13
+causal variables at 25\% lower compute~\cite{gnn2026}. Satellite-only
+convolutional models report high classification accuracy in Florida
+waters~\cite{habnet}. Cross-site comparisons have also shown that stream and
+batch learning regimes differ materially for the same data~\cite{molares2024},
+and that leave-one-year-out validation can expose instability that a single
+holdout hides~\cite{pierson2023}.
+
+Two properties of this literature matter for our design. Accuracy figures are
+almost always site-specific and rarely accompanied by a report of transfer to a
+new site; and the reported quantity is nearly always a prediction error, not an
+operating cost. We therefore treat published accuracy as a ceiling to be
+interrogated rather than a target to be matched.
+
+\subsection{HABs and desalination}
+The mechanism by which blooms damage RO systems is well established. Meng
+\emph{et al.} identify TEP as a primary membrane biofoulant~\cite{meng2020}, and
+Li \emph{et al.} show TEP tracking flux decline in a Red Sea
+pilot~\cite{li2016}. At full scale, conventional pretreatment removes
+approximately 90\% of chlorophyll and SDI but only about 30\% of
+TEP~\cite{meng2020} --- the gap this work is organised around. The
+IOC/UNESCO--IDA guide for plant operators is explicit that oxidant dosing lyses
+cells and releases additional algal organic matter, so that the released
+material is more damaging downstream than the intact
+cells~\cite{iocguide}. Subsurface intakes are the strongest documented
+mitigation, removing nearly all algae and reducing SDI by 75--90\%~\cite{missimer2013}.
+
+Historical events establish the operational cost. The 2008--2009 Arabian Gulf
+bloom forced desalination shutdowns over weeks to months~\cite{richlen2010}. In
+August 2021 a bloom suspended the entire Shuqaiq RO production system on the
+Saudi Red Sea coast, with roughly 28\% of daily production lost and pretreatment
+clogging recorded as the cause~\cite{shuqaiq2022}. The pattern in these events is
+consistent: the loss is uptime and chemical cost, not membrane replacement.
+
+\subsection{Cost-aware alerting and the gap}
+Alerting on a probabilistic forecast is a decision problem, and the classical
+solution is the cost--loss ratio: act when the probability of an event exceeds
+$p^{*} = C_{fa}/(C_{hit}+C_{fa})$, where $C_{fa}$ is the cost of a false alarm
+and $C_{hit}$ the cost of a missed event. Operational practice, however, has not
+adopted this framing. The NOAA NCCOS operational standard is a short-term
+forecast issued once or twice weekly together with a seasonal severity
+outlook~\cite{noaa} --- valuable, but an advisory rather than a plant-level
+decision.
+
+Transfer is the second unresolved problem. Chen \emph{et al.} report a 22.5\%
+negative-transfer rate across sites~\cite{chen2025}, and our own Gulf
+replication (Section~V-D) is consistent with that. The literature therefore
+leaves three gaps that this paper addresses: no calibrated cost--loss operating
+point for a desalination intake; almost no intake-level prediction as opposed to
+coastal prediction; and no quantified transfer result for Gulf water.
+
+\section{System Analysis}
+
+\subsection{Stakeholders and scope}
+The primary actor is the plant operator, who owns every operational action. A
+data steward owns sources, quality thresholds and model monitoring; a regulator
+or management role consumes the audit trail. The system is explicitly
+\emph{advisory}: it has no write path to plant control, and the plant's standard
+operating procedure governs every conflict.
+
+Three scope decisions follow from the system analysis. First, no treatment
+hardware is in scope; the response menu consists of unit processes a plant
+already operates. Second, the plant's own intake record is the load-bearing
+input, and satellite data supplies context rather than the onset signal --- a
+decision supported by the ablation in Section~V-C. Third, when inputs do not meet
+a coverage requirement the system reports the forecast as unavailable rather than
+interpolating, because an uncalibrated probability would invalidate the decision
+rule that consumes it.
+
+\subsection{Requirements}
+The specification contains 86 requirements, of which 8 define external
+interfaces, 31 are functional, and 14 use cases elaborate them. Table~\ref{tab:req}
+summarises the functional groups and the one constraint that shapes the rest.
+
+\begin{table}[!t]
+\caption{Functional requirement groups and count}
+\label{tab:req}
+\centering
+\small
+\begin{tabular}{@{}p{2.55cm}r@{}}
+\toprule
+Group & Reqs. \\
+\midrule
+Data acquisition and provenance & 6 \\
+Validation and quality flagging & 5 \\
+Feature construction and scoring & 7 \\
+Decision rule and thresholds & 4 \\
+Presentation and notification & 5 \\
+Audit, export and governance & 4 \\
+\midrule
+Total functional & 31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The single constraint that propagates through every artefact is FR-DEC-02: there
+is no automatic actuation path. It forces the design to make the recommendation
+auditable rather than merely correct, since the operator's override carries
+accountability that the software cannot.
+
+\subsection{Architecture and context}
+Fig.~\ref{fig:arch} shows the processing architecture. An ingest layer acquires
+the intake record and public forcing, a validation layer flags rather than
+deletes anomalous observations, a feature layer assembles the daily feature row,
+and a scoring layer produces a calibrated probability. The decision layer applies
+the cost--loss threshold and emits a recommendation with its drivers, and a
+logging layer records the recommendation, the operator's decision and the reason.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_arch.png}
+\caption{System architecture. The pipeline is deliberately one-directional: no
+arrow returns from the decision layer to plant control.}
+\label{fig:arch}
+\end{figure}
+
+Fig.~\ref{fig:context} fixes the system boundary. The system consumes emissions
+from the plant historian, a national meteorological service, a marine data
+service and environmental-compliance buoy records, and emits advice to the
+operator, a read-only recommendation toward pretreatment, and an audit report to
+management. The annotation on the boundary is itself a design statement.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_context.png}
+\caption{Context diagram. Eight external entities; the boundary carries the
+advisory-only constraint.}
+\label{fig:context}
+\end{figure}
+
+\subsection{Use cases}
+Fourteen use cases elaborate the requirements, grouped into a forecast pipeline,
+operator functions and data governance. The pipeline is chained by
+\texttt{<<include>>}: recommending an action includes raising an alert, which
+includes scoring risk, which includes validating inputs. The operator functions
+include the two that make the system governable: recording a decision, and
+reviewing event history with the data that was available at the time.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig_usecase.png}
+\caption{Use-case model. The three packages separate the automated pipeline from
+the human decision and from data governance.}
+\label{fig:usecase}
+\end{figure*}
+
+\section{Methodology}
+
+\subsection{Data}
+The evaluation uses thirteen years (2013--2026) of public shore-station records
+from four stations on the California coast, comprising fluorometer chlorophyll
+sampled at approximately four-minute intervals, daily satellite ocean colour,
+sea-surface temperature fields, and weekly species and toxin counts. The record
+catalogues 68 bloom episodes, 51 of them major. No plant operator data is used in
+this study; the intake record is represented by the shore-station series, and the
+limitations this introduces are discussed in Section~VII.
+
+\subsection{Labelling}
+An onset is defined as the first day on which chlorophyll crosses the seasonal
+ninetieth percentile and remains above it. A $\pm 1$-day band around each
+transition is excluded from training and evaluation because the exact day of
+onset is not observable, and including it would reward the model for an ambiguity
+that is an artefact of the label rather than of the water. All thresholds,
+including the seasonal percentile, the operating point and the drift parameters,
+are chosen on training data only.
+
+\subsection{Features and model}
+Features are derived from the intake series at daily resolution: lags, rolling
+means and slopes at several windows, the seasonal position, and deviation from
+the site's own seasonal baseline. Satellite and sea-surface temperature products
+enter as contextual and lead-time features. The classifier is a gradient-boosted
+tree ensemble, chosen for its behaviour on tabular data with missing values and
+for the fact that its outputs can be calibrated.
+
+\subsection{Decision rule}
+Given a calibrated probability $p$ of onset within the forecast window, the
+system recommends action when
+\begin{equation}
+p > p^{*} = \frac{C_{fa}}{C_{hit} + C_{fa}},
+\label{eq:costloss}
+\end{equation}
+where $C_{fa}$ is the cost of an unnecessary response and $C_{hit}$ is the cost
+of a missed event. With the plant's own numbers this yields $p^{*} \approx 9\%$;
+we report results at that operating point rather than at the threshold that would
+maximise a generic metric, because the operator's cost pair is what makes the
+threshold meaningful. Where a cost pair is not configured, the system presents
+the probability and states explicitly that no decision threshold is available.
+
+\subsection{Evaluation protocol}
+The final 572 days form a strict temporal holdout: no model, feature or threshold
+was selected using them. Performance is reported as AUC and PR-AUC, together with
+precision and recall at the operational point, and with event-level detection ---
+whether each major episode was flagged before its onset and how many days ahead.
+
+\section{Results}
+
+\subsection{Detection performance}
+Table~\ref{tab:perf} reports the holdout results. At the 9\% operating point the
+model achieves 73.9\% precision and 61.5\% recall on 572 holdout days, against a
+holdout onset rate of 13.6\% --- an enrichment of approximately 5.4 times the
+base rate. AUC is 0.899 and PR-AUC 0.703. Event-level, all ten major episodes
+(peak $\geq 35~\mu$g/L) were flagged before onset, as were both medium episodes.
+
+\begin{table}[!t]
+\caption{Holdout performance (572 days, strict temporal split)}
+\label{tab:perf}
+\centering
+\small
+\begin{tabular}{@{}l r@{}}
+\toprule
+Metric & Value \\
+\midrule
+AUC & 0.899 \\
+PR-AUC & 0.703 \\
+Precision (9\% operating point) & 73.9\% \\
+Recall & 61.5\% \\
+Holdout onset rate & 13.6\% \\
+Enrichment over base rate & 5.4$\times$ \\
+Major episodes detected & 10 / 10 \\
+Medium episodes detected & 2 / 2 \\
+Median first warning (majors) & 10 days \\
+Warning range & 2--30 days \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lead time}
+The operational value of the system is carried by lead time rather than by
+day-level accuracy. On major episodes the median first warning precedes onset by
+10 days, with a range of 2 to 30 days. A dispatch-level variant of the rule,
+which acts on the cumulative sum of the probability stream rather than on a
+single day, achieved 73\% precision (8 of 11) with a lead of 2 to 6 days on the
+four largest events --- shorter lead, higher precision, and a different operating
+posture for the plant.
+
+\subsection{Negative results}
+Four modelling directions were tested and rejected, summarised in
+Table~\ref{tab:neg}. Two deserve comment. Adding salinity, pH, dissolved oxygen
+and pressure channels to the feature set changed AUC by 0.009 --- more sensors
+did not produce a better prediction. Merging satellite observations into the
+model decreased AUC from 0.899 to 0.880. The conclusion we draw is not that
+satellite data is useless but that its role is context and lead time rather than
+day-level precision, and the system is designed accordingly.
+
+\begin{table}[!t]
+\caption{Tested directions and measured outcomes}
+\label{tab:neg}
+\centering
+\small
+\begin{tabular}{@{}p{2.5cm}p{2.3cm}p{1.5cm}@{}}
+\toprule
+Direction & Outcome & Verdict \\
+\midrule
+Add salinity, pH, O$_2$, pressure & AUC +0.009 & dead \\
+Stacking ensemble & leakage found & rebuilt, no gain \\
+Satellite merged into model & 0.899 $\rightarrow$ 0.880 & dead \\
+Satellite-only, Gulf water & AUC 0.545 vs 0.614 persistence & no skill \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Transfer and the Gulf null}
+A satellite-only replication on a Gulf-of-Arabia box returned AUC 0.545 against a
+persistence baseline of 0.614 --- that is, the model did not beat ``tomorrow will
+be like today''. We report this as the central negative result of the work. The
+diagnosis is a data-quality finding rather than a geographical one: daily
+satellite chlorophyll in turbid coastal water is noise-dominated, with lag-1
+autocorrelation of 0.24 against 0.83 at the shore station used for training.
+A zero-label transfer to a second station, using climatology and quantile
+mapping without any target labels, retained 57.8\% precision at 5.35 times
+enrichment --- so the method transfers, but only with a local record to calibrate
+against.
+
+\section{Interface and User Experience}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{ui_live_kpi.png}
+\caption{Operational panel. Probability, predicted peak, latest observation and
+action statistic, with the watch threshold shown against the probability. The
+panel is shown at full width because the four readings are meant to be compared at
+a glance; reduced to a single column the labels fall below the legible size.}
+\label{fig:live}
+\end{figure*}
+
+\subsection{Design principles}
+The interface is designed around one claim: the operator needs a decision, not a
+dashboard. Three principles follow. First, the recommendation is the primary
+object on the screen, with the probability, the threshold and the drivers
+attached to it rather than scattered across panels. Second, negatives are shown
+as prominently as positives --- the site publishes the results that did not work,
+because an advisory system that only reports its successes is not auditable.
+Third, silence is a designed state: when the probability is below threshold the
+system does not notify, and the absence of an alert is itself informative.
+
+\subsection{Interface}
+Fig.~\ref{fig:live} shows the operational panel: the onset probability, the
+predicted peak, the latest observation and the action statistic are presented as
+four comparable figures, with the operating threshold visible beside the
+probability so that the operator can see how far the current state is from action.
+Fig.~\ref{fig:landing} shows the public interface, which states the system's scope
+and its limits before any number is presented.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{ui_landing_en_c.png}
+\caption{Public interface. Scope and explicit non-goals precede any measurement.}
+\label{fig:landing}
+\end{figure}
+
+\subsection{Localization}
+Operators in the target market work in Arabic, and a decision interface that
+forces a second language on its user is a usability defect rather than a
+feature gap. The interface is therefore bilingual, with a right-to-left layout, a
+bundled Arabic typeface rather than a reliance on system fonts, and terminology
+fixed by domain use: \emph{izdihar tahlabi} for algal bloom rather than the
+literal word for explosion, with technical acronyms retained in Latin script and
+protected from bidirectional reordering. Fig.~\ref{fig:arabic} shows the
+right-to-left interface. Numerals, units and identifiers remain in Latin
+orientation inside Arabic sentences, which is the convention Saudi technical
+readers expect.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{ui_landing_ar_c.png}
+\caption{Arabic right-to-left interface. The layout mirrors, while Latin
+identifiers and numerals keep their orientation.}
+\label{fig:arabic}
+\end{figure}
+
+\section{Discussion and Limitations}
+
+The system's central claim is narrow on purpose: that a plant's own intake record
+contains enough signal to support a timing decision, and that the decision is
+worth making in cost terms. Two limitations bound that claim. The evaluation uses
+shore-station records as a proxy for an intake record; a station on a pier 35~km
+up the coast is not the intake, and the transfer results in Section~V-D quantify
+exactly how much is lost in that substitution. And the system has not been
+validated on Saudi water. We have zero measurements there, and the satellite-only
+replication indicates that the available public signal is not a substitute.
+
+A third limitation is social rather than technical. The evidence that operators
+will act on a fouling-cost number is weak; informal conversations with more than
+five practitioners produced rejection of the framing. This is reported as a
+finding rather than suppressed, because it constrains the product more than any
+modelling result does.
+
+What the work does establish is a methodological point: an advisory system should
+be evaluated against the decision it supports, with a holdout that never informed
+a threshold, and with its failed directions on the record. The four negative
+results in Table~\ref{tab:neg} are, in that sense, part of the contribution.
+
+\section{Conclusion and Future Work}
+
+BloomShield converts a probabilistic bloom forecast into an operational decision
+for a desalination intake, and does so without assuming a control path or a
+sensor purchase. Under a strict temporal holdout the forecasting component
+reaches AUC 0.899, 73.9\% precision at 61.5\% recall, and detects all ten major
+episodes with a median warning of 10 days, while a satellite-only replication on
+Gulf water returns no skill and is reported as such.
+
+Future work has a clear order. First, obtaining 12 to 24 months of intake,
+dosing, cleaning and turbidity records from a single plant, which would replace
+the pier proxy and calibrate the cost pair. Second, a pre-registered validation
+protocol written before that data is seen, so the result cannot be selected after
+the fact. Third, extending the audit trail to a regulator-facing report format.
+The binding constraint throughout is record length, not model capacity.
+
+\begin{thebibliography}{99}
+
+\bibitem{meng2020}
+Y. Meng \emph{et al.}, ``Transparent exopolymer particles as a primary biofoulant
+of reverse osmosis membranes,'' \emph{Water Research}, vol. 181, art. 115930, 2020.
+
+\bibitem{li2016}
+S. Li \emph{et al.}, ``Transparent exopolymer particles and flux decline in a Red
+Sea seawater reverse osmosis pilot,'' \emph{Desalination}, vol. 383, 2016.
+
+\bibitem{zahir2024}
+M. Zahir \emph{et al.}, ``A review on monitoring, forecasting, and early warning
+of harmful algal bloom,'' \emph{Aquaculture}, vol. 593, art. 741351, Dec. 2024.
+
+\bibitem{adil2025}
+M. Adil \emph{et al.}, ``From remote sensing to multiple time-horizon forecasts:
+transformers model for CyanoHAB intensity in Lake Champlain,'' \emph{IEEE J. Sel.
+Topics Appl. Earth Observ. Remote Sens.}, 2026, doi: 10.1109/JSTARS.2026.3656470.
+
+\bibitem{gnn2026}
+P. Zarbipour, H. Akbari, M. R. Nikoo, and A. Kazemi Choolanak, ``Spatiotemporal
+prediction of chlorophyll-a in semi-enclosed gulfs using a hybrid graph neural
+network--transformer framework with satellite data and causal analysis,''
+\emph{Scientific Reports}, vol. 16, art. 13973, 2026.
+
+\bibitem{habnet}
+P. R. Hill, A. Kumar, M. Temimi, and D. R. Bull, ``HABNet: machine learning, remote
+sensing based detection and prediction of harmful algal blooms,'' \emph{IEEE J.
+Sel. Topics Appl. Earth Observ. Remote Sens.}, vol. 13, pp. 3225--3239, 2020.
+
+\bibitem{molares2024}
+A. Molares-Ulloa \emph{et al.}, ``Harmful algal bloom forecasting: a comparison
+between stream and batch learning,'' arXiv:2402.13304, 2024.
+
+\bibitem{pierson2023}
+S. Lin, D. C. Pierson, \emph{et al.}, ``Prediction of algal blooms via data-driven
+machine learning models: an evaluation using data from a well-monitored
+mesotrophic lake,'' \emph{Geosci. Model Dev.}, vol. 16, pp. 35--52, 2023.
+
+\bibitem{iocguide}
+IOC/UNESCO--IDA, \emph{Harmful Algal Blooms: A Guide for Desalination Plant
+Operators}, IOC Manuals and Guides No. 78, ch. 6 and 9.
+
+\bibitem{missimer2013}
+T. M. Missimer \emph{et al.}, ``Subsurface intakes for seawater reverse osmosis
+facilities: capacity limitation, water quality improvement, and economics,''
+\emph{Desalination}, vol. 322, pp. 37--51, 2013.
+
+\bibitem{richlen2010}
+M. L. Richlen \emph{et al.}, ``The catastrophic 2008--2009 red tide in the
+Arabian Gulf region,'' \emph{Harmful Algae}, 2010.
+
+\bibitem{shuqaiq2022}
+G. F. Alotaibi, R. S. Alasmari, and A. N. Alzowaid, ``A review of harmful algal
+blooms (HABs) and their potential impacts on desalination facilities,''
+\emph{Desalination and Water Treatment}, vol. 252, pp. 1--17, 2022.
+
+\bibitem{chen2025}
+S. Chen \emph{et al.}, ``Explainable deep learning identifies patterns and drivers
+of freshwater harmful algal blooms,'' \emph{Environmental Science and
+Ecotechnology}, 2025.
+
+\bibitem{noaa}
+NOAA National Centers for Coastal Ocean Science, ``Harmful algal bloom
+forecasting: operational products and seasonal outlooks.'' [Online]. Available:
+\url{https://coastalscience.noaa.gov/}
+
+\end{thebibliography}
+
+\end{document}
