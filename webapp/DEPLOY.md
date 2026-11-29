@@ -23,7 +23,41 @@ browser → Cloudflare (TLS, proxy)
         → Apache :443 bloomshield vhost
         → ProxyPass → http://127.0.0.1:3000
         → Next.js  (/ = landing, /Live = plant panel, /api/predict = live data)
+
+/presentation/ is the exception: Apache serves it straight from disk (mod_alias),
+never through Next.js.
 ```
+
+## The presentation deck (`/presentation/`)
+
+The term-paper deck is a single self-contained HTML file (three.js inlined, images
+inlined, no build step). It is **not** a Next route, so `next build` does not deploy it.
+
+| Piece | Location |
+|---|---|
+| Public URL | **https://bloom-shield.com/presentation/** |
+| Served from | `/var/www/bloomshield-presentation/index.html` |
+| Source of truth | `docs/SeniorProject/presentation/index.html` (committed) |
+| Apache wiring | same vhost: `Alias`, `ProxyPass /presentation !` |
+
+To update it: copy the file, no rebuild, no service restart.
+
+```bash
+cp "/root/bloomshield Latest/docs/SeniorProject/presentation/index.html" \
+   /var/www/bloomshield-presentation/index.html
+chmod 644 /var/www/bloomshield-presentation/index.html
+curl -s -o /dev/null -w "%{http_code}\n" https://bloom-shield.com/presentation/
+```
+
+Why it is wired this way, so nobody "fixes" it later:
+
+- **`ProxyPass /presentation !` is required.** Without the exclusion, `ProxyPass /`
+  wins over the `Alias` and Next answers **404** for a file it never sees.
+- **The directory must be a real directory, not a symlink into `/root`.**
+  Apache runs as `www-data` and cannot traverse `/root` (mode 700) — a symlink
+  yields **403**, not a missing file.
+- **`/presentation` 301s to `/presentation/`** (DirectorySlash). That is correct;
+  both forms work.
 
 ## Normal operations
 
