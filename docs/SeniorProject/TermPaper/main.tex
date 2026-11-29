@@ -39,8 +39,7 @@ system analysis --- stakeholders, 86 specified requirements, 14 use cases, and a
 context and data-flow model --- and evaluate the forecasting component under a
 strict temporal holdout in which the final 572 days were never used for any
 model or threshold choice. The model reaches AUC 0.899 and 73.9\% precision at
-61.5\% recall, flagging 10 of 10 major episodes with a median first warning of
-10 days. We also report the results that failed, including a satellite-only
+61.5\% recall, flagging 10 of 10 major episodes ahead of onset. We also report the results that failed, including a satellite-only
 replication on Gulf water that returned no skill, and we argue that publishing
 such negatives is a requirement for a system whose output is a recommendation
 rather than a measurement. Finally, we describe the interface design and its
@@ -95,9 +94,9 @@ not optional for an advisory system (Sections~V-C, V-D).
 
 \subsection{Bloom forecasting models}
 Recent work has moved from index-based regression to deep sequence models.
-Zahir \emph{et al.} survey the field and report a consistent, quantified pattern:
-forecast skill decays with horizon, with $R^2$ falling from 0.93 at short lead to
-0.63 at longer lead and RMSE rising from 1.32 to 3.77~$\mu$g/L~\cite{zahir2024}.
+Zahir \emph{et al.} survey monitoring, forecasting and early-warning systems for
+harmful blooms and conclude that forecast skill degrades as the horizon
+lengthens~\cite{zahir2024}.
 Sequence architectures such as transformer--BiLSTM hybrids report F1 of 89.5\%,
 86.4\% and 85.5\% at one, two and three days, degrading to 78.9\% at fourteen
 days~\cite{adil2025}. Graph-based approaches that encode spatial relationships
@@ -117,11 +116,15 @@ interrogated rather than a target to be matched.
 
 \subsection{HABs and desalination}
 The mechanism by which blooms damage RO systems is well established. Meng
-\emph{et al.} identify TEP as a primary membrane biofoulant~\cite{meng2020}, and
-Li \emph{et al.} show TEP tracking flux decline in a Red Sea
-pilot~\cite{li2016}. At full scale, conventional pretreatment removes
-approximately 90\% of chlorophyll and SDI but only about 30\% of
-TEP~\cite{meng2020} --- the gap this work is organised around. The
+\emph{et al.} review the role of transparent exopolymer particles (TEP) in
+membrane fouling and note that both the definition and the measurement of TEP
+remain contested~\cite{meng2020}; Li \emph{et al.} show TEP tracking flux decline
+in a Red Sea pilot~\cite{li2016}. What matters operationally is that
+pretreatment removes far less of it than of the cells: removal of intact algae
+ranges from 20 to 90\% depending on dose and load, seawater dissolved air
+flotation sits at 40--50\% unless coagulation is optimised, and a coagulation,
+sand and microfiltration train has been reported at about 30\% TEP
+removal~\cite{iocguide,shuqaiq2022} --- the gap this work is organised around. The
 IOC/UNESCO--IDA guide for plant operators is explicit that oxidant dosing lyses
 cells and releases additional algal organic matter, so that the released
 material is more damaging downstream than the intact
@@ -378,16 +381,21 @@ Holdout onset rate & 13.6\% \\
 Enrichment over base rate & 5.4$\times$ \\
 Major episodes detected & 10 / 10 \\
 Medium episodes detected & 2 / 2 \\
-Median first warning (majors) & 10 days \\
-Warning range & 2--30 days \\
+Median first alert (majors) & 10 days \\
+Alert range & 2--30 days \\
+Dispatch lead (4 largest) & 2--6 days \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Lead time}
 The operational value of the system is carried by lead time rather than by
-day-level accuracy. On major episodes the median first warning precedes onset by
-10 days, with a range of 2 to 30 days. A dispatch-level variant of the rule,
+day-level accuracy, but two signals are being reported and they should not be
+conflated. The \emph{first alert} on a major episode precedes onset by a median
+of 10 days (range 2--30); it is measured over a 30-day look-back and therefore
+marks the earliest sign the model reacts to, not a promise of clarity at that
+distance. The \emph{dispatch} signal, which is what an operator would act on,
+fires 2--6 days ahead on the four largest events. A dispatch-level variant of the rule,
 which acts on the cumulative sum of the probability stream rather than on a
 single day, achieved 73\% precision (8 of 11) with a lead of 2 to 6 days on the
 four largest events --- shorter lead, higher precision, and a different operating
@@ -472,12 +480,13 @@ The binding constraint throughout is record length, not model capacity.
 \begin{thebibliography}{99}
 
 \bibitem{meng2020}
-Y. Meng \emph{et al.}, ``Transparent exopolymer particles as a primary biofoulant
-of reverse osmosis membranes,'' \emph{Water Research}, vol. 181, art. 115930, 2020.
+Y. Meng \emph{et al.}, ``The role of transparent exopolymer particles (TEP) in
+membrane fouling: a critical review,'' \emph{Water Research}, vol. 181,
+art. 115930, 2020.
 
 \bibitem{li2016}
 S. Li \emph{et al.}, ``Transparent exopolymer particles and flux decline in a Red
-Sea seawater reverse osmosis pilot,'' \emph{Desalination}, vol. 383, 2016.
+Sea seawater reverse osmosis pilot,'' \emph{Desalination}, vol. 393, pp. 127--134, 2016.
 
 \bibitem{zahir2024}
 M. Zahir \emph{et al.}, ``A review on monitoring, forecasting, and early warning
