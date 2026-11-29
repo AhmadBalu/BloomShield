@@ -138,8 +138,8 @@ consistent: the loss is uptime and chemical cost, not membrane replacement.
 \subsection{Cost-aware alerting and the gap}
 Alerting on a probabilistic forecast is a decision problem, and the classical
 solution is the cost--loss ratio: act when the probability of an event exceeds
-$p^{*} = C_{fa}/(C_{hit}+C_{fa})$, where $C_{fa}$ is the cost of a false alarm
-and $C_{hit}$ the cost of a missed event. Operational practice, however, has not
+$p^{*} = C_{\mathrm{alarm}}/(C_{\mathrm{miss}}+C_{\mathrm{alarm}})$, where $C_{\mathrm{alarm}}$ is the cost of a false alarm
+and $C_{\mathrm{miss}}$ the cost of a missed event. Operational practice, however, has not
 adopted this framing. The NOAA NCCOS operational standard is a short-term
 forecast issued once or twice weekly together with a seasonal severity
 outlook~\cite{noaa} --- valuable, but an advisory rather than a plant-level
@@ -235,7 +235,7 @@ advisory-only constraint.}
 Fourteen use cases elaborate the requirements, grouped into a forecast pipeline,
 operator functions and data governance. The pipeline is chained by
 \texttt{<<include>>}: recommending an action includes raising an alert, which
-includes scoring risk, which includes validating inputs. The operator functions
+includes scoring risk, which includes validating inputs (Fig.~\ref{fig:usecase}). The operator functions
 include the two that make the system governable: recording a decision, and
 reviewing event history with the data that was available at the time.
 
@@ -246,6 +246,63 @@ reviewing event history with the data that was available at the time.
 the human decision and from data governance.}
 \label{fig:usecase}
 \end{figure*}
+
+\section{Interface and User Experience}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{ui_live_kpi.png}
+\caption{Operational panel. Probability, predicted peak, latest observation and
+action statistic, with the watch threshold shown against the probability. The
+panel is shown at full width because the four readings are meant to be compared at
+a glance; reduced to a single column the labels fall below the legible size.}
+\label{fig:live}
+\end{figure*}
+
+\subsection{Design principles}
+The interface is designed around one claim: the operator needs a decision, not a
+dashboard. Three principles follow. First, the recommendation is the primary
+object on the screen, with the probability, the threshold and the drivers
+attached to it rather than scattered across panels. Second, negatives are shown
+as prominently as positives --- the site publishes the results that did not work,
+because an advisory system that only reports its successes is not auditable.
+Third, silence is a designed state: when the probability is below threshold the
+system does not notify, and the absence of an alert is itself informative.
+
+\subsection{Interface}
+Fig.~\ref{fig:live} shows the operational panel: the onset probability, the
+predicted peak, the latest observation and the action statistic are presented as
+four comparable figures, with the operating threshold visible beside the
+probability so that the operator can see how far the current state is from action.
+Fig.~\ref{fig:landing} shows the public interface, which states the system's scope
+and its limits before any number is presented.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{ui_landing_en_c.png}
+\caption{Public interface. Scope and explicit non-goals precede any measurement.}
+\label{fig:landing}
+\end{figure}
+
+\subsection{Localization}
+Operators in the target market work in Arabic, and a decision interface that
+forces a second language on its user is a usability defect rather than a
+feature gap. The interface is therefore bilingual, with a right-to-left layout, a
+bundled Arabic typeface rather than a reliance on system fonts, and terminology
+fixed by domain use: \emph{izdihar tahlabi} for algal bloom rather than the
+literal word for explosion, with technical acronyms retained in Latin script and
+protected from bidirectional reordering. Fig.~\ref{fig:arabic} shows the
+right-to-left interface. Numerals, units and identifiers remain in Latin
+orientation inside Arabic sentences, which is the convention Saudi technical
+readers expect.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{ui_landing_ar_c.png}
+\caption{Arabic right-to-left interface. The layout mirrors, while Latin
+identifiers and numerals keep their orientation.}
+\label{fig:arabic}
+\end{figure}
 
 \section{Methodology}
 
@@ -279,10 +336,10 @@ for the fact that its outputs can be calibrated.
 Given a calibrated probability $p$ of onset within the forecast window, the
 system recommends action when
 \begin{equation}
-p > p^{*} = \frac{C_{fa}}{C_{hit} + C_{fa}},
+p > p^{*} = \frac{C_{\mathrm{alarm}}}{C_{\mathrm{miss}} + C_{\mathrm{alarm}}},
 \label{eq:costloss}
 \end{equation}
-where $C_{fa}$ is the cost of an unnecessary response and $C_{hit}$ is the cost
+where $C_{\mathrm{alarm}}$ is the cost of an unnecessary response and $C_{\mathrm{miss}}$ is the cost
 of a missed event. With the plant's own numbers this yields $p^{*} \approx 9\%$;
 we report results at that operating point rather than at the threshold that would
 maximise a generic metric, because the operator's cost pair is what makes the
@@ -373,63 +430,6 @@ A zero-label transfer to a second station, using climatology and quantile
 mapping without any target labels, retained 57.8\% precision at 5.35 times
 enrichment --- so the method transfers, but only with a local record to calibrate
 against.
-
-\section{Interface and User Experience}
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{ui_live_kpi.png}
-\caption{Operational panel. Probability, predicted peak, latest observation and
-action statistic, with the watch threshold shown against the probability. The
-panel is shown at full width because the four readings are meant to be compared at
-a glance; reduced to a single column the labels fall below the legible size.}
-\label{fig:live}
-\end{figure*}
-
-\subsection{Design principles}
-The interface is designed around one claim: the operator needs a decision, not a
-dashboard. Three principles follow. First, the recommendation is the primary
-object on the screen, with the probability, the threshold and the drivers
-attached to it rather than scattered across panels. Second, negatives are shown
-as prominently as positives --- the site publishes the results that did not work,
-because an advisory system that only reports its successes is not auditable.
-Third, silence is a designed state: when the probability is below threshold the
-system does not notify, and the absence of an alert is itself informative.
-
-\subsection{Interface}
-Fig.~\ref{fig:live} shows the operational panel: the onset probability, the
-predicted peak, the latest observation and the action statistic are presented as
-four comparable figures, with the operating threshold visible beside the
-probability so that the operator can see how far the current state is from action.
-Fig.~\ref{fig:landing} shows the public interface, which states the system's scope
-and its limits before any number is presented.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{ui_landing_en_c.png}
-\caption{Public interface. Scope and explicit non-goals precede any measurement.}
-\label{fig:landing}
-\end{figure}
-
-\subsection{Localization}
-Operators in the target market work in Arabic, and a decision interface that
-forces a second language on its user is a usability defect rather than a
-feature gap. The interface is therefore bilingual, with a right-to-left layout, a
-bundled Arabic typeface rather than a reliance on system fonts, and terminology
-fixed by domain use: \emph{izdihar tahlabi} for algal bloom rather than the
-literal word for explosion, with technical acronyms retained in Latin script and
-protected from bidirectional reordering. Fig.~\ref{fig:arabic} shows the
-right-to-left interface. Numerals, units and identifiers remain in Latin
-orientation inside Arabic sentences, which is the convention Saudi technical
-readers expect.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{ui_landing_ar_c.png}
-\caption{Arabic right-to-left interface. The layout mirrors, while Latin
-identifiers and numerals keep their orientation.}
-\label{fig:arabic}
-\end{figure}
 
 \section{Discussion and Limitations}
 
