@@ -21,7 +21,9 @@
 Faisal Alkhalili, Mohammed Nauman}
 \IEEEauthorblockA{Department of Computer Science, Effat University\\
 Jeddah, Saudi Arabia\\
-\{aobalubaid, arhakeem, mafouad, faalkhalili, mnauman\}@effat.edu.sa}
+aobalubaid@effat.edu.sa, arhakeem@effat.edu.sa,\\
+mafouad@effat.edu.sa, faalkhalili@effat.edu.sa,\\
+mnauman@effat.edu.sa}
 }
 
 \maketitle
@@ -105,10 +107,9 @@ days~\cite{adil2025}. Graph-based approaches that encode spatial relationships
 among stations reach $R^2$ 0.906, and drop only to 0.882 when restricted to 13
 causal variables at 25\% lower compute~\cite{gnn2026}. Satellite-only
 convolutional models report high classification accuracy in Florida
-waters~\cite{habnet}. Cross-site comparisons have also shown that stream and
-batch learning regimes differ materially for the same data~\cite{molares2024},
-and that leave-one-year-out validation can expose instability that a single
-holdout hides~\cite{pierson2023}.
+waters~\cite{habnet}. Stream and batch regimes also differ materially on the same
+data~\cite{molares2024}, and leave-one-year-out validation can expose instability
+that a single holdout hides~\cite{pierson2023}.
 
 Two properties of this literature matter here: accuracy figures are almost always
 site-specific and rarely accompanied by a transfer test, and the reported quantity
@@ -132,8 +133,7 @@ cells and releases additional algal organic matter, so that the released
 material is more damaging downstream than the intact cells~\cite{iocguide}; this
 has been measured for NaOCl and ClO$_2$ during a real bloom, and
 ferrate coagulation has been proposed as the operational response on the Saudi
-Red Sea coast~\cite{alshahri2022}. Subsurface intakes are the strongest documented
-mitigation, removing nearly all algae and reducing SDI by 75--90\%~\cite{missimer2013}.
+Red Sea coast~\cite{alshahri2022}.
 
 Historical events establish the operational cost. The 2008--2009 Arabian Gulf
 bloom shut seven plants and kept Fujairah~1 offline for more than a
@@ -192,13 +192,15 @@ with its drivers; and a log recording the recommendation, the operator's decisio
 and the reason. The pipeline is deliberately one-directional --- no arrow returns
 from the decision layer to plant control.
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{fig_arch.png}
-\caption{System architecture. The pipeline is deliberately one-directional: no
-arrow returns from the decision layer to plant control.}
+\includegraphics[width=\textwidth]{fig_arch_new.png}
+\caption{System architecture. Six stages from ingest to advice, three external
+sources, and a decision log written by both the decision layer and the operator.
+The dashed path to plant control is crossed out: the system has no write path, so
+the recommendation is consumed by a person, never by the plant.}
 \label{fig:arch}
-\end{figure}
+\end{figure*}
 
 The context boundary carries eight external entities: the plant historian, a
 national meteorological service, a marine data service and compliance buoy records
@@ -207,7 +209,16 @@ to management on the output side. The use-case model chains the pipeline by
 \texttt{<<include>>} --- recommending an action includes raising an alert, which
 includes scoring risk, which includes validating inputs --- and separates it from
 the two human functions that make the system governable: recording a decision, and
-reviewing event history with the data that was available at the time.
+reviewing event history with the data that was available at the time
+(Fig.~\ref{fig:usecase}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_uc_new.png}
+\caption{Use-case model. Fourteen use cases in three packages; the pipeline is
+chained by \texttt{<<include>>}, and no use case writes to plant control.}
+\label{fig:usecase}
+\end{figure}
 
 \section{Interface and User Experience}
 
@@ -219,19 +230,13 @@ that reports only successes is not auditable; and silence is a designed state --
 below threshold the system does not notify, and the absence of an alert is itself
 informative.
 
-Fig.~\ref{fig:live} shows the operational panel, where the four readings are meant
-to be compared at a glance; it is reproduced at full width because at column width
-the labels fall below the legible size. Fig.~\ref{fig:landing} shows the public
-interface, which states the system's scope and its limits before any number is
-presented.
+The operational panel presents four readings for comparison at a glance --- onset
+probability, predicted peak, latest observation and action statistic --- with the
+operating threshold drawn beside the probability. Fig.~\ref{fig:landing} shows the
+public interface, which states the system's scope and its limits before any number
+is presented.
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{ui_live_kpi.png}
-\caption{Operational panel. Probability, predicted peak, latest observation and
-action statistic, with the watch threshold shown against the probability.}
-\label{fig:live}
-\end{figure*}
+
 
 \begin{figure}[!t]
 \centering
@@ -325,9 +330,9 @@ Table~\ref{tab:perf} reports the holdout results. At the 9\% operating point the
 model reaches 73.9\% precision and 61.5\% recall on 572 days at a 13.6\% onset
 rate --- 5.4 times the base rate --- with AUC 0.899 and PR-AUC 0.703. Event-level,
 all ten major episodes (peak $\geq 35~\mu$g/L) were flagged before onset, as were
-both medium episodes. Because 572 days are not 572 independent observations, the
-intervals come from a moving-block bootstrap (30-day blocks, 2{,}000 replicates),
-which preserves the dependence induced by the seven-day label window.
+both medium episodes. Because days are not independent, intervals come from a
+30-day moving-block bootstrap (2{,}000 replicates), preserving the dependence
+induced by the seven-day label.
 
 \begin{table}[!t]
 \caption{Holdout performance (572 days, strict temporal split; intervals are
@@ -477,10 +482,9 @@ be like today''. We report this as the central negative result of the work. The
 diagnosis is a data-quality finding rather than a geographical one: daily
 satellite chlorophyll in turbid coastal water is noise-dominated~\cite{zhao2014}, with lag-1
 autocorrelation of 0.24 against 0.83 at the shore station used for training.
-A zero-label transfer to a second station, using climatology and quantile
-mapping without any target labels, retained 57.8\% precision at 5.35 times
-enrichment --- so the method transfers, but only with a local record to calibrate
-against.
+A zero-label transfer to a second station retained 57.8\% precision at
+5.35 times enrichment: the method transfers, but only with a local record to
+calibrate against.
 
 \section{Discussion and Limitations}
 
@@ -509,12 +513,11 @@ literal probability will over-estimate how safe a below-threshold day is.
 $1{:}10$ ratio; no plant has yet supplied its own, so the economic argument is a
 demonstration of the mechanism rather than a measured saving. And the evidence
 that operators will act on a fouling-cost number is weak: informal conversations
-with more than five practitioners produced rejection of the framing. We report
-this because it constrains the product more than any modelling result does.
+with more than five practitioners produced rejection of the framing. This constrains the product more than any modelling result.
 
-\emph{Geography.} The system has not been validated on Saudi water. We have zero
-measurements there, and the satellite-only replication indicates that public
-signal is not a substitute for a local record.
+\emph{Geography.} The system has not been validated on Saudi water: there are zero
+measurements there, and the satellite-only replication indicates that public signal
+is not a substitute for a local record.
 
 The claim would fail if, on a real intake record, the model did not beat
 persistence at a matched alert rate, or if the lead time collapsed once the pier

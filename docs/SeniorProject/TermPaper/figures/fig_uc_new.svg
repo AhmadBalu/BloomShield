@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="700" viewBox="0 0 1660 700">
+<rect width="1660" height="700" fill="#FFFFFF"/>
+<rect x="40" y="40" width="500" height="216" rx="4" fill="#FFFFFF" stroke="#B9B4A8" stroke-width="2"/>
+<text x="62" y="78" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" fill="#1A1A1A">Forecast pipeline</text>
+<text x="62" y="116" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· score bloom risk</text>
+<text x="62" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· raise alert</text>
+<text x="62" y="176" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· withdraw alert</text>
+<text x="62" y="206" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· degrade gracefully</text>
+<rect x="580" y="40" width="500" height="216" rx="4" fill="#FFFFFF" stroke="#B9B4A8" stroke-width="2"/>
+<text x="602" y="78" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" fill="#1A1A1A">Operator functions</text>
+<text x="602" y="116" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· record decision</text>
+<text x="602" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· override recommendation</text>
+<text x="602" y="176" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· review event history</text>
+<text x="602" y="206" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· confirm data provenance</text>
+<rect x="1120" y="40" width="500" height="246" rx="4" fill="#FFFFFF" stroke="#B9B4A8" stroke-width="2"/>
+<text x="1142" y="78" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" fill="#1A1A1A">Governance</text>
+<text x="1142" y="116" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· configure cost pair</text>
+<text x="1142" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· export audit record</text>
+<text x="1142" y="176" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· monitor drift</text>
+<text x="1142" y="206" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· manage thresholds</text>
+<text x="1142" y="236" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#555555">· review coverage</text>
+<text x="40" y="620" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#1A1A1A">Chain: recommend action &lt;&lt;include&gt;&gt; raise alert &lt;&lt;include&gt;&gt; score risk &lt;&lt;include&gt;&gt; validate inputs</text>
+<text x="40" y="656" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#555555">Every operator function writes to the decision log; no use case writes to plant control.</text>
+</svg>
