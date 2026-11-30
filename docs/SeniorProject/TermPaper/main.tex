@@ -91,7 +91,7 @@ rule mapping the plant's cost pair --- not a generic metric --- to an operating
 point, and that requires no write path into plant control
 (Sections~III--V).
 \item An evaluation protocol for rare-event environmental alerting: a frozen
-temporal holdout, five baselines cut at the champion's own alert rate, and
+temporal holdout, four baselines cut at the champion's own alert rate, and
 moving-block bootstrap intervals that respect the dependence introduced by a
 multi-day label window (Section~VI).
 \item An ablation and calibration analysis that locates the model's skill in
@@ -298,10 +298,11 @@ decisions reported on the same days. Performance is reported as AUC and PR-AUC w
 moving-block bootstrap intervals, precision and recall at the operating point, and
 event-level detection --- whether each episode was flagged before onset and how many
 days ahead. PR-AUC is reported alongside AUC because the onset rate makes it the more
-informative~\cite{saito2015}. Five baselines are cut at the model's own 11.4\% alert
-rate on the same holdout: climatology, persistence, today's margin over the seasonal
-threshold, a three-day rising trend, and a logistic regression on the identical
-features.
+informative~\cite{saito2015}. Four baselines are cut at the model's own 11.4\% alert
+rate on the same holdout: climatology, today's margin over the seasonal threshold, a
+three-day rising trend, and a logistic regression on the identical features.
+Persistence cannot be cut at that rate without inventing alarms, so it is reported
+separately.
 
 \section{Results}
 
@@ -344,16 +345,16 @@ Lead over 12 episodes & 5 d (2--7) & --- \\
 
 \subsection{Against baselines}
 A model that flags rare events must be compared with the cheap alternatives an
-operator already has. Table~\ref{tab:base} evaluates five at the champion's own
+operator already has. Table~\ref{tab:base} evaluates four at the champion's own
 11.4\% alert rate, so precision and recall are compared at equal operating cost
 rather than at a threshold each baseline happens to like. The evaluation population
-is non-bloom days only --- a day already in bloom is negative by construction ---
-which handicaps persistence, since a bloom day is exactly when yesterday was also a
-bloom day. The rising-trend rule is the fair version of that idea: it uses only data
-up to yesterday, is not conditioned on today's state, and still reaches only 0.784
-AUC. All five use the same 22 features where they use features at all, seasonal sine
-and cosine included, so the logistic model's shortfall is not a missing seasonal
-term.
+is non-bloom days only --- a day already in bloom is negative by construction --- so a
+rule that alarms on today's bloom state cannot be scored at that rate without
+inventing alarms; persistence is therefore reported separately, below. The
+rising-trend rule is the fair version of that idea: it uses only data up to yesterday,
+is not conditioned on today's state, and still reaches only 0.784 AUC. All four use
+the same 22 features where they use features at all, seasonal sine and cosine
+included, so the logistic model's shortfall is not a missing seasonal term.
 
 \begin{table}[!t]
 \caption{Baselines, each cut at the champion's 11.4\% alert rate}
@@ -367,7 +368,6 @@ term.
 Score & AUC & PR-AUC & Prec. & Rec. \\
 \midrule
 Climatology, train months & 0.651 & 0.219 & 21.5\% & 17.9\% \\
-Persistence, yesterday & 0.764 & 0.257 & 29.2\% & 24.4\% \\
 Today's margin over threshold & 0.781 & 0.285 & 41.5\% & 34.6\% \\
 Rising trend, 3-day slope & 0.784 & 0.295 & 26.2\% & 21.8\% \\
 Logistic reg., same features & 0.807 & 0.317 & 40.0\% & 33.3\% \\
@@ -377,10 +377,13 @@ Champion (gradient boosting) & \textbf{0.899} & \textbf{0.703} & \textbf{73.9\%}
 \end{tabular}
 \end{table}
 
-Episode-level, the champion flags 12/12; a literal persistence rule fires four times
-and catches 1; climatology catches 2; a random policy at the same budget catches 6.4
-(95\% interval 3--10). Rank-filled up to the champion's budget, persistence reaches 8
-of 12 --- the closest any baseline comes.
+Persistence is not in the table because it cannot be cut at 11.4\%: as a literal rule
+it fires four times in 572 days and catches 1 of 12 episodes. Forced up to the
+champion's budget it requires 57 alarms it would not otherwise raise, and rank-filled
+that way it reaches 8 of 12 --- the closest any baseline comes. For comparison, the
+champion flags 12/12, climatology 2/12, and a random policy given the same 65 alerts
+6.4 of 12 (95\% interval 3--10). A flag count alone is not evidence: always-acting
+flags 12/12 at a 100\% alert rate.
 
 Calibration must be reported with proper
 scoring~\cite{brier1950,gneiting2007}. Brier is 0.078 against 0.115 for climatology
