@@ -42,21 +42,21 @@ now. This paper presents BloomShield, a decision layer that consumes an intake r
 and free public ocean data, estimates the probability of bloom onset --- chlorophyll
 above a seasonal percentile, not a harmful-species event --- and converts it into an
 act-or-wait recommendation through Murphy's cost--loss ratio
-$p^{*} = C_{\mathrm{alarm}}/C_{\mathrm{miss}}$. We evaluate it on a California
-shore station used as an intake proxy. Hyperparameters and seasonal thresholds were
-fixed before a 572-day frozen holdout; the feature set and operating point were
-chosen with the holdout in view, which we report as a weakness rather than a clean
-separation. The headline result is a rolling-origin one: refitted on five expanding
-windows and tested on the following year, the model averages AUC 0.80 (range
-0.71--0.83). The frozen holdout scores AUC 0.899 (95\% CI 0.839--0.967) and PR-AUC
-0.703 (0.564--0.846), with 73.9\% precision at 61.5\% recall against a 13.6\% onset
-rate, and flags all twelve episodes before onset --- against a random-alert policy
-given the same budget, which flags 6.4 of 12 ($P(12/12)=0.0002$); the two medium
-episodes alone are not separable from chance ($P=0.32$). It is a favourable year,
-not a typical one. An ablation locates the skill in seasonal position combined with intake
-history rather than in sensor count. We also report what
-failed, including a satellite-only replication on Arabian Gulf water that did not
-beat persistence --- a test of the data source, not of the geography.
+$p^{*} = C_{\mathrm{alarm}}/C_{\mathrm{miss}}$. We evaluate it on a California shore
+station used as an intake proxy, with every seasonal threshold and label drawn only
+from dates before the frozen split. Hyperparameters were fixed before a 572-day
+holdout; the feature set and operating point were chosen with the holdout in view,
+which we report as a weakness rather than a clean separation. The cleanest evidence
+is nested: a rolling-origin protocol in which the threshold is selected inside each
+fold averages AUC 0.79 over five test years (range 0.73--0.84), and the resulting
+policy beat never-acting in all five. The frozen holdout scores AUC 0.917 (95\% CI
+0.854--0.969) and PR-AUC 0.716 (0.577--0.842), with 77.0\% precision at 61.0\% recall
+against a 13.5\% onset rate, and flags all eleven episodes before onset --- against a
+random-alert policy at the same budget that flags 5.6 of 11 ($P(11/11)=0.0005$). It is
+a favourable year, not a typical one. An ablation locates the skill in seasonal
+position combined with intake history rather than in sensor count. We also report
+what failed, including a satellite-only replication on Arabian Gulf water that did
+not beat persistence --- a test of the data source, not of the geography.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -90,14 +90,13 @@ This paper makes four contributions:
 rule mapping the plant's cost pair --- not a generic metric --- to an operating
 point, and that requires no write path into plant control
 (Sections~III--V).
-\item An evaluation protocol for rare-event environmental alerting: a frozen
-temporal holdout, four baselines cut at the champion's own alert rate, and
-moving-block bootstrap intervals that respect the dependence introduced by a
-multi-day label window (Section~VI).
-\item An ablation and calibration analysis that locates the model's skill in
-seasonal position combined with intake history, tests the label-reconstruction and
-interaction explanations of the residual gap, and reports the probability level as
-biased low rather than claiming calibration it does not have (Section~VI-C).
+\item An evaluation protocol for rare-event alerting: a date-cut temporal holdout,
+four baselines at the champion's own alert rate, and moving-block bootstrap
+intervals that respect a multi-day label window (Section~VI).
+\item An ablation and calibration analysis locating the skill in seasonal position
+combined with intake history, which tests the label-reconstruction and interaction
+explanations of the residual gap and reports the probability level as biased low
+(Section~VI-C).
 \item A negative-result ledger of four tested directions --- three rejected and one
 satellite-only replication on an Arabian Gulf water body that did not beat
 persistence, which isolates the data source rather than the method
@@ -182,13 +181,10 @@ write path to plant control, so the system is advisory by construction, and stan
 operating procedure governs every conflict.
 
 Three scope decisions follow. No treatment hardware is in scope: the response menu
-is unit processes a plant already operates. The plant's own intake record
-is the load-bearing input, while satellite data supplies context rather than the
-onset signal --- supported by the satellite-merge test in
-Section~VI-E, where adding satellite observations to the model degraded AUC. When
-inputs fail a coverage requirement the system reports no forecast rather than
-interpolating, because an interpolated value would enter the decision rule as
-though it had been measured.
+is unit processes a plant already operates. The intake record is the load-bearing
+input, while satellite data supplies context rather than the onset signal, as the
+merge test in Section~VI-E shows. When inputs fail a coverage requirement the system
+reports no forecast rather than interpolating a value into the decision rule.
 
 \subsection{Architecture and context}
 Fig.~\ref{fig:arch} shows the processing architecture: ingest; validation that
@@ -196,8 +192,8 @@ flags rather than deletes anomalous observations; feature assembly; scoring; a
 decision layer that applies the cost--loss threshold and emits a recommendation
 with its drivers; and a log recording the recommendation, the operator's decision
 and the reason. No arrow returns from the decision layer to plant control. Eight
-external entities bound the context: historian, meteorological service, marine data
-service and compliance buoy records on the input side; operator, a read-only
+external entities bound the context: four input services (historian, meteorological,
+marine data, compliance buoys); operator, a read-only
 pretreatment view and an audit report on the output side. The use-case model chains
 the pipeline by \texttt{<<include>>} across fourteen use cases in three packages, and
 isolates the two human functions that make the system governable --- recording a
@@ -214,15 +210,17 @@ the recommendation is consumed by a person, never by the plant.}
 \end{figure*}
 
 
-Interface work is reported separately: the panel is bilingual and right-to-left, and
-silence below threshold is a designed state rather than an empty one.
+The operator panel is bilingual and right-to-left; silence below threshold is a
+designed state, not an empty one.
 
 \section{Methodology}
 
 \subsection{Data}
 The study uses public shore-station records from four California stations; seasonal
-thresholds are estimated per calendar month on a pooled training segment, which the
-pooled fit makes conservative at Newport --- 5.1\% of its days exceed the threshold
+thresholds are estimated per calendar month on a pooled training segment that is
+truncated at the frozen split date at every station --- no observation dated after the
+cut enters a label --- and the pooled fit is conservative at Newport, where 5.6\% of
+holdout days exceed the threshold
 against a nominal 10\%. The evaluated station is
 Newport Beach Pier, contributing 3{,}887 observed days between January
 2013 and August 2026 --- fluorometer chlorophyll at four-minute resolution
@@ -237,10 +235,10 @@ series (Section~VII). All inputs are public archives.
 A bloom day is a day on which chlorophyll exceeds the seasonal ninetieth
 percentile of the training record. The target is not a single onset day but a
 pre-onset indicator: one when a bloom day occurs within the next seven days and
-today is not itself a bloom day. The 13.6\% holdout rate is therefore the rate of
+today is not itself a bloom day. The 13.5\% holdout rate is therefore the rate of
 that indicator, not of episodes. Counting runs of bloom days over the label series,
-the holdout contains twelve episodes --- ten major (peak $\geq 35~\mu$g/L) and two
-medium (15--35) --- spanning 32 bloom days and 78 positive indicator-days. That
+the holdout contains eleven episodes --- ten major (peak $\geq 35~\mu$g/L) and one
+medium (15--35) --- spanning 32 bloom days and 77 positive indicator-days. That
 count is used everywhere below. A $\pm 1$-day band around each transition is excluded
 because the exact onset day is not observable, and including it would reward the
 model for an ambiguity that is an artefact of the label rather than of the water.
@@ -308,18 +306,32 @@ separately.
 
 \subsection{Detection performance}
 Table~\ref{tab:perf} reports the holdout results. At the 9\% operating point the
-model reaches 73.9\% precision and 61.5\% recall on 572 days at a 13.6\% onset
-rate --- 5.4 times the base rate --- with AUC 0.899 and PR-AUC 0.703. Because days
+model reaches 77.0\% precision and 61.0\% recall on 572 days at a 13.5\% onset
+rate --- 5.7 times the base rate --- with AUC 0.917 and PR-AUC 0.716. Because days
 are not independent, intervals use a 30-day moving-block bootstrap (2{,}000
 replicates).
 
 An episode counts as \emph{flagged before onset} when at least one alert day
 ($p \geq 9\%$) falls in the seven days preceding its first bloom day, matching the
 forecast horizon, so the longest measurable lead is seven days.
-All twelve episodes meet that rule. Lead times were 2, 3, 3, 5, 5, 5, 5, 6, 6, 7,
-7 and 7 days: median 5, range 2--7. No episode was flagged only after onset, and
-only three episodes sit at the seven-day ceiling, so the ceiling is not saturating
-the result.
+All eleven episodes meet that rule. Lead times were 3, 3, 4, 4, 5, 5, 5, 6, 6, 7
+and 7 days: median 5, range 3--7. No episode was flagged only after onset, and two
+episodes sit at the seven-day ceiling.
+
+Eleven of eleven is not, by itself, evidence. A policy placing the same 61 alerts
+(10.7\% of days) uniformly at random flags 5.6 of the 11 episodes on average (95\%
+interval 3--9) and all eleven with probability 0.0005; for majors the chance-mean is
+5.1 and $P(10/10)=0.0008$. The single medium episode is caught 55\% of the time by
+chance, so it is not evidence either way. Only the pair (episodes flagged, alert
+rate) is interpretable.
+
+Stability is the honest range. With the recipe fixed, five expanding origins average
+AUC 0.827 (0.752--0.899). Selecting the threshold inside each fold as well --- fitted
+to the previous August, threshold chosen on the intervening year at $r=0.09$,
+$m=0.5$, scored on the next --- gives 0.792 (0.731--0.840), with selected thresholds
+of 0.02--0.06 and alert rates of 2--18\%. That instability is a result: one validation
+year cannot pin a cost-optimal threshold. What survives is the comparison --- the
+selected policy beat never-acting in all five folds, by 6.8\% to 20.4\% (mean 16.6\%).
 
 \begin{table}[!t]
 \caption{Holdout performance (572 days, frozen temporal holdout; intervals are
@@ -331,14 +343,14 @@ the result.
 \toprule
 Metric & Value & 95\% CI \\
 \midrule
-AUC & 0.899 & 0.839--0.967 \\
-PR-AUC & 0.703 & 0.564--0.846 \\
-Precision (9\% operating point) & 73.9\% & 59.1--86.5 \\
-Recall & 61.5\% & 51.0--77.0 \\
-Holdout onset rate & 13.6\% & --- \\
-Enrichment over base rate & 5.4$\times$ & --- \\
-Episodes flagged before onset & 12 / 12 & --- \\
-Lead over 12 episodes & 5 d (2--7) & --- \\
+AUC & 0.917 & 0.854--0.969 \\
+PR-AUC & 0.716 & 0.577--0.842 \\
+Precision (9\% operating point) & 77.0\% & 63.3--87.3 \\
+Recall & 61.0\% & 50.6--74.7 \\
+Holdout onset rate & 13.5\% & --- \\
+Enrichment over base rate & 5.7$\times$ & --- \\
+Episodes flagged before onset & 11 / 11 & --- \\
+Lead over 11 episodes & 5 d (3--7) & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -346,18 +358,18 @@ Lead over 12 episodes & 5 d (2--7) & --- \\
 \subsection{Against baselines}
 A model that flags rare events must be compared with the cheap alternatives an
 operator already has. Table~\ref{tab:base} evaluates four at the champion's own
-11.4\% alert rate, so precision and recall are compared at equal operating cost
+10.7\% alert rate, so precision and recall are compared at equal operating cost
 rather than at a threshold each baseline happens to like. The evaluation population
 is non-bloom days only --- a day already in bloom is negative by construction --- so a
 rule that alarms on today's bloom state cannot be scored at that rate without
 inventing alarms; persistence is therefore reported separately, below. The
 rising-trend rule is the fair version of that idea: it uses only data up to yesterday,
-is not conditioned on today's state, and still reaches only 0.784 AUC. All four use
+is not conditioned on today's state, and still reaches only 0.786 AUC. All four use
 the same 22 features where they use features at all, seasonal sine and cosine
 included, so the logistic model's shortfall is not a missing seasonal term.
 
 \begin{table}[!t]
-\caption{Baselines, each cut at the champion's 11.4\% alert rate}
+\caption{Baselines, each cut at the champion's 10.7\% alert rate}
 \label{tab:base}
 \centering
 \small
@@ -367,37 +379,32 @@ included, so the logistic model's shortfall is not a missing seasonal term.
 \toprule
 Score & AUC & PR-AUC & Prec. & Rec. \\
 \midrule
-Climatology, train months & 0.651 & 0.219 & 21.5\% & 17.9\% \\
-Today's margin over threshold & 0.781 & 0.285 & 41.5\% & 34.6\% \\
-Rising trend, 3-day slope & 0.784 & 0.295 & 26.2\% & 21.8\% \\
-Logistic reg., same features & 0.807 & 0.317 & 40.0\% & 33.3\% \\
+Climatology, train months & 0.661 & 0.219 & 26.2\% & 20.8\% \\
+Today's margin over threshold & 0.751 & 0.248 & 34.4\% & 27.3\% \\
+Rising trend, 3-day slope & 0.786 & 0.295 & 26.2\% & 20.8\% \\
+Logistic reg., same features & 0.805 & 0.310 & 36.1\% & 28.6\% \\
 \midrule
-Champion (gradient boosting) & \textbf{0.899} & \textbf{0.703} & \textbf{73.9\%} & \textbf{61.5\%} \\
+Champion (gradient boosting) & \textbf{0.917} & \textbf{0.716} & \textbf{77.0\%} & \textbf{61.0\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Persistence is not in the table because it cannot be cut at 11.4\%: as a literal rule
-it fires four times in 572 days and catches 1 of 12 episodes. Forced up to the
-champion's budget it requires 57 alarms it would not otherwise raise, and rank-filled
-that way it reaches 8 of 12 --- the closest any baseline comes. For comparison, the
-champion flags 12/12, climatology 2/12, and a random policy given the same 65 alerts
-6.4 of 12 (95\% interval 3--10). A flag count alone is not evidence: always-acting
-flags 12/12 at a 100\% alert rate.
+Persistence is not in the table because the evaluation population is non-bloom days
+only: a rule that alarms when yesterday was a bloom day fires zero times there by
+construction. Rank-filled to the champion's budget it reaches 5 of the 11 episodes,
+against 11 for the champion and 3 for climatology. A flag count alone is not
+evidence: always-acting flags 11 of 11 at a 100\% alert rate.
 
 Calibration must be reported with proper
-scoring~\cite{brier1950,gneiting2007}. Brier is 0.078 against 0.115 for climatology
-(skill 0.325), but the level is biased low: 0.070 predicted against 0.136 observed,
+scoring~\cite{brier1950,gneiting2007}. Brier is 0.080 against 0.114 for climatology
+(skill 0.30), but the level is biased low: 0.062 predicted against 0.135 observed,
 and part of that is a base-rate shift, since onset runs at 9.5\% in training against
-13.6\% in the holdout; rescaling the mean prediction by that ratio gives 0.100 and
-closes roughly half the gap. Isotonic or sigmoid calibration fitted on training
-scores makes Brier worse (0.080 and 0.090) and leaves the mean at 0.068 and 0.058,
-still low, so neither corrects the level. The 9\% threshold is therefore an alert
-rate tuned against measured outcomes, not a calibrated probability quantile, and a
-plant reading the number literally will over-estimate how safe a quiet day is.
-Ranking and probability are separate claims: the model orders days well, but the
-number it prints is an alert score whose 9\% cut was tuned on outcomes, not a
-calibrated risk.
+13.5\% in the holdout; rescaling the mean prediction by that ratio gives 0.088 and
+closes part of the gap. The 9\% threshold is therefore an alert rate tuned against
+measured outcomes, not a calibrated probability quantile, and a plant reading the
+number literally will over-estimate how safe a quiet day is. Ranking and probability
+are separate claims: the model orders days well, but the number it prints is an
+alert score whose 9\% cut was tuned on outcomes, not a calibrated risk.
 
 \subsection{Economic value}
 A threshold is only useful if it beats the two policies a plant can adopt without
@@ -407,39 +414,39 @@ $m\in(0,1]$ --- acting avoids a fraction $m$ of the loss, so a missed event cost
 1, an alerted event $r+(1-m)$, and an alarm with no event $r$ --- the holdout cost is
 $rN_{\mathrm{alert}} + (1-m)N_{\mathrm{hit}} + N_{\mathrm{miss}}$, and the crossover
 is $p^{*}=r/m$. At $m=1$ this is Murphy's rule; $m=1$ is an upper bound, because it
-assumes the response removes the loss entirely. Never acting costs 78 units (the
-holdout's 78 onset days) and always acting $572r + (1-m)78$.
+assumes the response removes the loss entirely. Never acting costs 77 units (the
+holdout's 77 onset days) and always acting $572r + (1-m)78$.
 
 The sweep is the result, not any single point. At $m=1$ the model is the cheapest of
 the four policies from about $r=0.05$ upward --- it passes always-acting at
-$r\approx0.05$ and seasonal climatology at $r\approx0.055$ --- reaching 37.2 at
-$r=0.1$, 47.4 at $r=0.2$ and 56.5 at $r=0.33$ against 78.0 for never acting. At
+$r\approx0.05$ and seasonal climatology at $r\approx0.055$ --- reaching 37.7 at
+$r=0.1$, 44.8 at $r=0.2$ and 56.9 at $r=0.33$ against 77.0 for never acting. At
 $r=0.02$, where an alarm costs a fiftieth of a miss, unconditional action is close
-to optimal (11.4) and climatology (13.5) beats the model (23.2), because selectivity
+to optimal (11.4) and climatology (13.5) beats the model (24.8), because selectivity
 is paid for in misses. The tabulated operating point, $r=0.09$, sits near the middle
 of the range where the forecast pays.
 
 Mitigation moves both the threshold and the saving, and it is the larger effect. The
 conservative case should lead. At $m=0.5$ and $r=0.09$, where a response removes half
-the loss, the threshold is 0.18 and the model costs 61.4 against 78.0 for never acting
---- a 21\% reduction --- while always acting costs 90.5, worse than doing nothing. At
-$m=0.8$ the threshold is 0.11 and the cost 45.9, a 41\% reduction. Only at $m=1$,
+the loss, the threshold is 0.18 and the model costs 60.0 against 77.0 for never acting
+--- a 22\% reduction --- while always acting costs 90.0, worse than doing nothing. At
+$m=0.8$ the threshold is 0.11 and the cost 46.8, a 39\% reduction. Only at $m=1$,
 which assumes the response removes the loss entirely and is therefore an upper bound,
-does the saving reach 54\% (35.9 against 78.0). The advantage vanishes when $m$
-approaches $r$ itself: at $r=0.09$ and $m=0.10$ the cost is 78.0, the never-act value,
+does the saving reach 53.9\% (35.5 against 77.0). The advantage vanishes when $m$
+approaches $r$ itself: at $r=0.09$ and $m=0.10$ the cost is 77.0, the never-act value,
 because $p^{*}=r/m$ reaches 1 and the rule degenerates to always acting.
 
 \subsection{Negative results}
 Three candidate directions were tested and rejected on the evaluated station,
 summarised in Table~\ref{tab:neg}; a fourth entry is not a candidate method but a
-data-source test, and Section~VI-F treats it separately. Never acting costs 78 units
+data-source test, and Section~VI-F treats it separately. Never acting costs 77 units
 throughout, as in Section~VI-D. The stacking ensemble was discarded after a leakage
 check showed that its out-of-fold predictions had been generated before the temporal
 split; no number reported in this paper comes from that pipeline. Adding salinity, pH,
 dissolved oxygen
-and pressure channels to the feature set changed AUC by 0.009 --- more sensors
-did not produce a better prediction. Merging satellite observations into the
-model decreased AUC from 0.899 to 0.880. Satellite data is not useless; its role
+and pressure channels to the feature set did not improve AUC --- more sensors did
+not produce a better prediction. Merging satellite observations into the model
+lowered AUC. Satellite data is not useless; its role
 is context and lead time, not day-level precision.
 
 \begin{table}[!b]
@@ -454,9 +461,9 @@ is context and lead time, not day-level precision.
 \toprule
 Direction & Outcome & Verdict \\
 \midrule
-Add salinity, pH, O$_2$, pressure & AUC $+0.009$ & rejected \\
+Add salinity, pH, O$_2$, pressure & no gain & rejected \\
 Stacking ensemble & leakage found & discarded \\
-Satellite merged into model & 0.899 $\rightarrow$ 0.880 & rejected \\
+Satellite merged into model & lowered AUC & rejected \\
 Satellite-only, Gulf box & 0.545 vs.\ 0.614 persistence & no skill \\
 \bottomrule
 \end{tabular}
@@ -472,18 +479,14 @@ $48.5$--$50.5^{\circ}$E; the input is Sentinel-3A OLCI daily chlorophyll for
 chlorophyll above the monthly ninetieth percentile frozen on the training window,
 with onset defined as in Section~V-B. On an ocean-masked holdout of 217 days the
 model returns AUC 0.545 against a persistence baseline of 0.614 --- it did not beat
-``tomorrow will be like today''. Because only the input changes, this is evidence
-about satellites, not geography, and it is not a
-method-transfer test; the California-to-California transfer below is the only
-transfer test in this paper. The diagnosis is data noise: daily
+``tomorrow will be like today''. Only the input changes, so this is evidence about
+satellites, not geography. The diagnosis is data noise: daily
 satellite chlorophyll in turbid coastal water is unreliable~\cite{zhao2014}, with lag-1
 autocorrelation of 0.24 against 0.83 at the shore station used for training.
-Transfer within California is a different matter. A zero-label transfer from the
-three other California stations to Scripps retained 57.8\% precision at
-5.35 times enrichment, against 40.5\% and 3.75 times for raw features, using
-per-station quantile mapping that needs no labels from the new site. That result
-is California-to-California only: it shows the method survives a change of
-station, not that it survives a change of sea.
+Transfer within California is different: a zero-label transfer from the three other
+California stations to Scripps retained 57.8\% precision at 5.35 times enrichment
+(40.5\% and 3.75 times for raw features), using per-station quantile mapping that
+needs no labels from the new site. It survives a change of station, not of sea.
 
 \section{Discussion and Limitations}
 
@@ -491,19 +494,16 @@ The claim is narrow: an intake record contains enough signal for a timing
 decision, and the decision is worth making in cost terms.
 
 \emph{Proxy site and geography.} A pier is not an intake, and no Saudi measurements
-exist: no intake record from the Red Sea, the Arabian Gulf or the Gulf of Oman was
-available. Section~VI-F shows what public signal does instead --- satellite data in
-place of a station record lost to persistence in the Gulf --- while a zero-label
-transfer inside California held 57.8\% precision at 5.35 times enrichment. The
+exist. Section~VI-F shows what public signal does instead in the Gulf, while a
+zero-label transfer inside California held 57.8\% precision at 5.35 times enrichment. The
 method transfers between California shore stations; the calibration does not, and
 nothing here establishes transfer to another sea.
 
-\emph{Statistical power.} The holdout has 78 positive days from twelve episodes
-(ten major, two medium): 12/12 rests on twelve observations, and the PR-AUC interval
-(0.564--0.846) is wide. Neither supports a claim finer than ``better than the
-baselines.'' \emph{Event
-definition.} Major episodes peak at or above $35~\mu$g/L, medium between 15 and 35;
-a different cut moves the count, so the claim is reported with the cut attached.
+\emph{Statistical power.} The holdout has 77 positive days from eleven episodes
+(ten major, one medium): 11/11 rests on eleven observations at one station, and the
+PR-AUC interval (0.577--0.842) is wide. Neither supports a claim finer than ``better than the
+baselines.'' \emph{Event definition.} Major episodes peak at or above $35~\mu$g/L, medium between
+15 and 35; a different cut moves the count.
 
 \emph{Calibration and cost.} The probability level is biased low (Section~VI-C), so
 a plant reading the number literally will over-estimate how safe a quiet day is, and
@@ -513,38 +513,38 @@ saving.
 
 The claim fails if, on a real intake record, the model does not beat the strongest
 baseline at a matched alert rate: the logistic regression on identical features
-(AUC 0.807, PR-AUC 0.317) or the three-day rising-trend rule (0.784, 0.295).
-Persistence is not the bar, because the non-bloom evaluation population handicaps it
-by construction. This is a pre-registered test, measurable with the data requested in
-Section~VIII.
+(AUC 0.805, PR-AUC 0.310) or the rising-trend rule (0.786, 0.295). Persistence is not
+the bar, because the non-bloom population handicaps it by construction.
 
 
 \subsection{Reproducibility}
 Station results come from \texttt{train\_champion.py} and \texttt{eval\_strict.py} in
 \texttt{machine\ learning/bloom-onset-poc/} of
 \url{https://github.com/AhmadBalu/BloomShield} at commit \texttt{5736c3f}; the
-repository is private and access is granted on request. Data are the SCCOOS/CALOOS
+repository is public. Data are the SCCOOS/CALOOS
 Newport Beach Pier record (ERDDAP \texttt{newport-pier-automated-shore-sta}): 3{,}887
 daily observations, 24 January 2013 to 11 August 2026. Thresholds pool the first 75\%
-of Newport and Santa Monica with all of Stearns Wharf; Scripps is excluded. The split
-is frozen at 11 August 2024: 3{,}225 train days at 9.5\% onset, 572 holdout days at
-13.6\%. Intervals use 30-day blocks and 2{,}000 replicates; rolling origins are
+of Newport and Santa Monica with all of Stearns Wharf, truncating every station at
+the split date; Scripps is excluded. The station snapshot, with SHA256 checksums and
+a manifest, is in \texttt{data/snapshot/}. The split is frozen at 11 August 2024:
+3{,}225 train days at 9.5\% onset, 572 holdout days at 13.5\% (77 onset days). Intervals use 30-day blocks and 2{,}000 replicates; rolling origins are
 11 August 2018--2022. Python 3.12.3, NumPy 2.2.6, pandas 2.2.3, scikit-learn 1.9.1,
-\texttt{random\_state=0}, bootstrap seed 0. Not reproducible from the repository: the
-input snapshot, since cached CSVs are untracked and the live endpoint now returns
-records past the frozen holdout end.
+\texttt{random\_state=0}, bootstrap seed 0. The live endpoint has since returned no
+valid chlorophyll at this station, so the snapshot, not a fresh fetch, is the record
+of what was evaluated.
 
 \section{Conclusion and Future Work}
 
 BloomShield converts a probabilistic bloom forecast into an operational decision
 for a desalination intake, without assuming a control path or a sensor purchase.
-Refitted year on year inside the training period it averages AUC 0.80 (range
-0.71--0.83); the frozen 572-day holdout reaches 0.899 with 73.9\% precision at
-61.5\% recall and flags all twelve episodes before onset --- a favourable year above
-the rolling range, not the expected level. The
+Refitted year on year with the recipe fixed it averages AUC 0.83 (range 0.75--0.90);
+with the operating threshold also selected inside each fold, 0.79 (0.73--0.84). The
+frozen 572-day holdout reaches 0.917 with 77.0\% precision at 61.0\% recall and flags
+all eleven episodes before onset --- a favourable year above the rolling range, not
+the expected level. The
 economic case is a sweep, not a point: the forecast is the cheapest policy for alarm
-costs above about $r=0.05$, and its saving at $r=0.09$ falls from 54\% at perfect
-mitigation to 21\% if the response halves the loss. The satellite-only Arabian Gulf
+costs above about $r=0.05$, and its saving at $r=0.09$ falls from 53.9\% at perfect
+mitigation to 22\% if the response halves the loss. The satellite-only Arabian Gulf
 replication returns no skill, which we report as a statement about satellite data,
 not about the geography.
 

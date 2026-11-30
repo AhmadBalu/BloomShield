@@ -562,10 +562,10 @@ export default function Home() {
         Satellite is a monitoring layer only (falsified for daily onset).
         <br /><br />
         <b>Where this prediction applies.</b> It is a <b>pier-level</b> forecast: labels and features come from the Newport
-        Beach Pier fluorometer, and the quoted scores (AUC 0.899, 73.9% precision) are <b>same-site</b> figures. The Carlsbad
+        Beach Pier fluorometer, and the quoted scores (AUC 0.917, 77.0% precision) are <b>same-site</b> figures. The Carlsbad
         SWRO intake has <b>no public sensor and therefore no ground truth</b>, so no intake-level accuracy is claimed here.
         A Newport-trained model transferred to another pier scores 0.80 at Scripps but 0.45 where events are rare; with
-        climatology + quantile-mapping recalibration (zero labels) transfer precision is ~58% against 73.9% same-site.
+        climatology + quantile-mapping recalibration (zero labels) transfer precision is ~58% against 77.0% same-site.
         One to three months of unlabeled intake data restores full skill; two to three seasons of labelled history makes it
         a same-site model outright. Bloom history uses a chlorophyll-threshold definition, not plant impact.
         <br /><br />

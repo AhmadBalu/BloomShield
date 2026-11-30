@@ -61,10 +61,16 @@ def load_sites() -> dict[str, pd.DataFrame]:
 
 
 def pooled_p90(sites: dict[str, pd.DataFrame]) -> pd.Series:
-    """Seasonal thresholds from the TRAIN slices of every training site only."""
+    """Seasonal thresholds from TRAIN-period observations at every training site.
+
+    The slices are truncated at the frozen split date: no observation dated after
+    CUTOFF enters the threshold, at any station. (The earlier version used Stearns
+    Wharf in full, which let holdout-period water into the label definition.)
+    """
     train_slices = [sites["newport"].iloc[: int(len(sites["newport"]) * 0.75)],
                     sites["santamonica"].iloc[: int(len(sites["santamonica"]) * 0.75)],
                     sites["stearns"]]
+    train_slices = [s[s.index <= CUTOFF] for s in train_slices]
     pool = pd.concat(train_slices)
     return pool.groupby(pool.index.month)["chl"].quantile(PCTL)
 

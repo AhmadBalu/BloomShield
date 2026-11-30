@@ -20,7 +20,8 @@ data/raw/nerrs/*.csv
 data/raw/station.json
 
 # POC local datasets (fetched from public APIs; keep out of git)
-machine learning/bloom-onset-poc/data/
+machine learning/bloom-onset-poc/data/*
+!machine learning/bloom-onset-poc/data/snapshot/
 
 data/raw/florida_tampa_hab/*.nc
 
