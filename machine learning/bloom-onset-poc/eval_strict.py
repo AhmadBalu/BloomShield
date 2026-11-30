@@ -28,9 +28,11 @@ rng = np.random.default_rng(0)
 def scores(y, p, rate=None):
     if rate is None:
         a = (p >= tc.WATCH).astype(int)
-    else:                      # matched operating point: top-k scores, same alert rate
+    else:                      # matched operating point: exactly k alerts, ties broken by position
         k = max(1, int(round(rate * len(p))))
-        a = (p >= np.sort(p)[-k]).astype(int)
+        order = np.argsort(-np.asarray(p), kind="stable")
+        a = np.zeros(len(p), dtype=int)
+        a[order[:k]] = 1
     return {
         "auc": roc_auc_score(y, p),
         "pr_auc": average_precision_score(y, p),
@@ -135,15 +137,121 @@ def main():
         "observed": float(yte.mean()),
     }
 
-    # ---- economic sweep under Murphy cost-loss: act when p >= r, cost = r*alerts + misses
-    def cost_at(pred, r):
-        a = (pred >= r).astype(int)
-        return float(r * a.sum() + int(((a == 0) & (yte.values == 1)).sum()))
-    res["cost_sweep"] = {
-        f"{r:g}": {"model": cost_at(p, r), "climatology": cost_at(clim, r),
-                   "never_act": float(yte.sum()), "always_act": float(len(yte) * r)}
-        for r in (0.02, 0.09, 0.1, 0.2, 0.33)
+    # ---- episodic structure: how many episodes the holdout actually contains ----
+    hold = pd.DataFrame({"chl": chl_te, "isb": bloom_te.values,
+                         "p": p, "alert": (p >= tc.WATCH).astype(int)}, index=Xte.index)
+    periods, cur = [], None
+    for ts, r_ in hold.iterrows():
+        if r_.isb == 1:
+            if cur is None:
+                cur = {"start": ts, "days": 0, "peak": 0.0}
+            cur["days"] += 1
+            cur["peak"] = max(cur["peak"], float(r_.chl))
+        elif cur is not None:
+            periods.append(cur)
+            cur = None
+    if cur is not None:
+        periods.append(cur)
+
+    # "flagged before onset" = at least one alert day (p >= 9%) in the k days
+    # immediately preceding the episode's first bloom day. k = LEAD_WINDOW.
+    LEAD_WINDOW = 7
+
+    def lead(row):
+        pre = hold[(hold.index < row["start"])
+                   & (hold.index >= row["start"] - pd.Timedelta(days=LEAD_WINDOW))
+                   & (hold["alert"] == 1)]
+        return None if pre.empty else int((row["start"] - pre.index.min()).days)
+
+    res["episodes"] = [
+        {"start": str(q["start"].date()), "days": q["days"], "peak": round(q["peak"], 1),
+         "tier": ("major" if q["peak"] >= 35 else "medium" if q["peak"] >= 15 else "minor"),
+         "lead_days": lead(q)}
+        for q in periods
+    ]
+    leads = [q["lead_days"] for q in res["episodes"] if q["lead_days"] is not None]
+    res["episode_summary"] = {
+        "n_episodes": len(periods),
+        "n_major": sum(1 for q in periods if q["peak"] >= 35),
+        "n_medium": sum(1 for q in periods if 15 <= q["peak"] < 35),
+        "n_minor": sum(1 for q in periods if q["peak"] < 15),
+        "bloom_days": int(sum(q["days"] for q in periods)),
+        "positive_days": int(yte.sum()),
+        "lead_window": LEAD_WINDOW,
+        "n_flagged": len(leads),
+        "median_lead": float(np.median(leads)) if leads else None,
+        "lead_min": int(min(leads)) if leads else None,
+        "lead_max": int(max(leads)) if leads else None,
+        "leads_sorted": sorted(leads),
     }
+
+    # ---- test 11: is the model reconstructing the label's own threshold? ----
+    # (a) give the logistic the margin over the monthly threshold, and lagged
+    #     margin, so a linear model can rebuild the threshold directly;
+    # (b) give the logistic explicit seasonal x lag interactions.
+    ytr_, yte_ = ytr, yte
+    margin = (d.loc[X.index, "chl"] - X.index.map(lambda x: mp90.get(x.month, np.nan)))
+    M = pd.DataFrame(index=X.index)
+    for k in (1, 3, 5, 7):
+        M[f"margin_lag{k}"] = margin.shift(k)
+    Mtr, Mte = M[tr], M[~tr]
+    inter_cols = [c for c in tc.FEATURES if c.startswith("chl_") or c == "bloom_margin"]
+    I = pd.DataFrame(index=X.index)
+    for c in inter_cols:
+        for s in ("doy_sin", "doy_cos"):
+            I[f"{c}_x_{s}"] = X[c] * X[s]
+    Itr, Ite = I[tr], I[~tr]
+
+    def fit_lr(cols_tr, cols_te):
+        m = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(),
+                          LogisticRegression(max_iter=4000, C=1.0, random_state=0))
+        m.fit(cols_tr, ytr_)
+        return m.predict_proba(cols_te)[:, 1]
+
+    variants = {
+        "logistic_base_22": (Xtr, Xte),
+        "logistic_margin_only": (margin[tr].to_frame(), margin[~tr].to_frame()),
+        "logistic_plus_margin_lags": (pd.concat([Xtr, Mtr], axis=1), pd.concat([Xte, Mte], axis=1)),
+        "logistic_plus_interactions": (pd.concat([Xtr, Itr], axis=1), pd.concat([Xte, Ite], axis=1)),
+        "logistic_plus_both": (pd.concat([Xtr, Mtr, Itr], axis=1), pd.concat([Xte, Mte, Ite], axis=1)),
+    }
+    res["label_reconstruction"] = {}
+    for name, (ctr, cte) in variants.items():
+        v = fit_lr(ctr, cte)
+        sc = scores(yte_.values, v, rate=rate)
+        res["label_reconstruction"][name] = {
+            "n_features": int(ctr.shape[1]),
+            "auc": float(roc_auc_score(yte_, v)),
+            "pr_auc": float(average_precision_score(yte_, v)),
+            "matched_precision": float(sc["precision"]),
+            "matched_recall": float(sc["recall"]),
+            "matched_alert_rate": float(sc["alert_rate"]),
+        }
+    res["label_reconstruction_note"] = ("bloom_margin (today's chlorophyll minus this "
+                                        "month's threshold) is already feature 22 of the "
+                                        "logistic baseline, so (a) is partly the existing model; "
+                                        "the margin-lag variants add the threshold at lags 1/3/5/7.")
+
+    # ---- economic sweep under Murphy cost-loss with mitigation factor m ----
+    # Action avoids a fraction m of the loss, so per day:
+    #   alert & event: r + (1-m) | alert & no event: r | event & no alert: 1 | else 0
+    # total = r*alerts + (1-m)*[events alerted] + [events not alerted]
+    # optimal threshold p* = r/m  (m=1 recovers Murphy p* = r)
+    ev = yte_.values.astype(int)
+
+    def cost_at_m(pred, r, m):
+        a = (pred >= r / m).astype(int) if m > 0 else np.zeros(len(pred), int)
+        return float(r * a.sum() + (1 - m) * int(((a == 1) & (ev == 1)).sum())
+                     + int(((a == 0) & (ev == 1)).sum()))
+
+    res["cost_sweep"] = {}
+    for m in (1.0, 0.8, 0.5):
+        res["cost_sweep"][f"m={m:g}"] = {
+            f"{r:g}": {"model": cost_at_m(p, r, m), "climatology": cost_at_m(clim, r, m),
+                       "never_act": float(ev.sum()), "always_act": float(len(ev) * r + (1 - m) * ev.sum()),
+                       "threshold": r / m}
+            for r in (0.02, 0.09, 0.1, 0.2, 0.33)
+        }
 
     # ---- rolling origin inside the training period (AUC spread, not a selection tool)
     res["rolling_origin"] = []

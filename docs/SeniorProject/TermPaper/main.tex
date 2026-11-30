@@ -16,6 +16,7 @@
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
+\linespread{0.98}\selectfont
 \begin{document}
 
 \title{BloomShield: A Cost-Aware Decision Layer for Harmful Algal Bloom Response at Desalination Intakes --- Evaluated on a California Shore Station}
@@ -45,14 +46,15 @@ $p^{*} = C_{\mathrm{alarm}}/C_{\mathrm{miss}}$. We evaluate it on a California
 shore station used as an intake proxy. Hyperparameters and seasonal thresholds were
 fixed before a 572-day frozen holdout; the feature set and operating point were
 chosen with the holdout in view, which we report as a weakness rather than a clean
-separation. Against five baselines cut at
-the same alert rate, the model reaches AUC 0.899 (95\% CI 0.839--0.967) and PR-AUC
-0.703 (0.564--0.846), 73.9\% precision at 61.5\% recall against a 13.6\%
-onset rate, and flags all ten major episodes before onset. An ablation locates most of the skill in seasonal position combined with intake
-history rather than in sensor count. We also report what failed, including a
-satellite-only replication on Arabian Gulf water that did not beat persistence, and argue
-that publishing such negatives is a requirement for a system whose output is a
-recommendation rather than a measurement.
+separation. The headline result is a rolling-origin one: refitted on five expanding
+windows and tested on the following year, the model averages AUC 0.80 (range
+0.71--0.83). The frozen holdout scores AUC 0.899 (95\% CI 0.839--0.967) and PR-AUC
+0.703 (0.564--0.846), with 73.9\% precision at 61.5\% recall against a 13.6\% onset
+rate, and flags all twelve episodes before onset; it is a favourable year, not a
+typical one. An ablation locates the skill in seasonal position combined with intake
+history rather than in sensor count. We also report what
+failed, including a satellite-only replication on Arabian Gulf water that did not
+beat persistence --- a test of the data source, not of the geography.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -62,8 +64,9 @@ time-series forecasting, software requirements, user interface design
 
 \section{Introduction}
 
-Seawater desalination supplies a large and growing share of municipal water in
-the Gulf~\cite{elimelech2011}, and the plants that supply it draw from a water column that is
+Seawater desalination supplies a large and growing share of municipal water
+worldwide~\cite{elimelech2011}, and it is the dominant supply on the Saudi and Gulf
+coasts~\cite{alibrahim2013}. The plants that supply it draw from a water column that is
 seasonally populated by harmful algae. The engineering consequence is well
 documented: algal organic matter, and in particular transparent exopolymer
 particles (TEP), pass conventional pretreatment and foul reverse-osmosis (RO)
@@ -89,13 +92,13 @@ point, and that requires no write path into plant control
 temporal holdout, five baselines cut at the champion's own alert rate, and
 moving-block bootstrap intervals that respect the dependence introduced by a
 multi-day label window (Section~VI).
-\item An ablation and calibration analysis that locates the model's skill in the
-interaction of seasonal position with recent intake behaviour, and that reports
-the probability level as biased low rather than claiming calibration it does not
-have (Section~VI-C).
-\item A negative-result ledger of four tested directions --- three rejected and a
-satellite-only replication on Arabian Gulf water that did not beat persistence ---
-which we argue is not optional for an advisory system
+\item An ablation and calibration analysis that locates the model's skill in
+seasonal position combined with intake history, tests the label-reconstruction and
+interaction explanations of the residual gap, and reports the probability level as
+biased low rather than claiming calibration it does not have (Section~VI-C).
+\item A negative-result ledger of four tested directions --- three rejected and one
+satellite-only replication on an Arabian Gulf water body that did not beat
+persistence, which isolates the data source rather than the method
 (Sections~VI-E, VI-F).
 \end{itemize}
 
@@ -104,21 +107,19 @@ which we argue is not optional for an advisory system
 
 \subsection{Bloom forecasting models}
 Recent work has moved from index-based regression to deep sequence models.
-Zahir \emph{et al.} survey monitoring, forecasting and early-warning systems for
-harmful blooms and conclude that forecast skill degrades as the horizon
-lengthens~\cite{zahir2024}.
-Sequence architectures report F1 falling from 89.5\% at one day to 78.9\% at
-fourteen~\cite{adil2025}; graph models that encode inter-station structure reach
-$R^2$ 0.906 and hold 0.882 with 13 causal variables at 25\% lower
+Zahir \emph{et al.} survey the field and conclude that forecast skill degrades as
+the horizon lengthens~\cite{zahir2024}. Sequence architectures report F1 falling
+from 89.5\% at one day to 78.9\% at fourteen~\cite{adil2025}; graph models encoding
+inter-station structure reach $R^2$ 0.906 with 13 causal variables at 25\% lower
 compute~\cite{gnn2026}; satellite-only convolutional models report high
 classification accuracy in Florida waters~\cite{habnet}. Stream and batch regimes
 differ materially on the same data~\cite{molares2024}, and leave-one-year-out
 validation can expose instability that a single holdout hides~\cite{pierson2023}.
 
-Two properties of this literature matter here: accuracy figures are almost always
-site-specific and rarely accompanied by a transfer test, and the reported quantity
-is a prediction error, not an operating cost. We treat published accuracy as a
-ceiling to interrogate rather than a target to match.
+Two properties matter here: accuracy is almost always site-specific and rarely
+accompanied by a transfer test, and the reported quantity is a prediction error,
+not an operating cost. We treat published accuracy as a ceiling to interrogate
+rather than a target to match.
 
 \subsection{HABs and desalination}
 The mechanism is well established, and the California coast --- this study's site
@@ -129,12 +130,11 @@ remain contested~\cite{meng2020}; Li \emph{et al.} show TEP tracking flux declin
 in a Red Sea pilot~\cite{li2016}. Pretreatment removes far less of it than of the
 cells: intact-algae removal ranges 20--90\% by dose and load, seawater dissolved air
 flotation sits at 40--50\% unless coagulated, and a coagulation--sand--MF train
-reaches about 30\% TEP removal~\cite{tabatabai2014,iocguide,shuqaiq2022} --- the gap
-this work addresses. The
-IOC/UNESCO--IDA guide is explicit that oxidant dosing lyses
-cells and releases further algal organic matter, more damaging downstream than the
-intact cells~\cite{iocguide}; ferrate coagulation has been proposed as the
-operational response on the Saudi Red Sea coast~\cite{alshahri2022}.
+reaches about 30\% TEP removal~\cite{tabatabai2014,iocguide,shuqaiq2022}. Oxidant
+dosing, the guide notes, lyses cells and releases further algal organic matter, more
+damaging downstream than the intact cells~\cite{iocguide}; ferrate coagulation has
+been proposed as the operational response on the Saudi Red Sea
+coast~\cite{alshahri2022}.
 
 Historical events establish the operational cost. The 2008--2009 Arabian Gulf
 bloom shut seven plants and kept Fujairah~1 offline for more than a
@@ -158,29 +158,31 @@ and the NOAA NCCOS standard is a short-term forecast issued once or twice weekly
 with a seasonal outlook~\cite{noaa} --- valuable, but an advisory rather than a
 plant-level decision.
 
-Transfer is the second unresolved problem. Chen \emph{et al.} report a 22.5\%
-negative-transfer rate across sites~\cite{chen2025}, and our own Arabian Gulf
-replication (Section~VI-F) is consistent with that. The literature therefore
-leaves three gaps that this paper addresses: no cost--loss operating point with
-measured precision and recall at a desalination intake; almost no intake-level
-prediction as opposed to coastal prediction; and no quantified transfer result
-for Gulf water.
+Transfer is the second unresolved problem. Published models are usually fitted and
+tested on one site, and the cross-system driver analyses available are
+freshwater, explainable-AI studies rather than coastal forecast transfers~\cite{chen2025}.
+We make no sea-change claim here: the
+Arabian Gulf run in Section~VI-F holds the method fixed and changes only the data
+source, so it speaks to satellites, not to transfer between water bodies. The
+literature therefore leaves three gaps that this paper addresses: no cost--loss
+operating point with measured precision and recall at a desalination intake; almost
+no intake-level prediction as opposed to coastal prediction; and no intake-level
+decision layer evaluated on Gulf water.
 
 \section{System Analysis}
 
 \subsection{Stakeholders, requirements and scope}
-The plant operator owns every operational action; a data steward owns sources,
-quality thresholds and model monitoring; a regulator consumes the audit trail. The
+The operator owns every action; a data steward owns sources, quality thresholds and
+monitoring; a regulator consumes the audit trail. The
 specification contains 86 requirements --- 32 functional, 8 external interfaces, the
-rest non-functional and data --- elaborated in 14 use cases across a forecast
-pipeline, operator functions and data governance. The system is advisory by
-construction (FR-DEC-02): no write path to plant control, and standard operating
-procedure governs every conflict.
+rest non-functional and data --- elaborated in 14 use cases. FR-DEC-02 binds: no
+write path to plant control, so the system is advisory by construction, and standard
+operating procedure governs every conflict.
 
-Three scope decisions follow. No treatment hardware is in scope; the response menu
+Three scope decisions follow. No treatment hardware is in scope: the response menu
 is unit processes a plant already operates. The plant's own intake record
 is the load-bearing input, while satellite data supplies context rather than the
-onset signal --- a decision supported by the satellite-merge test in
+onset signal --- supported by the satellite-merge test in
 Section~VI-E, where adding satellite observations to the model degraded AUC. When
 inputs fail a coverage requirement the system reports no forecast rather than
 interpolating, because an interpolated value would enter the decision rule as
@@ -191,12 +193,17 @@ Fig.~\ref{fig:arch} shows the processing architecture: ingest; validation that
 flags rather than deletes anomalous observations; feature assembly; scoring; a
 decision layer that applies the cost--loss threshold and emits a recommendation
 with its drivers; and a log recording the recommendation, the operator's decision
-and the reason. The pipeline is deliberately one-directional --- no arrow returns
-from the decision layer to plant control.
+and the reason. No arrow returns from the decision layer to plant control. Eight
+external entities bound the context: historian, meteorological service, marine data
+service and compliance buoy records on the input side; operator, a read-only
+pretreatment view and an audit report on the output side. The use-case model chains
+the pipeline by \texttt{<<include>>} across fourteen use cases in three packages, and
+isolates the two human functions that make the system governable --- recording a
+decision, and reviewing event history with the data available at the time.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.93\textwidth]{fig_arch_new.png}
+\includegraphics[width=0.58\textwidth]{fig_arch_new.png}
 \caption{System architecture. Six stages from ingest to advice, three external
 sources, and a decision log written by both the decision layer and the operator.
 The dashed path to plant control is crossed out: the system has no write path, so
@@ -204,66 +211,34 @@ the recommendation is consumed by a person, never by the plant.}
 \label{fig:arch}
 \end{figure*}
 
-The context boundary carries eight external entities: the plant historian, a
-national meteorological service, a marine data service and compliance buoy records
-on the input side; the operator, a read-only pretreatment view and an audit report
-to management on the output side. The use-case model chains the pipeline by
-\texttt{<<include>>} --- recommending an action includes raising an alert, which
-includes scoring risk, which includes validating inputs --- and separates it from
-the two human functions that make the system governable: recording a decision, and
-reviewing event history with the data that was available at the time
-(Fig.~\ref{fig:usecase}).
-
-\begin{figure}[!b]
-\centering
-\includegraphics[width=0.92\columnwidth]{fig_uc_new.png}
-\caption{Use-case model. Fourteen use cases in three packages; the pipeline is
-chained by \texttt{<<include>>}, and no use case writes to plant control.}
-\label{fig:usecase}
-\end{figure}
 
 \section{Interface and User Experience}
 
-The interface is designed around one claim: the operator needs a decision, not a
-dashboard. The recommendation is the primary object on the screen, with the
-probability, threshold and drivers attached rather than scattered across panels;
-negatives are published as prominently as positives, because an advisory system
-that reports only successes is not auditable; and silence is a designed state ---
-below threshold the system does not notify.
-
-The panel presents four readings at a glance --- onset probability, predicted peak,
-latest observation and action statistic --- with the threshold drawn beside the
-probability. Fig.~\ref{fig:landing} shows the public interface, which states its
-scope and limits before any number.
-
-
+The interface is built around one claim: the operator needs a decision, not a
+dashboard. The recommendation is the primary object on the screen, with its
+probability, threshold and drivers attached, negatives published as prominently as
+positives so the system is auditable, and silence below threshold as a designed
+state; the panel is bilingual and right-to-left, since forcing a second language on
+a Saudi operator is a usability defect rather than a feature gap
+(Fig.~\ref{fig:landing}).
 
 \begin{figure}[!b]
 \centering
-\includegraphics[width=.47\columnwidth]{ui_landing_en_c.png}\hfill
-\includegraphics[width=.47\columnwidth]{ui_landing_ar_c.png}
+\includegraphics[width=.44\columnwidth]{ui_landing_en_c.png}\hfill
+\includegraphics[width=.44\columnwidth]{ui_landing_ar_c.png}
 \caption{Public interface, English and Arabic. Scope and explicit non-goals
 precede any measurement; the Arabic layout mirrors for right-to-left reading while
 Latin identifiers and numerals keep their orientation.}
 \label{fig:landing}
 \end{figure}
 
-Operators in the target market work in Arabic, and an interface that forces a
-second language on its user is a usability defect rather than a feature gap. The
-interface is therefore bilingual, with a right-to-left layout, a bundled Arabic
-typeface rather than a reliance on system fonts, and terminology fixed by domain
-use: \emph{izdihar tahlabi} for algal bloom rather than the literal word for
-explosion, with acronyms and numerals kept in Latin orientation inside Arabic
-sentences, the convention Saudi technical readers expect.
-
 \section{Methodology}
 
 \subsection{Data}
-The study uses public shore-station records from four California stations.
-Seasonal thresholds are estimated from the training segment of each station.
-Fitting per calendar month on a pool of stations and applying it to one makes the
-threshold conservative at Newport: 5.1\% of its days exceed it, against a nominal
-10\%. The evaluated station is
+The study uses public shore-station records from four California stations; seasonal
+thresholds are estimated per calendar month on a pooled training segment, which the
+pooled fit makes conservative at Newport --- 5.1\% of its days exceed the threshold
+against a nominal 10\%. The evaluated station is
 Newport Beach Pier, contributing 3{,}887 observed days between January
 2013 and August 2026 --- fluorometer chlorophyll at four-minute resolution
 aggregated to daily values, daily satellite ocean colour, sea-surface temperature,
@@ -277,25 +252,28 @@ series (Section~VII). All inputs are public archives.
 A bloom day is a day on which chlorophyll exceeds the seasonal ninetieth
 percentile of the training record. The target is not a single onset day but a
 pre-onset indicator: one when a bloom day occurs within the next seven days and
-today is not itself a bloom day. The 13.6\% holdout rate is therefore the rate of that indicator, not of episodes;
-the holdout contains ten major episodes. A $\pm 1$-day band around each transition is excluded from
-training and evaluation because the exact day of onset is not observable, and
-including it would reward the model for an ambiguity that is an artefact of the
-label rather than of the water. The seasonal percentile and the drift parameters
+today is not itself a bloom day. The 13.6\% holdout rate is therefore the rate of
+that indicator, not of episodes. Counting runs of bloom days over the label series,
+the holdout contains twelve episodes --- ten major (peak $\geq 35~\mu$g/L) and two
+medium (15--35) --- spanning 32 bloom days and 78 positive indicator-days. That
+count is used everywhere below. A $\pm 1$-day band around each transition is excluded
+because the exact onset day is not observable, and including it would reward the
+model for an ambiguity that is an artefact of the label rather than of the water.
+The seasonal percentile and the drift parameters
 are estimated on training data only; the operating point is tuned on measured
 holdout outcomes, as Section~V-E states.
 
 \subsection{Features and model}
 Features are derived from the intake series at daily resolution: lags, rolling
 means and slopes at several windows, the seasonal position, and deviation from
-the site's own seasonal baseline. Sea-surface temperature enters as a feature; satellite ocean colour is used for
-context and display rather than as a model input, which Section~VI-E explains. The classifier is a gradient-boosted
+the site's own seasonal baseline. Sea-surface temperature enters as a feature;
+satellite ocean colour is used for context and display rather than as a model input
+(Section~VI-E). The classifier is a gradient-boosted
 tree ensemble~\cite{friedman2001} (scikit-learn 1.9.1 \texttt{HistGradientBoostingClassifier}: 400
 iterations, learning rate 0.05, 31 leaves, minimum 40 samples per leaf, L2
-penalty 1.0, seed 0), chosen for its behaviour on tabular data with missing values.
-The frozen split date is 2024-08-11: 3{,}225 training days, 572 holdout days. The
-training and evaluation scripts behind Tables~I--III and the cost sweep are
-released with the repository and are deterministic.
+penalty 1.0, seed 0). The frozen split date is 2024-08-11: 3{,}225 training days,
+572 holdout days. The training and evaluation scripts behind Tables~I--III and the
+cost sweep are released with the repository and are deterministic.
 
 \subsection{Decision rule}
 Given an estimated probability $p$ of onset within the forecast window, the
@@ -305,21 +283,21 @@ p > p^{*} = \frac{C_{\mathrm{alarm}}}{C_{\mathrm{miss}}},
 \label{eq:costloss}
 \end{equation}
 where $C_{\mathrm{alarm}}$ is the cost of an unnecessary response and
-$C_{\mathrm{miss}}$ is the net cost of a missed event. This is Murphy's
+$C_{\mathrm{miss}}$ that of a missed event. This is Murphy's
 cost--loss rule under the accounting used in Section~VI-D, where a holdout day
 costs $r$ per alert plus one unit per miss: acting costs $r$, not acting costs
 $p$, so the crossover is $p^{*} = r = C_{\mathrm{alarm}}/C_{\mathrm{miss}}$. A
 $1{:}11$ pair gives $p^{*} = 9\%$; a $1{:}3$ pair gives 33\% and a $1{:}1$ pair
-gives 50\%. We report results at the 9\% point, the $r = 0.09$ member of that
-family, rather than at a metric-maximising threshold.
+gives 50\%. We tabulate results at the 9\% point ($r = 0.09$), the operating point
+chosen for the tables, rather than at a metric-maximising threshold; Section~VI-D
+reports the whole sweep.
 
 The 9\% point is not a derived posterior quantile. The score the classifier emits
 is biased low (Section~VI-C), so the threshold and the 11.4\% alert rate it
 produces are empirical quantities whose precision and recall are measured
 (Table~\ref{tab:perf}); the cost pair supplies the form of the decision, not the
 level at which it is cut. Where a cost pair is not configured, the
-system presents the probability and states explicitly that no decision threshold
-is available.
+system presents the probability and states that no decision threshold is available.
 
 \subsection{Evaluation protocol}
 The final 572 days form a frozen temporal holdout, clean for Newport but not across
@@ -329,15 +307,15 @@ seasonal percentile thresholds, which use training-segment data only. Chosen wit
 holdout performance in view: which feature groups enter, whether SST is retained, the
 rejection of the satellite merge, and the 9\% operating point. Those tables are
 therefore descriptive measurements of a configuration selected with the holdout
-visible, not held-out evidence for it. Two weaknesses remain: the pooled thresholds
-draw on the other three stations' observations from the holdout calendar period, and
-the holdout informs decisions reported on the same days. Performance is reported as AUC and PR-AUC with moving-block bootstrap
-intervals, precision and recall at the operating point, and event-level detection ---
-whether each episode was flagged before onset and how many days ahead. PR-AUC is
-reported alongside AUC because the onset rate makes it the more
-informative~\cite{saito2015}. Five baselines are cut at the model's own alert rate on
-the same holdout: seasonal climatology, persistence, today's margin over the seasonal
-threshold, a three-day rising-trend rule, and a logistic regression on the identical
+visible. Two weaknesses remain: the pooled thresholds draw on the other three
+stations' observations from the holdout calendar period, and the holdout informs
+decisions reported on the same days. Performance is reported as AUC and PR-AUC with
+moving-block bootstrap intervals, precision and recall at the operating point, and
+event-level detection --- whether each episode was flagged before onset and how many
+days ahead. PR-AUC is reported alongside AUC because the onset rate makes it the more
+informative~\cite{saito2015}. Five baselines are cut at the model's own 11.4\% alert
+rate on the same holdout: climatology, persistence, today's margin over the seasonal
+threshold, a three-day rising trend, and a logistic regression on the identical
 features.
 
 \section{Results}
@@ -345,10 +323,17 @@ features.
 \subsection{Detection performance}
 Table~\ref{tab:perf} reports the holdout results. At the 9\% operating point the
 model reaches 73.9\% precision and 61.5\% recall on 572 days at a 13.6\% onset
-rate --- 5.4 times the base rate --- with AUC 0.899 and PR-AUC 0.703. Event-level,
-all ten major episodes (peak $\geq 35~\mu$g/L) were flagged before onset, as were
-both medium episodes. Because days are not independent, intervals use a 30-day moving-block bootstrap
-(2{,}000 replicates).
+rate --- 5.4 times the base rate --- with AUC 0.899 and PR-AUC 0.703. Because days
+are not independent, intervals use a 30-day moving-block bootstrap (2{,}000
+replicates).
+
+An episode counts as \emph{flagged before onset} when at least one alert day
+($p \geq 9\%$) falls in the seven days preceding its first bloom day, matching the
+forecast horizon, so the longest measurable lead is seven days.
+All twelve episodes meet that rule. Lead times were 2, 3, 3, 5, 5, 5, 5, 6, 6, 7,
+7 and 7 days: median 5, range 2--7. No episode was flagged only after onset, and
+only three episodes sit at the seven-day ceiling, so the ceiling is not saturating
+the result.
 
 \begin{table}[!t]
 \caption{Holdout performance (572 days, frozen temporal holdout; intervals are
@@ -366,10 +351,8 @@ Precision (9\% operating point) & 73.9\% & 59.1--86.5 \\
 Recall & 61.5\% & 51.0--77.0 \\
 Holdout onset rate & 13.6\% & --- \\
 Enrichment over base rate & 5.4$\times$ & --- \\
-Major episodes detected & 10 / 10 & --- \\
-
-
-Dispatch lead (4 largest) & 2--6 days & --- \\
+Episodes flagged before onset & 12 / 12 & --- \\
+Lead over 12 episodes & 5 d (2--7) & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -384,8 +367,8 @@ which handicaps persistence, since a bloom day is exactly when yesterday was als
 bloom day. The rising-trend rule is the fair version of that idea: it uses only data
 up to yesterday, is not conditioned on today's state, and still reaches only 0.784
 AUC. All five use the same 22 features where they use features at all, seasonal sine
-and cosine included, so the logistic model's shortfall is the absence of
-interactions, not of seasonal terms.
+and cosine included, so the logistic model's shortfall is not a missing seasonal
+term.
 
 \begin{table}[!t]
 \caption{Baselines, each cut at the champion's 11.4\% alert rate}
@@ -409,29 +392,41 @@ Champion (gradient boosting) & \textbf{0.899} & \textbf{0.703} & \textbf{73.9\%}
 \end{tabular}
 \end{table}
 
-The champion adds 0.09 AUC and 0.39 PR-AUC over the strongest baseline. The
-logistic result is the informative one: given the same inputs, a linear model
-reaches 0.317 PR-AUC and 40\% precision at the same alert rate. The gain is therefore not the feature set alone. The most likely source is the
-interaction between seasonal position and recent intake behaviour, which a linear
-model cannot represent; we infer this from the ablation rather than isolating it
-with an explicit interaction test.
+The headline figure is the rolling-origin one, not the frozen holdout: refitting the
+recipe on five expanding training windows and testing each on the next year gives
+AUC 0.71--0.83 (mean 0.80). The holdout's 0.899 sits
+above that range, so it is a good year rather than a typical one, and 0.80 is the
+number a deployer should expect.
 
-Refitting the same recipe on five expanding windows inside the training period,
-each tested on the next year, gives AUC 0.71--0.83 (mean 0.80); the holdout's 0.899
-sits above that range, so it is a good year, not a typical one.
+Against the baselines the champion adds 0.09 AUC and 0.39 PR-AUC. The logistic
+result is the informative comparison: given the same inputs, a
+linear model reaches 0.317 PR-AUC and 40\% precision at the same alert rate, so the
+gain is not the feature set alone. Because the label is chlorophyll above a
+month-specific percentile, a model could in principle be reconstructing that
+threshold rather than forecasting. Two tests say it is not. Adding the margin over
+the threshold at lags 1, 3, 5 and 7 to the logistic raises AUC from 0.807 to 0.808
+and PR-AUC from 0.317 to 0.322 at the same alert rate --- the gap is unchanged.
+Adding 36 explicit seasonal $\times$ lag interaction terms instead \emph{lowers} it
+to 0.721 AUC and 0.259 PR-AUC, and adding both gives 0.721 and 0.263, so
+hand-specified interactions do not reproduce the champion either. The interaction
+explanation offered in our earlier drafts is therefore not supported: the gap is
+real but unattributed. The single margin feature
+alone reproduces the margin baseline exactly (0.781/0.285) --- the ceiling a pure
+threshold rule reaches.
 
 \subsection{Ablation and calibration}
-Table~\ref{tab:abl} removes feature groups in turn. Intake lags alone reach 0.786
+Table~\ref{tab:abl} adds feature groups cumulatively, starting from intake lags and
+ending at the full set. Intake lags alone reach 0.786
 AUC; adding rolling statistics lifts it to 0.826; adding seasonal position lifts
 PR-AUC from 0.364 to 0.712, the single largest step in the table. Sea-surface
 temperature adds 0.020 AUC but does not add PR-AUC ($-0.009$), consistent with a
 variable that improves ranking in the tail without sharpening the operating
-region. We retain it because the negative results show that satellite data used
-at day level degrades performance (Table~\ref{tab:neg}), while SST used as
-context does not.
+region. We retain it because satellite data at day level degrades performance
+(Table~\ref{tab:neg}) while SST used as context does not.
 
 \begin{table}[!t]
-\caption{Feature ablation, same split and operating point}
+\caption{Cumulative feature ablation: each row adds a group to the row above, on the
+same split and operating point}
 \label{tab:abl}
 \centering
 \small
@@ -449,72 +444,95 @@ Intake lags & 8 & 0.786 & 0.362 & 44.6\% & 42.3\% \\
 
 Calibration must be reported with proper
 scoring~\cite{brier1950,gneiting2007}. Brier is 0.078 against 0.115 for climatology
-(skill 0.325), but the level is biased low: 0.070 predicted against 0.136 observed.
-Part of the gap is a base-rate shift rather than miscalibration. Onset runs at 9.5\%
-in the training period against 13.6\% in the holdout, and rescaling the mean
-prediction by that ratio gives 0.100, closing roughly half the 0.066 gap. Fitting
-isotonic or sigmoid calibration on the training scores and applying it to the
-holdout makes Brier worse (0.080 and 0.090) and leaves the mean at 0.068 and 0.058,
-still below the observed rate, so neither corrects the level. The 9\% threshold is
-therefore an alert rate tuned against measured outcomes, not a calibrated
-probability quantile, and a plant reading the number literally will over-estimate
-how safe a quiet day is.
+(skill 0.325), but the level is biased low: 0.070 predicted against 0.136 observed,
+and part of that is a base-rate shift, since onset runs at 9.5\% in training against
+13.6\% in the holdout; rescaling the mean prediction by that ratio gives 0.100 and
+closes roughly half the gap. Isotonic or sigmoid calibration fitted on training
+scores makes Brier worse (0.080 and 0.090) and leaves the mean at 0.068 and 0.058,
+still low, so neither corrects the level. The 9\% threshold is therefore an alert
+rate tuned against measured outcomes, not a calibrated probability quantile, and a
+plant reading the number literally will over-estimate how safe a quiet day is.
 
 \subsection{Economic value}
 A threshold is only useful if it beats the two policies a plant can adopt without
 a forecast: never act and pay every miss, or always act and pay every alarm. With
-$C_{\mathrm{miss}}=1$ and $C_{\mathrm{alarm}}=r$, holdout cost is
-$r\times\text{alerts}+\text{misses}$, and the optimal threshold is $p^{*}=r$;
-never acting costs 78 units (the holdout's 78 onset days), always acting
-$572r$. At $r=0.09$, the operating point, the model costs 35.9 against 78 for never
-acting and 51.5 for always acting --- a 54\% reduction --- and about 70\% of what
-seasonal climatology costs when its own score is cut at the same threshold (51.1). The advantage is not
-uniform: at
+$C_{\mathrm{miss}}=1$ and $C_{\mathrm{alarm}}=r$, and a mitigation effectiveness
+$m\in(0,1]$ --- acting avoids a fraction $m$ of the loss, so a missed event costs
+1, an alerted event $r+(1-m)$, and an alarm with no event $r$ --- the holdout cost is
+$rN_{\mathrm{alert}} + (1-m)N_{\mathrm{hit}} + N_{\mathrm{miss}}$, and the crossover
+is $p^{*}=r/m$. At $m=1$ this is Murphy's rule; $m=1$ is an upper bound, because it
+assumes the response removes the loss entirely. Never acting costs 78 units (the
+holdout's 78 onset days) and always acting $572r + (1-m)78$.
+
+The sweep is the result, not any single point. At $m=1$ the model is the cheapest of
+the four policies from about $r=0.05$ upward --- it passes always-acting at
+$r\approx0.05$ and seasonal climatology at $r\approx0.055$ --- reaching 37.2 at
+$r=0.1$, 47.4 at $r=0.2$ and 56.5 at $r=0.33$ against 78.0 for never acting. At
 $r=0.02$, where an alarm costs a fiftieth of a miss, unconditional action is close
-to optimal and climatology (13.5) beats the model (23.2), because the model's
-selectivity is paid for in misses. From $r=0.1$ upward the model is the cheapest of
-the four policies --- 37.2 at $r=0.1$, 47.4 at $r=0.2$ and 56.5 at $r=0.33$ against
-78.0 for never acting, with always acting at 114.4 at $r=0.2$. The value of the
-forecast is therefore
-conditional on the cost regime, and the defensible claim is that it helps where
-alarms are expensive relative to misses --- which the sweep states directly, rather
-than resting on one chosen point.
+to optimal (11.4) and climatology (13.5) beats the model (23.2), because selectivity
+is paid for in misses. The tabulated operating point, $r=0.09$, sits near the middle
+of the range where the forecast pays.
+
+Mitigation moves both the threshold and the saving, and it is the larger effect. At
+$r=0.09$ the model costs 35.9 against 78 for never acting and 51.5 for always
+acting --- a 54\% reduction --- but only because $m=1$. At $m=0.8$ the optimal
+threshold rises to 0.11 and the cost to 45.9, a 41\% reduction; at $m=0.5$ the
+threshold is 0.18 and the cost 61.4, a 21\% reduction. The advantage vanishes only
+when $m$ approaches $r$ itself: at $r=0.09$ and $m=0.10$ the cost is 78.0, the
+never-act value, because $p^{*}=r/m$ reaches 1 and the rule degenerates to always
+acting. The claim is therefore conditional twice over: the forecast helps where
+alarms are expensive relative to misses \emph{and} where the response works. The
+54\% figure is the $m=1$ bound, and 21\% is what survives if the response halves the
+loss.
 
 \subsection{Negative results}
-Four directions were tested, three rejected on the evaluated station and one on
-Arabian Gulf water, summarised in Table~\ref{tab:neg}. The stacking ensemble was
-discarded after a leakage check
-showed that its out-of-fold predictions had been generated before the temporal
-split; no number reported in this paper comes from that pipeline. Two further
-results deserve comment. Adding salinity, pH, dissolved oxygen
+Three candidate directions were tested and rejected on the evaluated station,
+summarised in Table~\ref{tab:neg}; a fourth entry is not a candidate method but a
+data-source test, and Section~VI-F treats it separately. Never acting costs 78 units
+throughout, as in Section~VI-D. The stacking ensemble was discarded after a leakage
+check showed that its out-of-fold predictions had been generated before the temporal
+split; no number reported in this paper comes from that pipeline. Adding salinity, pH,
+dissolved oxygen
 and pressure channels to the feature set changed AUC by 0.009 --- more sensors
 did not produce a better prediction. Merging satellite observations into the
 model decreased AUC from 0.899 to 0.880. Satellite data is not useless; its role
 is context and lead time, not day-level precision.
 
 \begin{table}[!b]
-\caption{Tested directions and measured outcomes (never-act cost on the holdout is 78)}
+\caption{Tested directions and measured outcomes on the holdout}
 \label{tab:neg}
 \centering
-\small
-\begin{tabular}{@{}p{2.45cm}p{2.55cm}p{1.35cm}@{}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.55cm}
+                 >{\raggedright\arraybackslash}p{2.75cm}
+                 >{\raggedright\arraybackslash}p{1.20cm}@{}}
 \toprule
 Direction & Outcome & Verdict \\
 \midrule
-Add salinity, pH, O$_2$, pressure & AUC +0.009 & dead \\
+Add salinity, pH, O$_2$, pressure & AUC $+0.009$ & rejected \\
 Stacking ensemble & leakage found & discarded \\
-Satellite merged into model & 0.899 $\rightarrow$ 0.880 & dead \\
-Satellite-only, Arabian Gulf & AUC 0.545 vs 0.614 persistence & no skill \\
+Satellite merged into model & 0.899 $\rightarrow$ 0.880 & rejected \\
+Satellite-only, Gulf box & 0.545 vs.\ 0.614 persistence & no skill \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Transfer and the Arabian Gulf null}
-A satellite-only replication on an Arabian Gulf box returned AUC 0.545 against a
-persistence baseline of 0.614 --- that is, the model did not beat ``tomorrow will
-be like today''. We report this as the central negative result. The diagnosis is
-data quality, not geography: daily
-satellite chlorophyll in turbid coastal water is noise-dominated~\cite{zhao2014}, with lag-1
+\subsection{Satellite-only replication on the Arabian Gulf}
+The fourth entry changes the data source and nothing else: same seven-day onset
+label, same classifier family, same persistence comparison, run on satellite ocean
+colour instead of a shore station. The
+box is the Ras Al Khair desalination corridor, $26.5$--$28.0^{\circ}$N,
+$48.5$--$50.5^{\circ}$E; the input is Sentinel-3A OLCI daily chlorophyll for
+2019-06 to 2026-10 (2{,}682 valid days at 4~km resolution); a bloom day is box-mean
+chlorophyll above the monthly ninetieth percentile frozen on the training window,
+with onset defined as in Section~V-B. On an ocean-masked holdout of 217 days the
+model returns AUC 0.545 against a persistence baseline of 0.614 --- it did not beat
+``tomorrow will be like today''. Because only the input changes, this is evidence
+about satellites, not geography, and it is not a
+method-transfer test; the California-to-California transfer below is the only
+transfer test in this paper. The diagnosis is data noise: daily
+satellite chlorophyll in turbid coastal water is unreliable~\cite{zhao2014}, with lag-1
 autocorrelation of 0.24 against 0.83 at the shore station used for training.
 Transfer within California is a different matter. A zero-label transfer from the
 three other California stations to Scripps retained 57.8\% precision at
@@ -528,49 +546,52 @@ station, not that it survives a change of sea.
 The claim is narrow: an intake record contains enough signal for a timing
 decision, and the decision is worth making in cost terms.
 
-\emph{Proxy site.} A pier is not an intake. Section~VI-F quantifies the substitution:
-satellite-only transfer to the Arabian Gulf lost to persistence, while a zero-label
+\emph{Proxy site and geography.} A pier is not an intake, and no Saudi measurements
+exist: no intake record from the Red Sea, the Arabian Gulf or the Gulf of Oman was
+available. Section~VI-F shows what public signal does instead --- satellite data in
+place of a station record lost to persistence in the Gulf --- while a zero-label
 transfer inside California held 57.8\% precision at 5.35 times enrichment. The
-method transfers between California shore stations; the
-calibration does not, and nothing here establishes transfer to the Red Sea, the
-Arabian Gulf or the Gulf of Oman.
+method transfers between California shore stations; the calibration does not, and
+nothing here establishes transfer to another sea.
 
-\emph{Statistical power.} The holdout has 78 positive days from ten major episodes:
-10/10 rests on ten observations, and the PR-AUC interval (0.564--0.846) is wide.
-Neither supports a claim finer than ``better than the baselines.'' \emph{Event
+\emph{Statistical power.} The holdout has 78 positive days from twelve episodes
+(ten major, two medium): 12/12 rests on twelve observations, and the PR-AUC interval
+(0.564--0.846) is wide. Neither supports a claim finer than ``better than the
+baselines.'' \emph{Event
 definition.} Major episodes peak at or above $35~\mu$g/L, medium between 15 and 35;
 a different cut moves the count, so the claim is reported with the cut attached.
 
-\emph{Calibration.} The probability level is biased low (Section~VI-C): a plant
-reading the number literally will over-estimate how safe a quiet day is.
-
-\emph{Cost and social validity.} The 9\% point is an illustrative $1{:}11$ ratio; no
-plant has supplied its own, so the economics demonstrates a mechanism, not a measured
+\emph{Calibration and cost.} The probability level is biased low (Section~VI-C), so
+a plant reading the number literally will over-estimate how safe a quiet day is, and
+the 9\% point is an illustrative $1{:}11$ ratio that no plant has supplied; the
+economics demonstrates a mechanism under a mitigation assumption, not a measured
 saving.
 
-\emph{Geography.} No Saudi measurements exist --- no intake record from the Red
-Sea, the Arabian Gulf or the Gulf of Oman was available --- and the satellite-only
-replication indicates that public signal is not a substitute for a local record.
-
-The claim fails if, on a real intake record, the model does not beat persistence at
-a matched alert rate --- a pre-registered test, measurable with the data requested in
+The claim fails if, on a real intake record, the model does not beat the strongest
+baseline at a matched alert rate: the logistic regression on identical features
+(AUC 0.807, PR-AUC 0.317) or the three-day rising-trend rule (0.784, 0.295).
+Persistence is not the bar, because the non-bloom evaluation population handicaps it
+by construction. This is a pre-registered test, measurable with the data requested in
 Section~VIII.
-
-
 
 \section{Conclusion and Future Work}
 
 BloomShield converts a probabilistic bloom forecast into an operational decision
 for a desalination intake, without assuming a control path or a sensor purchase.
-Under a frozen temporal holdout it reaches AUC 0.899, 73.9\% precision at 61.5\%
-recall, and detects all ten major episodes, while a satellite-only replication on
-Arabian Gulf water returns no skill and is reported as such.
+Refitted year on year inside the training period it averages AUC 0.80 (range
+0.71--0.83); the frozen 572-day holdout reaches 0.899 with 73.9\% precision at
+61.5\% recall and flags all twelve episodes before onset --- a favourable year above
+the rolling range, not the expected level. The
+economic case is a sweep, not a point: the forecast is the cheapest policy for alarm
+costs above about $r=0.05$, and its saving at $r=0.09$ falls from 54\% at perfect
+mitigation to 21\% if the response halves the loss. The satellite-only Arabian Gulf
+replication returns no skill, which we report as a statement about satellite data,
+not about the geography.
 
-Future work has one binding constraint: record length, not model capacity. The
-next three steps are 12--24 months of intake, dosing, cleaning and turbidity
-records from a single plant; a validation protocol pre-registered before that data
-is seen, so the result cannot be selected after the fact; and an audit format a
-regulator can read.
+Future work has one binding constraint: record length, not model capacity. The next
+three steps are 12--24 months of intake, dosing, cleaning and turbidity records from
+a single plant; a validation protocol pre-registered before that data is seen; and an
+audit format a regulator can read.
 
 \begin{thebibliography}{99}
 \scriptsize
@@ -580,6 +601,11 @@ regulator can read.
 M. Elimelech and W. A. Phillip, ``The future of seawater desalination: Energy,
 technology, and the environment,'' \emph{Science}, vol. 333, no. 6043,
 pp. 712--717, Aug. 2011, doi: 10.1126/science.1200488.
+
+\bibitem{alibrahim2013}
+A. M. Al-Ibrahim, ``Seawater desalination: the strategic choice for Saudi Arabia,''
+\emph{Desalination and Water Treatment}, vol.~51, no.~1--3, pp. 1--4, Jan. 2013,
+doi: 10.1080/19443994.2012.704744.
 
 \bibitem{meng2020}
 Y. Meng \emph{et al.}, ``The role of transparent exopolymer particles (TEP) in
@@ -595,14 +621,16 @@ M. Zahir \emph{et al.}, ``A review on monitoring, forecasting, and early warning
 of harmful algal bloom,'' \emph{Aquaculture}, vol. 593, art. 741351, Dec. 2024.
 
 \bibitem{noaa}
-NOAA National Centers for Coastal Ocean Science, ``Harmful algal bloom
-forecasting: operational products and seasonal outlooks.'' [Online]. Available:
-\url{https://coastalscience.noaa.gov/}
+NOAA National Centers for Coastal Ocean Science, ``HAB forecasts,'' NOAA NCCOS,
+Silver Spring, MD, USA. [Online]. Available:
+\url{https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/}.
+[Accessed: Nov. 2026].
 
 \bibitem{adil2025}
 M. Adil \emph{et al.}, ``From remote sensing to multiple time-horizon forecasts:
 transformers model for CyanoHAB intensity in Lake Champlain,'' \emph{IEEE J. Sel.
-Topics Appl. Earth Observ. Remote Sens.}, 2026, doi: 10.1109/JSTARS.2026.3656470.
+Topics Appl. Earth Observ. Remote Sens.}, vol.~19, pp. 6728--6750, 2026,
+doi: 10.1109/JSTARS.2026.3656470.
 
 \bibitem{gnn2026}
 P. Zarbipour, H. Akbari, M. R. Nikoo, and A. Kazemi Choolanak, ``Spatiotemporal
@@ -638,8 +666,9 @@ Research}, vol. 59, pp. 283--294, Aug. 2014,
 doi: 10.1016/j.watres.2014.04.001.
 
 \bibitem{iocguide}
-IOC/UNESCO--IDA, \emph{Harmful Algal Blooms: A Guide for Desalination Plant
-Operators}, IOC Manuals and Guides No. 78, ch. 6 and 9.
+IOC/UNESCO--IDA, \emph{Harmful Algal Blooms (HABs) and Desalination: A Guide to
+Impacts, Monitoring and Management}, IOC Manuals and Guides No.~78. Paris, France:
+UNESCO, 2017, ch.~6 and 9.
 
 \bibitem{shuqaiq2022}
 G. F. Alotaibi, R. S. Alasmari, and A. N. Alzowaid, ``A review of harmful algal
@@ -653,8 +682,11 @@ environmental impact, and cost analysis,'' \emph{Desalination}, vol. 537,
 art. no. 115864, Sep. 2022, doi: 10.1016/j.desal.2022.115864.
 
 \bibitem{richlen2010}
-M. L. Richlen \emph{et al.}, ``The catastrophic 2008--2009 red tide in the
-Arabian Gulf region,'' \emph{Harmful Algae}, 2010.
+M. L. Richlen, S. L. Morton, E. A. Jamali, A. Rajan, and D. M. Anderson, ``The
+catastrophic 2008--2009 red tide in the Arabian Gulf region, with observations on
+the identification and phylogeny of the fish-killing dinoflagellate \emph{Cochlodinium
+polykrikoides},'' \emph{Harmful Algae}, vol.~9, no.~2, pp. 163--172, Feb. 2010,
+doi: 10.1016/j.hal.2009.08.013.
 
 \bibitem{kwon2025}
 D. Y. Kwon, D. H. Kwon, J. Lee, J. Lim, and S. Hong, ``Advancing harmful algal
@@ -693,7 +725,8 @@ doi: 10.1016/j.hal.2015.11.015.
 \bibitem{chen2025}
 S. Chen \emph{et al.}, ``Explainable deep learning identifies patterns and drivers
 of freshwater harmful algal blooms,'' \emph{Environmental Science and
-Ecotechnology}, 2025.
+Ecotechnology}, vol.~23, art. no. 100522, Jan. 2025,
+doi: 10.1016/j.ese.2024.100522.
 
 \bibitem{friedman2001}
 J. H. Friedman, ``Greedy function approximation: A gradient boosting machine,''
