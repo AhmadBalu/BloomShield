@@ -44,19 +44,24 @@ export default function Scenario() {
   return (
     <section className="sc">
       <div className="sc-mapwrap">
-        <MapPanel level={level} />
+        <MapPanel level={level} chl={day.chl} thr={day.thr} />
         <div className={`sc-overlay ${level}`}>
           <div className="sc-odate">{fmtDate(day.d)} 2025</div>
           <div className="sc-op">
             {(day.p * 100).toFixed(day.p < 0.01 ? 2 : 0)}
             <span>%</span>
           </div>
-          <div className="sc-ocap">probability of a bloom day within 7 days</div>
+          <div className="sc-ocap">
+            {day.bloom
+              ? "onset question closed — the bloom is here"
+              : "probability of a bloom day within 7 days"}
+          </div>
           <div className={`sc-chip ${level}`}>
             {day.bloom ? "Bloom day" : alerted ? "Alert open" : "Quiet"}
           </div>
         </div>
         <div className="sc-placard">Newport Beach pier · California</div>
+        <div className="sc-maplegend"><i /> Bloom extent — schematic, scaled to the pier reading</div>
       </div>
 
       <div className="sc-controls">
@@ -104,15 +109,6 @@ export default function Scenario() {
           {day.action && <p className="sc-action">{day.action}</p>}
         </div>
 
-        <figure className="sc-orbit">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/demo/bloom-loop.gif" alt="Daily ocean-colour satellite frames, 7 to 17 November 2025, off Newport Beach" />
-          <figcaption>
-            <b>From orbit.</b> A looping PACE ocean-colour sequence, 7–17 November, date burned
-            in. The coloured field offshore is the water the pier samples. Pixels are 4 km, so it
-            resolves the field, not the intake.
-          </figcaption>
-        </figure>
       </div>
 
       <ol className="sc-log">

@@ -52,7 +52,7 @@ export default function DemoPage() {
         .sc-step:hover { border-color:var(--accent); color:var(--accent); }
         .sc-range { flex:1; min-width:200px; accent-color:var(--accent); }
         .sc-count { font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
-        .sc-row { display:grid; grid-template-columns:1.2fr 1fr; gap:18px; margin-top:20px; }
+        .sc-row { display:grid; grid-template-columns:1fr; gap:18px; margin-top:20px; }
         @media (max-width:980px){ .sc-row{ grid-template-columns:1fr; } .sc-mapwrap{ height:360px; } }
         .sc-chart { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
         .sc-chart-head { display:flex; justify-content:space-between; align-items:center; gap:10px;
@@ -65,10 +65,10 @@ export default function DemoPage() {
         .sc-note { font-size:14px; color:var(--text-soft); margin:14px 0 0; }
         .sc-action { font-size:13px; margin:12px 0 0; padding:11px 13px; border-left:2px solid var(--accent);
           background:var(--accent-soft); border-radius:0 8px 8px 0; color:var(--text-soft); }
-        .sc-orbit { margin:0; background:var(--panel); border:1px solid var(--line);
-          border-radius:var(--radius); padding:14px; }
-        .sc-orbit img { width:100%; display:block; border-radius:8px; background:#0b1f33; }
-        .sc-orbit figcaption { font-size:11.5px; color:var(--muted); line-height:1.55; margin-top:10px; }
+        .sc-maplegend { position:absolute; top:18px; right:18px; z-index:500; display:flex; align-items:center; gap:7px;
+          font-size:10.5px; letter-spacing:.04em; color:var(--text-soft); background:rgba(255,255,255,.92);
+          border:1px solid var(--line); border-radius:999px; padding:5px 11px; max-width:230px; line-height:1.3; }
+        .sc-maplegend i { width:9px; height:9px; border-radius:50%; background:var(--accent); opacity:.55; flex:none; }
         .sc-log { list-style:none; padding:0; margin:22px 0 0; border-top:1px solid var(--line); }
         .sc-log li { border-bottom:1px solid var(--line); }
         .sc-log button { width:100%; display:grid; grid-template-columns:70px 62px 1fr 84px; gap:14px;
@@ -160,8 +160,7 @@ export default function DemoPage() {
         The station is a pier, not an intake; chlorophyll is a proxy for algal load, not a
         toxicity measurement, so this is a chlorophyll event rather than a confirmed
         harmful-species event. The 9% point corresponds to an illustrative cost pair — a real
-        plant supplies its own and the point moves with it. Satellite frames: NASA GIBS / PACE
-        OCI ocean colour, 4 km, 7–17 November 2025.
+        plant supplies its own and the point moves with it.
       </div>
 
       <p className="small" style={{ marginTop: 22 }}>
