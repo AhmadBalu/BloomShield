@@ -24,16 +24,34 @@
 \title{BloomShield: Cost-Aware Bloom Alerts for Desalination Intakes on a Shore-Station Proxy}
 
 \author{
-\IEEEauthorblockN{Ahmad Balubaid, Ahmad Hakeem, Mohammed Fouad,\\
-Faisal Alkhalili, Mohammed Nauman}
-\IEEEauthorblockA{Department of Computer Science, Effat University\\
-Jeddah, Saudi Arabia\\
-aobalubaid@effat.edu.sa, arhakeem@effat.edu.sa,\\
-mafouad@effat.edu.sa, faalkhalili@effat.edu.sa,\\
+\IEEEauthorblockN{Ahmad Hakim}
+\IEEEauthorblockA{\textit{College of Engineering, Effat University}\\
+Jeddah, Saudi Arabia \\
+arhakeem@effat.edu.sa}
+\and
+\IEEEauthorblockN{Ahmad Balubaid}
+\IEEEauthorblockA{\textit{College of Engineering, Effat University}\\
+Jeddah, Saudi Arabia \\
+aobalubaid@effat.edu.sa}
+\and
+\IEEEauthorblockN{Faisal Alkhalili}
+\IEEEauthorblockA{\textit{College of Engineering, Effat University}\\
+Jeddah, Saudi Arabia \\
+falkalili@effat.edu.sa}
+\and
+\IEEEauthorblockN{Mohammed Fouad}
+\IEEEauthorblockA{\textit{College of Engineering, Effat University}\\
+Jeddah, Saudi Arabia \\
+mafouad@effat.edu.sa}
+\and
+\IEEEauthorblockN{Mohammad Nauman}
+\IEEEauthorblockA{\textit{Computer Science Department, Effat College of Engineering}\\
+\textit{Effat University, Jeddah 23341, Saudi Arabia} \\
 mnauman@effat.edu.sa}
 }
 
 \maketitle
+\vspace{-16pt}
 
 \begin{abstract}
 Harmful algal blooms rarely destroy a reverse-osmosis membrane; the modal cost is
@@ -110,9 +128,7 @@ the horizon lengthens~\cite{zahir2024}. Sequence architectures report F1 falling
 from 89.5\% at one day to 78.9\% at fourteen~\cite{adil2025}; graph models encoding
 inter-station structure reach $R^2$ 0.906 with 13 causal variables at 25\% lower
 compute~\cite{gnn2026}; satellite-only convolutional models report high
-classification accuracy in Florida waters~\cite{habnet}. Stream and batch regimes
-differ materially on the same data~\cite{molares2024}, and leave-one-year-out
-validation can expose instability that a single holdout hides~\cite{pierson2023}.
+classification accuracy in Florida waters~\cite{habnet}. 
 
 Two properties matter here: accuracy is site-specific and rarely transfer-tested,
 and the reported quantity is a prediction error, not an operating cost.
@@ -419,8 +435,7 @@ $r\approx0.05$ and seasonal climatology at $r\approx0.055$ --- reaching 37.7 at
 $r=0.1$, 44.8 at $r=0.2$ and 56.9 at $r=0.33$ against 77.0 for never acting. At
 $r=0.02$, where an alarm costs a fiftieth of a miss, unconditional action is close
 to optimal (11.4) and climatology (13.5) beats the model (24.8), because selectivity
-is paid for in misses. The tabulated operating point, $r=0.09$, sits near the middle
-of the range where the forecast pays.
+is paid for in misses.
 
 Mitigation moves both the threshold and the saving, and it is the larger effect. The
 conservative case should lead. At $m=0.5$ and $r=0.09$, where a response removes half
@@ -442,8 +457,7 @@ split; no number reported in this paper comes from that pipeline. Adding salinit
 dissolved oxygen
 and pressure channels to the feature set did not improve AUC --- more sensors did
 not produce a better prediction. Merging satellite observations into the model
-lowered AUC. Satellite data is not useless; its role
-is context and lead time, not day-level precision.
+lowered AUC. Satellite data serves context and lead time, not day-level precision.
 
 \begin{table}[!b]
 \caption{Tested directions and measured outcomes on the holdout}
@@ -550,7 +564,7 @@ regulator can read.
 
 \begin{thebibliography}{99}
 \scriptsize
-\setlength{\itemsep}{0pt}
+\setlength{\itemsep}{-1pt}
 \setlength{\parsep}{0pt}
 \bibitem{elimelech2011}
 M. Elimelech and W. A. Phillip, ``The future of seawater desalination: Energy,
@@ -597,15 +611,6 @@ network--transformer framework with satellite data and causal analysis,''
 P. R. Hill, A. Kumar, M. Temimi, and D. R. Bull, ``HABNet: machine learning, remote
 sensing based detection and prediction of harmful algal blooms,'' \emph{IEEE J.
 Sel. Topics Appl. Earth Observ. Remote Sens.}, vol. 13, pp. 3229--3239, 2020, doi: 10.1109/JSTARS.2020.3001445.
-
-\bibitem{molares2024}
-A. Molares-Ulloa \emph{et al.}, ``Harmful algal bloom forecasting: a comparison
-between stream and batch learning,'' arXiv:2402.13304, 2024.
-
-\bibitem{pierson2023}
-S. Lin, D. C. Pierson, \emph{et al.}, ``Prediction of algal blooms via data-driven
-machine learning models: an evaluation using data from a well-monitored
-mesotrophic lake,'' \emph{Geosci. Model Dev.}, vol. 16, pp. 35--46, 2023, doi: 10.5194/gmd-16-35-2023.
 
 \bibitem{caron2010}
 D. A. Caron \emph{et al.}, ``Harmful algae and their potential impacts on
