@@ -1,0 +1,101 @@
+{
+ "n_holdout": 572,
+ "n_pos": 77,
+ "val": {
+  "n": 325,
+  "pos": 37,
+  "base": 0.114
+ },
+ "uncal": {
+  "auc": 0.9174,
+  "pr": 0.7162,
+  "brier": 0.0797,
+  "mean_p": 0.0621,
+  "at_9pct": {
+   "thr": 0.09,
+   "alerts": 61,
+   "rate": 0.107,
+   "precision": 0.77,
+   "recall": 0.61,
+   "cost": null
+  }
+ },
+ "cal": {
+  "auc": 0.9157,
+  "pr": 0.6836,
+  "brier": 0.0733,
+  "mean_p": 0.1145,
+  "observed": 0.1346
+ },
+ "cal_rule_m1.0": {
+  "pstar": 0.09,
+  "alerts": 133,
+  "rate": 0.233,
+  "precision": 0.466,
+  "recall": 0.805,
+  "cost": 26.97,
+  "never": 77,
+  "always": 51.48
+ },
+ "cal_rule_m0.8": {
+  "pstar": 0.112,
+  "alerts": 93,
+  "rate": 0.163,
+  "precision": 0.602,
+  "recall": 0.727,
+  "cost": 40.57,
+  "never": 77,
+  "always": 66.88
+ },
+ "cal_rule_m0.5": {
+  "pstar": 0.18,
+  "alerts": 93,
+  "rate": 0.163,
+  "precision": 0.602,
+  "recall": 0.727,
+  "cost": 57.37,
+  "never": 77,
+  "always": 89.98
+ },
+ "selected_on_val": {
+  "m1.0": {
+   "thr_val": 0.01,
+   "cost_val": 20.67,
+   "alerts": 110,
+   "precision": 0.527,
+   "recall": 0.753,
+   "cost_hold": 28.9
+  },
+  "m0.8": {
+   "thr_val": 0.01,
+   "cost_val": 25.07,
+   "alerts": 110,
+   "precision": 0.527,
+   "recall": 0.753,
+   "cost_hold": 40.5
+  },
+  "m0.5": {
+   "thr_val": 0.02,
+   "cost_val": 31.54,
+   "alerts": 89,
+   "precision": 0.607,
+   "recall": 0.701,
+   "cost_hold": 58.01
+  }
+ },
+ "logistic_tuned": {
+  "C": 0.003,
+  "auc": 0.7868,
+  "pr": 0.2756,
+  "precision": 0.23,
+  "recall": 0.182
+ },
+ "leak": {
+  "same_day_features": [
+   "bloom_margin"
+  ],
+  "future_perturbation_features": [],
+  "row": "2014-02-20",
+  "n_features": 22
+ }
+}
