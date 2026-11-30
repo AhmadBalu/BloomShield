@@ -14,7 +14,7 @@
 
 \begin{document}
 
-\title{BloomShield: A Cost-Aware Decision Layer for Harmful Algal Bloom\\Response at Seawater Desalination Intakes}
+\title{BloomShield: A Cost-Aware Decision Layer for Harmful Algal Bloom\\Response at Desalination Intakes --- Evaluated on a Coastal Proxy Record}
 
 \author{
 \IEEEauthorblockN{Ahmad Balubaid, Ahmad Hakeem, Mohammed Fouad,\\
@@ -33,17 +33,18 @@ Harmful algal blooms rarely destroy a reverse-osmosis membrane; the modal cost i
 lost production while the pretreatment train is overwhelmed. Free bloom forecasts
 exist, but they report a probability, a risk class or a map, and none answers the
 question an operator faces during an event: what will this cost, and is it worth
-acting now rather than waiting. This paper presents BloomShield, a decision layer
-that consumes an intake record and free public ocean data, estimates the
-probability of bloom onset, and converts it into a single act-or-wait
-recommendation through a cost--loss rule whose threshold is set by the plant's own
-cost pair. We evaluate under a strict temporal holdout in which the final 572 days
-were never used for any model or threshold choice. Against four baselines cut at
+acting now rather than waiting. This paper presents BloomShield, a decision layer that consumes an intake record
+and free public ocean data, estimates the probability of bloom onset --- defined
+here as chlorophyll above a seasonal percentile, not a harmful-species event ---
+and converts it into a single act-or-wait recommendation through a cost--loss rule
+that maps the plant's own cost pair to an operating point. We evaluate the layer on
+a public California coastal record used as an intake proxy, under a strict temporal
+holdout of 572 days in which no threshold, hyperparameter or calibration choice was
+made. Against four baselines cut at
 the same alert rate, the model reaches AUC 0.899 (95\% CI 0.839--0.967) and PR-AUC
 0.703 (0.564--0.846), with 73.9\% precision at 61.5\% recall against a 13.6\%
-onset rate, and flags all ten major episodes before onset. An ablation locates the
-skill in the interaction of seasonal position with intake history rather than in
-sensor count. We also report the directions that failed, including a
+onset rate, and flags all ten major episodes before onset. An ablation locates most of the skill in seasonal position combined with intake
+history, rather than in sensor count. We also report the directions that failed, including a
 satellite-only replication on Gulf water that did not beat persistence, and argue
 that publishing such negatives is a requirement for a system whose output is a
 recommendation rather than a measurement.
@@ -68,17 +69,16 @@ removes uptime.
 
 Two facts frame the design space. Bloom forecasting is an active field, from
 satellite-driven convolutional models to transformer sequence models, and national
-programmes already issue advisory forecasts~\cite{zahir2024,noaa}. But none of
-those systems is a decision system: they report a probability, a risk class or a
-map. An operator at an intake at 06:00 needs what the next several days will cost
+programmes already issue advisory forecasts~\cite{zahir2024,noaa}. But none of the operational systems we surveyed exposes a cost-based operating
+point: they report a probability, a risk class or a map. An operator at an intake at 06:00 needs what the next several days will cost
 and a defensible answer to ``do we act now or wait''. That is a different
 artefact, and it is the artefact we build.
 
 This paper makes four contributions:
 \begin{itemize}
-\item A decision-layer formulation that composes an onset forecast with a
-cost--loss rule in which the plant's cost pair, not a generic metric, sets the
-operating point, and that requires no write path into plant control
+\item A decision-layer formulation that composes an onset forecast with a cost--loss
+rule mapping the plant's cost pair --- not a generic metric --- to an operating
+point, and that requires no write path into plant control
 (Sections~III--V).
 \item An evaluation protocol for rare-event environmental alerting: a frozen
 temporal holdout, four baselines cut at the champion's own alert rate, and
@@ -122,12 +122,11 @@ The mechanism is well established, and the California coast --- this study's sit
 \emph{et al.} review the role of transparent exopolymer particles (TEP) in
 membrane fouling and note that both the definition and the measurement of TEP
 remain contested~\cite{meng2020}; Li \emph{et al.} show TEP tracking flux decline
-in a Red Sea pilot~\cite{li2016}. What matters operationally is that
-pretreatment removes far less of it than of the cells: removal of intact algae
-ranges from 20 to 90\% depending on dose and load, seawater dissolved air
-flotation sits at 40--50\% unless coagulation is optimised, and a coagulation,
-sand and microfiltration train has been reported at about 30\% TEP
-removal~\cite{tabatabai2014,iocguide,shuqaiq2022} --- the gap this work is organised around. The
+in a Red Sea pilot~\cite{li2016}. Pretreatment removes far less of it than of the
+cells: intact-algae removal ranges 20--90\% by dose and load, seawater dissolved air
+flotation sits at 40--50\% unless coagulated, and a coagulation--sand--MF train
+reaches about 30\% TEP removal~\cite{tabatabai2014,iocguide,shuqaiq2022} --- the gap
+this work addresses. The
 IOC/UNESCO--IDA guide for plant operators is explicit that oxidant dosing lyses
 cells and releases additional algal organic matter, so that the released
 material is more damaging downstream than the intact cells~\cite{iocguide}; this
@@ -161,7 +160,7 @@ decision.
 
 Transfer is the second unresolved problem. Chen \emph{et al.} report a 22.5\%
 negative-transfer rate across sites~\cite{chen2025}, and our own Gulf
-replication (Section~VI-D) is consistent with that. The literature therefore
+replication (Section~VI-F) is consistent with that. The literature therefore
 leaves three gaps that this paper addresses: no calibrated cost--loss operating
 point for a desalination intake; almost no intake-level prediction as opposed to
 coastal prediction; and no quantified transfer result for Gulf water.
@@ -261,23 +260,26 @@ Arabic sentences, the convention Saudi technical readers expect.
 
 \subsection{Data}
 The study uses public shore-station records from four California stations.
-Seasonal thresholds are estimated on the pooled record (2005--2026); the evaluated
-station is Newport Beach Pier, contributing 3{,}887 observed days between January
+Seasonal thresholds are estimated from the training segment of each station, with
+the evaluated station's holdout window excluded; the pooled record spans 2005--2026
+but the holdout is not part of that estimate. Fitting per calendar month on a pool
+of stations and applying it to one makes the threshold conservative at Newport:
+5.1\% of its days exceed it, against a nominal 10\%. The evaluated station is
+Newport Beach Pier, contributing 3{,}887 observed days between January
 2013 and August 2026 --- fluorometer chlorophyll at four-minute resolution
 aggregated to daily values, daily satellite ocean colour, sea-surface temperature,
 and weekly species and toxin counts. This yields 197 bloom days (5.1\%) in 59
-episodes. No plant operator data is used: the intake record is represented by the
-shore-station series, and Section~VII discusses what that substitution costs. All
-inputs are public archives; no proprietary dataset is used.
+episodes. After feature warm-up and the $\pm 1$-day label band, 3{,}797 days enter
+the model: 3{,}225 train and 572 holdout, the latter spanning August 2024 to
+August 2026. No plant data is used: the intake record is represented by the shore-station
+series (Section~VII). All inputs are public archives.
 
 \subsection{Labelling}
 A bloom day is a day on which chlorophyll exceeds the seasonal ninetieth
 percentile of the training record. The target is not a single onset day but a
 pre-onset indicator: one when a bloom day occurs within the next seven days and
-today is not itself a bloom day. The 13.6\% holdout rate is therefore the rate of
-that seven-day indicator, not the rate of episodes --- the holdout contains ten
-major episodes --- and every headline number should be read against the indicator,
-not against an event. A $\pm 1$-day band around each transition is excluded from
+today is not itself a bloom day. The 13.6\% holdout rate is therefore the rate of that indicator, not of episodes;
+the holdout contains ten major episodes. A $\pm 1$-day band around each transition is excluded from
 training and evaluation because the exact day of onset is not observable, and
 including it would reward the model for an ambiguity that is an artefact of the
 label rather than of the water. All thresholds,
@@ -288,8 +290,8 @@ are chosen on training data only.
 Features are derived from the intake series at daily resolution: lags, rolling
 means and slopes at several windows, the seasonal position, and deviation from
 the site's own seasonal baseline. Sea-surface temperature enters as a feature; satellite ocean colour is used for
-context and display rather than as a model input, which Section~VI-D explains. The classifier is a gradient-boosted
-tree ensemble~\cite{friedman2001,grinsztajn2022} (scikit-learn 1.9.1 \texttt{HistGradientBoostingClassifier}: 400
+context and display rather than as a model input, which Section~VI-E explains. The classifier is a gradient-boosted
+tree ensemble~\cite{friedman2001} (scikit-learn 1.9.1 \texttt{HistGradientBoostingClassifier}: 400
 iterations, learning rate 0.05, 31 leaves, minimum 40 samples per leaf, L2
 penalty 1.0, seed 0), chosen for its behaviour on tabular data with missing values.
 The frozen split date is 2024-08-11: 3{,}225 training days, 572 holdout days. The
@@ -306,15 +308,19 @@ p > p^{*} = \frac{C_{\mathrm{alarm}}}{C_{\mathrm{miss}} + C_{\mathrm{alarm}}},
 where $C_{\mathrm{alarm}}$ is the cost of an unnecessary response and
 $C_{\mathrm{miss}}$ is the net cost of a missed event. For an illustrative
 $1{:}10$ pair this gives $p^{*} \approx 9.1\%$; a $1{:}3$ pair gives 25\% and a
-$1{:}1$ pair gives 50\%. We report results at the 9\% point rather than at the
-threshold that would maximise a generic metric, because the operator's cost pair
-is what makes the threshold meaningful. Where a cost pair is not configured, the
+$1{:}1$ pair gives 50\%. We report results at the 9\% point, the $r=0.1$ member of that family, rather
+than at a metric-maximising threshold. Because the probability level is biased low
+(Section~VI-C), 9\% is an empirically validated operating point rather than a
+derived posterior quantile; the rule supplies the form of the decision, and
+Table~\ref{tab:perf} supplies what it buys. Where a cost pair is not configured, the
 system presents the probability and states explicitly that no decision threshold
 is available.
 
 \subsection{Evaluation protocol}
-The final 572 days form a strict temporal holdout: no model, feature or threshold
-was selected using them. Performance is reported as AUC and PR-AUC with moving-block bootstrap
+The final 572 days form a strict temporal holdout: no threshold, hyperparameter
+or calibration choice was made on them. The feature-set comparisons in
+Section~VI-C and the satellite merge in Section~VI-E were evaluated after the
+split and are reported as descriptive measurements, not as selection evidence. Performance is reported as AUC and PR-AUC with moving-block bootstrap
 intervals, together with precision and recall at the operational point, and with
 event-level detection --- whether each major episode was flagged before its onset
 and how many days ahead. PR-AUC is reported alongside AUC because the onset rate makes it the more
@@ -330,9 +336,8 @@ Table~\ref{tab:perf} reports the holdout results. At the 9\% operating point the
 model reaches 73.9\% precision and 61.5\% recall on 572 days at a 13.6\% onset
 rate --- 5.4 times the base rate --- with AUC 0.899 and PR-AUC 0.703. Event-level,
 all ten major episodes (peak $\geq 35~\mu$g/L) were flagged before onset, as were
-both medium episodes. Because days are not independent, intervals come from a
-30-day moving-block bootstrap (2{,}000 replicates), preserving the dependence
-induced by the seven-day label.
+both medium episodes. Because days are not independent, intervals use a 30-day moving-block bootstrap
+(2{,}000 replicates).
 
 \begin{table}[!t]
 \caption{Holdout performance (572 days, strict temporal split; intervals are
@@ -351,8 +356,8 @@ Recall & 61.5\% & 51.0--77.0 \\
 Holdout onset rate & 13.6\% & --- \\
 Enrichment over base rate & 5.4$\times$ & --- \\
 Major episodes detected & 10 / 10 & --- \\
-Medium episodes detected & 2 / 2 & --- \\
-Median first alert (majors) & 10 days & 2--30 days \\
+
+
 Dispatch lead (4 largest) & 2--6 days & --- \\
 \bottomrule
 \end{tabular}
@@ -365,7 +370,8 @@ persistence (yesterday's bloom state), today's distance above the seasonal
 threshold, and a logistic regression fitted on the identical feature matrix.
 Every baseline is cut at the champion's own alert rate (11.4\%), so precision and
 recall are compared at equal operating cost rather than at a threshold each
-baseline happens to like.
+baseline happens to like. The evaluation population is non-bloom days only: a day
+already in bloom is labelled negative by construction, which handicaps the persistence baseline by construction.
 
 \begin{table}[!t]
 \caption{Baselines, each cut at the champion's 11.4\% alert rate}
@@ -378,7 +384,7 @@ baseline happens to like.
 \toprule
 Score & AUC & PR-AUC & Prec. & Rec. \\
 \midrule
-Climatology, train months & 0.651 & 0.219 & 25.5\% & 35.9\% \\
+Climatology, train months & 0.651 & 0.219 & 21.5\% & 17.9\% \\
 Persistence, yesterday & 0.764 & 0.257 & 29.2\% & 24.4\% \\
 Today's margin over threshold & 0.781 & 0.285 & 41.5\% & 34.6\% \\
 Logistic reg., same features & 0.807 & 0.317 & 40.0\% & 33.3\% \\
@@ -390,9 +396,10 @@ Champion (gradient boosting) & \textbf{0.899} & \textbf{0.703} & \textbf{73.9\%}
 
 The champion adds 0.09 AUC and 0.39 PR-AUC over the strongest baseline. The
 logistic result is the informative one: given the same inputs, a linear model
-reaches 0.317 PR-AUC and 40\% precision at the same alert rate. The gain is
-therefore not the feature set --- it is the interaction between seasonal position
-and recent intake behaviour, which a linear model cannot represent.
+reaches 0.317 PR-AUC and 40\% precision at the same alert rate. The gain is therefore not the feature set alone. The most likely source is the
+interaction between seasonal position and recent intake behaviour, which a linear
+model cannot represent; we infer this from the ablation rather than isolating it
+with an explicit interaction test.
 
 \subsection{Ablation and calibration}
 Table~\ref{tab:abl} removes feature groups in turn. Intake lags alone reach 0.786
@@ -422,14 +429,12 @@ Intake lags & 8 & 0.786 & 0.362 & 44.6\% & 42.3\% \\
 \end{table}
 
 Calibration must be reported with proper
-scoring~\cite{brier1950,gneiting2007}. The Brier score is 0.078
-against 0.115 for climatology --- a skill of 0.325 --- but the level is biased low:
-mean predicted 0.070 against an observed 0.136. Isotonic or sigmoid calibration raises
-the mean to 0.087 without improving Brier (0.079, 0.081) and doubles the days above
-9\%, cutting precision to 47\% and 50\%. We therefore report 9\% as an operating point validated by
-its measured precision and recall, not as a calibrated posterior: the rule sets
-the \emph{form} of the threshold, the plant's cost pair sets its location, and
-Table~\ref{tab:perf} says what that location buys.
+scoring~\cite{brier1950,gneiting2007}. Brier is 0.078 against 0.115 for climatology
+(skill 0.325), but the level is biased low: 0.070 predicted against 0.136 observed.
+Isotonic or sigmoid calibration raises the mean to 0.087 without improving Brier and
+doubles the days above 9\%, cutting precision to 47\% and 50\%. The 9\% point is
+therefore an operating point validated by measured precision, not a calibrated
+quantile.
 
 \subsection{Economic value}
 A threshold is only useful if it beats the two policies a plant can adopt without
@@ -437,12 +442,12 @@ a forecast: never act and pay every miss, or always act and pay every alarm. Wit
 $C_{\mathrm{miss}}=1$ and $C_{\mathrm{alarm}}=r$, holdout cost is
 $r\times\text{alerts}+\text{misses}$; never acting costs 78 units, always acting
 $572r$. At $r=0.1$ the model costs 36.5 against 78 for never acting and 57.2 for
-always acting --- a 53\% reduction --- and roughly half the cost of seasonal
-climatology at the same threshold (54.1). The advantage is not uniform: at
+always acting --- a 53\% reduction --- and about two-thirds of the cost of seasonal climatology at the same threshold
+(54.1). The advantage is not uniform: at
 $r=0.02$, where an alarm costs a fiftieth of a miss, unconditional action is close
 to optimal and climatology (13.5) beats the model (23.2), because the model's
-selectivity is paid for in misses. At $r=0.2$ and above the model wins on every
-comparison (44.2 vs.\ 75.0; 54.5 vs.\ 78.0). The value of the forecast is therefore
+selectivity is paid for in misses. At $r=0.2$ and above the model wins on every comparison ($r=0.2$: 44.2 vs.\ 75.0;
+$r=0.33$: 54.5 vs.\ 78.0). The value of the forecast is therefore
 conditional on the cost regime, and the defensible claim is that it helps where
 alarms are expensive relative to misses. The sweep also removes the need to defend a
 single point: 9\% is the $r=0.1$ member of a family.
@@ -488,47 +493,40 @@ calibrate against.
 
 \section{Discussion and Limitations}
 
-The claim is narrow on purpose: a plant's own intake record contains enough signal
-to support a timing decision, and the decision is worth making in cost terms.
+The claim is narrow: an intake record contains enough signal for a timing
+decision, and the decision is worth making in cost terms.
 
-\emph{Proxy site.} A pier is not an intake, and Section~VI-E quantifies the
+\emph{Proxy site.} A pier is not an intake, and Section~VI-F quantifies the
 substitution: a satellite-only replication lost to persistence, while a zero-label
 transfer to a second station retained 57.8\% precision at 5.35 times enrichment.
 The method transfers; the calibration does not.
 
-\emph{Statistical power.} The holdout contains 78 positive days from ten major
-episodes. Event-level claims such as 10/10 therefore rest on ten observations, and
-the interval on PR-AUC (0.564--0.846) is correspondingly wide. Neither interval
-supports a claim finer than substantially better than the baselines.
+\emph{Statistical power.} The holdout has 78 positive days from ten major episodes:
+10/10 rests on ten observations, and the PR-AUC interval (0.564--0.846) is wide.
+Neither supports a claim finer than ``better than the baselines.'' \emph{Event
+definition.} Major episodes peak at or above $35~\mu$g/L, medium between 15 and 35;
+a different cut moves the count, so the claim is reported with the cut attached.
 
 \emph{Event definition.} Major episodes peak at or above $35~\mu$g/L, medium
 between 15 and 35; a different cut moves the count, so the claim is reported with
 the cut attached.
 
-\emph{Calibration.} The probability level is biased low (Section~VI-C). The
-operating point is validated empirically, but a plant that reads the number as a
-literal probability will over-estimate how safe a below-threshold day is.
+\emph{Calibration.} The probability level is biased low (Section~VI-C): a plant
+reading the number literally will over-estimate how safe a quiet day is.
 
-\emph{Cost and social validity.} The 9\% point corresponds to an illustrative
-$1{:}10$ ratio; no plant has yet supplied its own, so the economic argument is a
-demonstration of the mechanism rather than a measured saving. And the evidence
-that operators will act on a fouling-cost number is weak: informal conversations
-with more than five practitioners produced rejection of the framing. This constrains the product more than any modelling result.
+\emph{Cost and social validity.} The 9\% point is an illustrative $1{:}10$ ratio; no
+plant has supplied its own, so the economics demonstrates a mechanism, not a measured
+saving. And more than five practitioners rejected the fouling-cost framing in
+conversation --- a constraint larger than any modelling result here.
 
-\emph{Geography.} The system has not been validated on Saudi water: there are zero
-measurements there, and the satellite-only replication indicates that public signal
-is not a substitute for a local record.
+\emph{Geography.} No Saudi measurements exist, and the satellite-only replication
+indicates that public signal is not a substitute for a local record.
 
-The claim would fail if, on a real intake record, the model did not beat
-persistence at a matched alert rate, or if the lead time collapsed once the pier
-proxy was removed. Both are measurable with the data requested in
-Section~VIII, and both are pre-registered tests rather than post-hoc ones.
+The claim fails if, on a real intake record, the model does not beat persistence at
+a matched alert rate --- a pre-registered test, measurable with the data requested in
+Section~VIII.
 
-What the work establishes is a methodological point: an advisory system should be
-evaluated against the decision it supports, with a holdout that never informed a
-threshold, against baselines cut at the same operating cost, and with its failed
-directions on the record --- the evidence that the reported result was not selected
-from a larger set of attempts.
+
 
 \section{Conclusion and Future Work}
 
@@ -589,11 +587,6 @@ mesotrophic lake,'' \emph{Geosci. Model Dev.}, vol. 16, pp. 35--52, 2023.
 \bibitem{iocguide}
 IOC/UNESCO--IDA, \emph{Harmful Algal Blooms: A Guide for Desalination Plant
 Operators}, IOC Manuals and Guides No. 78, ch. 6 and 9.
-
-\bibitem{missimer2013}
-T. M. Missimer \emph{et al.}, ``Subsurface intakes for seawater reverse osmosis
-facilities: capacity limitation, water quality improvement, and economics,''
-\emph{Desalination}, vol. 322, pp. 37--51, 2013.
 
 \bibitem{richlen2010}
 M. L. Richlen \emph{et al.}, ``The catastrophic 2008--2009 red tide in the
@@ -694,14 +687,6 @@ no. 477, pp. 359--378, Mar. 2007, doi: 10.1198/016214506000001437.
 J. H. Friedman, ``Greedy function approximation: A gradient boosting machine,''
 \emph{The Annals of Statistics}, vol. 29, no. 5, pp. 1189--1232, Oct. 2001,
 doi: 10.1214/aos/1013203451.
-
-\bibitem{grinsztajn2022}
-L. Grinsztajn, E. Oyallon, and G. Varoquaux, ``Why do tree-based models still
-outperform deep learning on typical tabular data?'' in \emph{Advances in Neural
-Information Processing Systems (NeurIPS)}, vol. 35, 2022, pp. 507--520,
-doi: 10.52202/068431-0037.
-
-% ---------- Imbalanced / rare-event evaluation ----------
 
 \bibitem{saito2015}
 T. Saito and M. Rehmsmeier, ``The precision--recall plot is more informative than
