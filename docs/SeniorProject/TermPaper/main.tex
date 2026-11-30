@@ -260,9 +260,10 @@ Arabic sentences, the convention Saudi technical readers expect.
 
 \subsection{Data}
 The study uses public shore-station records from four California stations.
-Seasonal thresholds are estimated from the training segment of each station, with
-the evaluated station's holdout window excluded; the pooled record spans 2005--2026
-but the holdout is not part of that estimate. Fitting per calendar month on a pool
+Seasonal thresholds are estimated from the training segment of each station: the
+evaluated station's holdout rows are excluded, though the other three stations
+contribute observations from the same calendar period, which is a residual
+weakness rather than a clean separation. Fitting per calendar month on a pool
 of stations and applying it to one makes the threshold conservative at Newport:
 5.1\% of its days exceed it, against a nominal 10\%. The evaluated station is
 Newport Beach Pier, contributing 3{,}887 observed days between January
