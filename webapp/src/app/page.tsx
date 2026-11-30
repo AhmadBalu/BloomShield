@@ -30,6 +30,9 @@ export default function Home() {
           >
             {t("nav.lang")}
           </button>
+          <Link className="navcta" href="/demo">
+            {t("nav.demo")}
+          </Link>
           <Link className="navcta" href="/Live">
             {t("nav.live")}
           </Link>
@@ -50,6 +53,9 @@ export default function Home() {
         <div className="ctas">
           <Link className="btn" href="/Live">
             {t("hero.cta1")}
+          </Link>
+          <Link className="btn ghost" href="/demo">
+            {t("hero.cta3")}
           </Link>
           <a className="btn ghost" href="#reach">
             {t("hero.cta2")}

@@ -22,6 +22,7 @@ const en = {
   "nav.how": "How it works",
   "nav.limits": "Limits",
   "nav.live": "Live plant →",
+  "nav.demo": "A real event →",
   "nav.lang": "العربية",
   "nav.langLabel": "Switch to Arabic",
 
@@ -36,6 +37,7 @@ const en = {
     "It does not forecast the bloom, does not sell hardware, and does not treat your water. The plant keeps every lever; we make the timing call.",
   "hero.cta1": "Open the live plant panel",
   "hero.cta2": "See what we measured",
+  "hero.cta3": "Replay a real bloom",
   "hero.provenance":
     "Every number below is either measured on a blind holdout of real records, or a documented negative. Nothing is projected, and nothing is priced in this page.",
 
@@ -134,6 +136,7 @@ const ar: Record<keyof typeof en, string> = {
   "nav.how": "كيف يعمل",
   "nav.limits": "الحدود",
   "nav.live": "المحطة المباشرة ←",
+  "nav.demo": "حالة حقيقية ←",
   "nav.lang": "English",
   "nav.langLabel": "التبديل إلى الإنجليزية",
 
@@ -148,6 +151,7 @@ const ar: Record<keyof typeof en, string> = {
     "لا تتوقّع الازدهار، ولا تبيع أجهزة، ولا تعالج مياهك. المحطة تحتفظ بكل مقبض؛ ونحن نتّخذ قرار التوقيت.",
   "hero.cta1": "افتح لوحة المحطة المباشرة",
   "hero.cta2": "اطّلع على ما قِسناه",
+  "hero.cta3": "شاهد ازدهاراً حقيقياً",
   "hero.provenance":
     "كل رقم أدناه إما مقيس على فترة اختبار محجوزة من سجلات حقيقية، وإما نتيجة سلبية موثّقة. لا شيء مُسقَط، ولا شيء مُسعَّر في هذه الصفحة.",
 
