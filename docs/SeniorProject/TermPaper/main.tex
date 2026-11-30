@@ -19,7 +19,7 @@
 \linespread{0.98}\selectfont
 \begin{document}
 
-\title{BloomShield: A Cost-Aware Decision Layer for Harmful Algal Bloom Response at Desalination Intakes --- Evaluated on a California Shore Station}
+\title{BloomShield: Cost-Aware Bloom Alerts at Desalination Intakes --- A Shore-Station Evaluation}
 
 \author{
 \IEEEauthorblockN{Ahmad Balubaid, Ahmad Hakeem, Mohammed Fouad,\\
@@ -50,8 +50,10 @@ separation. The headline result is a rolling-origin one: refitted on five expand
 windows and tested on the following year, the model averages AUC 0.80 (range
 0.71--0.83). The frozen holdout scores AUC 0.899 (95\% CI 0.839--0.967) and PR-AUC
 0.703 (0.564--0.846), with 73.9\% precision at 61.5\% recall against a 13.6\% onset
-rate, and flags all twelve episodes before onset; it is a favourable year, not a
-typical one. An ablation locates the skill in seasonal position combined with intake
+rate, and flags all twelve episodes before onset --- against a random-alert policy
+given the same budget, which flags 6.4 of 12 ($P(12/12)=0.0002$); the two medium
+episodes alone are not separable from chance ($P=0.32$). It is a favourable year,
+not a typical one. An ablation locates the skill in seasonal position combined with intake
 history rather than in sensor count. We also report what
 failed, including a satellite-only replication on Arabian Gulf water that did not
 beat persistence --- a test of the data source, not of the geography.
@@ -203,7 +205,7 @@ decision, and reviewing event history with the data available at the time.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.58\textwidth]{fig_arch_new.png}
+\includegraphics[width=\textwidth]{fig_arch_new.png}
 \caption{System architecture. Six stages from ingest to advice, three external
 sources, and a decision log written by both the decision layer and the operator.
 The dashed path to plant control is crossed out: the system has no write path, so
@@ -212,25 +214,8 @@ the recommendation is consumed by a person, never by the plant.}
 \end{figure*}
 
 
-\section{Interface and User Experience}
-
-The interface is built around one claim: the operator needs a decision, not a
-dashboard. The recommendation is the primary object on the screen, with its
-probability, threshold and drivers attached, negatives published as prominently as
-positives so the system is auditable, and silence below threshold as a designed
-state; the panel is bilingual and right-to-left, since forcing a second language on
-a Saudi operator is a usability defect rather than a feature gap
-(Fig.~\ref{fig:landing}).
-
-\begin{figure}[!b]
-\centering
-\includegraphics[width=.44\columnwidth]{ui_landing_en_c.png}\hfill
-\includegraphics[width=.44\columnwidth]{ui_landing_ar_c.png}
-\caption{Public interface, English and Arabic. Scope and explicit non-goals
-precede any measurement; the Arabic layout mirrors for right-to-left reading while
-Latin identifiers and numerals keep their orientation.}
-\label{fig:landing}
-\end{figure}
+Interface work is reported separately: the panel is bilingual and right-to-left, and
+silence below threshold is a designed state rather than an empty one.
 
 \section{Methodology}
 
@@ -392,55 +377,10 @@ Champion (gradient boosting) & \textbf{0.899} & \textbf{0.703} & \textbf{73.9\%}
 \end{tabular}
 \end{table}
 
-The headline figure is the rolling-origin one, not the frozen holdout: refitting the
-recipe on five expanding training windows and testing each on the next year gives
-AUC 0.71--0.83 (mean 0.80). The holdout's 0.899 sits
-above that range, so it is a good year rather than a typical one, and 0.80 is the
-number a deployer should expect.
-
-Against the baselines the champion adds 0.09 AUC and 0.39 PR-AUC. The logistic
-result is the informative comparison: given the same inputs, a
-linear model reaches 0.317 PR-AUC and 40\% precision at the same alert rate, so the
-gain is not the feature set alone. Because the label is chlorophyll above a
-month-specific percentile, a model could in principle be reconstructing that
-threshold rather than forecasting. Two tests say it is not. Adding the margin over
-the threshold at lags 1, 3, 5 and 7 to the logistic raises AUC from 0.807 to 0.808
-and PR-AUC from 0.317 to 0.322 at the same alert rate --- the gap is unchanged.
-Adding 36 explicit seasonal $\times$ lag interaction terms instead \emph{lowers} it
-to 0.721 AUC and 0.259 PR-AUC, and adding both gives 0.721 and 0.263, so
-hand-specified interactions do not reproduce the champion either. The interaction
-explanation offered in our earlier drafts is therefore not supported: the gap is
-real but unattributed. The single margin feature
-alone reproduces the margin baseline exactly (0.781/0.285) --- the ceiling a pure
-threshold rule reaches.
-
-\subsection{Ablation and calibration}
-Table~\ref{tab:abl} adds feature groups cumulatively, starting from intake lags and
-ending at the full set. Intake lags alone reach 0.786
-AUC; adding rolling statistics lifts it to 0.826; adding seasonal position lifts
-PR-AUC from 0.364 to 0.712, the single largest step in the table. Sea-surface
-temperature adds 0.020 AUC but does not add PR-AUC ($-0.009$), consistent with a
-variable that improves ranking in the tail without sharpening the operating
-region. We retain it because satellite data at day level degrades performance
-(Table~\ref{tab:neg}) while SST used as context does not.
-
-\begin{table}[!t]
-\caption{Cumulative feature ablation: each row adds a group to the row above, on the
-same split and operating point}
-\label{tab:abl}
-\centering
-\small
-\begin{tabular}{@{}l r r r r r@{}}
-\toprule
-Feature set & $k$ & AUC & PR-AUC & Prec. & Rec. \\
-\midrule
-Intake lags & 8 & 0.786 & 0.362 & 44.6\% & 42.3\% \\
-\;+ rolling statistics & 17 & 0.826 & 0.364 & 41.3\% & 42.3\% \\
-\;+ seasonal position & 20 & 0.879 & 0.712 & 70.6\% & 61.5\% \\
-\;+ SST (full) & 22 & 0.899 & 0.703 & 73.9\% & 61.5\% \\
-\bottomrule
-\end{tabular}
-\end{table}
+Episode-level, the champion flags 12/12; a literal persistence rule fires four times
+and catches 1; climatology catches 2; a random policy at the same budget catches 6.4
+(95\% interval 3--10). Rank-filled up to the champion's budget, persistence reaches 8
+of 12 --- the closest any baseline comes.
 
 Calibration must be reported with proper
 scoring~\cite{brier1950,gneiting2007}. Brier is 0.078 against 0.115 for climatology
@@ -452,6 +392,9 @@ scores makes Brier worse (0.080 and 0.090) and leaves the mean at 0.068 and 0.05
 still low, so neither corrects the level. The 9\% threshold is therefore an alert
 rate tuned against measured outcomes, not a calibrated probability quantile, and a
 plant reading the number literally will over-estimate how safe a quiet day is.
+Ranking and probability are separate claims: the model orders days well, but the
+number it prints is an alert score whose 9\% cut was tuned on outcomes, not a
+calibrated risk.
 
 \subsection{Economic value}
 A threshold is only useful if it beats the two policies a plant can adopt without
@@ -473,17 +416,15 @@ to optimal (11.4) and climatology (13.5) beats the model (23.2), because selecti
 is paid for in misses. The tabulated operating point, $r=0.09$, sits near the middle
 of the range where the forecast pays.
 
-Mitigation moves both the threshold and the saving, and it is the larger effect. At
-$r=0.09$ the model costs 35.9 against 78 for never acting and 51.5 for always
-acting --- a 54\% reduction --- but only because $m=1$. At $m=0.8$ the optimal
-threshold rises to 0.11 and the cost to 45.9, a 41\% reduction; at $m=0.5$ the
-threshold is 0.18 and the cost 61.4, a 21\% reduction. The advantage vanishes only
-when $m$ approaches $r$ itself: at $r=0.09$ and $m=0.10$ the cost is 78.0, the
-never-act value, because $p^{*}=r/m$ reaches 1 and the rule degenerates to always
-acting. The claim is therefore conditional twice over: the forecast helps where
-alarms are expensive relative to misses \emph{and} where the response works. The
-54\% figure is the $m=1$ bound, and 21\% is what survives if the response halves the
-loss.
+Mitigation moves both the threshold and the saving, and it is the larger effect. The
+conservative case should lead. At $m=0.5$ and $r=0.09$, where a response removes half
+the loss, the threshold is 0.18 and the model costs 61.4 against 78.0 for never acting
+--- a 21\% reduction --- while always acting costs 90.5, worse than doing nothing. At
+$m=0.8$ the threshold is 0.11 and the cost 45.9, a 41\% reduction. Only at $m=1$,
+which assumes the response removes the loss entirely and is therefore an upper bound,
+does the saving reach 54\% (35.9 against 78.0). The advantage vanishes when $m$
+approaches $r$ itself: at $r=0.09$ and $m=0.10$ the cost is 78.0, the never-act value,
+because $p^{*}=r/m$ reaches 1 and the rule degenerates to always acting.
 
 \subsection{Negative results}
 Three candidate directions were tested and rejected on the evaluated station,
@@ -573,6 +514,22 @@ baseline at a matched alert rate: the logistic regression on identical features
 Persistence is not the bar, because the non-bloom evaluation population handicaps it
 by construction. This is a pre-registered test, measurable with the data requested in
 Section~VIII.
+
+
+\subsection{Reproducibility}
+Station results come from \texttt{train\_champion.py} and \texttt{eval\_strict.py} in
+\texttt{machine\ learning/bloom-onset-poc/} of
+\url{https://github.com/AhmadBalu/BloomShield} at commit \texttt{5736c3f}; the
+repository is private and access is granted on request. Data are the SCCOOS/CALOOS
+Newport Beach Pier record (ERDDAP \texttt{newport-pier-automated-shore-sta}): 3{,}887
+daily observations, 24 January 2013 to 11 August 2026. Thresholds pool the first 75\%
+of Newport and Santa Monica with all of Stearns Wharf; Scripps is excluded. The split
+is frozen at 11 August 2024: 3{,}225 train days at 9.5\% onset, 572 holdout days at
+13.6\%. Intervals use 30-day blocks and 2{,}000 replicates; rolling origins are
+11 August 2018--2022. Python 3.12.3, NumPy 2.2.6, pandas 2.2.3, scikit-learn 1.9.1,
+\texttt{random\_state=0}, bootstrap seed 0. Not reproducible from the repository: the
+input snapshot, since cached CSVs are untracked and the live endpoint now returns
+records past the frozen holdout end.
 
 \section{Conclusion and Future Work}
 
