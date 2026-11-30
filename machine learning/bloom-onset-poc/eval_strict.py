@@ -102,6 +102,11 @@ def main():
         "margin_today": margin_today,
         "climatology": clim,
         "logistic_regression": lr.predict_proba(Xte)[:, 1],
+        # fair persistence analogue: 3-day chlorophyll slope, cut at the TRAIN 90th
+        # percentile. Uses information up to yesterday only and is not conditioned on
+        # today's bloom state, so the non-bloom-day population does not handicap it.
+        "rising_trend_3d": (d.loc[Xte.index, "chl"].shift(1) - d.loc[Xte.index, "chl"].shift(4)
+                            ).fillna(0).values,
     }
     for name, v in vectors.items():
         base[name] = {**scores(yte.values, v), **{("matched_" + k): val for k, val in
@@ -129,6 +134,34 @@ def main():
         "mean_predicted": float(p.mean()),
         "observed": float(yte.mean()),
     }
+
+    # ---- economic sweep under Murphy cost-loss: act when p >= r, cost = r*alerts + misses
+    def cost_at(pred, r):
+        a = (pred >= r).astype(int)
+        return float(r * a.sum() + int(((a == 0) & (yte.values == 1)).sum()))
+    res["cost_sweep"] = {
+        f"{r:g}": {"model": cost_at(p, r), "climatology": cost_at(clim, r),
+                   "never_act": float(yte.sum()), "always_act": float(len(yte) * r)}
+        for r in (0.02, 0.09, 0.1, 0.2, 0.33)
+    }
+
+    # ---- rolling origin inside the training period (AUC spread, not a selection tool)
+    res["rolling_origin"] = []
+    for c in ("2018-08-11", "2019-08-11", "2020-08-11", "2021-08-11", "2022-08-11"):
+        c = pd.Timestamp(c)
+        nxt = c + pd.DateOffset(years=1)
+        trm, tem = X.index <= c, (X.index > c) & (X.index <= nxt)
+        if y[tem].sum() < 5:
+            continue
+        m = HistGradientBoostingClassifier(learning_rate=0.05, l2_regularization=1.0,
+                                           max_iter=400, max_leaf_nodes=31,
+                                           min_samples_leaf=40, random_state=0).fit(X[trm], y[trm])
+        pp = m.predict_proba(X[tem])[:, 1]
+        res["rolling_origin"].append({
+            "origin": str(c.date()), "n_train": int(trm.sum()), "n_test": int(tem.sum()),
+            "positives": int(y[tem].sum()),
+            "auc": float(roc_auc_score(y[tem], pp)),
+            "pr_auc": float(average_precision_score(y[tem], pp))})
 
     out = Path(__file__).resolve().parent / "data" / "strict_eval.json"
     out.write_text(json.dumps(res, indent=2))
