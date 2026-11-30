@@ -283,16 +283,15 @@ level at which it is cut. Where a cost pair is not configured, the
 system presents the probability and states that no decision threshold is available.
 
 \subsection{Evaluation protocol}
-The final 572 days form a frozen temporal holdout, clean for Newport but not across
-the archive, and not blind. Fixed before the split: the classifier's hyperparameters
-(400 iterations, learning rate 0.05, 31 leaves, minimum 40 samples per leaf) and the
-seasonal percentile thresholds, which use training-segment data only. Chosen with
-holdout performance in view: which feature groups enter, whether SST is retained, the
-rejection of the satellite merge, and the 9\% operating point. Those tables are
-therefore descriptive measurements of a configuration selected with the holdout
-visible. Two weaknesses remain: the pooled thresholds draw on the other three
-stations' observations from the holdout calendar period, and the holdout informs
-decisions reported on the same days. Performance is reported as AUC and PR-AUC with
+The final 572 days form a frozen temporal holdout, and every input to its labels is
+earlier than the cut: thresholds are computed from training-period observations at all
+three training stations and truncated there. It is not blind, however. Fixed before
+the split: the classifier's hyperparameters (400 iterations, learning rate 0.05, 31
+leaves, minimum 40 samples per leaf). Chosen with holdout performance in view: which
+feature groups enter, whether SST is retained, the rejection of the satellite merge,
+and the 9\% operating point. Those tables are therefore descriptive measurements of a
+configuration selected with the holdout visible; the nested protocol above is the
+evidence that does not depend on that choice. Performance is reported as AUC and PR-AUC with
 moving-block bootstrap intervals, precision and recall at the operating point, and
 event-level detection --- whether each episode was flagged before onset and how many
 days ahead. PR-AUC is reported alongside AUC because the onset rate makes it the more
