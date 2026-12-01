@@ -89,12 +89,10 @@ What is less well documented, and what this paper is concerned with, is the
 \emph{operational} consequence: a bloom does not usually destroy membranes, it
 removes uptime.
 
-Two facts frame the design space. Bloom forecasting is an active field, from
-satellite-driven convolutional models to transformer sequence models, and national
-programmes already issue advisory forecasts~\cite{zahir2024,noaa}. But none of the operational systems we reviewed (NOAA NCCS and the Irish national forecast)
+Two facts frame the design space. Bloom forecasting is an active field, and
+national programmes already issue advisory forecasts~\cite{zahir2024,noaa}. But none of the operational systems we reviewed (NOAA NCCS and the Irish national forecast)
 exposes a cost-based operating point: they report a probability, a risk class or a map. An operator at an intake at 06:00 needs what the next several days will cost
-and a defensible answer to ``do we act now or wait''. That is a different
-artefact, and it is the artefact we build. The work fits Track~3 (machine learning;
+and a defensible answer to ``do we act now or wait''. That artefact is what we build. The work fits Track~3 (machine learning;
 human--machine collaboration) and Track~4 (environmental monitoring; climate
 resilience).
 
@@ -170,7 +168,7 @@ plant-level decision.
 
 Transfer is the second unresolved problem. Published models are usually fitted and
 tested on one site, and the cross-system driver analyses available are
-freshwater, explainable-AI studies rather than coastal forecast transfers~\cite{chen2025}.
+freshwater, explainable-AI studies rather than coastal transfers~\cite{chen2025}.
 We make no sea-change claim here: the
 Arabian Gulf run in Section~\ref{sec:gulf} holds the method fixed and changes only the data
 source, so it speaks to satellites, not to transfer between water bodies. Two gaps follow that this paper addresses: no cost--loss operating point with
@@ -406,16 +404,25 @@ evidence: always-acting flags 11 of 11 at a 100\% alert rate.
 
 Calibration is fitted on the last training year (325 days, 37 positives) and applied
 unchanged to the holdout. Isotonic regression lowers the Brier
-score~\cite{brier1950,gneiting2007} from 0.080 to 0.073 against 0.114 for climatology and lifts the mean score from 0.062
-to 0.115 against an observed 0.135; the ordering is essentially unchanged (AUC 0.916,
+score~\cite{brier1950} from 0.080 to 0.073 against 0.114 for climatology
+and lifts the mean score from 0.062 to 0.115 against an observed 0.135
+(Fig.~\ref{fig:eval}, right); the ordering is essentially unchanged (AUC 0.916,
 PR-AUC 0.684). On calibrated scores the cost--loss rule becomes a probability rule
-rather than a tuned alert rate. At $r=0.09$ and $m=1$, $p^{*}=0.09$ alerts on 133
-days (23.3\%) with 46.6\% precision and 80.5\% recall, costing 27.0 against 77.0 for
-never-acting and 51.5 for always-acting. At $m=0.5$, $p^{*}=0.18$ gives 93 alerts,
-60.2\% precision and 72.7\% recall at a cost of 57.4 --- a 26\% saving --- and a
-threshold selected on the validation year at the same ratio (0.02) gives 89 alerts
-and 58.0. The rule chooses a higher alert rate than the 9\% point, which is the honest
-consequence: that cut was an alert rate, not a probability.
+rather than a tuned alert rate: at $r=0.09$, $m=1$, $p^{*}=0.09$ alerts on 133 days
+(23.3\%) at 46.6\% precision and 80.5\% recall, costing 27.0 against 77.0 never-acting
+and 51.5 always-acting; at $m=0.5$, $p^{*}=0.18$ gives 93 alerts at 60.2\% precision
+and a cost of 57.4, a 26\% saving. The rule picks a higher alert rate than the 9\%
+point, which is the honest consequence: that cut was an alert rate, not a probability.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_eval.pdf}
+\caption{Left: holdout cost against the alarm-to-miss ratio $r$, with the forecast cut
+at $p^{*}=r/m$, against always-acting and never-acting. Right: reliability of the raw
+score and of the isotonic map fitted on the validation year, in eight quantile bins on
+the holdout.}
+\label{fig:eval}
+\end{figure*}
 
 \subsection{Economic value}\label{sec:econ}
 A threshold is only useful if it beats the two policies a plant can adopt without
@@ -428,73 +435,43 @@ is $p^{*}=r/m$. At $m=1$ this is Murphy's rule; $m=1$ is an upper bound, because
 assumes the response removes the loss entirely. Never acting costs 77 units (the
 holdout's 77 onset days) and always acting $572r + (1-m)77$.
 
-The sweep is the result, not any single point. At $m=1$ the model is the cheapest of
-the four policies from about $r=0.05$ upward --- it passes always-acting at
-$r\approx0.05$ and seasonal climatology at $r\approx0.055$ --- reaching 37.7 at
-$r=0.1$, 44.8 at $r=0.2$ and 56.9 at $r=0.33$ against 77.0 for never acting. At
-$r=0.02$, where an alarm costs a fiftieth of a miss, unconditional action is close
-to optimal (11.4) and climatology (13.5) beats the model (24.8), because selectivity
-is paid for in misses.
+The sweep is the result, not any single point. At $m=1$ the forecast is the cheapest
+policy above $r\approx0.05$, passing always-acting there and seasonal climatology at
+$r\approx0.055$, and reaching 56.9 against 77.0 for never-acting at $r=0.33$
+(Fig.~\ref{fig:eval}, left). Below $r\approx0.02$ unconditional action wins, because
+selectivity is paid for in misses.
 
-Mitigation moves both the threshold and the saving, and it is the larger effect. The
-conservative case should lead. At $m=0.5$ and $r=0.09$, where a response removes half
-the loss, the threshold is 0.18 and the model costs 60.0 against 77.0 for never acting
---- a 22\% reduction --- while always acting costs 90.0, worse than doing nothing. At
-$m=0.8$ the threshold is 0.11 and the cost 46.8, a 39\% reduction. Only at $m=1$,
-which assumes the response removes the loss entirely and is therefore an upper bound,
-does the saving reach 53.9\% (35.5 against 77.0). The advantage vanishes when $m$
-approaches $r$ itself: at $r=0.09$ and $m=0.10$ the cost is 77.0, the never-act value,
-because $p^{*}=r/m$ reaches 1 and the rule degenerates to always acting.
+The conservative case should lead. At $m=0.5$
+and $r=0.09$, where a response removes half the loss, the threshold is 0.18 and the
+model costs 60.0 against 77.0 --- a 22\% reduction --- while always acting costs 90.0,
+worse than doing nothing. At $m=0.8$ the cost is 46.8 (39\%); only the $m=1$ bound,
+which assumes the response removes the loss entirely, reaches 53.9\% (35.5).
 
 \subsection{Negative results}\label{sec:neg}
-Three candidate directions were tested and rejected on the evaluated station,
-summarised in Table~\ref{tab:neg}; a fourth entry is not a candidate method but a
-data-source test, and Section~\ref{sec:gulf} treats it separately. Never acting costs 77 units
-throughout, as in Section~\ref{sec:econ}. The stacking ensemble was discarded after a leakage
-check showed that its out-of-fold predictions had been generated before the temporal
-split; no number reported in this paper comes from that pipeline. Adding salinity, pH,
-dissolved oxygen
-and pressure channels to the feature set did not improve AUC --- more sensors did
-not produce a better prediction. Merging satellite observations into the model
-lowered AUC. Satellite data serves context and lead time, not day-level precision.
-
-\begin{table}[!b]
-\caption{Tested directions and measured outcomes on the holdout}
-\label{tab:neg}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.55cm}
-                 >{\raggedright\arraybackslash}p{2.75cm}
-                 >{\raggedright\arraybackslash}p{1.20cm}@{}}
-\toprule
-Direction & Outcome & Verdict \\
-\midrule
-Add salinity, pH, O$_2$, pressure & no gain & rejected \\
-Stacking ensemble & leakage found & discarded \\
-Satellite merged into model & lowered AUC & rejected \\
-Satellite-only, Gulf box & 0.545 vs.\ 0.614 persistence & no skill \\
-\bottomrule
-\end{tabular}
-\end{table}
+Three candidate directions were tested and rejected; a fourth is a data-source test,
+treated in Section~\ref{sec:gulf}. Never acting costs 77 units throughout
+(Section~\ref{sec:econ}). A stacking ensemble was discarded after a leakage check
+showed its out-of-fold predictions predated the temporal split; no number here comes
+from that pipeline. Adding salinity, pH, dissolved oxygen and pressure channels did
+not improve AUC --- more sensors did not predict better --- and merging satellite
+observations lowered it. Satellite data serves context and lead time, not day-level
+precision.
 
 \subsection{Satellite-only replication on the Arabian Gulf}\label{sec:gulf}
 The fourth entry changes the data source and nothing else: same seven-day onset
 label, same classifier family, same persistence comparison, run on satellite ocean
-colour instead of a shore station. The
-box is the Ras Al Khair desalination corridor, $26.5$--$28.0^{\circ}$N,
-$48.5$--$50.5^{\circ}$E; the input is Sentinel-3A OLCI daily chlorophyll for
-2019-06 to 2026-10 (2{,}682 valid days at 4~km resolution); a bloom day is box-mean
-chlorophyll above the monthly ninetieth percentile frozen on the training window,
-with onset defined as in Section~\ref{sec:label}. On an ocean-masked holdout of 217 days the
-model returns AUC 0.545 against a persistence baseline of 0.614 --- it did not beat
-``tomorrow will be like today''. Only the input changes, so this is evidence about satellites, not geography. The diagnosis is data noise: daily
-satellite chlorophyll in turbid coastal water is unreliable~\cite{zhao2014}, with lag-1
-autocorrelation of 0.24 against 0.83 at the shore station used for training.
-Transfer within California is different: a zero-label transfer from the three other
-California stations to Scripps retained 57.8\% precision at 5.35 times enrichment
-(40.5\% and 3.75 times for raw features), using per-station quantile mapping that
-needs no labels from the new site. It survives a change of station, not of sea.
+colour. The box is the Ras Al Khair corridor, $26.5$--$28.0^{\circ}$N,
+$48.5$--$50.5^{\circ}$E; the input is Sentinel-3A OLCI daily chlorophyll for 2019-06
+to 2026-10 (2{,}682 valid days at 4~km); a bloom day is box-mean chlorophyll above the
+monthly ninetieth percentile frozen on the training window. On an ocean-masked
+holdout of 217 days the model returns AUC 0.545 against 0.614 for persistence --- it
+did not beat ``tomorrow will be like today''. Only the input changes, so this is
+evidence about satellites, not geography: daily satellite chlorophyll in turbid
+coastal water is unreliable~\cite{zhao2014}, with lag-1 autocorrelation 0.24 against
+0.83 at the shore station. Transfer within California is different: a zero-label
+transfer from three stations to Scripps retained 57.8\% precision at 5.35 times
+enrichment (40.5\% and 3.75 times for raw features) under per-station quantile
+mapping. It survives a change of station, not of sea.
 
 \section{Discussion and Limitations}
 
@@ -504,12 +481,12 @@ decision, and the decision is worth making in cost terms.
 \emph{Proxy site and geography.} A pier is not an intake, and no Saudi measurements
 exist. Section~\ref{sec:gulf} shows what public signal does instead in the Gulf, while a
 zero-label transfer inside California held 57.8\% precision at 5.35 times enrichment.
-The method transfers between California stations; the calibration does not, and nothing
-here establishes transfer to another sea.
+The method transfers between California stations; the calibration does not, and
+nothing here reaches another sea.
 
-\emph{Statistical power.} The holdout has 77 positive days from eleven episodes
-(ten major, one medium): 11/11 rests on eleven observations at one station, and the
-PR-AUC interval (0.577--0.842) is wide. Neither supports a claim finer than ``better than the
+\emph{Statistical power.} The holdout has 77 positive days from eleven episodes:
+11/11 rests on eleven observations at one station, and the PR-AUC interval
+(0.577--0.842) is wide. Neither supports a claim finer than ``better than the
 baselines.'' \emph{Event definition.} Major episodes peak at or above $35~\mu$g/L, medium between
 15 and 35; a different cut moves the count.
 
@@ -520,9 +497,9 @@ has supplied one --- so the economics demonstrates a mechanism under a mitigatio
 assumption, not a measured saving.
 
 The claim fails if, on a real intake record, the model does not beat the strongest
-baseline at a matched alert rate: the logistic regression on identical features
-(AUC 0.805, PR-AUC 0.310) or the rising-trend rule (0.786, 0.295). Persistence is not
-the bar: its score is binary, so it cannot be cut at a budget.
+baseline at a matched rate: the logistic regression on identical features (AUC 0.805,
+PR-AUC 0.310) or the rising-trend rule (0.786, 0.295). Persistence is not the bar: its
+score is binary.
 
 
 \subsection{Reproducibility}
@@ -550,11 +527,9 @@ with the operating threshold also selected inside each fold, 0.79 (0.73--0.84). 
 frozen 572-day holdout reaches 0.917 with 77.0\% precision at 61.0\% recall and flags
 all eleven episodes before onset --- a favourable year above the rolling range, not
 the expected level. The
-economic case is a sweep, not a point: the forecast is the cheapest policy for alarm
-costs above about $r=0.05$, and its saving at $r=0.09$ falls from 53.9\% at perfect
-mitigation to 22\% if the response halves the loss. The satellite-only Arabian Gulf
-replication returns no skill, which we report as a statement about satellite data,
-not about the geography.
+economics is a sweep: the forecast is the cheapest policy above $r\approx0.05$, and
+its saving at $r=0.09$ falls from 53.9\% at perfect mitigation to 22\% if the response
+halves the loss.
 
 Future work has one binding constraint: record length, not model capacity. The next
 steps are 12--24 months of intake, dosing, cleaning and turbidity records from one
@@ -568,7 +543,7 @@ and comments on this work.
 
 \begin{thebibliography}{99}
 \scriptsize
-\setlength{\itemsep}{-1pt}
+\setlength{\itemsep}{-1.5pt}
 \setlength{\parsep}{0pt}
 \bibitem{elimelech2011}
 M. Elimelech and W. A. Phillip, ``The future of seawater desalination: Energy,
@@ -708,11 +683,6 @@ doi: 10.1371/journal.pone.0118432.
 \bibitem{brier1950}
 G. W. Brier, ``Verification of forecasts expressed in terms of probability,''
 \emph{Monthly Weather Review}, vol. 78, no. 1, pp. 1--3, Jan. 1950.
-
-\bibitem{gneiting2007}
-T. Gneiting and A. E. Raftery, ``Strictly proper scoring rules, prediction, and
-estimation,'' \emph{Journal of the American Statistical Association}, vol. 102,
-no. 477, pp. 359--378, Mar. 2007, doi: 10.1198/016214506000001437.
 
 \bibitem{zhao2014}
 J. Zhao and H. Ghedira, ``Monitoring red tide with satellite imagery and
