@@ -63,7 +63,8 @@ and converts it into an act-or-wait recommendation through Murphy's cost--loss r
 the cost of an alarm over the cost of a miss. On a California shore station used as an
 intake proxy, the evidence that survives contamination is nested: an expanding-origin
 protocol that recomputes thresholds inside each training window averages AUC 0.81 over
-five test years (0.75--0.89) and beats never-acting in all five. A frozen 572-day holdout scores
+five test years (0.75--0.89) and beats never-acting in all five under the tabulated
+cost pair (alarm cost 0.09, mitigation one half). A frozen 572-day holdout scores
 0.917 (95\% CI 0.854--0.969) and flags all eleven episodes, against 5.6 expected at the
 same budget from random alerts; because parts of that configuration were chosen with
 the holdout in view, and eleven episodes at one station is a small sample, we report
@@ -106,8 +107,8 @@ point, and that requires no write path into plant control
 \item An evaluation protocol for rare-event alerting: a date-cut temporal holdout,
 four baselines at the champion's own alert rate, and moving-block bootstrap
 intervals that respect a multi-day label window (Section~\ref{sec:protocol} and~\ref{sec:detect}).
-\item An ablation and a calibration check: intake history carries the skill, seasonal
-position adds a measurable margin, and dropping history collapses the model
+\item An ablation and a calibration check: intake history carries the skill, the
+seasonal terms add little, and dropping history collapses the model
 (Section~\ref{sec:baselines}).
 \item A negative-result ledger: three model directions rejected on the shore station,
 and a satellite-only replication on an Arabian Gulf water body that did not beat
@@ -150,8 +151,8 @@ bloom forced desalination plants in the region offline, Fujairah among
 them~\cite{richlen2010}. In August 2021 a bloom suspended the entire Shuqaiq RO
 production system on the Saudi Red Sea coast, with pretreatment clogging recorded as
 the cause~\cite{shuqaiq2022}. Losses are uptime and chemical
-cost, not membrane replacement; fouling tracks algal organic matter rather than
-chlorophyll~\cite{kwon2025}.
+cost, not membrane replacement~\cite{shuqaiq2022}; fouling tracks algal organic matter
+rather than chlorophyll~\cite{li2016}.
 
 \subsection{Cost-aware alerting and the gap}
 Alerting on a probabilistic forecast is a decision problem, and the classical
@@ -181,24 +182,19 @@ The operator owns every action: no write path reaches plant control, so the syst
 advisory by construction, and when inputs fail a coverage requirement it reports no
 forecast rather than interpolating a value into the decision rule.
 
-\subsection{Architecture and context}
-The pipeline has six stages: ingest; validation that flags rather than
-deletes anomalous observations; feature assembly; scoring; a decision layer that
-applies the cost--loss threshold and emits a recommendation with its drivers; and a
-log recording the recommendation, the operator's decision and the reason. No arrow
-returns to plant control. Eight external entities bound the context: three input
-services (historian, meteorological, marine data) and compliance buoy records on the
-input side; operator, a read-only pretreatment view, an audit report and the
-regulator on the output side. The operator panel is bilingual and right-to-left;
-silence below threshold is a designed state, not an empty one.
+The pipeline has six stages --- ingest; validation that flags rather than deletes
+anomalous observations; feature assembly; scoring; a decision layer that applies the
+cost--loss threshold and emits a recommendation with its drivers --- and a log recording
+the recommendation and the operator's decision. No arrow returns to plant control. The
+remaining product surface --- bilingual operator panel, audit export, compliance
+reporting --- is interface, not inference, and it is not evaluated here.
 
 
 \section{Methodology}
 
 \subsection{Data}\label{sec:data}
-The study uses public shore-station records from four California stations. Three
-(Newport, Santa Monica, Stearns Wharf) contribute to the pooled thresholds; Scripps
-is excluded from the fit and is not used in this paper. Seasonal
+The study uses public shore-station records from three California stations (Newport,
+Santa Monica, Stearns Wharf), which contribute to the pooled thresholds. Seasonal
 thresholds are estimated per calendar month on a pooled segment --- the first 75\% of
 Newport and Santa Monica, with Stearns Wharf truncated at the frozen split date, so no
 observation dated after the cut enters a label --- and the pooled fit is conservative
@@ -294,8 +290,8 @@ informative~\cite{saito2015}. Four baselines are cut at the model's own 10.7\% a
 \centering
 \includegraphics[width=\columnwidth]{fig_protocol.pdf}
 \caption{What each step may see. Thresholds and labels are computed only from data left
-of the split; the holdout is scored once. Rolling origins select on an inner year and
-score the next.}
+of the split; the holdout is scored once. Expanding origins select inside their training
+window and score the following year.}
 \label{fig:protocol}
 \end{figure}
 
@@ -333,7 +329,7 @@ is interpretable.
 Stability is the honest range. Five expanding origins, each recomputing its thresholds
 from its own training window and refitting from scratch, average AUC 0.813
 (0.749--0.887). The folds beat never-acting in all five, by 9.6\% to 24.7\% (mean
-14.4\%). The recipe itself was fixed with the holdout in view, so these folds test
+14.3\%). The recipe itself was fixed with the holdout in view, so these folds test
 transport across years, not a fully prospective selection procedure. One validation year
 cannot pin a cost-optimal threshold; what survives is the comparison.
 
@@ -363,11 +359,10 @@ Lead over 11 episodes & 5 d (3--7) & --- \\
 A model that flags rare events must be compared with the cheap alternatives an
 operator already has. Table~\ref{tab:base} evaluates four at the champion's own
 10.7\% alert rate, so precision and recall are compared at equal operating cost
-rather than at a threshold each baseline happens to like. A binary persistence rule --- alarm when yesterday was a bloom day --- cannot be cut at
-that budget: it fires on bloom days, where the target is zero by construction. Scored
-continuously as yesterday's margin, it reaches AUC 0.698, well below the champion, and
-it is reported outside the table for that reason. The
-rising-trend rule is the fair version of that idea: it uses only data up to yesterday,
+rather than at a threshold each baseline happens to like. The table also reports
+persistence, scored as yesterday's margin, rank-only: any cut that fires on bloom days
+alarms where the target is forced negative, so it has no equal-budget precision and
+recall. The rising-trend rule is the fair version of that idea: it uses only data up to yesterday,
 is not conditioned on today's state, and still reaches only 0.786 AUC. All four use
 the same 22 features where they use features at all, seasonal sine and cosine
 included, so the logistic model's shortfall is not a missing seasonal term.
@@ -387,23 +382,25 @@ Climatology, train months & 0.661 & 0.219 & 26.2\% & 20.8\% \\
 Today's margin over threshold & 0.751 & 0.248 & 34.4\% & 27.3\% \\
 Rising trend, 3-day slope & 0.786 & 0.295 & 26.2\% & 20.8\% \\
 Logistic reg., same features & 0.805 & 0.310 & 36.1\% & 28.6\% \\
+Persistence, yesterday's margin & 0.698 & 0.199 & --- & --- \\
 \midrule
 Champion (gradient boosting) & \textbf{0.917} & \textbf{0.716} & \textbf{77.0\%} & \textbf{61.0\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Persistence is not in the table because its score is binary: a rule that alarms when
-yesterday was a bloom day fires on bloom days, where the target is zero by construction,
-so it cannot be cut at the 10.7\% budget without inventing alarms. Rank-filled to that
-budget it reaches 5 of the 11 episodes,
-against 11 for the champion and 3 for climatology. A flag count alone is not
-evidence: always-acting flags 11 of 11 at a 100\% alert rate.
+\emph{Which features carry it.} Dropping intake history leaves seasonal and temperature
+terms alone at AUC 0.440 and PR-AUC 0.114; history alone reaches 0.872/0.645. Removing
+the seasonal terms costs 0.010 AUC, which is inside the bootstrap width, so the seasonal
+margin is small and noisy, not decisive. A circular day-of-year curve alone scores
+0.602, and monthly climatology 0.661: the bloom season here is bimodal --- spring and
+autumn peaks --- and one sinusoid folds the two onto each other, while the month bins
+keep both. The skill is the intake record; the season matters only as that record's
+backdrop.
 
-\emph{Which features carry it.} Dropping intake history leaves seasonal position alone
-and the model collapses (AUC 0.440, PR-AUC 0.114); history alone reaches 0.872/0.645,
-and removing the seasonal terms costs 0.010 AUC (0.907/0.685). The skill is in the
-intake record with a seasonal offset, not in sensor count.
+\texttt{bloom\_margin}, the top feature, marks days that are already in a bloom --- days the
+onset target forces negative. On the 540 non-bloom holdout days the champion still
+reaches AUC 0.917 and PR-AUC 0.720, so the ranking does not ride on that artefact.
 
 Calibration is fitted on the last training year (325 days, 37 positives): the model is
 refit without that year, the isotonic map is fitted on its scores, and the map is
@@ -413,8 +410,8 @@ against an observed 0.135 (Fig.~\ref{fig:eval}, right); the ordering barely move
 (AUC 0.916, PR-AUC 0.684). On calibrated scores the cost rule becomes a probability
 rule: at $r=0.09$, $m=1$, $p^{*}=0.09$ alerts on 133 days at 46.6\% precision and
 80.5\% recall, costing 27.0 against 77.0; at $m=0.5$, $p^{*}=0.18$ gives 93 alerts at
-60.2\% precision and costs 57.4 on the calibrated score, a 26\% saving. The rule picks a higher rate than 9\%,
-which is the honest consequence: that cut was an alert rate, not a probability.
+60.2\% precision and costs 57.4 on the calibrated score, a 25.5\% saving. The calibrated
+rule fires more often than the raw cut because the raw score runs low.
 
 \emph{The bloom definition.} A bloom day is a convention, not a measurement.
 Re-running the identical recipe at the 85th and 95th percentile moves the holdout onset
@@ -442,8 +439,9 @@ $rN_{\mathrm{alert}} + (1-m)N_{\mathrm{hit}} + N_{\mathrm{miss}}$, and the cross
 is $p^{*}=r/m$. At $m=1$ this is Murphy's rule; $m=1$ is an upper bound, because it
 assumes the response removes the loss entirely. Never acting costs 77 units (the
 holdout's 77 onset days) and always acting $572r + (1-m)77$. Cost is counted per day
-because the operator decides daily: a missed seven-day episode costs seven, on the
-same accounting for every policy in the sweep.
+because the operator decides daily --- each morning is a fresh decision --- so a missed
+seven-day episode costs seven; the same unit applies to every policy, keeping the
+comparison fair.
 
 The sweep is the result, not any single point. At $m=1$ the forecast is the cheapest
 policy above $r\approx0.06$, where it passes always-acting, and reaching 56.9 against
@@ -459,8 +457,7 @@ which assumes the response removes the loss entirely, reaches 53.9\% (35.5).
 
 \subsection{Negative results}\label{sec:neg}
 Three candidate directions were tested and rejected; a fourth is a data-source test,
-treated in Section~\ref{sec:gulf}. Never acting costs 77 units throughout
-(Section~\ref{sec:econ}). A stacking ensemble was discarded after a leakage check
+treated in Section~\ref{sec:gulf}. A stacking ensemble was discarded after a leakage check
 showed its out-of-fold predictions predated the temporal split; no number here comes
 from that pipeline. Adding salinity, pH, dissolved oxygen and pressure channels did
 not improve AUC --- more sensors did not predict better --- and merging satellite
@@ -472,10 +469,13 @@ The fourth entry changes the data source and nothing else: same seven-day onset
 label, same classifier family, same persistence comparison, run on satellite ocean
 colour. The box is the Ras Al Khair corridor, $26.5$--$28.0^{\circ}$N,
 $48.5$--$50.5^{\circ}$E; the input is Sentinel-3A OLCI daily chlorophyll for 2019-06
-to 2026-10 (2{,}682 valid days at 4~km); a bloom day is box-mean chlorophyll above the
-monthly ninetieth percentile frozen on the training window. On an ocean-masked
+to 2026-10 (2{,}682 valid days at 4~km). A day is valid when the box mean is non-empty,
+at a mean 40\% per-pixel cloud-free coverage, so the near-daily count reflects
+at-least-one-clear-pixel coverage, not gap-filling; a bloom day is box-mean
+chlorophyll above the monthly ninetieth percentile frozen on the training window. On an ocean-masked
 holdout of 217 days the model returns AUC 0.545 against 0.614 for persistence --- it
-did not beat ``tomorrow will be like today'', scored as in that experiment. Reported
+did not beat ``tomorrow will be like today'', scored exactly as at the shore station ---
+the previous day's box-mean margin over the frozen monthly threshold. Reported
 Florida onset skill rests on a dense \emph{K.~brevis} record~\cite{izadi2021}; the
 target here is a percentile on turbid water, which is the harder setting. Only the
 input changes, so this is evidence about satellites,
@@ -515,8 +515,8 @@ a measured saving.
 
 The claim fails if, on a real intake record, the model does not beat the strongest
 baseline at a matched rate: the logistic regression on identical features (AUC 0.805,
-PR-AUC 0.310) or the rising-trend rule (0.786, 0.295). Persistence is not the bar: its
-score is binary.
+PR-AUC 0.310) and the rising-trend rule (0.786, 0.295). Persistence is rank-only for the
+structural reason given in Section~\ref{sec:baselines}, so it can never be the bar.
 
 
 \subsection*{Reproducibility}
@@ -647,12 +647,6 @@ catastrophic 2008--2009 red tide in the Arabian Gulf region, with observations o
 the identification and phylogeny of the fish-killing dinoflagellate \emph{Cochlodinium
 polykrikoides},'' \emph{Harmful Algae}, vol.~9, no.~2, pp. 163--172, Feb. 2010,
 doi: 10.1016/j.hal.2009.08.013.
-
-\bibitem{kwon2025}
-D. Y. Kwon, D. H. Kwon, J. Lee, J. Lim, and S. Hong, ``Advancing harmful algal
-bloom detection with hyperspectral imaging: Correlation of algal organic matter
-and fouling indices based on deep learning,'' \emph{Desalination}, vol. 600,
-art. no. 118505, May 2025, doi: 10.1016/j.desal.2024.118505.
 
 % ---------- Seawater desalination: capacity, Gulf context ----------
 
