@@ -22,7 +22,7 @@
 \begin{document}
 
 \title{BloomShield: A Cost-Aware Bloom Alert Layer for\\
-Desalination Intakes, Validated on a Shore-Station Proxy}
+Desalination Intakes, Evaluated on a Shore-Station Proxy}
 
 \author{
 \IEEEauthorblockN{Ahmad Hakim}
@@ -61,9 +61,9 @@ will this cost, and is it worth acting now. BloomShield consumes an intake recor
 free public ocean data, estimates the probability of chlorophyll-defined bloom onset,
 and converts it into an act-or-wait recommendation through Murphy's cost--loss ratio,
 the cost of an alarm over the cost of a miss. On a California shore station used as an
-intake proxy, the evidence that survives contamination is nested: a rolling-origin
-protocol selecting the threshold inside each fold averages AUC 0.79 over five test
-years (0.73--0.84) and beats never-acting in all five. A frozen 572-day holdout scores
+intake proxy, the evidence that survives contamination is nested: an expanding-origin
+protocol that recomputes thresholds inside each training window averages AUC 0.81 over
+five test years (0.75--0.89) and beats never-acting in all five. A frozen 572-day holdout scores
 0.917 (95\% CI 0.854--0.969) and flags all eleven episodes, against 5.6 expected at the
 same budget from random alerts; because parts of that configuration were chosen with
 the holdout in view, and eleven episodes at one station is a small sample, we report
@@ -266,15 +266,15 @@ cost--loss rule under the accounting used in Section~\ref{sec:econ}, where a hol
 costs $r$ per alert plus one unit per miss: acting costs $r$, not acting costs
 $p$, so the crossover is $p^{*} = r = C_{\mathrm{alarm}}/C_{\mathrm{miss}}$. A
 $1{:}11$ pair gives $p^{*} = 9\%$; a $1{:}3$ pair gives 33\% and a $1{:}1$ pair
-gives 50\%. We tabulate results at the 9\% point ($r = 0.09$), the operating point
+gives 50\%. We tabulate results at a score threshold of 0.09 ($r = 0.09$), the cut
 chosen for the tables, rather than at a metric-maximising threshold; Section~\ref{sec:econ} reports the whole sweep.
 
-The 9\% point is an alert rate, not a posterior probability. The cost--loss rule fixes
-the form of the decision --- act when $p>r/m$ --- and fixes the level only if the score
-is a probability; the shipped score runs low, so 9\% is the rate a $1{:}11$ pair would
-imply if it were calibrated. Called a $1{:}11$ pair it is an assumption about plant
-costs; called 9\% it is a measured operating point at 77.0\% precision and 61.0\%
-recall. Where a cost pair is not configured, the system presents the probability and
+The 0.09 is a cut on the uncalibrated score, not a probability and not the alert rate:
+it fires on 10.7\% of holdout days (61 of 572) at 77.0\% precision and 61.0\% recall.
+The cost--loss rule fixes the form of the decision --- act when $p>r/m$ --- and fixes
+the level only if the score is a probability; the shipped score runs low, so 0.09 is
+the cut a $1{:}11$ pair would imply if it were calibrated. Called a $1{:}11$ pair it is
+an assumption about plant costs; called 0.09 it is a measured cut. Where a cost pair is not configured, the system presents the probability and
 states that no decision threshold is available.
 
 \subsection{Evaluation protocol}\label{sec:protocol}
@@ -282,7 +282,7 @@ The final 572 days form a frozen temporal holdout, and every input to its labels
 predates the cut (Fig.~\ref{fig:protocol}). It is not blind, however. Fixed before
 the split: the classifier's hyperparameters. Chosen with holdout performance in view: which
 feature groups enter, whether SST is retained, the rejection of the satellite merge,
-and the 9\% operating point. Those tables are therefore descriptive measurements of a
+and the 0.09 cut. Those tables are therefore descriptive measurements of a
 configuration selected with the holdout visible; the nested protocol in
 Section~\ref{sec:detect} is the evidence that does not depend on that choice. Performance is reported as AUC and PR-AUC with block bootstrap intervals, precision and
 recall at the operating point, and episode-level lead times. PR-AUC is reported alongside AUC because the onset rate makes it the more
@@ -302,15 +302,15 @@ score the next.}
 \centering
 \includegraphics[width=\textwidth]{fig_diag.pdf}
 \caption{Left: permutation importance on the holdout --- AUC lost when each feature is
-shuffled, twenty repeats. Right: confusion matrix at the 9\% operating point (47 hits,
+shuffled, twenty repeats. Right: confusion matrix at a score threshold of 0.09 (47 hits,
 30 misses, 14 false alarms, 481 correct negatives).}
 \label{fig:diag}
 \end{figure*}
 
 \section{Results}
 
-\subsection{Detection performance}\label{sec:detect}
-Table~\ref{tab:perf} reports the holdout results. At the 9\% operating point the
+\subsection{Detection, ablation and calibration}\label{sec:detect}
+Table~\ref{tab:perf} reports the holdout results. At the 0.09 cut the
 model reaches 77.0\% precision and 61.0\% recall on 572 days at a 13.5\% onset
 rate --- 5.7 times the base rate --- with AUC 0.917 and PR-AUC 0.716. Because days
 are not independent, intervals use a 30-day moving-block bootstrap (2{,}000
@@ -329,12 +329,12 @@ interval 3--9) and all eleven with probability 0.0005; for majors the chance-mea
 chance, so it is not evidence either way. Only the pair (episodes flagged, alert rate)
 is interpretable.
 
-Stability is the honest range. With the recipe fixed, five expanding origins average
-AUC 0.827 (0.752--0.899); selecting the threshold inside each fold as well gives 0.792
-(0.731--0.840), with thresholds of 0.02--0.06 and alert rates of 2--18\%. One
-validation year cannot pin a cost-optimal threshold. What survives is the comparison:
-the selected policy beat never-acting in all five folds, by 6.8\% to 20.4\% (mean
-16.6\%).
+Stability is the honest range. Five expanding origins, each recomputing its thresholds
+from its own training window and refitting from scratch, average AUC 0.813
+(0.749--0.887). The folds beat never-acting in all five, by 9.6\% to 24.7\% (mean
+14.4\%). The recipe itself was fixed with the holdout in view, so these folds test
+transport across years, not a fully prospective selection procedure. One validation year
+cannot pin a cost-optimal threshold; what survives is the comparison.
 
 \begin{table}[!t]
 \caption{Holdout performance (572 days, frozen temporal holdout; intervals are
@@ -348,7 +348,7 @@ Metric & Value & 95\% CI \\
 \midrule
 AUC & 0.917 & 0.854--0.969 \\
 PR-AUC & 0.716 & 0.577--0.842 \\
-Precision (9\% operating point) & 77.0\% & 63.3--87.3 \\
+Precision (score 0.09) & 77.0\% & 63.3--87.3 \\
 Recall & 61.0\% & 50.6--74.7 \\
 Holdout onset rate & 13.5\% & --- \\
 Enrichment over base rate & 5.7$\times$ & --- \\
@@ -439,7 +439,9 @@ $m\in(0,1]$ --- acting avoids a fraction $m$ of the loss, so a missed event cost
 $rN_{\mathrm{alert}} + (1-m)N_{\mathrm{hit}} + N_{\mathrm{miss}}$, and the crossover
 is $p^{*}=r/m$. At $m=1$ this is Murphy's rule; $m=1$ is an upper bound, because it
 assumes the response removes the loss entirely. Never acting costs 77 units (the
-holdout's 77 onset days) and always acting $572r + (1-m)77$.
+holdout's 77 onset days) and always acting $572r + (1-m)77$. Cost is counted per day
+because the operator decides daily: a missed seven-day episode costs seven, on the
+same accounting for every policy in the sweep.
 
 The sweep is the result, not any single point. At $m=1$ the forecast is the cheapest
 policy above $r\approx0.06$, where it passes always-acting, and reaching 56.9 against
@@ -471,12 +473,12 @@ $48.5$--$50.5^{\circ}$E; the input is Sentinel-3A OLCI daily chlorophyll for 201
 to 2026-10 (2{,}682 valid days at 4~km); a bloom day is box-mean chlorophyll above the
 monthly ninetieth percentile frozen on the training window. On an ocean-masked
 holdout of 217 days the model returns AUC 0.545 against 0.614 for persistence --- it
-did not beat ``tomorrow will be like today''. Only the input changes, so this is
-evidence about satellites, not geography: satellite chlorophyll in turbid coastal water
-is unreliable~\cite{zhao2014}, with lag-1 autocorrelation 0.24 against 0.83 at the
-shore station. Transfer within California is different: a zero-label transfer from
-three stations to Scripps held 57.8\% precision at 5.35 times enrichment under
-per-station quantile mapping. It survives a change of station, not of sea.
+did not beat ``tomorrow will be like today''. Persistence is weak at the shore station
+itself (0.476) and strong on the satellite grid, so the satellite result is judged
+against the harder bar. Only the input changes, so this is evidence about satellites,
+not geography: satellite chlorophyll in turbid coastal water is
+unreliable~\cite{zhao2014}, with lag-1 autocorrelation 0.24 against 0.83 at the shore
+station.
 
 \section{Discussion and Limitations}
 
@@ -519,7 +521,7 @@ daily observations. Thresholds pool the first 75\%
 of Newport and Santa Monica with Stearns Wharf, truncating every station at the split
 date; Scripps is excluded from the pooled fit and serves only as the transfer target. The station snapshot, with SHA256 checksums and
 a manifest, is in \texttt{data/snapshot/}. The split is frozen at 11 August 2024:
-3{,}225 train days at 9.5\% onset, 572 holdout days at 13.5\% (77 onset days). Intervals use 30-day blocks and 2{,}000 replicates; rolling origins are
+3{,}225 train days at 9.5\% onset, 572 holdout days at 13.5\% (77 onset days). Intervals use 30-day blocks and 2{,}000 replicates; expanding origins are
 11 August 2018--2022. Python 3.12.3, NumPy 2.2.6, pandas 2.2.3, scikit-learn 1.9.1,
 \texttt{random\_state=0}, bootstrap seed 0. The live endpoint now returns no
 valid chlorophyll here, so the snapshot is the record of what was evaluated.
@@ -531,7 +533,7 @@ for a desalination intake, without assuming a control path or a sensor purchase.
 Refitted year on year with the recipe fixed it averages AUC 0.83 (range 0.75--0.90);
 with the operating threshold also selected inside each fold, 0.79 (0.73--0.84). The
 frozen 572-day holdout reaches 0.917 with 77.0\% precision at 61.0\% recall and flags
-all eleven episodes before onset; that year sits above the rolling range and parts of
+all eleven episodes before onset; that year sits above the expanding range and parts of
 the configuration were chosen with it in view, so we read it as descriptive. The
 economics is a sweep: the forecast is the cheapest policy above $r\approx0.06$, and
 its saving at $r=0.09$ falls from 53.9\% at perfect mitigation to 22\% if the response
@@ -694,7 +696,7 @@ G. W. Brier, ``Verification of forecasts expressed in terms of probability,''
 \bibitem{zhao2014}
 J. Zhao and H. Ghedira, ``Monitoring red tide with satellite imagery and numerical
 models: A case study in the Arabian Gulf,'' \emph{Marine Pollution Bulletin}, vol.~79,
-pp.~305--313, 2014.
+pp.~305--313, 2014, doi: 10.1016/j.marpolbul.2013.10.057.
 
 
 % ---------- Early warning systems for water quality ----------
