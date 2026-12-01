@@ -45,7 +45,7 @@ five test years (0.75--0.89) and beats never-acting in all five under the 1:11 c
 pair at 50\% mitigation. A frozen 572-day holdout scores
 0.917 and flags all eleven episodes; because parts of that configuration were chosen
 with the holdout in view, and eleven episodes at one station is a small sample, we
-report those figures as descriptive. On the withheld validation year, the cost rule
+report those figures as descriptive. On the last training year, the cost rule
 still beats never-acting. We also report what failed, including a satellite-only Gulf
 replication that did not beat persistence.
 \end{abstract}
@@ -232,7 +232,7 @@ with the repository and are deterministic.
 blanking all observations after $t$ and recomputing leaves all 22 features at $t$
 bit-identical, so none reaches into the label window. Twenty-one are lagged at least
 one day; only \texttt{bloom\_margin} reads day $t$'s chlorophyll, which the target
-excludes. A logistic tuned over $C$ on the withheld validation year reaches PR-AUC 0.28 at a matched
+excludes. A logistic tuned over $C$ on the last training year reaches PR-AUC 0.28 at a matched
 budget, below the untuned 0.310, so tuning does not close the gap --- consistent with a
 non-linear boundary, not a demonstration of one.
 
@@ -262,7 +262,7 @@ measured cut.
 \emph{Probabilities versus scores.} Murphy's rule is defined on probabilities, and the
 shipped score is not one: it ranks correctly (AUC 0.917) but runs low, averaging 0.062
 against a base rate of 0.135. The decision layer therefore maps the score through an
-isotonic fit estimated on the withheld validation year (325 days, 37 positives) and
+isotonic fit estimated on the last training year (325 days, 37 positives) and
 never on the holdout. On calibrated probabilities at the $1{:}11$ pair with full
 mitigation the rule acts on $p\geq0.09$: 133 alert days, 46.6\% precision, 80.5\%
 recall, cost 27.0 against 77.0 for never-acting and 51.5 for always-acting. At half
@@ -327,7 +327,7 @@ Stability is the honest range. Five expanding origins, each recomputing its thre
 from its own training window and refitting from scratch, average AUC 0.813
 (0.749--0.887). Each fold cuts at $r/m=0.18$ for the tabulated pair and beats never-acting in all
 five, by 6.5\% to 18.4\% (mean 11.5\%). The recipe itself was fixed with the holdout in view, so these folds test
-transport across years, not a fully prospective selection procedure. A single withheld year
+transport across years, not a fully prospective selection procedure. A single training year
 cannot pin a cost-optimal threshold; what survives is the comparison.
 
 \begin{table}[!t]
@@ -400,8 +400,8 @@ already in a bloom --- days the
 onset target forces negative. On the 540 non-bloom holdout days the champion still
 reaches AUC 0.917 and PR-AUC 0.720, so the ranking does not ride on that artefact.
 
-Calibration is fitted on the withheld validation year (325 days, 37 positives), applied
-unchanged to the holdout, and is a sanity check rather than a fix at that sample size.
+Calibration is fitted on the last training year (325 days, 37 positives) using predictions
+from a model fitted only through August 2023, and applied unchanged to the holdout, and is a sanity check rather than a fix at that sample size.
 Isotonic regression~\cite{zadrozny2002} lowers the Brier score~\cite{brier1950}
 from 0.080 to 0.073
 (climatology 0.114) and lifts the mean score from 0.062 to 0.115 against an observed
@@ -459,7 +459,7 @@ observations lowered it. Satellite data serves context and lead time, not day-le
 precision.
 
 \subsection{Satellite-only replication on the Arabian Gulf}\label{sec:gulf}
-The fourth entry changes the data source and nothing else: same seven-day onset
+The fourth entry changes the data source and region: same seven-day onset
 label, same classifier family, same persistence comparison, run on satellite ocean
 colour. The box is the Ras Al Khair corridor, $26.5$--$28.0^{\circ}$N,
 $48.5$--$50.5^{\circ}$E; the input is Sentinel-3A OLCI daily chlorophyll for 2019-06
