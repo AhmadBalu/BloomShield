@@ -91,7 +91,7 @@ What is less well documented, and what this paper is concerned with, is the
 removes uptime.
 
 Two facts frame the design space. Bloom forecasting is an active field, and
-national programmes already issue advisory forecasts~\cite{zahir2024,noaa}. But none of the operational systems we reviewed (NOAA NCCS and the Irish national forecast)
+national programmes already issue advisory forecasts~\cite{zahir2024,noaa}. But neither of the two operational systems we reviewed (NOAA NCCOS and the Irish national forecast)
 exposes a cost-based operating point: they report a probability, a risk class or a map. An operator at 06:00 needs what the next days will cost and a
 defensible answer to ``do we act now or wait''. The work fits Track~3 (machine learning;
 human--machine collaboration) and Track~4 (environmental monitoring; climate
@@ -106,10 +106,9 @@ point, and that requires no write path into plant control
 \item An evaluation protocol for rare-event alerting: a date-cut temporal holdout,
 four baselines at the champion's own alert rate, and moving-block bootstrap
 intervals that respect a multi-day label window (Section~\ref{sec:protocol} and~\ref{sec:detect}).
-\item An ablation and calibration analysis locating the skill in seasonal position
-combined with intake history, which tests the label-reconstruction and interaction
-explanations of the residual gap and reports the probability level as biased low
-(\ref{sec:baselines}).
+\item An ablation and a calibration check: intake history carries the skill, seasonal
+position adds a measurable margin, and dropping history collapses the model
+(Section~\ref{sec:baselines}).
 \item A negative-result ledger: three model directions rejected on the shore station,
 and a satellite-only replication on an Arabian Gulf water body that did not beat
 persistence (\ref{sec:neg}, \ref{sec:gulf}).
@@ -182,7 +181,7 @@ advisory by construction, and when inputs fail a coverage requirement it reports
 forecast rather than interpolating a value into the decision rule.
 
 \subsection{Architecture and context}
-Fig.~\ref{fig:arch} shows six stages: ingest; validation that flags rather than
+The pipeline has six stages: ingest; validation that flags rather than
 deletes anomalous observations; feature assembly; scoring; a decision layer that
 applies the cost--loss threshold and emits a recommendation with its drivers; and a
 log recording the recommendation, the operator's decision and the reason. No arrow
@@ -192,16 +191,6 @@ input side; operator, a read-only pretreatment view, an audit report and the
 regulator on the output side. The operator panel is bilingual and right-to-left;
 silence below threshold is a designed state, not an empty one.
 
-\begin{figure*}[!tb]
-\centering
-\includegraphics[width=\textwidth]{fig_arch_new.png}
-\caption{System architecture. Six stages from ingest to advice, three external
-sources, and a decision log written by both the decision layer and the operator.
-The dashed path to plant control is crossed out: the system has no write path, so
-the recommendation is consumed by a person, never by the plant.}
-\label{fig:arch}
-\end{figure*}
-
 
 \section{Methodology}
 
@@ -209,9 +198,10 @@ the recommendation is consumed by a person, never by the plant.}
 The study uses public shore-station records from four California stations. Three
 (Newport, Santa Monica, Stearns Wharf) contribute to the pooled thresholds; Scripps
 serves only as the transfer target in Section~\ref{sec:gulf}. Seasonal
-thresholds are estimated per calendar month on a pooled training segment that is
-truncated at the frozen split date at every station --- no observation dated after the
-cut enters a label --- and the pooled fit is conservative at Newport, where 5.6\% of
+thresholds are estimated per calendar month on a pooled segment --- the first 75\% of
+Newport and Santa Monica, with Stearns Wharf truncated at the frozen split date, so no
+observation dated after the cut enters a label --- and the pooled fit is conservative
+at Newport, where 5.6\% of
 holdout days exceed the threshold
 against a nominal 10\%. The evaluated station is
 Newport Beach Pier, contributing 3{,}887 observed days from 24 January
@@ -220,8 +210,8 @@ aggregated to daily values, daily satellite ocean colour, sea-surface temperatur
 and weekly species and toxin counts. This yields 197 bloom days (5.1\%) in 59
 episodes. After feature warm-up and the $\pm 1$-day label band, 3{,}797 days enter
 the model: 3{,}225 train and 572 holdout, the latter spanning August 2024 to
-August 2026. No plant data is used: the intake record is represented by the shore-station
-series above. All inputs are public archives.
+August 2026. No plant data is used: the shore-station series stands in for the intake record, and
+all inputs are public archives.
 
 \subsection{Labelling}\label{sec:label}
 A bloom day is a day on which chlorophyll exceeds the seasonal ninetieth
@@ -251,15 +241,17 @@ satellite ocean colour is used for context and display rather than as a model in
 tree ensemble~\cite{friedman2001} (scikit-learn 1.9.1 \texttt{HistGradientBoostingClassifier}: 400
 iterations, learning rate 0.05, 31 leaves, minimum 40 samples per leaf, L2
 penalty 1.0, seed 0). The frozen split date is 2024-08-11: 3{,}225 training days, 572 holdout days. The
-training and evaluation scripts behind Tables~I--III and the cost sweep are released
+training and evaluation scripts behind Tables~I and~II and the cost sweep are released
 with the repository and are deterministic.
 
 \emph{Leakage audit.} Every feature is computed from data dated no later than $t$:
 blanking all observations after $t$ and recomputing leaves all 22 features at $t$
 bit-identical, so none reaches into the label window. Twenty-one are lagged at least
 one day; only \texttt{bloom\_margin} reads day $t$'s chlorophyll, which the target
-excludes. A logistic tuned over $C$ on the validation year reaches PR-AUC 0.28 at a
-matched budget, so the gap is non-linearity, not regularisation.
+excludes. A logistic tuned over $C$ on the validation year reaches PR-AUC 0.28 at a matched
+budget --- slightly below the untuned 0.310, which is what a 37-positive selection year
+buys --- so tuning does not close the gap. That is consistent with a non-linear
+boundary, not a demonstration of one.
 
 \subsection{Decision rule}
 Given an estimated probability $p$ of onset within the forecast window, the
@@ -286,22 +278,34 @@ recall. Where a cost pair is not configured, the system presents the probability
 states that no decision threshold is available.
 
 \subsection{Evaluation protocol}\label{sec:protocol}
-The final 572 days form a frozen temporal holdout, and every input to its labels is
-earlier than the cut: thresholds are computed from training-period observations at all
-three training stations and truncated there. It is not blind, however. Fixed before
-the split: the classifier's hyperparameters (400 iterations, learning rate 0.05, 31
-leaves, minimum 40 samples per leaf). Chosen with holdout performance in view: which
+The final 572 days form a frozen temporal holdout, and every input to its labels
+predates the cut (Fig.~\ref{fig:protocol}). It is not blind, however. Fixed before
+the split: the classifier's hyperparameters. Chosen with holdout performance in view: which
 feature groups enter, whether SST is retained, the rejection of the satellite merge,
 and the 9\% operating point. Those tables are therefore descriptive measurements of a
 configuration selected with the holdout visible; the nested protocol in
-Section~\ref{sec:detect} is the evidence that does not depend on that choice. Performance is reported as AUC and PR-AUC with
-moving-block bootstrap intervals, precision and recall at the operating point, and
-event-level detection --- whether each episode was flagged before onset and how many
-days ahead. PR-AUC is reported alongside AUC because the onset rate makes it the more
-informative~\cite{saito2015}. Four baselines are cut at the model's own 10.7\% alert
-rate on the same holdout: climatology, today's margin over the seasonal threshold, a
-three-day rising trend, and a logistic regression on the identical features.
+Section~\ref{sec:detect} is the evidence that does not depend on that choice. Performance is reported as AUC and PR-AUC with block bootstrap intervals, precision and
+recall at the operating point, and episode-level lead times. PR-AUC is reported alongside AUC because the onset rate makes it the more
+informative~\cite{saito2015}. Four baselines are cut at the model's own 10.7\% alert rate on the same holdout
+(Table~\ref{tab:base}).
 
+\begin{figure}[!b]
+\centering
+\includegraphics[width=\columnwidth]{fig_protocol.pdf}
+\caption{What each step may see. Thresholds and labels are computed only from data left
+of the split; the holdout is scored once. Rolling origins select on an inner year and
+score the next.}
+\label{fig:protocol}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_diag.pdf}
+\caption{Left: permutation importance on the holdout --- AUC lost when each feature is
+shuffled, twenty repeats. Right: confusion matrix at the 9\% operating point (47 hits,
+30 misses, 14 false alarms, 481 correct negatives).}
+\label{fig:diag}
+\end{figure*}
 
 \section{Results}
 
@@ -387,31 +391,39 @@ Champion (gradient boosting) & \textbf{0.917} & \textbf{0.716} & \textbf{77.0\%}
 \end{tabular}
 \end{table}
 
-Persistence is not in the table because the evaluation population is non-bloom days
-only: a rule that alarms when yesterday was a bloom day fires zero times there by
-construction. Rank-filled to the champion's budget it reaches 5 of the 11 episodes,
+Persistence is not in the table because its score is binary: a rule that alarms when
+yesterday was a bloom day fires on bloom days, where the target is zero by construction,
+so it cannot be cut at the 10.7\% budget without inventing alarms. Rank-filled to that
+budget it reaches 5 of the 11 episodes,
 against 11 for the champion and 3 for climatology. A flag count alone is not
 evidence: always-acting flags 11 of 11 at a 100\% alert rate.
 
-Calibration is fitted on the last training year (325 days, 37 positives) and applied
-unchanged to the holdout. Isotonic regression lowers the Brier score~\cite{brier1950}
+\emph{Which features carry it.} Dropping intake history leaves seasonal position alone
+and the model collapses (AUC 0.440, PR-AUC 0.114); history alone reaches 0.872/0.645,
+and removing the seasonal terms costs 0.010 AUC (0.907/0.685). The skill is in the
+intake record with a seasonal offset, not in sensor count.
+
+Calibration is fitted on the last training year (325 days, 37 positives): the model is
+refit without that year, the isotonic map is fitted on its scores, and the map is
+applied unchanged to the holdout. With 37 positives it is a sanity check, not a fix. Isotonic regression lowers the Brier score~\cite{brier1950}
 from 0.080 to 0.073 (climatology 0.114) and lifts the mean score from 0.062 to 0.115
 against an observed 0.135 (Fig.~\ref{fig:eval}, right); the ordering barely moves
 (AUC 0.916, PR-AUC 0.684). On calibrated scores the cost rule becomes a probability
 rule: at $r=0.09$, $m=1$, $p^{*}=0.09$ alerts on 133 days at 46.6\% precision and
 80.5\% recall, costing 27.0 against 77.0; at $m=0.5$, $p^{*}=0.18$ gives 93 alerts at
-60.2\% precision and costs 57.4, a 26\% saving. The rule picks a higher rate than 9\%,
+60.2\% precision and costs 57.4 on the calibrated score, a 26\% saving. The rule picks a higher rate than 9\%,
 which is the honest consequence: that cut was an alert rate, not a probability.
 
 \emph{The bloom definition.} A bloom day is a convention, not a measurement.
 Re-running the identical recipe at the 85th and 95th percentile moves the holdout onset
-rate from 13.5\% to 16.3\% and 4.9\% (bloom days 32 to 54 and 7): AUC holds at 0.841,
-0.916 and 0.898, PR-AUC does not (0.598, 0.717, 0.332). Read the precision--recall
-numbers as conditional, next to the baselines.
+rate from 13.5\% to 16.3\% and 4.9\% (bloom days 32 to 54 and 7). AUC ranges
+0.84--0.92 across the three cuts, and the 90th percentile used here is the best case;
+PR-AUC does not hold (0.609, 0.716, 0.345). Read the precision--recall numbers as
+conditional.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.80\textwidth]{fig_eval.pdf}
+\includegraphics[width=0.76\textwidth]{fig_eval.pdf}
 \caption{Left: holdout cost against the alarm-to-miss ratio $r$ for the forecast cut at
 $p^{*}=r/m$, always-acting and never-acting. Right: reliability of the raw score and the
 isotonic map fitted on the validation year, in eight quantile bins.}
@@ -432,12 +444,12 @@ holdout's 77 onset days) and always acting $572r + (1-m)77$.
 The sweep is the result, not any single point. At $m=1$ the forecast is the cheapest
 policy above $r\approx0.06$, where it passes always-acting, and reaching 56.9 against
 77.0 for never-acting at $r=0.33$
-(Fig.~\ref{fig:eval}, left). Below $r\approx0.02$ unconditional action wins, because
-selectivity is paid for in misses.
+(Fig.~\ref{fig:eval}, left). Below $r\approx0.06$ unconditional action is cheaper.
 
 The conservative case should lead. At $m=0.5$
-and $r=0.09$, where a response removes half the loss, the threshold is 0.18 and the
-model costs 60.0 against 77.0 --- a 22\% reduction --- while always acting costs 90.0,
+and $r=0.09$, where a response removes half the loss, the threshold is 0.18 on the raw
+score and the model costs 60.0 against 77.0 --- a 22\% reduction --- while always acting
+costs 90.0,
 worse than doing nothing. At $m=0.8$ the cost is 46.8 (39\%); only the $m=1$ bound,
 which assumes the response removes the loss entirely, reaches 53.9\% (35.5).
 
@@ -460,17 +472,16 @@ to 2026-10 (2{,}682 valid days at 4~km); a bloom day is box-mean chlorophyll abo
 monthly ninetieth percentile frozen on the training window. On an ocean-masked
 holdout of 217 days the model returns AUC 0.545 against 0.614 for persistence --- it
 did not beat ``tomorrow will be like today''. Only the input changes, so this is
-evidence about satellites, not geography: daily satellite chlorophyll in turbid
-coastal water is unreliable~\cite{zhao2014}, with lag-1 autocorrelation 0.24 against
-0.83 at the shore station. Transfer within California is different: a zero-label
-transfer from three stations to Scripps retained 57.8\% precision at 5.35 times
-enrichment (40.5\% and 3.75 times for raw features) under per-station quantile
-mapping. It survives a change of station, not of sea.
+evidence about satellites, not geography: satellite chlorophyll in turbid coastal water
+is unreliable~\cite{zhao2014}, with lag-1 autocorrelation 0.24 against 0.83 at the
+shore station. Transfer within California is different: a zero-label transfer from
+three stations to Scripps held 57.8\% precision at 5.35 times enrichment under
+per-station quantile mapping. It survives a change of station, not of sea.
 
 \section{Discussion and Limitations}
 
-The claim is narrow: an intake record contains enough signal for a timing
-decision, and the decision is worth making in cost terms.
+The claim is narrow: an intake record carries enough signal for a timing decision
+worth making in cost terms.
 
 \emph{Proxy site and geography.} A pier is not an intake, and no Saudi measurements
 exist. Section~\ref{sec:gulf} shows what public signal does instead in the Gulf. The
@@ -502,8 +513,7 @@ score is binary.
 \subsection*{Reproducibility}
 Station results come from \texttt{train\_champion.py} and \texttt{eval\_strict.py} in
 \texttt{machine\ learning/bloom-onset-poc/} of
-\url{https://github.com/AhmadBalu/BloomShield} at release \texttt{v1.1}; the repository
-is public. Data are the SCCOOS/CALOOS
+\url{https://github.com/AhmadBalu/BloomShield} at release \texttt{v1.1}, which is public. Data are the SCCOOS/CALOOS
 Newport Beach Pier record (ERDDAP \texttt{newport-pier-automated-shore-sta}): 3{,}887
 daily observations. Thresholds pool the first 75\%
 of Newport and Santa Monica with Stearns Wharf, truncating every station at the split
@@ -682,10 +692,10 @@ G. W. Brier, ``Verification of forecasts expressed in terms of probability,''
 \emph{Monthly Weather Review}, vol. 78, no. 1, pp. 1--3, Jan. 1950.
 
 \bibitem{zhao2014}
-J. Zhao and H. Ghedira, ``Monitoring red tide with satellite imagery and
-numerical models: A case study in the Arabian Gulf,'' \emph{Marine Pollution
-Bulletin}, vol. 79, no. 1--2, pp. 305--313, Feb. 2014,
-doi: 10.1016/j.marpolbul.2013.10.057.
+J. Zhao and H. Ghedira, ``Monitoring red tide with satellite imagery and numerical
+models: A case study in the Arabian Gulf,'' \emph{Marine Pollution Bulletin}, vol.~79,
+pp.~305--313, 2014.
+
 
 % ---------- Early warning systems for water quality ----------
 

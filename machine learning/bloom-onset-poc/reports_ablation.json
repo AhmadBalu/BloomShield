@@ -1,0 +1,32 @@
+{
+ "all": {
+  "n_feat": 22,
+  "auc": 0.9174,
+  "pr": 0.7162
+ },
+ "no_seasonal": {
+  "n_feat": 20,
+  "auc": 0.907,
+  "pr": 0.6848
+ },
+ "no_history": {
+  "n_feat": 4,
+  "auc": 0.4397,
+  "pr": 0.1135
+ },
+ "seasonal_only": {
+  "n_feat": 2,
+  "auc": 0.6024,
+  "pr": 0.1607
+ },
+ "history_only": {
+  "n_feat": 18,
+  "auc": 0.8724,
+  "pr": 0.6446
+ },
+ "no_temp": {
+  "n_feat": 20,
+  "auc": 0.8938,
+  "pr": 0.6927
+ }
+}

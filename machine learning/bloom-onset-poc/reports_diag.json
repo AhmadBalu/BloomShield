@@ -1,0 +1,19 @@
+{
+ "importance": {
+  "bloom_margin": 0.1262,
+  "chl_lag1": 0.0919,
+  "chl_slope7": 0.0144,
+  "chl_slope14": 0.0136,
+  "chl_mean30": 0.0075,
+  "chl_max30": 0.007,
+  "temp_drop7": 0.006,
+  "chl_ratio7": 0.006,
+  "chl_lag2": 0.0048
+ },
+ "cm": {
+  "tp": 47,
+  "fp": 14,
+  "fn": 30,
+  "tn": 481
+ }
+}
