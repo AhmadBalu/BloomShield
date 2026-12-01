@@ -124,7 +124,8 @@ the horizon lengthens~\cite{zahir2024}. Sequence architectures report F1 falling
 from 89.5\% at one day to 78.9\% at fourteen~\cite{adil2025}; graph models encoding
 inter-station structure reach $R^2$ 0.906 with 13 causal variables at 25\% lower
 compute~\cite{gnn2026}; satellite-only convolutional models report high
-classification accuracy in Florida waters~\cite{habnet}. 
+classification accuracy in Florida waters~\cite{habnet}, and a gradient-boosted model
+forecasts onset eight days ahead in southwest Florida at AUC 0.98~\cite{izadi2021}. 
 
 Accuracy is site-specific and rarely transfer-tested, and the reported quantity is a
 prediction error, not an operating cost.
@@ -197,7 +198,7 @@ silence below threshold is a designed state, not an empty one.
 \subsection{Data}\label{sec:data}
 The study uses public shore-station records from four California stations. Three
 (Newport, Santa Monica, Stearns Wharf) contribute to the pooled thresholds; Scripps
-serves only as the transfer target in Section~\ref{sec:gulf}. Seasonal
+is excluded from the fit and is not used in this paper. Seasonal
 thresholds are estimated per calendar month on a pooled segment --- the first 75\% of
 Newport and Santa Monica, with Stearns Wharf truncated at the frozen split date, so no
 observation dated after the cut enters a label --- and the pooled fit is conservative
@@ -362,9 +363,10 @@ Lead over 11 episodes & 5 d (3--7) & --- \\
 A model that flags rare events must be compared with the cheap alternatives an
 operator already has. Table~\ref{tab:base} evaluates four at the champion's own
 10.7\% alert rate, so precision and recall are compared at equal operating cost
-rather than at a threshold each baseline happens to like. A rule keyed to today's
-bloom state cannot be ranked at that budget without inventing alarms, so persistence
-is reported separately. The
+rather than at a threshold each baseline happens to like. A binary persistence rule --- alarm when yesterday was a bloom day --- cannot be cut at
+that budget: it fires on bloom days, where the target is zero by construction. Scored
+continuously as yesterday's margin, it reaches AUC 0.698, well below the champion, and
+it is reported outside the table for that reason. The
 rising-trend rule is the fair version of that idea: it uses only data up to yesterday,
 is not conditioned on today's state, and still reaches only 0.786 AUC. All four use
 the same 22 features where they use features at all, seasonal sine and cosine
@@ -473,9 +475,7 @@ $48.5$--$50.5^{\circ}$E; the input is Sentinel-3A OLCI daily chlorophyll for 201
 to 2026-10 (2{,}682 valid days at 4~km); a bloom day is box-mean chlorophyll above the
 monthly ninetieth percentile frozen on the training window. On an ocean-masked
 holdout of 217 days the model returns AUC 0.545 against 0.614 for persistence --- it
-did not beat ``tomorrow will be like today''. Persistence is weak at the shore station
-itself (0.476) and strong on the satellite grid, so the satellite result is judged
-against the harder bar. Only the input changes, so this is evidence about satellites,
+did not beat ``tomorrow will be like today'', scored as in that experiment. Only the input changes, so this is evidence about satellites,
 not geography: satellite chlorophyll in turbid coastal water is
 unreliable~\cite{zhao2014}, with lag-1 autocorrelation 0.24 against 0.83 at the shore
 station.
@@ -486,9 +486,13 @@ The claim is narrow: an intake record carries enough signal for a timing decisio
 worth making in cost terms.
 
 \emph{Proxy site and geography.} A pier is not an intake, and no Saudi measurements
-exist. Section~\ref{sec:gulf} shows what public signal does instead in the Gulf. The
-method transfers between California stations; the calibration does not, and nothing
-here reaches another sea.
+exist. Section~\ref{sec:gulf} shows what public signal does instead in the Gulf. Nothing here
+reaches another sea, and the calibration is tied to this station.
+
+\emph{Decision layer.} The cost--loss rule is an accounting identity, not a validated
+policy: its empirical inputs are the score distribution and the hit and miss counts,
+while the cost pair is the operator's assumption. What is established is that the
+mapping from score to action is explicit and auditable, not that operators act on it.
 
 \emph{Statistical power.} The holdout has 77 positive days from eleven episodes:
 11/11 rests on eleven observations at one station, and the PR-AUC interval
@@ -519,7 +523,7 @@ Station results come from \texttt{train\_champion.py} and \texttt{eval\_strict.p
 Newport Beach Pier record (ERDDAP \texttt{newport-pier-automated-shore-sta}): 3{,}887
 daily observations. Thresholds pool the first 75\%
 of Newport and Santa Monica with Stearns Wharf, truncating every station at the split
-date; Scripps is excluded from the pooled fit and serves only as the transfer target. The station snapshot, with SHA256 checksums and
+date; Scripps is excluded from the pooled fit and is not used. The station snapshot, with SHA256 checksums and
 a manifest, is in \texttt{data/snapshot/}. The split is frozen at 11 August 2024:
 3{,}225 train days at 9.5\% onset, 572 holdout days at 13.5\% (77 onset days). Intervals use 30-day blocks and 2{,}000 replicates; expanding origins are
 11 August 2018--2022. Python 3.12.3, NumPy 2.2.6, pandas 2.2.3, scikit-learn 1.9.1,
@@ -530,8 +534,8 @@ valid chlorophyll here, so the snapshot is the record of what was evaluated.
 
 BloomShield converts a probabilistic bloom forecast into an operational decision
 for a desalination intake, without assuming a control path or a sensor purchase.
-Refitted year on year with the recipe fixed it averages AUC 0.83 (range 0.75--0.90);
-with the operating threshold also selected inside each fold, 0.79 (0.73--0.84). The
+Refitted year on year with per-fold thresholds it averages AUC 0.813 (range
+0.749--0.887), and beats never-acting in all five folds. The
 frozen 572-day holdout reaches 0.917 with 77.0\% precision at 61.0\% recall and flags
 all eleven episodes before onset; that year sits above the expanding range and parts of
 the configuration were chosen with it in view, so we read it as descriptive. The
@@ -599,6 +603,11 @@ network--transformer framework with satellite data and causal analysis,''
 P. R. Hill, A. Kumar, M. Temimi, and D. R. Bull, ``HABNet: machine learning, remote
 sensing based detection and prediction of harmful algal blooms,'' \emph{IEEE J.
 Sel. Topics Appl. Earth Observ. Remote Sens.}, vol. 13, pp. 3229--3239, 2020, doi: 10.1109/JSTARS.2020.3001445.
+
+\bibitem{izadi2021}
+M. Izadi, M. Sultan, R. El Kadiri, A. Ghannadi, and K. Abdelmohsen, ``A remote sensing
+and machine learning-based approach to forecast the onset of harmful algal bloom,''
+\emph{Remote Sens.}, vol. 13, no. 19, art. no. 3863, 2021, doi: 10.3390/rs13193863.
 
 \bibitem{caron2010}
 D. A. Caron \emph{et al.}, ``Harmful algae and their potential impacts on
