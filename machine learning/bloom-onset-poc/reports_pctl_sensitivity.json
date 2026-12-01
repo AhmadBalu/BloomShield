@@ -1,0 +1,29 @@
+[
+ {
+  "percentile": 0.85,
+  "holdout_days": 572,
+  "onset_rate": 0.1626,
+  "bloom_days": 54,
+  "bloom_day_share": 0.0944,
+  "auc": 0.8414,
+  "pr_auc": 0.5976
+ },
+ {
+  "percentile": 0.9,
+  "holdout_days": 572,
+  "onset_rate": 0.1346,
+  "bloom_days": 32,
+  "bloom_day_share": 0.0559,
+  "auc": 0.9163,
+  "pr_auc": 0.7168
+ },
+ {
+  "percentile": 0.95,
+  "holdout_days": 572,
+  "onset_rate": 0.049,
+  "bloom_days": 7,
+  "bloom_day_share": 0.0122,
+  "auc": 0.898,
+  "pr_auc": 0.3322
+ }
+]

@@ -81,7 +81,12 @@ for pp, lab, mk, col, fill in ((p, "raw score", "o", "black", "white"),
     ax2.plot(xs, ys, marker=mk, ms=3.2, lw=0.9, color=col, mfc=fill, label=lab)
 ax2.set_xlabel("predicted onset probability")
 ax2.set_ylabel("observed onset rate")
-ax2.set_xlim(0, 0.55); ax2.set_ylim(0, 0.55)
+_xs_all = np.concatenate([bins(p)[0], bins(p_cal)[0]])
+_ys_all = np.concatenate([bins(p)[1], bins(p_cal)[1]])
+_xmax = max(0.55, float(np.nanmax(_xs_all)) * 1.06)
+_ymax = max(0.55, float(np.nanmax(_ys_all)) * 1.10)
+ax2.set_xlim(0, _xmax); ax2.set_ylim(0, _ymax)
+ax2.set_aspect("equal", adjustable="box")
 ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=3, frameon=False,
            handlelength=1.8, columnspacing=1.0, borderaxespad=0)
 
