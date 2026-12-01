@@ -64,7 +64,7 @@ the cost of an alarm over the cost of a miss. On a California shore station used
 intake proxy, the evidence that survives contamination is nested: an expanding-origin
 protocol that recomputes thresholds inside each training window averages AUC 0.81 over
 five test years (0.75--0.89) and beats never-acting in all five under the tabulated
-cost pair (alarm cost 0.09, mitigation one half). A frozen 572-day holdout scores
+cost pair (alarm cost 0.09, mitigation one half, cut 0.18). A frozen 572-day holdout scores
 0.917 (95\% CI 0.854--0.969) and flags all eleven episodes, against 5.6 expected at the
 same budget from random alerts; because parts of that configuration were chosen with
 the holdout in view, and eleven episodes at one station is a small sample, we report
@@ -162,7 +162,9 @@ value~\cite{richardson2000}: act when the probability of an event exceeds the
 cost--loss ratio $p^{*} = C_{\mathrm{alarm}}/C_{\mathrm{miss}}$, where $C_{\mathrm{alarm}}$ is the cost of a false alarm
 and $C_{\mathrm{miss}}$ the net cost of a missed event. Water-sector early-warning systems stop at
 detection~\cite{storey2011}, and operational practice has not adopted this
-framing. Ireland runs a validated operational bloom forecast~\cite{dabrowski2016},
+framing. Economic analyses of bloom-forecast value exist for shellfish
+fisheries~\cite{jin2008}, where value grows steeply with skill and frequency; an
+intake-specific operating point does not appear there. Ireland runs a validated operational bloom forecast~\cite{dabrowski2016},
 and the NOAA NCCOS standard is a short-term forecast issued once or twice weekly
 with a seasonal outlook~\cite{noaa} --- valuable, but an advisory rather than a
 plant-level decision.
@@ -197,7 +199,8 @@ The study uses public shore-station records from three California stations (Newp
 Santa Monica, Stearns Wharf), which contribute to the pooled thresholds. Seasonal
 thresholds are estimated per calendar month on a pooled segment --- the first 75\% of
 Newport and Santa Monica, with Stearns Wharf truncated at the frozen split date, so no
-observation dated after the cut enters a label --- and the pooled fit is conservative
+observation dated after the cut enters a label. The 75\% boundary ends in May 2023 but
+constrains only the thresholds; the classifier trains on all 3{,}225 pre-split days --- and the pooled fit is conservative
 at Newport, where 5.6\% of
 holdout days exceed the threshold
 against a nominal 10\%. The evaluated station is
@@ -259,23 +262,27 @@ p > p^{*} = \frac{C_{\mathrm{alarm}}}{C_{\mathrm{miss}}},
 \end{equation}
 where $C_{\mathrm{alarm}}$ is the cost of an unnecessary response and
 $C_{\mathrm{miss}}$ that of a missed event. This is Murphy's
-cost--loss rule under the accounting used in Section~\ref{sec:econ}, where a holdout day
+We apply the cost--loss rule under the accounting used in Section~\ref{sec:econ}, where a holdout day
 costs $r$ per alert plus one unit per miss: acting costs $r$, not acting costs
 $p$, so the crossover is $p^{*} = r = C_{\mathrm{alarm}}/C_{\mathrm{miss}}$. A
-$1{:}11$ pair gives $p^{*} = 9\%$; a $1{:}3$ pair gives 33\% and a $1{:}1$ pair
-gives 50\%. We tabulate results at a score threshold of 0.09 ($r = 0.09$), the cut
-chosen for the tables, rather than at a metric-maximising threshold; Section~\ref{sec:econ} reports the whole sweep.
+$1{:}11$ pair gives $p^{*} = 9\%$; a $1{:}3$ pair gives 33\% and a $1{:}2$ pair
+gives 50\%. We tabulate results at a score threshold of 0.09 ($r = 0.09$), rather than a
+metric-maximising cut; it is $p^{*}=r$ at full mitigation and $0.18$ at half,
+and Section~\ref{sec:econ} sweeps both.
 
-The 0.09 is a cut on the uncalibrated score, not a probability and not the alert rate:
-it fires on 10.7\% of holdout days (61 of 572) at 77.0\% precision and 61.0\% recall.
-The cost--loss rule fixes the form of the decision --- act when $p>r/m$ --- and fixes
+The 0.09 is a cut on the uncalibrated score. It is not a probability and not the
+alert rate: it fires on 10.7\% of holdout days (61 of 572) at 77.0\% precision and
+61.0\% recall.
+The cost--loss rule fixes the form of the decision --- act when the score is at least
+$r/m$ --- and fixes
 the level only if the score is a probability; the shipped score runs low, so 0.09 is
 the cut a $1{:}11$ pair would imply if it were calibrated. Called a $1{:}11$ pair it is
 an assumption about plant costs; called 0.09 it is a measured cut. Where a cost pair is not configured, the system presents the probability and
 states that no decision threshold is available.
 
 \subsection{Evaluation protocol}\label{sec:protocol}
-The final 572 days form a frozen temporal holdout, and every input to its labels
+The final 572 days form a frozen temporal holdout: the record ends on 11 August 2026,
+and 158 of the 730 post-split calendar days lack an observation, leaving 572. Every input to the labels
 predates the cut (Fig.~\ref{fig:protocol}). It is not blind, however. Fixed before
 the split: the classifier's hyperparameters. Chosen with holdout performance in view: which
 feature groups enter, whether SST is retained, the rejection of the satellite merge,
@@ -289,9 +296,9 @@ informative~\cite{saito2015}. Four baselines are cut at the model's own 10.7\% a
 \begin{figure}[!b]
 \centering
 \includegraphics[width=\columnwidth]{fig_protocol.pdf}
-\caption{What each step may see. Thresholds and labels are computed only from data left
-of the split; the holdout is scored once. Expanding origins select inside their training
-window and score the following year.}
+\caption{What each step may see. Thresholds and labels use only data left of the split;
+the model is fit once, on the training window only. Expanding origins select inside their
+training window and score the following year.}
 \label{fig:protocol}
 \end{figure}
 
@@ -314,7 +321,7 @@ are not independent, intervals use a 30-day moving-block bootstrap (2{,}000
 replicates).
 
 An episode counts as \emph{flagged before onset} when at least one alert day
-($p \geq 9\%$) falls in the seven days preceding its first bloom day, matching the
+(score $\geq 0.09$) falls in the seven days preceding its first bloom day, matching the
 forecast horizon, so the longest measurable lead is seven days.
 All eleven episodes meet that rule. Lead times were 3, 3, 4, 4, 5, 5, 5, 6, 6, 7
 and 7 days: median 5, range 3--7; two sit at the ceiling.
@@ -328,8 +335,8 @@ is interpretable.
 
 Stability is the honest range. Five expanding origins, each recomputing its thresholds
 from its own training window and refitting from scratch, average AUC 0.813
-(0.749--0.887). The folds beat never-acting in all five, by 9.6\% to 24.7\% (mean
-14.3\%). The recipe itself was fixed with the holdout in view, so these folds test
+(0.749--0.887). Each fold cuts at $r/m=0.18$ for the tabulated pair and beats never-acting in all
+five, by 6.5\% to 18.4\% (mean 11.5\%). The recipe itself was fixed with the holdout in view, so these folds test
 transport across years, not a fully prospective selection procedure. One validation year
 cannot pin a cost-optimal threshold; what survives is the comparison.
 
@@ -448,11 +455,10 @@ policy above $r\approx0.06$, where it passes always-acting, and reaching 56.9 ag
 77.0 for never-acting at $r=0.33$
 (Fig.~\ref{fig:eval}, left). Below $r\approx0.06$ unconditional action is cheaper.
 
-The conservative case should lead. At $m=0.5$
-and $r=0.09$, where a response removes half the loss, the threshold is 0.18 on the raw
-score and the model costs 60.0 against 77.0 --- a 22\% reduction --- while always acting
-costs 90.0,
-worse than doing nothing. At $m=0.8$ the cost is 46.8 (39\%); only the $m=1$ bound,
+The conservative case should lead. At $m=0.5$ and $r=0.09$, a response removes half
+the loss and the cut moves to $r/m=0.18$ on the raw score. The model costs 60.0 against
+77.0 --- a 22\% reduction --- while always acting costs 90.0, worse than doing
+nothing. At $m=0.8$ the cost is 46.8 (39\%); only the $m=1$ bound,
 which assumes the response removes the loss entirely, reaches 53.9\% (35.5).
 
 \subsection{Negative results}\label{sec:neg}
@@ -469,10 +475,9 @@ The fourth entry changes the data source and nothing else: same seven-day onset
 label, same classifier family, same persistence comparison, run on satellite ocean
 colour. The box is the Ras Al Khair corridor, $26.5$--$28.0^{\circ}$N,
 $48.5$--$50.5^{\circ}$E; the input is Sentinel-3A OLCI daily chlorophyll for 2019-06
-to 2026-10 (2{,}682 valid days at 4~km). A day is valid when the box mean is non-empty,
-at a mean 40\% per-pixel cloud-free coverage, so the near-daily count reflects
-at-least-one-clear-pixel coverage, not gap-filling; a bloom day is box-mean
-chlorophyll above the monthly ninetieth percentile frozen on the training window. On an ocean-masked
+to 2026-10 (2{,}682 valid days at 4~km). A day is valid when the box mean is non-empty (mean 40\% per-pixel
+cloud-free coverage), so the near-daily count reflects at-least-one-clear-pixel
+coverage, not gap-filling; a bloom day is box-mean chlorophyll above the monthly ninetieth percentile frozen on the training window. On an ocean-masked
 holdout of 217 days the model returns AUC 0.545 against 0.614 for persistence --- it
 did not beat ``tomorrow will be like today'', scored exactly as at the shore station ---
 the previous day's box-mean margin over the frozen monthly threshold. Reported
@@ -489,13 +494,12 @@ The claim is narrow: an intake record carries enough signal for a timing decisio
 worth making in cost terms.
 
 \emph{Proxy site and geography.} A pier is not an intake, and no Saudi measurements
-exist. Section~\ref{sec:gulf} shows what public signal does instead in the Gulf. Nothing here
-reaches another sea, and the calibration is tied to this station.
+exist; Section~\ref{sec:gulf} shows what public signal does in the Gulf instead. The
+calibration is tied to this station.
 
 \emph{Decision layer.} The cost--loss rule is an accounting identity, not a validated
 policy: its empirical inputs are the score distribution and the hit and miss counts,
-while the cost pair is the operator's assumption. What is established is that the
-mapping from score to action is explicit and auditable, not that operators act on it.
+and the cost pair is the operator's assumption.
 
 \emph{Statistical power.} The holdout has 77 positive days from eleven episodes:
 11/11 rests on eleven observations at one station, and the PR-AUC interval
@@ -525,12 +529,12 @@ Station results come from \texttt{train\_champion.py} and \texttt{eval\_strict.p
 \url{https://github.com/AhmadBalu/BloomShield} at release \texttt{v1.1}, which is public. Data are the SCCOOS/CALOOS
 Newport Beach Pier record (ERDDAP \texttt{newport-pier-automated-shore-sta}): 3{,}887
 daily observations. Thresholds pool the first 75\%
-of Newport and Santa Monica with Stearns Wharf, truncating every station at the split
-date; Scripps is excluded from the pooled fit and is not used. The station snapshot, with SHA256 checksums and
-a manifest, is in \texttt{data/snapshot/}. The split is frozen at 11 August 2024:
-3{,}225 train days at 9.5\% onset, 572 holdout days at 13.5\% (77 onset days). Intervals use 30-day blocks and 2{,}000 replicates; expanding origins are
-11 August 2018--2022. Python 3.12.3, NumPy 2.2.6, pandas 2.2.3, scikit-learn 1.9.1,
-\texttt{random\_state=0}, bootstrap seed 0. The live endpoint now returns no
+of Newport and Santa Monica with Stearns Wharf truncated at the split date; Scripps is
+excluded. The station snapshot, with SHA256 checksums and a manifest, is in
+\texttt{data/snapshot/}. The split is frozen at 11 August 2024:
+3{,}225 train days at 9.5\% onset, 572 holdout days at 13.5\% (77 onset days). Intervals use 30-day blocks and 2{,}000 replicates; expanding origins run 11 August
+2018--2022, with \texttt{random\_state=0} and bootstrap seed 0. The live endpoint now
+returns no
 valid chlorophyll here, so the snapshot is the record of what was evaluated.
 
 \section{Conclusion and Future Work}
@@ -540,8 +544,8 @@ for a desalination intake, without assuming a control path or a sensor purchase.
 Refitted year on year with per-fold thresholds it averages AUC 0.813 (range
 0.749--0.887), and beats never-acting in all five folds. The
 frozen 572-day holdout reaches 0.917 with 77.0\% precision at 61.0\% recall and flags
-all eleven episodes before onset; that year sits above the expanding range and parts of
-the configuration were chosen with it in view, so we read it as descriptive. The
+all eleven episodes before onset; parts of the configuration were chosen with it in
+view, so we read it as descriptive. The
 economics is a sweep: the forecast is the cheapest policy above $r\approx0.06$, and
 its saving at $r=0.09$ falls from 53.9\% at perfect mitigation to 22\% if the response
 halves the loss.
@@ -557,7 +561,7 @@ and comments on this work.
 
 \begin{thebibliography}{99}
 \scriptsize
-\setlength{\itemsep}{-2pt}
+\setlength{\itemsep}{-3pt}
 \setlength{\parsep}{0pt}
 \bibitem{elimelech2011}
 M. Elimelech and W. A. Phillip, ``The future of seawater desalination: Energy,
@@ -578,7 +582,6 @@ art. 115930, 2020, doi: 10.1016/j.watres.2020.115930.
 S. Li, S. Sinha, T. Leiknes, G. L. Amy, and N. Ghaffour, ``Evaluation of potential
 particulate/colloidal TEP foulants on a pilot scale SWRO desalination study,''
 \emph{Desalination}, vol. 393, pp. 127--134, Sep. 2016, doi: 10.1016/j.desal.2016.01.017.
-doi: 10.1016/j.desal.2016.01.017.
 
 \bibitem{zahir2024}
 M. Zahir \emph{et al.}, ``A review on monitoring, forecasting, and early warning
@@ -587,8 +590,7 @@ of harmful algal bloom,'' \emph{Aquaculture}, vol. 593, art. 741351, Dec. 2024, 
 \bibitem{noaa}
 NOAA National Centers for Coastal Ocean Science, ``HAB forecasts,'' NOAA NCCOS,
 Silver Spring, MD, USA. [Online]. Available:
-\url{https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/}.
-[Accessed: Nov. 2026].
+\url{https://coastalscience.noaa.gov}. [Accessed: Nov. 2026].
 
 \bibitem{adil2025}
 M. Adil \emph{et al.}, ``From remote sensing to multiple time-horizon forecasts:
@@ -653,8 +655,7 @@ doi: 10.1016/j.hal.2009.08.013.
 \bibitem{murphy1977}
 A. H. Murphy, ``The value of climatological, categorical and probabilistic
 forecasts in the cost--loss ratio situation,'' \emph{Monthly Weather Review},
-vol. 105, no. 7, pp. 803--816, Jul. 1977,
-doi: \url{10.1175/1520-0493(1977)105<0803:TVOCCA>2.0.CO;2}.
+vol. 105, no. 7, pp. 803--816, Jul. 1977.
 
 \bibitem{richardson2000}
 D. S. Richardson, ``Skill and relative economic value of the ECMWF ensemble
@@ -669,6 +670,11 @@ vol. 45, no. 2, pp. 741--747, Jan. 2011,
 doi: 10.1016/j.watres.2010.08.049.
 
 % ---------- Cost--loss decision theory ----------
+
+\bibitem{jin2008}
+D. Jin and P. Hoagland, ``The value of harmful algal bloom predictions to the nearshore
+commercial shellfish fishery in the Gulf of Maine,'' \emph{Harmful Algae}, vol. 7,
+no. 6, pp. 772--781, 2008, doi: 10.1016/j.hal.2008.03.002.
 
 \bibitem{dabrowski2016}
 T. Dabrowski \emph{et al.}, ``Harmful algal bloom forecast system for SW
