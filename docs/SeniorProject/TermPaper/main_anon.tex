@@ -262,8 +262,9 @@ measured cut.
 \emph{Probabilities versus scores.} Murphy's rule is defined on probabilities, and the
 shipped score is not one: it ranks correctly (AUC 0.917) but runs low, averaging 0.062
 against a base rate of 0.135. The decision layer therefore maps the score through an
-isotonic fit estimated on the last training year (325 days, 37 positives) and
-never on the holdout. On calibrated probabilities at the $1{:}11$ pair with full
+isotonic fit estimated on the last training year (325 days, 37 positives; a model
+fitted only on days before that year, while the final classifier is refit on all
+3{,}225) and never on the holdout. On calibrated probabilities at the $1{:}11$ pair with full
 mitigation the rule acts on $p\geq0.09$: 133 alert days, 46.6\% precision, 80.5\%
 recall, cost 27.0 against 77.0 for never-acting and 51.5 for always-acting. At half
 mitigation it acts on $p\geq0.18$: 93 alerts at 60.2\% precision, costing 57.4. The
