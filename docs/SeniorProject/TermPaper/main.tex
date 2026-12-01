@@ -475,7 +475,10 @@ $48.5$--$50.5^{\circ}$E; the input is Sentinel-3A OLCI daily chlorophyll for 201
 to 2026-10 (2{,}682 valid days at 4~km); a bloom day is box-mean chlorophyll above the
 monthly ninetieth percentile frozen on the training window. On an ocean-masked
 holdout of 217 days the model returns AUC 0.545 against 0.614 for persistence --- it
-did not beat ``tomorrow will be like today'', scored as in that experiment. Only the input changes, so this is evidence about satellites,
+did not beat ``tomorrow will be like today'', scored as in that experiment. Reported
+Florida onset skill rests on a dense \emph{K.~brevis} record~\cite{izadi2021}; the
+target here is a percentile on turbid water, which is the harder setting. Only the
+input changes, so this is evidence about satellites,
 not geography: satellite chlorophyll in turbid coastal water is
 unreliable~\cite{zhao2014}, with lag-1 autocorrelation 0.24 against 0.83 at the shore
 station.
