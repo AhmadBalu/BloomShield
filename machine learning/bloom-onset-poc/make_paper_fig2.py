@@ -10,9 +10,8 @@ from sklearn.isotonic import IsotonicRegression
 import train_champion as tc
 
 plt.rcParams.update({
-    "font.size": 7.5, "axes.labelsize": 7.5, "xtick.labelsize": 6.8,
-    "ytick.labelsize": 6.8, "legend.fontsize": 6.2, "axes.linewidth": 0.6,
-    "lines.linewidth": 1.0,
+    "font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
+    "legend.fontsize": 6.8, "axes.linewidth": 0.6, "lines.linewidth": 1.0,
     "figure.dpi": 300, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
     "font.family": "serif", "font.serif": ["DejaVu Serif"],
 })
@@ -36,26 +35,18 @@ def gbm():
 clf = gbm().fit(X[X.index <= tc.CUTOFF], y[X.index <= tc.CUTOFF])
 p = clf.predict_proba(Xte)[:, 1]
 
-# Decision layer operates on calibrated probabilities (isotonic map fitted on the
-# withheld validation year, never on the holdout).
-Xfit, yfit = X[X.index <= VAL], y[X.index <= VAL]
-Xval, yval = X[(X.index > VAL) & (X.index <= tc.CUTOFF)], y[(X.index > VAL) & (X.index <= tc.CUTOFF)]
-iso = IsotonicRegression(out_of_bounds="clip", y_min=0.0, y_max=1.0).fit(
-    gbm().fit(Xfit, yfit).predict_proba(Xval)[:, 1], yval.values)
-p_cal = iso.predict(p)
-
 def cost(alert, r, m):
     hit = int(((alert == 1) & (yy == 1)).sum())
     miss = int(((alert == 0) & (yy == 1)).sum())
     return r * int(alert.sum()) + (1 - m) * hit + miss
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(4.95, 1.72))
-fig.subplots_adjust(wspace=0.34, bottom=0.26)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 2.35))
+fig.subplots_adjust(wspace=0.34, bottom=0.30)
 
 rs = np.round(np.arange(0.01, 0.51, 0.01), 2)
 for m, style, col in ((1.0, "-", "black"), (0.5, "--", "0.35")):
-    ax1.plot(rs, [cost((p_cal >= r / m).astype(int), r, m) for r in rs], style, color=col,
-             label=f"calibrated rule, m={m:g}")
+    ax1.plot(rs, [cost((p >= r / m).astype(int), r, m) for r in rs], style, color=col,
+             label=f"forecast, m={m:g}")
 always = np.array([cost(np.ones(len(yy), dtype=int), r, 1.0) for r in rs], float)
 always[always > 118] = np.nan
 ax1.plot(rs, always, "-.", color="0.55", label="always act, m=1")
