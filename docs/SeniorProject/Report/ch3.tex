@@ -1,0 +1,165 @@
+\chapter{Data Science and Experiments}
+\label{ch:ds}
+
+\section{Data sources}
+\label{sec:data}
+
+The study uses public shore-station records from three California stations --- Newport Beach Pier, Santa
+Monica and Stearns Wharf --- which contribute to the pooled thresholds. Seasonal thresholds are
+estimated per calendar month on a pooled segment: the first 75\% of Newport and Santa Monica with
+Stearns Wharf truncated at the frozen split, so no observation dated after the cut enters a label. The
+evaluated station is Newport Beach Pier: 3{,}887 observed days from 24 January 2013 to 11 August 2026,
+with fluorometer chlorophyll at four-minute resolution aggregated to daily values, daily satellite ocean
+colour, sea-surface temperature, turbidity and dissolved oxygen, plus station metadata.
+
+Missing days are retained as missing, never imputed into the holdout: 158 of 730 post-split calendar
+days (22\%) lack a usable observation, leaving 572 evaluated days.
+
+\section{Dataset construction}
+\label{sec:dataset}
+
+\begin{table}[H]
+\centering
+\caption{Dataset summary.}
+\label{tab:dataset}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Item & Value \\
+\midrule
+Evaluated days (holdout) & 572 \\
+Onset days & 77 (13.5\%) \\
+Bloom days & 32 \\
+Episodes & 11 (10 major $\geq35~\mu$g/L, 1 medium) \\
+Pre-split days available to the classifier & 3{,}225 \\
+Last training year (calibration) & 325 days, 37 positives \\
+Features & 22 \\
+Forecast horizon & 7 days \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The label is \emph{onset}, not bloom. A day counts as onset when it is a bloom day and no bloom day
+occurred in the preceding seven days. This makes the target the transition the operator needs, rather
+than a persistence signal that a trivial rule can reproduce.
+
+\section{Features}
+\label{sec:features}
+
+\begin{table}[H]
+\centering
+\caption{Feature groups (22 features in total).}
+\label{tab:features}
+\small
+\begin{tabular}{@{}p{3.4cm}p{10.4cm}@{}}
+\toprule
+Group & Content \\
+\midrule
+Chlorophyll state & Current value, margin over the seasonal threshold, log-ratio to the monthly median \\
+History & Lags at 1, 3, 7 and 14 days; 3-, 7- and 30-day rolling means; rolling standard deviation \\
+Trend & Seven-day slope and acceleration of the margin \\
+Season & Day-of-year sine and cosine, month indicator, days since the last bloom \\
+Thermal & Sea-surface temperature, its 7-day anomaly and its trend \\
+Water quality & Turbidity, dissolved oxygen, and their short lags \\
+Satellite & Ocean-colour chlorophyll aggregates over the intake box, and their gap flags \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All features are computed from information available at day $t$. The label window opens at $t+1$.
+
+\section{Model and training}
+\label{sec:training}
+
+The classifier is a gradient-boosted decision-tree ensemble (scikit-learn), with early stopping on a
+validation slice drawn from the pre-split period. Hyperparameters were fixed before the split. The
+choice of tree ensemble is deliberate: the data are tabular, moderately noisy, and the relationships
+are threshold-like (a bloom is a crossing, not a linear trend), which is the regime in which boosted
+trees are strong and neural sequence models are not obviously better at this sample size.
+
+Two safeguards protect the split. First, the percentile threshold used to define bloom days is fitted
+on pre-split data only. Second, the calibration map is fitted on the last training year using
+predictions from a model trained through August 2023, and applied unchanged; the final classifier is
+then refit on all 3{,}225 pre-split days.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\begin{table}[H]
+\centering
+\caption{Experiment matrix and outcome.}
+\label{tab:experiments}
+\small
+\begin{tabular}{@{}p{3.6cm}p{6.4cm}p{4.2cm}@{}}
+\toprule
+Experiment & Question & Outcome \\
+\midrule
+Holdout evaluation & Does the model beat chance at the operating point? & AUC 0.917; 77.0\% precision \\
+Ablation & Which feature groups carry the skill? & History-only 0.872; no-history 0.440 \\
+Baselines & Is the skill better than simple rules? & Logistic 0.805; trend 0.786 \\
+Persistence control & Is it just yesterday's water? & 0.698 \\
+Leakage audit & Do any features see the future? & 22/22 bit-identical \\
+Percentile sensitivity & Does the label definition drive the result? & Onset 16.3/13.5/4.9\% at P80/P90/P95 \\
+Nested refits & Does it survive year-on-year refitting? & 0.813 (0.749--0.887), 5/5 folds \\
+Calibration audit & Is the probability usable as a probability? & Brier 0.073 vs 0.114 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation}
+Removing the history features drops AUC from 0.917 to 0.440 and PR-AUC to 0.114: the model is not
+reading the seasonal cycle and calling it a forecast. Keeping only history gives 0.872/0.645, so the
+satellite and thermal groups add measurable skill on top of persistence. Removing seasonal features
+costs little (0.907/0.685), which is the expected shape: season is a prior, not the signal.
+
+\subsection{Sensitivity to the label definition}
+The 90th percentile is a choice, and the result is sensitive to it. At P80 the onset rate rises to
+16.3\% and AUC falls to 0.841; at P95 the rate collapses to 4.9\% and AUC is 0.898 with PR-AUC 0.332.
+The headline numbers are therefore conditional on the P90 definition, and the report says so rather
+than presenting one setting as inevitable.
+
+\subsection{Leakage audit}
+Every feature is recomputed with all observations after day $t$ blanked. All 22 features are
+bit-identical to their original values, so no feature depends on the future. This is a mechanical test,
+not an argument.
+
+\subsection{Calibration}
+The raw score is not a probability. Isotonic regression on the last training year produces a
+calibrated map whose Brier score is 0.073 against 0.114 for climatology. The map is applied unchanged
+to the holdout; its reliability curve is shown in Chapter~2, Figure~\ref{fig:eval}.
+
+\section{Software and reproducibility}
+\label{sec:repro}
+
+\begin{table}[H]
+\centering
+\caption{Experiment software.}
+\label{tab:software}
+\small
+\begin{tabular}{@{}p{4.4cm}p{9.4cm}@{}}
+\toprule
+Script & Purpose \\
+\midrule
+\texttt{train\_champion.py} & Feature construction, labels, training, holdout scoring \\
+\texttt{eval\_strict.py} & Operating point, confusion matrix, baselines \\
+\texttt{nested\_expanding.py} & Year-by-year expanding-window refits \\
+\texttt{calibrate\_audit.py} & Isotonic calibration and Brier comparison \\
+\texttt{pctl\_sensitivity.py} & P80/P90/P95 label sensitivity \\
+\texttt{cal\_sweep.py} & Cost sweep over alarm-to-miss ratios \\
+\texttt{make\_fig\_*.py} & Every figure in this report, regenerated from frozen data \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The station snapshot is stored with SHA256 checksums, and every figure and table in this report is
+regenerated from that snapshot by the scripts above. The environment is pinned; the random seeds for
+the bootstrap and the tree ensemble are fixed.
+
+\section{What the experiments do not show}
+\label{sec:notshow}
+
+They do not show Saudi or Gulf skill: the satellite-only replication in an Arabian Gulf box scored
+0.545 against 0.614 for persistence, which is a no-skill result and is reported as one. They do not
+measure a plant's costs: the cost pair is modelled. And they do not test the decision rule against an
+operator's actual choices, because no plant's decision log is available. Those three gaps define the
+pilot in Chapter~5.

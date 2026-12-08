@@ -1,0 +1,93 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+
+\graphicspath{{../figures/}{../Phase3/figures/}{../TermPaper/figures/}}
+
+\definecolor{accent}{HTML}{C96442}
+\definecolor{ink}{HTML}{1F1E1D}
+
+\title{\textbf{BloomShield}\\[0.4em]
+\large A Cost-Aware Bloom Alert Layer for Desalination Intakes\\[0.3em]
+\normalsize Senior Project Report}
+\author{Ahmad Balubaid \and Ahmad Hakim \and Mohammed Fouad \and Faisal Alkhalili\\[0.4em]
+\normalsize College of Engineering, Effat University, Jeddah, Saudi Arabia\\[0.2em]
+\normalsize Supervisor: Dr.\ Mohammad Nauman}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Harmful algal blooms (HABs) at seawater reverse-osmosis (SWRO) intakes are a recurring
+water-security problem on the Saudi Red Sea and Gulf coasts. In August 2021 a bloom at Shuqaiq
+suspended the plant's entire reverse-osmosis production, removed about 28\% of its daily output and
+forced a 30\% cut in pumping to the Asir and Jazan regions. Forecasts of bloom risk exist, but they
+deliver a probability, a class or a map; they do not answer the operator's question at 06:00 ---
+\emph{act now, or wait?} --- in the only unit that matters, money. This report presents BloomShield,
+an advisory decision layer that estimates the probability of chlorophyll-defined bloom onset over the
+next seven days from a shore-station record and free ocean data, and converts that probability into an
+act-or-wait recommendation through a cost--loss rule. The onset model is measured on a 572-day unseen
+holdout: ROC-AUC 0.917, 77.0\% precision at 61.0\% recall, all eleven bloom episodes flagged before
+onset with a median lead of five days, and nested year-by-year refits that beat never-acting in all
+five folds. The report documents the system analysis, business model and market study (Chapter~1), the
+literature and the model (Chapter~2), the data-science pipeline and experiments (Chapter~3), the
+software design (Chapter~4), and the prototype (Chapter~5). The system is advisory by construction: it
+has no write path to plant control.
+\end{abstract}
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+
+\input{ch1}
+\input{ch2}
+\input{ch3}
+\input{ch4}
+\input{ch5}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{alotaibi2022} G. F. Alotaibi, R. S. Alasmari, and A. N. Alzowaid, ``A review of harmful algal blooms (HABs) and their potential impacts on desalination facilities,'' \emph{Desalination and Water Treatment}, vol. 252, pp. 1--17, 2022, doi:10.5004/dwt.2022.28280.
+\bibitem{richlen2010} M. L. Richlen, S. L. Morton, E. A. Jamali, A. Rajan, and D. M. Anderson, ``The catastrophic 2008--2009 red tide in the Arabian Gulf region, with observations on the identification and phylogeny of the fish-killing dinoflagellate \emph{Cochlodinium polykrikoides},'' \emph{Harmful Algae}, vol. 9, no. 2, pp. 163--172, 2010.
+\bibitem{swcc2024} Saudi Water Conversion Corporation, ``Desalination rebuild and upgrades project: environmental and social action plan,'' Asian Infrastructure Investment Bank, Nov. 2024.
+\bibitem{adil2025} M. Adil \emph{et al.}, ``Short-term harmful algal bloom forecasting with satellite and in-situ observations,'' 2025.
+\bibitem{gnn2026} ``A graph neural network transformer for chlorophyll forecasting in the Persian Gulf,'' 2026.
+\bibitem{zahir2024} M. Zahir \emph{et al.}, ``Harmful algal bloom prediction: a review of methods and forecast horizons,'' 2024.
+\bibitem{iocguide} IOC/UNESCO and IDA, \emph{Harmful Algal Blooms (HABs) and Desalination: A Guide to Impacts, Monitoring and Management}, IOC Manuals and Guides No.~78, 2017.
+\bibitem{tabatabai2014} S. Tabatabai, ``Coagulation and ultrafiltration of algal organic matter,'' 2014.
+\bibitem{zhao2014} J. Zhao and H. Ghedira, ``Monitoring red tide with satellite imagery and numerical models: a case study in the Arabian Gulf,'' \emph{Marine Pollution Bulletin}, vol. 79, pp. 305--313, 2014.
+\bibitem{murphy1977} A. H. Murphy, ``The value of climatological, categorical and probabilistic forecasts in the cost--loss ratio situation,'' \emph{Monthly Weather Review}, vol. 105, pp. 803--816, 1977.
+\bibitem{zadrozny2002} B. Zadrozny and C. Elkan, ``Transforming classifier scores into accurate multiclass probability estimates,'' in \emph{Proc. ACM SIGKDD}, 2002, pp. 694--699.
+\bibitem{brier1950} G. W. Brier, ``Verification of forecasts expressed in terms of probability,'' \emph{Monthly Weather Review}, vol. 78, no. 1, pp. 1--3, 1950.
+\end{thebibliography}
+
+\appendix
+\chapter{Requirement catalogue}
+\noindent The full Software Requirements Specification (90 uniquely identified requirements, each with
+rationale, source and verification method) accompanies this report as a separate document. This
+appendix lists the requirement identifiers used in the traceability matrix of Section~4.4.
+
+\chapter{Reproducibility}
+\noindent Code, frozen data snapshots with SHA256 checksums, and the scripts that regenerate every
+figure and table are held in the project repository. The modelled cost pair and every SAR figure in
+this report are labelled as modelled; they are replaced by a plant's own records in the free
+retrospective described in Chapter~5.
+
+\end{document}

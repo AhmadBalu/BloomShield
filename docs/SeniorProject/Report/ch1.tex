@@ -1,0 +1,217 @@
+\chapter{Introduction and System Analysis}
+\label{ch:intro}
+
+\section{The problem}
+\label{sec:problem}
+
+Saudi Arabia produces about 15 million cubic metres of desalinated water a day, and the Saline Water
+Conversion Corporation alone operates thirty plants producing roughly 7.5 million cubic metres a
+day~\cite{swcc2024}. For a coastal plant, the intake is the single point through which every litre
+must pass, and it is also the point at which the sea can change faster than the plant can respond.
+Harmful algal blooms (HABs) are the clearest example. A bloom raises the organic load at the intake;
+pretreatment coagulant and filtration are overwhelmed; the plant either throttles production or loses
+the reverse-osmosis (RO) train altogether.
+
+The anchor case for this project is Shuqaiq, on the Red Sea coast, in August 2021. A bloom discoloured
+the water and killed fish at the intake. The entire RO production system was suspended, the plant's
+overall daily production fell by about 28\%, and pumping to the Asir and Jazan regions was cut by
+30\%~\cite{alotaibi2022}. The cause was not a membrane failure. It was pretreatment clogging and
+unacceptable RO feedwater quality (high silt density index) that threatened irreversible membrane
+fouling.
+
+Two facts about that event frame the entire project.
+
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{The forecast was not the missing piece.} Bloom forecasts exist, and several are free:
+        satellite products, national bulletins and the operators' own intake models. What did not
+        exist was a decision: at 06:00, with a bloom reported offshore and a plant to run, do we dose
+        now and spend the chemicals, or wait and risk the line? Operators answer that question from
+        experience and standing procedure, not from a computed trade-off.
+  \item \textbf{The loss is measured in production, not in fish.} The cost of a bloom is lost
+        production, extra cleaning, extra chemicals and accelerated membrane ageing. At the Water
+        Authority's own production cost of about SAR~1.7 per cubic metre, a Shuqaiq-scale plant
+        (450{,}000~m$^3$/day) produces about SAR~765{,}000 of water on an ordinary day. One badly timed
+        day is a large number, and it dwarfs the cost of the cheap action that might have avoided it.
+\end{enumerate}
+
+\section{Stakeholders and users}
+\label{sec:stakeholders}
+
+The system is built for the operations side of a plant, but it touches four groups:
+
+\begin{table}[H]
+\centering
+\caption{Stakeholders and what they need from the system.}
+\label{tab:stakeholders}
+\small
+\begin{tabular}{@{}p{3.2cm}p{4.6cm}p{6.4cm}@{}}
+\toprule
+Stakeholder & Role & What they need \\
+\midrule
+Plant operator / shift lead & Runs pretreatment and decides on dosing & A single recommendation with a stated confidence, not a dashboard to interpret \\
+Plant manager & Owns OPEX, chemicals and uptime & A number they can defend upward, and a record of why the decision was taken \\
+Operations and automation head & Owns data access and integration & Read-only ingestion, no write path to control, an auditable log \\
+Regulator and offtaker (SWA, SWPC) & Water security and performance oversight & Evidence that the response was proportionate and documented \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Objectives}
+\label{sec:objectives}
+
+The project has one product objective and four research objectives.
+
+\paragraph{Product objective.} Deliver an advisory layer that converts a bloom-risk probability into a
+cost-aware act-or-wait recommendation for a plant operator, without adding hardware to the treatment
+train and without any write path to plant control.
+
+\paragraph{Research objectives.}
+\begin{description}[leftmargin=1.6em,style=nextline]
+  \item[O1 --- Measured onset skill.] Build and measure a model that estimates the probability of
+        chlorophyll-defined bloom onset at a shore station over a seven-day horizon, on data the model
+        has never seen.
+  \item[O2 --- A decision, not a forecast.] Convert that probability into an expected-cost decision
+        using a cost--loss rule, and state the conditions under which the rule says \emph{wait}.
+  \item[O3 --- An evaluation that survives scrutiny.] Use a frozen temporal split, baselines cut at the
+        model's own alert rate, moving-block bootstrap intervals, and nested refits that recompute
+        thresholds inside every training window.
+  \item[O4 --- An honest failure ledger.] Report the directions that did not work, including a
+        satellite-only replication in the Arabian Gulf that did not beat persistence.
+\end{description}
+
+\section{System analysis}
+\label{sec:sysanalysis}
+
+\subsection{Boundary and context}
+BloomShield sits between the data the plant already has and the decision the plant must take. Its
+inputs are the station's intake record (chlorophyll, temperature, turbidity, dissolved oxygen), free
+satellite ocean colour and sea-surface temperature, and the plant's own operational history. Its output
+is a probability, a cost estimate and a recommendation: \emph{act}, \emph{wait}, or \emph{watch}. It
+does not open valves, change dosing set-points, or write to the control system. Every conflict between
+the recommendation and standing procedure is resolved in favour of the plant's procedure.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{architecture.png}
+\caption{System context: data sources, the advisory decision layer, and the human operator who remains
+the only actor able to change the plant.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Constraints}
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Advisory only.} No actuation, no write path, no automatic control. The recommendation is
+        consumed by a human.
+  \item \textbf{No new hardware required.} The layer runs on free public data plus the plant's own
+        records; sensors are an optional capital decision, not a dependency.
+  \item \textbf{Rare-event statistics.} Onset days are about 13.5\% of evaluated days, and episodes are
+        multi-day and dependent; point estimates without intervals would overstate certainty.
+  \item \textbf{Data governance.} Raw operational data does not leave the site; ingestion is aggregated
+        and read-only.
+\end{itemize}
+
+\section{Business model canvas}
+\label{sec:bmc}
+
+\begin{table}[H]
+\centering
+\caption{Business Model Canvas.}
+\label{tab:bmc}
+\small
+\begin{tabular}{@{}p{3.2cm}p{10.8cm}@{}}
+\toprule
+Block & Content \\
+\midrule
+Customer segments & Operators of large coastal SWRO plants that already receive a bloom forecast and own
+a pretreatment train: SWCC-operated plants, PPP special-purpose companies, and the regional operators. \\
+Value proposition & The forecast tells you a bloom is coming; BloomShield tells you whether to act, with
+the money attached, and leaves an audit trail for why. Software only; no hardware, no control path. \\
+Channels & Direct introduction through SWIC and the national water ecosystem; pretreatment EPCs and
+coagulant or membrane vendors as a channel to plants they already serve. \\
+Customer relationships & A free retrospective on the plant's own records, then a paid pilot with a
+named reference plant; support is analyst-led in the first season. \\
+Revenue streams & Subscription priced by capacity (USD~3{,}000--10{,}000 per plant per month), an
+optional integration fee, a success fee per validated catch, and a fleet licence. \\
+Key resources & The measured onset model; the calibrated cost pair and bloom history accumulated per
+plant; the four-person team and the supervisor network. \\
+Key activities & Model operation and recalibration; retrospective audits; read-only integration;
+post-event reporting. \\
+Key partners & SWIC and the national water ecosystem, PPP operators, EPCs, chemical and membrane
+suppliers, Copernicus and CMEMS as free data providers. \\
+Cost structure & Cloud compute, analyst time for audits, and model maintenance. Gross margin on the
+software is 85--90\%; data is free at the point of use. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{biz_canvas_source.png}
+\caption{The canvas in its working form, used during the discovery interviews.}
+\label{fig:canvas}
+\end{figure}
+
+\section{Market study}
+\label{sec:market}
+
+\paragraph{The buyer.} The economic buyer is the operator of a large coastal SWRO plant, not the
+regulator and not the national utility's capital-project arm. That distinction matters: the operator
+carries the uptime and OPEX consequences of a bloom, and the operator is the only party able to change
+the pretreatment response.
+
+\paragraph{The size of the reachable market.} Saudi Arabia's installed desalination capacity is about
+15 million cubic metres a day, and SWCC alone operates thirty plants at about 7.5 million cubic metres
+a day~\cite{swcc2024}. At an annual contract value of USD~120{,}000 --- the top of the capacity-priced
+tier --- the SWCC fleet alone represents about USD~3.6~million of annual recurring revenue if every
+plant subscribed, before the private PPP fleet is counted. The project deliberately does not quote a
+global total addressable market: no sourced census of large SWRO plants worldwide is held, and an
+invented number would not survive a judge's question.
+
+\paragraph{Competition.} Three groups occupy adjacent ground. Forecast providers sell probability and
+maps, not decisions. Operators' own intake models predict that a bloom is coming, 24--72 hours ahead,
+but do not price the response. Plant historians and SCADA vendors show trends and raise alarms, but
+carry no bloom-exposure model and no cost model. BloomShield is designed to sit downstream of all three:
+it consumes their forecast and prices the decision.
+
+\paragraph{Why a plant pays.} At SAR~1.7 per cubic metre, one avoided production day at a
+Shuqaiq-scale plant is about SAR~765{,}000, or roughly twenty months of a USD~10{,}000 monthly
+subscription. At a 100{,}000~m$^3$/day plant the same day is about SAR~170{,}000, still more than a
+year of the corresponding tier. The asymmetry between the cost of a false alarm (a wasted coagulant
+top-up, modelled at about SAR~25{,}000) and a missed day is the commercial argument, and it is also the
+decision rule.
+
+\section{SDG and Vision 2030 alignment}
+\label{sec:sdg}
+
+\begin{table}[H]
+\centering
+\caption{Alignment with the Sustainable Development Goals and Saudi Vision 2030.}
+\label{tab:sdg}
+\small
+\begin{tabular}{@{}p{2.6cm}p{11.6cm}@{}}
+\toprule
+Goal & Contribution \\
+\midrule
+SDG 6 (Clean water) & Protecting production at plants that supply drinking water to entire regions; the
+Shuqaiq event cut supply to Asir and Jazan by 30\%. \\
+SDG 9 (Industry and innovation) & A software layer that raises the resilience of critical water
+infrastructure without new hardware. \\
+SDG 13 (Climate action) & Bloom seasons are intensifying with sea-surface warming; the layer converts
+seasonal risk into a documented, proportionate response. \\
+SDG 14 (Life below water) & Supports a non-lytic response strategy: the worst environmental move during
+a bloom is to kill the cells and release dissolved organic matter. \\
+Vision 2030 & Water security is a pillar of the national strategy; the project is a Saudi-built,
+software-first contribution to it, aligned with the national innovation and local-content agenda. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope and structure of this report}
+\label{sec:scope}
+
+The report covers the analysis, the model, the design and the prototype. Chapter~2 reviews the
+literature and presents the model and its evaluation, condensed from the accompanying IEEE conference
+paper. Chapter~3 documents the data-science pipeline and the experiments behind every number.
+Chapter~4 presents the software design: personas, user stories, requirements, use cases, traceability,
+and the structural and behavioural models. Chapter~5 presents the prototype and the project lifecycle.
+The full requirement catalogue is a separate document and is summarised in the appendix.

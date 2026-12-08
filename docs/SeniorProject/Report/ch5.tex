@@ -1,0 +1,131 @@
+\chapter{Prototype}
+\label{ch:prototype}
+
+\section{What is built}
+\label{sec:built}
+
+The prototype is a working web application with three surfaces and one model service:
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Intake view} --- the current state of the station, the seven-day risk and the
+        recommendation, on one screen, readable on a tablet in a control room.
+  \item \textbf{Plant view} --- the treatment train, the recommended response and the modelled cost of
+        acting versus waiting.
+  \item \textbf{Map view} --- the regional bloom picture, with the station's position and the satellite
+        signal that drives the risk.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{ui_overview.png}
+\caption{The intake view: risk, recommendation and drivers on one screen.}
+\label{fig:ui1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{ui_plant.png}
+\caption{The plant view: the recommended response, its cost and the operator acknowledgement.}
+\label{fig:ui2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{ui_map.png}
+\caption{The map view: regional bloom context around the intake.}
+\label{fig:ui3}
+\end{figure}
+
+\section{Technology}
+\label{sec:tech}
+
+The client is a Next.js 15 application (App Router, TypeScript) styled from a single design-token
+stylesheet, so the three surfaces share typography and colour rather than diverging. The model service
+is Python: the trained ensemble, the calibration map and the cost rule are served together so that a
+recommendation is produced by one versioned artefact. Data are served from frozen JSON snapshots in the
+demo build and from the validated store in the pilot build. There is no write endpoint to any plant
+system, by design and by test.
+
+\section{End-to-end experience}
+\label{sec:e2e}
+
+The user journey the prototype demonstrates is deliberately short:
+
+\begin{enumerate}[leftmargin=1.4em]
+  \item The operator opens the intake view at the start of the shift. The header states the station,
+        the time of the last observation and the data-quality status.
+  \item The risk card shows the seven-day onset probability and the decision threshold, with the three
+        drivers that moved the score.
+  \item The recommendation card states \emph{act} or \emph{wait}, the modelled cost of the recommended
+        action and the modelled cost of the alternative.
+  \item The operator acknowledges, overrides with a reason, or defers. Every path writes an audit entry
+        containing the machine recommendation and the human decision.
+  \item At the end of the season, the retrospective view replays the episodes and totals the modelled
+        cost of the decisions taken.
+\end{enumerate}
+
+\section{Project lifecycle}
+\label{sec:lifecycle}
+
+\begin{table}[H]
+\centering
+\caption{Project lifecycle and artefacts.}
+\label{tab:lifecycle}
+\small
+\begin{tabular}{@{}p{2.8cm}p{5.2cm}p{5.2cm}@{}}
+\toprule
+Stage & Activity & Artefact \\
+\midrule
+Analysis & Problem framing, stakeholders, market, SDGs & Chapter~1; business canvas \\
+Requirements & 90 requirements, personas, user stories, use cases & SRS; Chapter~4 \\
+Modelling & Dataset, features, training, evaluation & Chapter~3; model card \\
+Design & Context, architecture, class, ER, state, DFD & Chapter~4 \\
+Implementation & Web client, model service, frozen demo data & This chapter; repository \\
+Verification & Holdout, ablation, leakage audit, nested refits & Chapter~2; test scripts \\
+Demonstration & Scripted end-to-end walkthrough, recorded & Demo video \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Repository and build}
+The repository contains the report sources, the paper sources, the model code with its frozen data
+snapshot, and the web client. The model is rebuilt with its scripts and pinned environment; the client
+builds with the standard Next.js toolchain. Every figure in this report is generated from the snapshot,
+not hand-drawn, so a reviewer can regenerate the evidence.
+
+\subsection{Demonstration}
+The demonstration runs the full path on the frozen snapshot: morning ingestion, scoring, calibration,
+the cost rule, the displayed recommendation, an operator override, and the resulting audit entry. A
+recorded walkthrough accompanies the submission; the live demo uses the same code path with the
+snapshot swapped for the pilot store.
+
+\section{Testing}
+\label{sec:testing}
+
+\begin{table}[H]
+\centering
+\caption{Verification performed on the prototype.}
+\label{tab:testing}
+\small
+\begin{tabular}{@{}p{4.4cm}p{9.4cm}@{}}
+\toprule
+Test & Result \\
+\midrule
+Holdout evaluation & AUC 0.917; 77.0\% precision at 61.0\% recall \\
+Leakage audit & 22/22 features bit-identical under post-$t$ blanking \\
+Nested refits & 0.813 (0.749--0.887); beats never-acting 5/5 \\
+No-write-path test & No endpoint exposes a write to a plant system \\
+Override audit test & Override without a reason is rejected \\
+Degraded-data test & Missing satellite day yields a reduced-confidence recommendation, not a blind alert \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Known limitations and next steps}
+\label{sec:next}
+
+The prototype is measured on a California station and has no Saudi validation. The cost pair is
+modelled. The next step is the free retrospective: twelve to twenty-four months of a plant's records
+under NDA, from which the plant's own hit and false-alarm costs are measured and the threshold is
+recalibrated. That step converts every modelled figure in this report into a measured one, and it is the
+first thing the pilot buys.

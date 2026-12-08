@@ -1,0 +1,169 @@
+\chapter{Literature Review, Model and Evaluation}
+\label{ch:model}
+
+\section{Literature review}
+\label{sec:lit}
+
+\subsection{Bloom forecasting}
+Bloom prediction has moved from seasonal climatology to learned models. Recent work reports
+skill at horizons of days to weeks using satellite chlorophyll, sea-surface temperature, wind and
+nutrients. A 2025 study reports F1 of 89.5\% at a one-day horizon falling to 78.9\% at fourteen
+days~\cite{adil2025}; a graph-neural-network transformer trained in the Persian Gulf reaches
+$R^2=0.906$ on Gulf of Mexico chlorophyll, and a causality-guided ablation retains $R^2=0.882$ with
+25\% less computation~\cite{gnn2026}. National programmes already issue advisory forecasts, and a 2024
+review concludes that skill degrades as the horizon lengthens~\cite{zahir2024}. Two consequences follow
+for this project. First, a seven-day horizon is defensible but must be evaluated with intervals, not
+point estimates. Second, the forecast is a commodity input: the contribution cannot be the prediction
+alone.
+
+\subsection{Blooms at desalination intakes}
+The desalination literature is unambiguous that the damage is done at pretreatment. The IOC/UNESCO
+guide for HABs and desalination reports that dissolved-air flotation removes more than 75\% of HAB
+cells, while dissolved and colloidal organic matter passes conventional trains; coagulation ahead of
+ultrafiltration improves removal only partially~\cite{iocguide,tabatabai2014}. The Shuqaiq event is the
+regional anchor: RO production suspended, about 28\% of daily production lost, and a 30\% cut in
+pumping to two regions, caused by pretreatment clogging rather than membrane failure~\cite{alotaibi2022}.
+The 2008--2009 Arabian Gulf red tide showed the same mechanism at regional scale~\cite{richlen2010}.
+The operational conclusion is that the response window is before the cells reach the membranes, and
+that killing the bloom is often the wrong move because lysis releases the organic matter that fouls
+the train.
+
+\subsection{The decision layer}
+The economics of acting under uncertainty is classical. The cost--loss ratio, formalised for weather
+forecasting by Murphy, gives a threshold probability above which a protective action is worth
+taking~\cite{murphy1977}. Calibration matters because the threshold is applied to a probability, not a
+score: isotonic regression maps scores to accurate probabilities~\cite{zadrozny2002}, and the Brier
+score measures the result~\cite{brier1950}. What the bloom literature does not provide is this
+translation at a desalination intake: a per-action threshold computed from the plant's own costs, with
+the false-alarm cost as a first-class term.
+
+\subsection{The gap}
+Three things are missing from the literature and from practice. (i) A measured onset model at a
+shore-station intake with an honest temporal split and intervals. (ii) A conversion of that probability
+into an act-or-wait decision priced against a plant's costs. (iii) An evaluation that survives the
+obvious objections: baseline fairness, threshold contamination, and multi-day dependence. This project
+addresses all three, and reports what did not work.
+
+\section{System model}
+\label{sec:model}
+
+\subsection{Inputs and target}
+The model consumes a daily record from a shore station and free satellite data. The target is
+\emph{onset}: a day inside a bloom episode that is not preceded by another bloom day within the label
+window. Episodes are defined on chlorophyll: a bloom day exceeds the pooled 90th percentile of the
+station's chlorophyll climatology, and consecutive bloom days form an episode. The label horizon is
+seven days, matching the forecast the operator receives.
+
+\subsection{Features}
+Twenty-two features are computed at day $t$ and use only information available at $t$: the current
+chlorophyll margin over the seasonal threshold, short and medium lags, rolling means and variability,
+seasonal position, sea-surface temperature and its anomaly, turbidity, dissolved oxygen, and satellite
+ocean-colour aggregates. Every feature is computed before the label window opens, and a leakage audit
+blanks all observations after $t$ and verifies that every feature is bit-identical.
+
+\subsection{Classifier and decision rule}
+The classifier is a gradient-boosted tree ensemble over the twenty-two features, with early stopping
+on a validation slice. Its output is a score; the decision layer applies the cost--loss rule
+\begin{equation}
+p^\ast=\frac{C_{\mathrm{fa}}}{C_{\mathrm{fa}}+(C_{\mathrm{hit}}-C_{\mathrm{mit}})},
+\qquad R=\frac{C_{\mathrm{hit}}-C_{\mathrm{mit}}}{C_{\mathrm{fa}}},
+\label{eq:costloss}
+\end{equation}
+where $C_{\mathrm{hit}}$ is the cost of a missed event, $C_{\mathrm{mit}}$ the cost of a mitigated one,
+and $C_{\mathrm{fa}}$ the cost of a false alarm. With the modelled defaults used here ---
+$C_{\mathrm{hit}}-C_{\mathrm{mit}}=$~SAR~250{,}000 and $C_{\mathrm{fa}}=$~SAR~25{,}000, so $R=10$ ---
+the rule acts above $p^\ast\approx9.1\%$. The rule is a ratio: equal proportional errors in both costs
+cancel, but the default pair is modelled, not measured, and the threshold moves to 28.6\% at $R=2.5$.
+
+\section{Evaluation protocol}
+\label{sec:protocol}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_protocol.pdf}
+\caption{The frozen split. The classifier is fitted on days before the cut; the cost rule and the
+thresholds are fixed before the holdout is touched.}
+\label{fig:protocol}
+\end{figure}
+
+The protocol is fixed before the holdout is evaluated.
+
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Frozen temporal split.} All model fitting, feature selection and threshold choice happen
+        before the split date; the holdout is the final 572 evaluated days.
+  \item \textbf{Baselines at the model's own alert rate.} A logistic regression and a rising-trend rule
+        are cut at the champion's 10.7\% alert rate, so no baseline is disadvantaged by a different
+        operating point.
+  \item \textbf{Intervals that respect dependence.} A 30-day moving-block bootstrap (2{,}000 replicates)
+        gives the confidence interval for AUC; days inside an episode are not independent.
+  \item \textbf{Nested origins.} Expanding-window refits recompute the percentile threshold inside each
+        training window, so no fold sees a threshold fitted on its own future.
+  \item \textbf{Buy-and-hold control.} Every cost claim is compared with never-acting and always-acting,
+        not with zero.
+\end{enumerate}
+
+\section{Results}
+\label{sec:results}
+
+\begin{table}[H]
+\centering
+\caption{Holdout performance at the operating point (572 days, 77 onset days).}
+\label{tab:perf}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & AUC & PR-AUC & Precision & Recall & Alerts & TP / FP \\
+\midrule
+Champion (22 features) & 0.917 & 0.716 & 77.0\% & 61.0\% & 61 & 47 / 14 \\
+Persistence (yesterday's margin) & 0.698 & 0.199 & --- & --- & --- & --- \\
+Logistic regression & 0.805 & 0.310 & --- & --- & 61 & --- \\
+Rising-trend rule & 0.786 & 0.295 & --- & --- & 61 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The champion reaches ROC-AUC 0.917 (bootstrap 95\% CI 0.854--0.969), PR-AUC 0.716, and 77.0\%
+precision at 61.0\% recall at the 0.09 cut. It flags all eleven bloom episodes before onset, with a
+median lead of five days (range 3--7). The baselines, cut at the same 61-alert budget, catch eight
+(logistic) and nine (rising trend) of the eleven episodes. Persistence --- the strongest trivial
+baseline --- is far weaker, which is the point: the model is not simply reporting yesterday's water.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_eval.pdf}
+\caption{Left: holdout cost as a function of the alarm-to-miss cost ratio; the calibrated rule stays
+below never-acting across the plausible range. Right: reliability of the calibrated probability.}
+\label{fig:eval}
+\end{figure}
+
+\subsection{Cost and calibration}
+Applied to the holdout, the calibrated rule at $m=1$ raises 133 alerts at 46.6\% precision and 80.5\%
+recall, for a modelled cost of 27.0 against 77.0 for never-acting. At the half-mitigation setting
+($m=0.5$, $p^\ast=0.18$) it raises 93 alerts and costs 57.4, a 25.5\% saving; at $m=0.8$ the cost is
+40.6, a 47\% saving. Calibration itself is honest about its own error: the isotonic map is fitted on the
+last training year (325 days, 37 positives) using predictions from a model fitted only through August
+2023, and applied unchanged to the holdout. Brier falls from 0.114 (climatology) to 0.073.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_diag.pdf}
+\caption{Diagnostics: the top feature by gain is the chlorophyll margin; the confusion matrix at the
+0.09 cut is TP~47, FN~30, FP~14, TN~481.}
+\label{fig:diag}
+\end{figure}
+
+\subsection{Year-by-year refits}
+Expanding-window refits give AUC 0.813 (95\% CI 0.749--0.887). In every one of the five folds the
+model beats never-acting, with modelled savings between 6.5\% and 18.4\% (mean 11.5\%). The refits are
+the most conservative number in the report because each fold recomputes its threshold from its own
+training window.
+
+\section{Limitations}
+\label{sec:limit}
+
+The model is measured at one California shore station. Nothing here is validated on Saudi water: the
+satellite-only replication in an Arabian Gulf box returned no skill (AUC 0.545 against 0.614 for
+persistence). The cost pair is modelled, not measured. Episodes are multi-day and the bootstrap treats
+days as exchangeable within blocks, so episode-level uncertainty is understated. These are stated
+plainly because the free retrospective in Chapter~5 exists to replace every modelled figure with a
+plant's own records.

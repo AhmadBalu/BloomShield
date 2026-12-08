@@ -1,0 +1,396 @@
+\chapter{Software Design}
+\label{ch:design}
+
+\section{Personas}
+\label{sec:personas}
+
+\begin{table}[H]
+\centering
+\caption{Primary personas.}
+\label{tab:personas}
+\small
+\begin{tabular}{@{}p{2.6cm}p{2.4cm}p{4.4cm}p{4.4cm}@{}}
+\toprule
+Persona & Role & Goals & Frustrations \\
+\midrule
+Fahad, 41 & Shift lead, 12 years at the plant & Keep the train online through the season; dose enough, not too much & A forecast that says ``high risk'' with no instruction; being blamed after the fact \\
+Noura, 36 & Plant performance engineer & Defend OPEX decisions with numbers; reduce chemical spend & Reconstructing last season's decisions from memory and spreadsheets \\
+Dr.\ Saleh, 52 & Operations director & Uptime, compliance, no surprises for the board & Vendor dashboards that do not answer ``what would this have saved us'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{User stories}
+\label{sec:us}
+
+\begin{table}[H]
+\centering
+\caption{User stories and their priority.}
+\label{tab:us}
+\small
+\begin{tabular}{@{}p{1.4cm}p{9.4cm}p{1.6cm}@{}}
+\toprule
+ID & Story & Priority \\
+\midrule
+US-01 & As a shift lead, I want a single act-or-wait recommendation with a probability, so that I can decide in under a minute. & Must \\
+US-02 & As a shift lead, I want to see why the system recommends acting, so that I can defend the decision to my manager. & Must \\
+US-03 & As a shift lead, I want the recommendation to respect plant SOP when they conflict, so that the system never overrides safety. & Must \\
+US-04 & As a performance engineer, I want the modelled cost of the recommendation, so that I can compare it with the chemical budget. & Should \\
+US-05 & As a performance engineer, I want a retrospective of last season's episodes, so that I can price our own blooms. & Should \\
+US-06 & As an operator, I want to record my override and its reason, so that the log shows the human decision. & Must \\
+US-07 & As an operations director, I want an audit trail per event, so that I can answer the regulator. & Must \\
+US-08 & As a data owner, I want read-only ingestion, so that no command can reach the plant. & Must \\
+US-09 & As a user, I want the system to say when data are stale or missing, so that I do not trust a blind alert. & Must \\
+US-10 & As a plant manager, I want a monthly savings report, so that renewal is justified with evidence. & Could \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Requirements}
+\label{sec:reqs}
+
+The full catalogue contains 90 requirements in the Software Requirements Specification. The functional
+requirements that drive the design are summarised here; identifiers match the SRS.
+
+\begin{table}[H]
+\centering
+\caption{Functional requirements (summary).}
+\label{tab:fr}
+\small
+\begin{tabular}{@{}p{1.3cm}p{10.9cm}@{}}
+\toprule
+ID & Requirement \\
+\midrule
+FR-01 & Ingest daily station records (chlorophyll, SST, turbidity, DO) from a read-only source. \\
+FR-02 & Ingest satellite ocean-colour and SST aggregates for the intake box. \\
+FR-03 & Validate ranges, flag missing days, and never impute a holdout value. \\
+FR-04 & Compute the 22 features for a given day from data available up to that day. \\
+FR-05 & Score the probability of onset over the next seven days. \\
+FR-06 & Map the score to a calibrated probability with the fitted isotonic map. \\
+FR-07 & Apply the cost--loss rule with the configured cost pair and mitigation level. \\
+FR-08 & Produce an act / wait / watch recommendation with probability and modelled cost. \\
+FR-09 & Display the three drivers with the largest contribution to the score. \\
+FR-10 & Require an explicit operator acknowledgement before an action is recorded. \\
+FR-11 & Allow an override with a mandatory reason and store it in the audit log. \\
+FR-12 & Defer to plant SOP whenever the recommendation conflicts with it. \\
+FR-13 & Emit a data-quality banner when a required input is stale by more than 24 hours. \\
+FR-14 & Suppress recommendations when data quality is insufficient, and say why. \\
+FR-15 & Log every prediction, recommendation, acknowledgement and override with a timestamp. \\
+FR-16 & Generate a retrospective report for a chosen season from stored records. \\
+FR-17 & Export the audit trail for a selected event as a signed document. \\
+FR-18 & Enforce read-only access: no endpoint may write to a plant control system. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Non-functional requirements.}
+\label{tab:nfr}
+\small
+\begin{tabular}{@{}p{1.3cm}p{8.8cm}p{1.9cm}@{}}
+\toprule
+ID & Requirement & Target \\
+\midrule
+NFR-01 & Recommendation latency from data availability & < 30 s \\
+NFR-02 & Availability during the bloom season & 99.5\% \\
+NFR-03 & No unencrypted operational data at rest; TLS 1.2+ in transit & Mandatory \\
+NFR-04 & Role-based access: operator, engineer, auditor & Mandatory \\
+NFR-05 & Full audit log retention & 5 years \\
+NFR-06 & Usable on a tablet in a control room, one screen, no scrolling for the decision & Mandatory \\
+NFR-07 & Model and calibration versioned with every recommendation & Mandatory \\
+NFR-08 & Graceful degradation: a missing satellite day does not stop the station signal & Mandatory \\
+NFR-09 & Recalibration without downtime & Quarterly \\
+NFR-10 & Explainability: top-three drivers shown for every recommendation & Mandatory \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Use cases and traceability}
+\label{sec:usecases}
+
+\begin{table}[H]
+\centering
+\caption{Use-case titles.}
+\label{tab:uc}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+ID & Use case \\
+\midrule
+UC-01 & Register a station and its intake configuration \\
+UC-02 & Ingest the daily station record \\
+UC-03 & Validate data and handle gaps \\
+UC-04 & Compute daily features \\
+UC-05 & Score onset risk \\
+UC-06 & Calibrate the probability \\
+UC-07 & Apply the cost rule \\
+UC-08 & Issue an act-or-wait recommendation \\
+UC-09 & Record an operator override \\
+UC-10 & Write the audit entry \\
+UC-11 & Produce a seasonal retrospective \\
+UC-12 & Degrade safely on missing data \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Traceability matrix: functional requirements (rows) against use cases (columns).}
+\label{tab:trace}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule
+ & UC01 & UC02 & UC03 & UC04 & UC05 & UC06 & UC07 & UC08 & UC09 & UC10 & UC11 & UC12 \\
+\midrule
+FR-01 & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  &  \\
+FR-02 & $\bullet$ & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  &  &  \\
+FR-03 &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  & $\bullet$ \\
+FR-04 &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  &  \\
+FR-05 &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  &  \\
+FR-06 &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  &  \\
+FR-07 &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  &  \\
+FR-08 &  &  &  &  &  &  &  & $\bullet$ &  & $\bullet$ &  &  \\
+FR-09 &  &  &  &  & $\bullet$ &  &  & $\bullet$ &  &  &  &  \\
+FR-10 &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ & $\bullet$ &  &  \\
+FR-11 &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  \\
+FR-12 &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  &  \\
+FR-13 &  &  & $\bullet$ &  &  &  &  &  &  &  &  & $\bullet$ \\
+FR-14 &  &  & $\bullet$ &  &  &  &  & $\bullet$ &  &  &  & $\bullet$ \\
+FR-15 &  & $\bullet$ &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  &  \\
+FR-16 &  &  &  &  &  &  &  &  &  &  & $\bullet$ &  \\
+FR-17 &  &  &  &  &  &  &  &  &  & $\bullet$ & $\bullet$ &  \\
+FR-18 & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Structural design}
+\label{sec:structural}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{fig1_context.png}
+\caption{Context diagram: external entities, the advisory boundary, and the absence of any control
+path.}
+\label{fig:context}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  uc/.style={draw, ellipse, minimum width=3.3cm, minimum height=0.82cm, align=center, inner sep=1pt}]
+\draw[rounded corners] (0.2,-0.2) rectangle (10.6,-6.4);
+\node[font=\footnotesize\bfseries] at (5.4,-0.45) {BloomShield};
+\node[uc] (u1) at (1.9,-1.4) {UC-01 register\\station};
+\node[uc] (u2) at (1.9,-2.5) {UC-02 ingest\\record};
+\node[uc] (u3) at (1.9,-3.6) {UC-03 validate,\\handle gaps};
+\node[uc] (u4) at (1.9,-4.7) {UC-04 compute\\features};
+\node[uc] (u5) at (5.45,-1.4) {UC-05 score\\onset risk};
+\node[uc] (u6) at (5.45,-2.5) {UC-06 calibrate\\probability};
+\node[uc] (u7) at (5.45,-3.6) {UC-07 apply\\cost rule};
+\node[uc] (u8) at (5.45,-4.7) {UC-08 issue\\decision};
+\node[uc] (u9) at (9.0,-1.4) {UC-09 record\\override};
+\node[uc] (u10) at (9.0,-2.5) {UC-10 write\\audit entry};
+\node[uc] (u11) at (9.0,-3.6) {UC-11 seasonal\\report};
+\node[uc] (u12) at (9.0,-4.7) {UC-12 degrade\\safely};
+\node[draw, circle, minimum size=0.55cm] (op) at (-1.0,-3.2) {};
+\draw (-1.0,-2.93) -- (-1.0,-3.12);
+\draw (-1.2,-3.35) -- (-1.0,-3.12) -- (-0.8,-3.35);
+\draw (-1.2,-3.72) -- (-1.0,-3.12) -- (-0.8,-3.72);
+\node[align=center] at (-1.0,-4.05) {Operator};
+\node[draw, rectangle, minimum width=1.1cm, minimum height=0.55cm, align=center] (ds) at (11.8,-3.2) {Data source};
+\draw (0.2,-3.2) -- (op.east);
+\draw (ds.west) -- (10.6,-3.2);
+\end{tikzpicture}
+\caption{Use-case model. The twelve use cases are the ones listed in Table~\ref{tab:uc}; the operator
+is the only actor able to change the plant, and the system has no path by which it could.}
+\label{fig:ucmodel}
+\end{figure}
+
+\subsection{Architecture}
+The system is a three-tier application. The ingestion tier pulls station and satellite data read-only
+and writes to a validated store. The modelling tier computes features, scores the calibrated model and
+applies the cost rule. The presentation tier is a web client that shows the recommendation, its drivers
+and its cost, and records acknowledgements. The tiers communicate over a private network; the
+presentation tier holds no credentials for any plant system because no such credentials exist.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{architecture.png}
+\caption{Deployment architecture. The advisory boundary is enforced by architecture, not by policy.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Class model}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\scriptsize, every node/.style={draw, rounded corners, align=left, inner sep=3pt}]
+\node (station) at (0,0) {Station\\ \rule{2.6cm}{0.2pt}\\ id, name, lat, lon, intake};
+\node (obs) at (4.8,0) {Observation\\ \rule{2.6cm}{0.2pt}\\ date, chl, sst, turb, do};
+\node (fv) at (9.6,0) {FeatureVector\\ \rule{2.6cm}{0.2pt}\\ date, 22 values};
+\node (model) at (9.6,-2.3) {RiskModel\\ \rule{2.6cm}{0.2pt}\\ version, predict()};
+\node (cal) at (9.6,-4.6) {CalibrationMap\\ \rule{2.6cm}{0.2pt}\\ version, transform()};
+\node (rule) at (4.8,-2.3) {CostRule\\ \rule{2.6cm}{0.2pt}\\ cHit, cMit, cFa, threshold()};
+\node (rec) at (4.8,-4.6) {Recommendation\\ \rule{2.6cm}{0.2pt}\\ action, p, cost};
+\node (op) at (0,-2.3) {Operator\\ \rule{2.6cm}{0.2pt}\\ id, role};
+\node (log) at (0,-4.6) {AuditEntry\\ \rule{2.6cm}{0.2pt}\\ time, actor, decision};
+\draw[-{Latex}] (station) -- (obs);
+\draw[-{Latex}] (obs) -- (fv);
+\draw[-{Latex}] (fv) -- (model);
+\draw[-{Latex}] (model) -- (cal);
+\draw[-{Latex}] (cal) -- (rule);
+\draw[-{Latex}] (rule) -- (rec);
+\draw[-{Latex}] (op) -- (rec);
+\draw[-{Latex}] (rec) -- (log);
+\draw[-{Latex}] (op) -- (log);
+\end{tikzpicture}
+\caption{Class model of the decision path.}
+\label{fig:class}
+\end{figure}
+
+\subsection{Entity--relationship model}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\scriptsize, every node/.style={draw, align=left, inner sep=3pt}]
+\node (plant) at (0,0) {PLANT\\ PK plant\_id\\ name, capacity};
+\node (station) at (4.6,0) {STATION\\ PK station\_id\\ FK plant\_id};
+\node (obs) at (9.2,0) {OBSERVATION\\ PK obs\_id\\ FK station\_id\\ date, chl, sst};
+\node (feat) at (9.2,-2.4) {FEATURE\_DAY\\ PK feature\_id\\ FK station\_id\\ date, values};
+\node (pred) at (4.6,-2.4) {PREDICTION\\ PK pred\_id\\ FK station\_id\\ date, p\_raw, p\_cal};
+\node (rec) at (0,-2.4) {RECOMMENDATION\\ PK rec\_id\\ FK pred\_id\\ action, cost};
+\node (op) at (0,-4.8) {OPERATOR\\ PK operator\_id\\ name, role};
+\node (audit) at (4.6,-4.8) {AUDIT\_ENTRY\\ PK entry\_id\\ FK rec\_id, operator\_id};
+\draw[-{Latex}] (plant) -- (station);
+\draw[-{Latex}] (station) -- (obs);
+\draw[-{Latex}] (obs) -- (feat);
+\draw[-{Latex}] (feat) -- (pred);
+\draw[-{Latex}] (pred) -- (rec);
+\draw[-{Latex}] (rec) -- (audit);
+\draw[-{Latex}] (op) -- (audit);
+\end{tikzpicture}
+\caption{Entity--relationship model.}
+\label{fig:er}
+\end{figure}
+
+\subsection{State model}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  st/.style={draw, rounded corners, minimum width=2.7cm, minimum height=0.75cm, align=center},
+  ar/.style={-{Latex}}]
+\node[st] (idle) at (0,0) {Idle};
+\node[st] (ing)  at (4.2,0) {Ingesting};
+\node[st] (ass)  at (8.4,0) {Assessing};
+\node[st] (rec)  at (8.4,-1.9) {Recommendation\\issued};
+\node[st] (ack)  at (4.2,-1.9) {Acknowledged};
+\node[st] (log)  at (0,-1.9) {Logged};
+\node[st] (deg)  at (4.2,-3.8) {Degraded};
+\draw[ar] (idle) -- node[above]{06:00} (ing);
+\draw[ar] (ing) -- node[above]{valid} (ass);
+\draw[ar] (ing.east) -- (6.4,0) -- (6.4,-3.8) -- node[below,pos=0.5]{stale} (deg.east);
+\draw[ar] (ass) -- (rec);
+\draw[ar] (rec) -- node[above]{operator} (ack);
+\draw[ar] (ack) -- node[above]{confirm} (log);
+\draw[ar] (log.north) -- node[left]{next day} (idle.south);
+\draw[ar] (deg.west) -| node[pos=0.25,below]{recover} (idle.south);
+\end{tikzpicture}
+\caption{State model of the daily decision cycle.}
+\label{fig:state}
+\end{figure}
+
+\section{Behavioural design}
+\label{sec:behaviour}
+
+\subsection{Use-case description: UC-08, issue a recommendation}
+
+\begin{table}[H]
+\centering
+\caption{UC-08 --- Issue an act-or-wait recommendation.}
+\label{tab:uc08}
+\small
+\begin{tabular}{@{}p{2.6cm}p{10.4cm}@{}}
+\toprule
+Field & Content \\
+\midrule
+Actors & Operator (primary), data source (supporting) \\
+Precondition & A validated feature vector exists for the current day; model and calibration versions are available \\
+Trigger & Scheduled morning run, or an operator refresh \\
+Main flow & 1. Score the model. 2. Calibrate the score. 3. Apply the cost rule. 4. Assemble the recommendation with probability, modelled cost and top-three drivers. 5. Display on one screen. 6. Await acknowledgement. \\
+Alternatives & A1: probability below the threshold $\rightarrow$ recommend \emph{wait}, with the cost of acting anyway. A2: missing satellite data $\rightarrow$ continue on the station signal and mark the recommendation reduced-confidence. \\
+Postcondition & A recommendation is displayed and queued for the audit log \\
+Constraints & Advisory only; latency under 30~s; no write path to control \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Use-case description: UC-09, record an override}
+
+\begin{table}[H]
+\centering
+\caption{UC-09 --- Record an operator override.}
+\label{tab:uc09}
+\small
+\begin{tabular}{@{}p{2.6cm}p{10.4cm}@{}}
+\toprule
+Field & Content \\
+\midrule
+Actors & Operator \\
+Precondition & A recommendation has been issued \\
+Trigger & The operator chooses a different action from the one recommended \\
+Main flow & 1. The operator selects the override. 2. The system requires a reason from a fixed list plus free text. 3. The system records the original recommendation, the override, the reason and the time. 4. The decision is acknowledged as the human's. \\
+Postcondition & The audit entry contains both the machine recommendation and the human decision \\
+Constraints & No override is possible without a reason; the override never reaches the plant \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scenario diagrams}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{fig3_seq_alert.png}
+\caption{Scenario: a bloom is detected and the plant is advised to act.}
+\label{fig:seqalert}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{fig4_seq_quiet.png}
+\caption{Scenario: no bloom signal; the system advises waiting.}
+\label{fig:seqquiet}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{fig5_seq_override.png}
+\caption{Scenario: the operator overrides the recommendation and the log records both decisions.}
+\label{fig:seqoverride}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{fig6_seq_degraded.png}
+\caption{Scenario: missing satellite data; the system degrades to a reduced-confidence recommendation.}
+\label{fig:seqdegraded}
+\end{figure}
+
+\subsection{Data-flow diagrams}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{fig7_dfd1.png}
+\caption{Level-1 data-flow diagram: sources, validation, feature store, model and presentation.}
+\label{fig:dfd1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{fig8_dfd2.png}
+\caption{Level-2 data-flow diagram of the modelling process.}
+\label{fig:dfd2}
+\end{figure}
