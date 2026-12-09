@@ -181,7 +181,7 @@ path.}
 \centering
 \begin{tikzpicture}[font=\scriptsize,
   uc/.style={draw, ellipse, minimum width=3.3cm, minimum height=0.82cm, align=center, inner sep=1pt}]
-\draw[rounded corners] (0.2,-0.2) rectangle (10.6,-6.4);
+\draw[rounded corners] (0.2,-0.2) rectangle (10.85,-6.4);
 \node[font=\footnotesize\bfseries] at (5.4,-0.45) {BloomShield};
 \node[uc] (u1) at (1.9,-1.4) {UC-01 register\\station};
 \node[uc] (u2) at (1.9,-2.5) {UC-02 ingest\\record};
@@ -218,8 +218,42 @@ presentation tier holds no credentials for any plant system because no such cred
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.9\linewidth]{architecture.png}
-\caption{Deployment architecture. The advisory boundary is enforced by architecture, not by policy.}
+\begin{tikzpicture}[font=\scriptsize,
+  tier/.style={draw, rounded corners, fill=blue!3, minimum width=3.9cm, minimum height=3.3cm,
+               align=left, inner sep=5pt, anchor=north},
+  ctl/.style={draw, dashed, rounded corners, minimum width=3.4cm, minimum height=0.9cm, align=center},
+  ar/.style={-{Latex}, thick}]
+\node[tier] (ing) at (0,0) {\textbf{1. Ingestion}\\[2pt]
+  \textbullet\ station record (daily)\\
+  \textbullet\ satellite ocean colour\\
+  \textbullet\ sea-surface temperature\\
+  \textbullet\ plant historian (read-only)\\[2pt]
+  \emph{validation, gap flags}};
+\node[tier] (mod) at (5.5,0) {\textbf{2. Modelling}\\[2pt]
+  \textbullet\ 22 features at day $t$\\
+  \textbullet\ onset model (score)\\
+  \textbullet\ isotonic calibration\\
+  \textbullet\ cost rule $p^\ast$\\[2pt]
+  \emph{versioned artefacts}};
+\node[tier] (pres) at (11.0,0) {\textbf{3. Presentation}\\[2pt]
+  \textbullet\ intake view\\
+  \textbullet\ plant view\\
+  \textbullet\ replay and audit log\\[2pt]
+  \emph{one screen, tablet}};
+\draw[ar] (ing.east) -- (mod.west);
+\draw[ar] (mod.east) -- (pres.west);
+\node[ctl] (dcs) at (11.0,-4.75) {Plant control (DCS / SCADA)};
+\draw[ar, dashed, gray] (pres.south) -- (dcs.north);
+\draw[red, thick] (10.82,-3.62) -- (11.18,-3.98);
+\draw[red, thick] (10.82,-3.98) -- (11.18,-3.62);
+\node[red, font=\tiny, anchor=west] at (11.3,-3.62) {no write path};
+\draw[dashed, rounded corners, blue!50] (3.45,0.35) rectangle (13.15,-4.05);
+\node[blue!60!black, font=\tiny, anchor=south west] at (3.6,0.42) {advisory boundary};
+\end{tikzpicture}
+\caption{Three-tier deployment architecture. The first arrow carries the validated daily record into
+the model; the second carries the probability, action and modelled cost into the presentation tier. The
+only arrow aimed at plant control is crossed out: the advisory boundary is enforced by the absence of
+any write endpoint, not by policy.}
 \label{fig:arch}
 \end{figure}
 

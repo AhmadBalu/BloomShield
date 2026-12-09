@@ -127,6 +127,9 @@ precision at 61.0\% recall at the 0.09 cut. It flags all eleven bloom episodes b
 median lead of five days (range 3--7). The baselines, cut at the same 61-alert budget, catch eight
 (logistic) and nine (rising trend) of the eleven episodes. Persistence --- the strongest trivial
 baseline --- is far weaker, which is the point: the model is not simply reporting yesterday's water.
+Recall is counted per onset day, while the eleven-of-eleven figure is counted per episode: an episode
+is flagged if any one of its alerts lands in the seven-day window, so 61\% day-level recall and 11/11
+episode coverage are consistent, not contradictory.
 
 \begin{figure}[H]
 \centering
@@ -137,10 +140,18 @@ below never-acting across the plausible range. Right: reliability of the calibra
 \end{figure}
 
 \subsection{Cost and calibration}
-Applied to the holdout, the calibrated rule at $m=1$ raises 133 alerts at 46.6\% precision and 80.5\%
-recall, for a modelled cost of 27.0 against 77.0 for never-acting. At the half-mitigation setting
-($m=0.5$, $p^\ast=0.18$) it raises 93 alerts and costs 57.4, a 25.5\% saving; at $m=0.8$ the cost is
-40.6, a 47\% saving. Calibration itself is honest about its own error: the isotonic map is fitted on the
+Two operating points are reported here, and they must not be confused. Table~\ref{tab:perf} is the
+\emph{score cut}: the raw model score thresholded at 0.09, which yields 61 alerts, 77.0\% precision and
+61.0\% recall. The paragraph below is the \emph{cost-rule} operating point: the calibrated probability
+thresholded where equation~\eqref{eq:costloss} says acting is cheaper than waiting, which spends a
+larger alert budget and is the number that carries the economic claim.
+
+At $m=1$ the calibrated rule raises 133 alerts at 46.6\% precision and 80.5\% recall, for a modelled
+cost of 27.0 against 77.0 for never-acting --- a \textbf{65\% saving}, the headline result. At the
+$m=0.5$ row the sweep threshold is $p^\ast=0.18$, which under the stated costs corresponds to a
+mitigated hit of about SAR~114{,}000 (45\% of the avoided cost) rather than exactly half; the exact
+half value from (2.1) is $p^\ast=0.167$. That row raises 93 alerts and costs 57.4, a 25.5\% saving; at
+$m=0.8$ the cost is 40.6, a 47\% saving. Calibration itself is honest about its own error: the isotonic map is fitted on the
 last training year (325 days, 37 positives) using predictions from a model fitted only through August
 2023, and applied unchanged to the holdout. Brier falls from 0.114 (climatology) to 0.073.
 

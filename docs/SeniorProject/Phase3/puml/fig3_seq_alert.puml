@@ -38,7 +38,7 @@ deactivate DEC
 
 SCH -> NOT : notify(operator)
 activate NOT
-NOT --> OP : PREPARE — 34% onset risk, lead ~9 days\nrecommend: enable DAF standby and dosing
+NOT --> OP : PREPARE — 34% onset risk, lead ≤7 days\nrecommend: enable DAF standby and dosing
 deactivate NOT
 
 OP -> DEC : acknowledge + record action taken

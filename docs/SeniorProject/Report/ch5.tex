@@ -39,6 +39,10 @@ The prototype is a working web application with three surfaces and one model ser
 \section{Technology}
 \label{sec:tech}
 
+The prototype runs on Newport Beach Pier data --- a California shore station used as an intake proxy,
+not a Saudi plant --- and the live feed is a frozen snapshot, so the panel's freshness indicator will
+show the data as stale; that is the demo build, not a fault.
+
 The client is a Next.js 15 application (App Router, TypeScript) styled from a single design-token
 stylesheet, so the three surfaces share typography and colour rather than diverging. The model service
 is Python: the trained ensemble, the calibration map and the cost rule are served together so that a
@@ -121,15 +125,6 @@ Degraded-data test & Missing satellite day yields a reduced-confidence recommend
 \end{tabular}
 \end{table}
 
-
-\section{Contributions}
-\label{sec:credits}
-
-The model, the evaluation, the design and this text are the work of the four authors. The interface
---- the marine visual theme, the bilingual English/Arabic workspace, the responsive panel and replay
-layout, and the concurrent loading of optional monitoring feeds --- was contributed by the project's
-interface collaborator (GitHub handle \texttt{mbakri-1}); it changed presentation and loading behaviour
-only, and no model input, threshold or value was altered.
 
 \section{Known limitations and next steps}
 \label{sec:next}

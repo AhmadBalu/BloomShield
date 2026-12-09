@@ -4,6 +4,7 @@
 \usepackage{lmodern}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{microtype}
+\usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{longtable}
@@ -72,20 +73,18 @@ has no write path to plant control.
 \chapter*{Acknowledgments}
 \addcontentsline{toc}{chapter}{Acknowledgments}
 \noindent The authors thank Dr.\ Mohammad Nauman for supervision and Dr.\ Passent ElKafrawy for
-feedback on the requirements document. The interface work described in Chapter~5 was contributed by
-the project's interface collaborator (GitHub \texttt{mbakri-1}). Any errors remain the authors' own.
+feedback on the requirements document. Any errors remain the authors' own.
 
 \begin{thebibliography}{99}
 \small
 \bibitem{alotaibi2022} G. F. Alotaibi, R. S. Alasmari, and A. N. Alzowaid, ``A review of harmful algal blooms (HABs) and their potential impacts on desalination facilities,'' \emph{Desalination and Water Treatment}, vol. 252, pp. 1--17, 2022, doi:10.5004/dwt.2022.28280.
 \bibitem{richlen2010} M. L. Richlen, S. L. Morton, E. A. Jamali, A. Rajan, and D. M. Anderson, ``The catastrophic 2008--2009 red tide in the Arabian Gulf region, with observations on the identification and phylogeny of the fish-killing dinoflagellate \emph{Cochlodinium polykrikoides},'' \emph{Harmful Algae}, vol. 9, no. 2, pp. 163--172, 2010.
 \bibitem{swcc2024} Saudi Water Conversion Corporation, ``Desalination rebuild and upgrades project: environmental and social action plan,'' Asian Infrastructure Investment Bank, Nov. 2024.
-\bibitem{adil2025} M. Adil \emph{et al.}, ``Short-term harmful algal bloom forecasting with satellite and in-situ observations,'' 2025.
-\bibitem{gnn2026} ``A graph neural network transformer for chlorophyll forecasting in the Persian Gulf,'' 2026.
-\bibitem{zahir2024} M. Zahir \emph{et al.}, ``Harmful algal bloom prediction: a review of methods and forecast horizons,'' 2024.
+\bibitem{adil2025} M. Adil \emph{et al.}, ``From remote sensing to multiple time-horizon forecasts: transformers model for CyanoHAB intensity in Lake Champlain,'' \emph{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.}, vol.~19, pp. 6728--6750, 2026, doi:10.1109/JSTARS.2026.3656470.
+\bibitem{gnn2026} P. Zarbipour, H. Akbari, M. R. Nikoo, and A. Kazemi Choolanak, ``Spatiotemporal prediction of chlorophyll-a in semi-enclosed gulfs using a hybrid graph neural network--transformer framework with satellite data and causal analysis,'' \emph{Scientific Reports}, vol. 16, art. 13973, 2026, doi:10.1038/s41598-026-42388-0.
+\bibitem{zahir2024} M. Zahir \emph{et al.}, ``A review on monitoring, forecasting, and early warning of harmful algal bloom,'' \emph{Aquaculture}, vol. 593, art. 741351, Dec. 2024, doi:10.1016/j.aquaculture.2024.741351.
 \bibitem{iocguide} IOC/UNESCO and IDA, \emph{Harmful Algal Blooms (HABs) and Desalination: A Guide to Impacts, Monitoring and Management}, IOC Manuals and Guides No.~78, 2017.
-\bibitem{tabatabai2014} S. Tabatabai, ``Coagulation and ultrafiltration of algal organic matter,'' 2014.
-\bibitem{zhao2014} J. Zhao and H. Ghedira, ``Monitoring red tide with satellite imagery and numerical models: a case study in the Arabian Gulf,'' \emph{Marine Pollution Bulletin}, vol. 79, pp. 305--313, 2014.
+\bibitem{tabatabai2014} S. A. Alizadeh Tabatabai, J. C. Schippers, and M. D. Kennedy, ``Effect of coagulation on fouling potential and removal of algal organic matter in ultrafiltration pretreatment to seawater reverse osmosis,'' \emph{Water Research}, vol. 59, pp. 283--294, Aug. 2014, doi:10.1016/j.watres.2014.04.001.
 \bibitem{murphy1977} A. H. Murphy, ``The value of climatological, categorical and probabilistic forecasts in the cost--loss ratio situation,'' \emph{Monthly Weather Review}, vol. 105, pp. 803--816, 1977.
 \bibitem{zadrozny2002} B. Zadrozny and C. Elkan, ``Transforming classifier scores into accurate multiclass probability estimates,'' in \emph{Proc. ACM SIGKDD}, 2002, pp. 694--699.
 \bibitem{brier1950} G. W. Brier, ``Verification of forecasts expressed in terms of probability,'' \emph{Monthly Weather Review}, vol. 78, no. 1, pp. 1--3, 1950.
@@ -93,9 +92,10 @@ the project's interface collaborator (GitHub \texttt{mbakri-1}). Any errors rema
 
 \appendix
 \chapter{Requirement catalogue}
-\noindent The full Software Requirements Specification (90 uniquely identified requirements, each with
-rationale, source and verification method) accompanies this report as a separate document. This
-appendix lists the requirement identifiers used in the traceability matrix of Section~4.4.
+\noindent The requirement identifiers used in the traceability matrix of Section~4.4 are FR-01 to
+FR-18 (Table~4.3) and NFR-01 to NFR-10 (Table~4.4). The full Software Requirements Specification ---
+90 uniquely identified requirements, each with rationale, source and verification method ---
+accompanies this report as a separate document.
 
 \chapter{Reproducibility}
 \noindent Code, frozen data snapshots with SHA256 checksums, and the scripts that regenerate every
