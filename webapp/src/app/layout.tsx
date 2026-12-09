@@ -1,3 +1,4 @@
+import { WorkspaceNav } from "./components/WorkspaceNav";
 import type { Metadata } from "next";
 import "@fontsource/ibm-plex-sans-arabic/400.css";
 import "@fontsource/ibm-plex-sans-arabic/500.css";
@@ -21,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: langInitScript }} />
       </head>
       <body>
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider><WorkspaceNav />{children}</LanguageProvider>
       </body>
     </html>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "@/lib/i18n";
+
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 
@@ -48,12 +50,14 @@ export function CoastMap({
 }: {
   hotspots?: Hotspot[]; blooms?: BloomPatch[]; drift?: DriftPath[]; region?: Region; highlightDate?: string | null;
 }) {
+  const { t, lang } = useI18n();
   const ref = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<any>(null);
   const groupRef = useRef<any>(null);
   const Lref = useRef<any>(null);
   const tileRef = useRef<any>(null);
   const [ready, setReady] = useState(false);
+  const [tilesUnavailable, setTilesUnavailable] = useState(false);
   const [basemap, setBasemap] = useState<keyof typeof BASEMAPS>("imagery");
   const [showPaths, setShowPaths] = useState(true);
   const [layer, setLayer] = useState<"patches" | "pixels">("patches");
@@ -70,9 +74,6 @@ export function CoastMap({
         center: [(r.latMin + r.latMax) / 2, (r.lonMin + r.lonMax) / 2],
         zoom: 9, scrollWheelZoom: true, zoomControl: true,
       });
-      tileRef.current = L.tileLayer(BASEMAPS.imagery.url, {
-        attribution: BASEMAPS.imagery.attribution, maxZoom: 18,
-      }).addTo(map);
       groupRef.current = L.layerGroup().addTo(map);
       L.control.scale({ metric: true, imperial: false, position: "bottomleft" }).addTo(map);
       mapRef.current = map;
@@ -87,8 +88,17 @@ export function CoastMap({
     const L = Lref.current, map = mapRef.current;
     if (!L || !map || !ready) return;
     if (tileRef.current) map.removeLayer(tileRef.current);
-    tileRef.current = L.tileLayer(BASEMAPS[basemap].url, { attribution: BASEMAPS[basemap].attribution, maxZoom: 18 }).addTo(map);
-    tileRef.current.bringToBack();
+    setTilesUnavailable(false);
+    const tiles = L.tileLayer(BASEMAPS[basemap].url, { attribution: BASEMAPS[basemap].attribution, maxZoom: 18 });
+    let tileErrors = 0;
+    let tileLoads = 0;
+    tiles.on("loading", () => { tileErrors = 0; tileLoads = 0; });
+    tiles.on("tileerror", () => { tileErrors += 1; });
+    tiles.on("tileload", () => { tileLoads += 1; setTilesUnavailable(false); });
+    tiles.on("load", () => setTilesUnavailable(tileErrors > 0 && tileLoads === 0));
+    tileRef.current = tiles.addTo(map);
+    tiles.bringToBack();
+    return () => { tiles.off(); };
   }, [basemap, ready]);
 
   // draw overlays
@@ -100,7 +110,7 @@ export function CoastMap({
 
     L.rectangle([[r.latMin, r.lonMin], [r.latMax, r.lonMax]], {
       color: "#3f6d9e", weight: 1.4, dashArray: "6 5", fillColor: "#3f6d9e", fillOpacity: 0.04,
-    }).bindTooltip(`Monitored region · Sentinel-3A ${r.latMin}–${r.latMax}°N, ${Math.abs(r.lonMin)}–${Math.abs(r.lonMax)}°W`, { sticky: true })
+    }).bindTooltip(`${lang === "ar" ? "منطقة الرصد" : "Monitored region"} · Sentinel-3A ${r.latMin}–${r.latMax}°N, ${Math.abs(r.lonMin)}–${Math.abs(r.lonMax)}°W`, { sticky: true })
       .addTo(group);
 
     const shownPixels = highlightDate ? hotspots.filter((h) => h.date === highlightDate) : hotspots;
@@ -115,7 +125,7 @@ export function CoastMap({
           radius: 2.2 + 6 * t, color: "rgba(140,110,80,0.3)", weight: 0.4,
           fillColor: `rgb(${Math.round(205 + 50 * t)},${Math.round(165 - 85 * t)},${Math.round(115 - 55 * t)})`,
           fillOpacity: 0.35 + 0.45 * t,
-        }).bindTooltip(`pixel · ${h.date} · ${h.chl.toFixed(2)} µg/L`, { sticky: true }).addTo(group);
+        }).bindTooltip(`${lang === "ar" ? "بكسل" : "pixel"} · ${h.date} · ${h.chl.toFixed(2)} µg/L`, { sticky: true }).addTo(group);
       });
     } else {
       shownBlooms.forEach((b) => {
@@ -123,9 +133,9 @@ export function CoastMap({
         L.circle([b.lat, b.lon], {
           radius: Math.max(1200, b.radiusKm * 1000), color: col, weight: 1.6, fillColor: col, fillOpacity: 0.28,
         }).bindPopup(
-          `<b>Detected bloom patch</b><br/>${b.date} · peak ${b.peak} µg/L · mean ${b.mean}<br/>` +
-          `${b.pixels} pixels · ≈${b.radiusKm} km radius<br/>${b.distanceToIntakeKm} km from the intake · ${b.trend}`
-        ).bindTooltip(`${b.date} · peak ${b.peak} µg/L · ${b.distanceToIntakeKm} km from intake`, { sticky: true }).addTo(group);
+          `<b>${lang === "ar" ? "بقعة ازدهار مرصودة" : "Detected bloom patch"}</b><br/>${b.date} · ${t("workspace.peak")} ${b.peak} µg/L · ${t("workspace.mean")} ${b.mean}<br/>` +
+          `${b.pixels} ${t("workspace.pixels")} · ≈${b.radiusKm} ${t("workspace.km")} (${t("workspace.radius")})<br/>${b.distanceToIntakeKm} ${lang === "ar" ? "كم من المأخذ" : "km from the intake"} · ${lang === "ar" ? { closing: "تقترب", opening: "تبتعد", steady: "مستقرة" }[b.trend] : b.trend}`
+        ).bindTooltip(`${b.date} · ${t("workspace.peak")} ${b.peak} µg/L · ${b.distanceToIntakeKm} ${lang === "ar" ? "كم من المأخذ" : "km from intake"}`, { sticky: true }).addTo(group);
       });
     }
 
@@ -141,13 +151,13 @@ export function CoastMap({
           L.polygon(cone, { stroke: false, fillColor: col, fillOpacity: 0.1 }).addTo(group);
           L.polyline(line, { color: col, weight: 2, dashArray: "5 4", opacity: 0.95 })
             .bindTooltip(
-              `projected path · bearing ${d.bearingDeg}° · ${d.speedKmDay} km/day<br/>` +
-              `intake ${d.distanceNowKm} → ${d.distance24Km} km (24 h) → ${d.distance72Km} km (72 h)` +
+              `${lang === "ar" ? "المسار المتوقع · الاتجاه" : "projected path · bearing"} ${d.bearingDeg}° · ${d.speedKmDay} km/day<br/>` +
+              `${lang === "ar" ? "المسافة إلى المأخذ" : "intake"} ${d.distanceNowKm} → ${d.distance24Km} km (24 h) → ${d.distance72Km} km (72 h)` +
               (d.etaHours ? `<br/>ETA ≈ ${d.etaHours} h` : ""), { sticky: true })
             .addTo(group);
           const end = d.path[d.path.length - 1];
           L.circleMarker([end.lat, end.lon], { radius: 5, color: col, weight: 1.8, fillColor: "#fff", fillOpacity: 0.9 })
-            .bindTooltip("+72 h position (MODELLED)", { sticky: true }).addTo(group);
+            .bindTooltip(t("workspace.modelledPosition"), { sticky: true }).addTo(group);
         }
       });
     }
@@ -158,35 +168,35 @@ export function CoastMap({
       L.circleMarker([s.lat, s.lon], {
         radius: isPrimary || isPlant ? 7 : 5.5, color: "#fff", weight: 2, fillColor: col, fillOpacity: 1,
       }).bindTooltip(s.name, { permanent: true, direction: "right", className: "map-label" })
-        .bindPopup(`<b>${s.name}</b><br/>${isPlant ? "Desalination intake" : "Live SCCOOS/CALOOS station"}`)
+        .bindPopup(`<b>${s.name}</b><br/>${isPlant ? t("workspace.intakePopup") : t("workspace.stationPopup")}`)
         .addTo(group);
     });
 
     L.polyline([[SITES[2].lat, SITES[2].lon], [SITES[4].lat, SITES[4].lon]], {
       color: "#a8443a", weight: 1.4, dashArray: "6 5", opacity: 0.6,
-    }).bindTooltip("35 km — primary pier to intake", { sticky: true }).addTo(group);
+    }).bindTooltip(t("workspace.pierDistance"), { sticky: true }).addTo(group);
 
     map.fitBounds([[r.latMin - 0.12, r.lonMin - 0.12], [r.latMax + 0.12, r.lonMax + 0.12]], { padding: [10, 10] });
-  }, [ready, hotspots, blooms, drift, region, highlightDate, layer, showPaths]);
+  }, [ready, hotspots, blooms, drift, region, highlightDate, layer, showPaths, lang, t]);
 
   return (
     <div>
       <div style={{ display: "flex", gap: 6, alignItems: "center", marginBottom: 12, flexWrap: "wrap" }}>
-        <span className="small" style={{ marginRight: 4 }}>Layer:</span>
+        <span className="small" style={{ marginRight: 4 }}>{t("workspace.layer")}</span>
         <button className="tab"
                 style={{ borderBottomColor: layer === "patches" ? "var(--accent)" : "transparent", color: layer === "patches" ? "var(--text)" : "var(--muted)" }}
-                onClick={() => setLayer("patches")}>Detected bloom patches</button>
+                onClick={() => setLayer("patches")}>{t("workspace.patches")}</button>
         <button className="tab"
                 style={{ borderBottomColor: layer === "pixels" ? "var(--accent)" : "transparent", color: layer === "pixels" ? "var(--text)" : "var(--muted)" }}
-                onClick={() => setLayer("pixels")}>Raw chlorophyll pixels</button>
+                onClick={() => setLayer("pixels")}>{t("workspace.rawPixels")}</button>
         <button className="tab"
                 style={{ borderBottomColor: showPaths ? "var(--accent)" : "transparent", color: showPaths ? "var(--text)" : "var(--muted)" }}
-                onClick={() => setShowPaths(!showPaths)}>{showPaths ? "✓ " : ""}72 h projected paths</button>
-        <span className="small" style={{ marginLeft: 10, marginRight: 4 }}>Basemap:</span>
+                onClick={() => setShowPaths(!showPaths)}>{showPaths ? "✓ " : ""}{t("workspace.projected")}</button>
+        <span className="small" style={{ marginLeft: 10, marginRight: 4 }}>{t("workspace.basemap")}</span>
         {(Object.keys(BASEMAPS) as (keyof typeof BASEMAPS)[]).map((k) => (
           <button key={k} className="tab"
                   style={{ borderBottomColor: basemap === k ? "var(--accent)" : "transparent", color: basemap === k ? "var(--text)" : "var(--muted)" }}
-                  onClick={() => setBasemap(k)}>{BASEMAPS[k].label}</button>
+                  onClick={() => setBasemap(k)}>{lang === "ar" ? { imagery: "صور الأقمار الصناعية", ocean: "خريطة بحرية", streets: "الشوارع" }[k] : BASEMAPS[k].label}</button>
         ))}
       </div>
 
@@ -194,19 +204,22 @@ export function CoastMap({
         <div ref={ref} style={{ height: "clamp(300px, 54vh, 520px)", width: "100%", background: "#dbe6ee" }} />
         {!ready && (
           <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", color: "#6f6d66", fontSize: 13 }}>
-            loading basemap…
+            {t("workspace.loadingMap")}
           </div>
         )}
       </div>
 
+      {tilesUnavailable && (
+        <p className="small" role="status">{t("workspace.tileStatus")}</p>
+      )}
       <div className="legend">
-        <span><i style={{ background: "#3f6d9e" }} />pier station (live feed)</span>
-        <span><i style={{ background: "#a8443a" }} />desalination intake</span>
-        <span><i style={{ background: "rgba(217,138,79,0.8)" }} />detected bloom patch (radius ≈ extent)</span>
-        <span><i style={{ background: "#b3472f" }} />strong patch (peak ≥ 10 µg/L)</span>
-        <span><i style={{ background: "#4b4a45" }} />secondary pier station</span>
-        <span><i style={{ background: "#2f3b4a" }} />72 h projected path (dark dashed line; shaded = uncertainty band)</span>
-        <span>click any patch, path or station for details · 5–10 km coastal land-mask applies</span>
+        <span><i style={{ background: "#3f6d9e" }} />{t("workspace.primaryStation")}</span>
+        <span><i style={{ background: "#a8443a" }} />{t("workspace.intake")}</span>
+        <span><i style={{ background: "rgba(217,138,79,0.8)" }} />{t("workspace.patchLegend")}</span>
+        <span><i style={{ background: "#b3472f" }} />{t("workspace.strongPatch")}</span>
+        <span><i style={{ background: "#4b4a45" }} />{t("workspace.secondaryStation")}</span>
+        <span><i style={{ background: "#2f3b4a" }} />{t("workspace.pathLegend")}</span>
+        <span>{t("workspace.mapHint")}</span>
       </div>
     </div>
   );

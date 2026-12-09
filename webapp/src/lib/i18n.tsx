@@ -10,6 +10,9 @@ import {
   type ReactNode,
 } from "react";
 
+import workspaceEn from "./workspace-en";
+import workspaceAr from "./workspace-ar";
+
 export type Lang = "en" | "ar";
 
 const STORAGE_KEY = "bs-lang";
@@ -18,6 +21,7 @@ const STORAGE_KEY = "bs-lang";
    without putting markup in the dictionary. */
 
 const en = {
+  ...workspaceEn,
   "nav.reach": "What we reached",
   "nav.how": "How it works",
   "nav.limits": "Limits",
@@ -132,6 +136,7 @@ const en = {
 };
 
 const ar: Record<keyof typeof en, string> = {
+  ...workspaceAr,
   "nav.reach": "ما وصلنا إليه",
   "nav.how": "كيف يعمل",
   "nav.limits": "الحدود",
@@ -252,7 +257,7 @@ type Ctx = {
   dir: "ltr" | "rtl";
   setLang: (l: Lang) => void;
   toggle: () => void;
-  t: (key: keyof typeof en) => string;
+  t: (key: keyof typeof en, values?: Record<string, string | number>) => string;
 };
 
 const LanguageContext = createContext<Ctx | null>(null);
@@ -261,8 +266,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
+    let saved: string | null = null;
+    try { saved = window.localStorage.getItem(STORAGE_KEY); } catch { /* Storage is optional. */ }
     if (saved === "ar" || saved === "en") setLangState(saved);
+    const syncLanguage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY) setLangState(event.newValue === "ar" ? "ar" : "en");
+    };
+    window.addEventListener("storage", syncLanguage);
+    return () => window.removeEventListener("storage", syncLanguage);
   }, []);
 
   useEffect(() => {
@@ -290,12 +301,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       dir: lang === "ar" ? "rtl" : "ltr",
       setLang,
       toggle,
-      t: (key) => {
+      t: (key, values) => {
         const hit = (dict as Record<string, string>)[key] ?? (en as Record<string, string>)[key];
         if (hit === undefined && process.env.NODE_ENV !== "production") {
           console.warn(`[i18n] missing key: ${key}`);
         }
-        return hit ?? String(key);
+        const message = hit ?? String(key);
+        return values ? message.replace(/\{(\w+)\}/g, (token, name) => String(values[name] ?? token)) : message;
       },
     };
   }, [lang, setLang, toggle]);
