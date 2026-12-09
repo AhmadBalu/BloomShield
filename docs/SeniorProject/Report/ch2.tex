@@ -81,7 +81,7 @@ cancel, but the default pair is modelled, not measured, and the threshold moves 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\linewidth]{fig_protocol.pdf}
-\caption{The frozen split. The classifier is fitted on days before the cut; the cost rule and the
+\caption[The frozen split and the fixed cost rule]{The frozen split. The classifier is fitted on days before the cut; the cost rule and the
 thresholds are fixed before the holdout is touched.}
 \label{fig:protocol}
 \end{figure}
@@ -134,7 +134,7 @@ episode coverage are consistent, not contradictory.
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\linewidth]{fig_eval.pdf}
-\caption{Left: holdout cost as a function of the alarm-to-miss cost ratio; the calibrated rule stays
+\caption[Holdout cost curve and calibration reliability]{Left: holdout cost as a function of the alarm-to-miss cost ratio; the calibrated rule stays
 below never-acting across the plausible range. Right: reliability of the calibrated probability.}
 \label{fig:eval}
 \end{figure}
@@ -158,7 +158,7 @@ last training year (325 days, 37 positives) using predictions from a model fitte
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\linewidth]{fig_diag.pdf}
-\caption{Diagnostics: the top feature by gain is the chlorophyll margin; the confusion matrix at the
+\caption[Feature importance and the 0.09-cut confusion matrix]{Diagnostics: the top feature by gain is the chlorophyll margin; the confusion matrix at the
 0.09 cut is TP~47, FN~30, FP~14, TN~481.}
 \label{fig:diag}
 \end{figure}

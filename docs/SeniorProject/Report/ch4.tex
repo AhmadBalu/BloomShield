@@ -172,7 +172,7 @@ FR-18 & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.94\linewidth]{fig1_context.png}
-\caption{Context diagram: external entities, the advisory boundary, and the absence of any control
+\caption[Context diagram: external entities and the advisory boundary]{Context diagram: external entities, the advisory boundary, and the absence of any control
 path. The wind, wave, dust/AOD and buoy feeds shown here are pilot-build sources; the evaluated model
 in Chapters~2--3 uses only the station record and satellite ocean colour and SST.}
 \label{fig:context}
@@ -205,7 +205,7 @@ in Chapters~2--3 uses only the station record and satellite ocean colour and SST
 \draw (0.2,-3.2) -- (op.east);
 \draw (ds.west) -- (10.6,-3.2);
 \end{tikzpicture}
-\caption{Use-case model. The twelve use cases are the ones listed in Table~\ref{tab:uc}; the operator
+\caption[Use-case model with the twelve use cases]{Use-case model. The twelve use cases are the ones listed in Table~\ref{tab:uc}; the operator
 is the only actor able to change the plant, and the system has no path by which it could.}
 \label{fig:ucmodel}
 \end{figure}
@@ -251,7 +251,7 @@ presentation tier holds no credentials for any plant system because no such cred
 \draw[dashed, rounded corners, blue!50] (3.45,0.35) rectangle (13.15,-4.05);
 \node[blue!60!black, font=\tiny, anchor=south west] at (3.6,0.42) {advisory boundary};
 \end{tikzpicture}
-\caption{Three-tier deployment architecture. The first arrow carries the validated daily record into
+\caption[Three-tier architecture and the advisory boundary]{Three-tier deployment architecture. The first arrow carries the validated daily record into
 the model; the second carries the probability, action and modelled cost into the presentation tier. The
 only arrow aimed at plant control is crossed out: the advisory boundary is enforced by the absence of
 any write endpoint, not by policy.}
@@ -389,9 +389,10 @@ Constraints & No override is possible without a reason; the override never reach
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.88\linewidth]{fig3_seq_alert.png}
-\caption{Scenario: a bloom is detected and the plant is advised to act. The source row (NCM, CMEMS,
-NCEC) is the pilot-build integration; the evaluated model is driven by the station record and free
-satellite products, as in Figure~\ref{fig:context}.}
+\caption[Scenario: a bloom is detected and the plant is advised to act]{Scenario: a bloom is detected
+and the plant is advised to act. The source row (NCM, CMEMS, NCEC) is the pilot-build integration; the
+evaluated model is driven by the station record and free satellite products, as in
+Figure~\ref{fig:context}.}
 \label{fig:seqalert}
 \end{figure}
 
@@ -405,14 +406,14 @@ satellite products, as in Figure~\ref{fig:context}.}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.88\linewidth]{fig5_seq_override.png}
-\caption{Scenario: the operator overrides the recommendation and the log records both decisions.}
+\caption[Scenario: operator override with both decisions logged]{Scenario: the operator overrides the recommendation and the log records both decisions.}
 \label{fig:seqoverride}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.88\linewidth]{fig6_seq_degraded.png}
-\caption{Scenario: missing satellite data; the system degrades to a reduced-confidence recommendation.}
+\caption[Scenario: missing satellite data, reduced-confidence output]{Scenario: missing satellite data; the system degrades to a reduced-confidence recommendation.}
 \label{fig:seqdegraded}
 \end{figure}
 
@@ -421,7 +422,7 @@ satellite products, as in Figure~\ref{fig:context}.}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.9\linewidth]{fig7_dfd1.png}
-\caption{Level-1 data-flow diagram: sources, validation, feature store, model and presentation.}
+\caption[Level-1 data-flow diagram]{Level-1 data-flow diagram: sources, validation, feature store, model and presentation.}
 \label{fig:dfd1}
 \end{figure}
 
