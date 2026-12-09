@@ -5,6 +5,7 @@ import "@fontsource/ibm-plex-sans-arabic/600.css";
 import "@fontsource/ibm-plex-sans-arabic/700.css";
 import "./globals.css";
 import "./i18n.css";
+import "./marine.css";
 import { LanguageProvider, langInitScript } from "@/lib/i18n";
 
 export const metadata: Metadata = {
