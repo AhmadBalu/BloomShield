@@ -173,7 +173,8 @@ FR-18 & $\bullet$ &  &  &  &  &  &  &  &  &  &  &  \\
 \centering
 \includegraphics[width=0.94\linewidth]{fig1_context.png}
 \caption{Context diagram: external entities, the advisory boundary, and the absence of any control
-path.}
+path. The wind, wave, dust/AOD and buoy feeds shown here are pilot-build sources; the evaluated model
+in Chapters~2--3 uses only the station record and satellite ocean colour and SST.}
 \label{fig:context}
 \end{figure}
 
@@ -388,7 +389,9 @@ Constraints & No override is possible without a reason; the override never reach
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.88\linewidth]{fig3_seq_alert.png}
-\caption{Scenario: a bloom is detected and the plant is advised to act.}
+\caption{Scenario: a bloom is detected and the plant is advised to act. The source row (NCM, CMEMS,
+NCEC) is the pilot-build integration; the evaluated model is driven by the station record and free
+satellite products, as in Figure~\ref{fig:context}.}
 \label{fig:seqalert}
 \end{figure}
 
