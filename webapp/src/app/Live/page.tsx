@@ -241,7 +241,7 @@ export default function Home() {
             </div>
             <div className="card">
               <h3>{t("workspace.recentPasses")}</h3>
-              {sat.length === 0 ? <div className="small">{t("workspace.noRecentPasses")}</div> : (
+              {sat.length === 0 ? <div className="small">{data.errors?.some((error: string) => error.startsWith("satellite:")) ? t("workspace.satelliteUnavailable") : t("workspace.noRecentPasses")}</div> : (
                 <div className="tablewrap">
 <table>
                   <thead><tr><th>{t("workspace.date")}</th><th>{t("workspace.mean")}</th><th>{t("workspace.max")}</th><th>{t("workspace.pixelsShort")}</th></tr></thead>
@@ -262,6 +262,9 @@ export default function Home() {
           <div className="card">
             <h3>{t("workspace.mapTitle")}</h3>
             <HistorySlider value={histIdx} onChange={setHistIdx} busy={yearLoading} />
+            {liveView && !detection && (
+              <p className="pill warn" role="status">{t("workspace.noMapData")}</p>
+            )}
 
             {liveView ? (
               <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", marginBottom: 14 }}>
@@ -330,7 +333,7 @@ export default function Home() {
               <b>{t("workspace.satelliteLimits")}</b> {t("workspace.satelliteLimitsBody")}
             </p>
           </div>
-          {liveView && (
+          {liveView && detection && (
           <div className="card" style={{ marginTop: 18 }}>
             <h3>{t("workspace.driftTitle")}</h3>
             {drift.length === 0 ? (
@@ -375,7 +378,7 @@ export default function Home() {
             </p>
           </div>
           )}
-          {liveView && (
+          {liveView && detection && (
           <div className="card" style={{ marginTop: 18 }}>
             <h3>{t("workspace.patchesLast")} {windowDays} {t("workspace.daysEnd")}</h3>
             {blooms.length === 0 ? (
@@ -410,7 +413,7 @@ export default function Home() {
             </p>
           </div>
           )}
-          {liveView && (
+          {liveView && detection && (
           <div className="card" style={{ marginTop: 18 }}>
             <h3>{t("workspace.spikesTitle")}{spikes.length})</h3>
             {spikes.length === 0 ? (

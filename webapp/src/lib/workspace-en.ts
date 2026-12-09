@@ -257,4 +257,6 @@ export default {
   "workspace.pierTooltip": "Newport Beach pier — the measured station",
   "workspace.coastMapLabel": "Map of the Newport Beach coast with the measuring station and the bloom extent",
   "workspace.tileStatus": "Basemap tiles could not load. Station markers and observation layers remain available. Try another basemap.",
+  "workspace.noMapData": "Current satellite detection data are unavailable. Select an archived year or refresh to check again.",
+  "workspace.satelliteUnavailable": "Recent satellite passes are unavailable. Refresh to check again.",
 };
