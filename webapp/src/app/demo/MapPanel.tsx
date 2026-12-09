@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "@/lib/i18n";
+
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 
@@ -15,6 +17,7 @@ export default function MapPanel({
   chl: number;
   thr: number;
 }) {
+  const { t } = useI18n();
   const box = useRef<HTMLDivElement>(null);
   const core = useRef<any>(null);
   const halo = useRef<any>(null);
@@ -65,14 +68,14 @@ export default function MapPanel({
       });
       L.marker(PIER, { icon })
         .addTo(map)
-        .bindTooltip("Newport Beach pier — the measured station", { direction: "top", offset: [0, -14] });
+        .bindTooltip(t("workspace.pierTooltip"), { direction: "top", offset: [0, -14] });
     })();
     return () => {
       cancelled = true;
       if (map) map.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     const c = COLOUR[level];
@@ -100,7 +103,7 @@ export default function MapPanel({
       ref={box}
       className="sc-map"
       role="img"
-      aria-label="Map of the Newport Beach coast with the measuring station and the bloom extent"
+      aria-label={t("workspace.coastMapLabel")}
     />
   );
 }

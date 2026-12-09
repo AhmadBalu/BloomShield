@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { fetchStation, fetchSST, fetchSatellite, fetchHarm, fetchSatelliteMap } from "@/lib/sources";
+import { fetchStation, fetchSST, fetchSatellite, fetchHarm, fetchSatelliteMap, REGION } from "@/lib/sources";
 import { buildDriftPaths } from "@/lib/drift";
 import bloomHistory from "../../../../public/bloom_history.json";
 import fallback from "../../../../public/fallback_station.json";
@@ -15,9 +15,37 @@ export async function GET(req: Request) {
   const days = Math.min(Math.max(Number(url.searchParams.get("days") ?? 400), 200), 900);
   const errors: string[] = [];
 
-  let station: Day[] = [];
+  // Keep slow providers running in the shared cache: a later refresh can use
+  // their completed results while this response can show the available data.
+  async function readFeed<T>(name: string, request: Promise<T>, fallbackValue: T, optional = true): Promise<T> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      if (!optional) return await request;
+      const deadline = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("source still loading; refresh to retry")), 20_000);
+      });
+      return await Promise.race([request, deadline]);
+    } catch (error) {
+      errors.push(`${name}: ${error instanceof Error ? error.message : String(error)}`);
+      return fallbackValue;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  const mapDays = Math.min(Math.max(Number(url.searchParams.get("mapdays") ?? 90), 14), 180);
+  const [observations, sst, satellite, harm, map] = await Promise.all([
+    // Preserve the original wait and fallback rules for inputs used in inference.
+    readFeed("station", fetchStation(days), [], false),
+    readFeed("sst", fetchSST(33.61, -117.93, Math.min(days, 180)), {}, false),
+    readFeed("satellite", fetchSatellite(45), []),
+    readFeed("harm", fetchHarm(), { value: null, date: null }),
+    readFeed("map", fetchSatelliteMap(mapDays), {
+      hotspots: [], passes: [], blooms: [], spikes: [], region: REGION, detection: null,
+    }),
+  ]);
+  let station = observations;
   let dataMode: "live" | "fallback" = "live";
-  try { station = await fetchStation(days); } catch (e: any) { errors.push(`station: ${e.message}`); }
 
   if (!station.length || station.filter((d) => d.chl !== null).length < 30) {
     // graceful degradation: bundled snapshot of the same series (never a blank dashboard)
@@ -27,8 +55,6 @@ export async function GET(req: Request) {
   }
 
   // fill temperature gaps with satellite SST (documented substitution: SST autocorr 0.999)
-  let sst: Record<string, number> = {};
-  try { sst = await fetchSST(33.61, -117.93, Math.min(days, 180)); } catch (e: any) { errors.push(`sst: ${e.message}`); }
   const stationFilled: Day[] = station.map((d) => ({
     date: d.date,
     chl: d.chl,
@@ -37,23 +63,12 @@ export async function GET(req: Request) {
 
   const prediction = predict(stationFilled);
 
-  let satellite: Awaited<ReturnType<typeof fetchSatellite>> = [];
-  try { satellite = await fetchSatellite(45); } catch (e: any) { errors.push(`satellite: ${e.message}`); }
-
-  let harm: Awaited<ReturnType<typeof fetchHarm>> = { value: null, date: null };
-  try { harm = await fetchHarm(); } catch (e: any) { errors.push(`harm: ${e.message}`); }
-
-  let map: Awaited<ReturnType<typeof fetchSatelliteMap>> = { hotspots: [], passes: [], blooms: [], spikes: [], region: { latMin: 32.85, latMax: 33.75, lonMin: -118.15, lonMax: -116.95 }, detection: null };
-  const mapDays = Math.min(Math.max(Number(url.searchParams.get("mapdays") ?? 90), 14), 180);
-  try { map = await fetchSatelliteMap(mapDays); } catch (e: any) { errors.push(`map: ${e.message}`); }
-
   // ---- drift projections: where every bloom patch on the most recent passes is heading ----
-  let drift: Awaited<ReturnType<typeof buildDriftPaths>> = [];
-  try {
-    const latest = [...new Set(map.blooms.map((b) => b.date))].sort().slice(-3);   // latest 3 passes
-    const targets = map.blooms.filter((b) => latest.includes(b.date)).slice(0, 24);
-    drift = await buildDriftPaths(targets.map((b) => ({ id: b.id, lat: b.lat, lon: b.lon, date: b.date })));
-  } catch (e: any) { errors.push(`drift: ${e.message}`); }
+  const latest = [...new Set(map.blooms.map((b) => b.date))].sort().slice(-3);
+  const targets = map.blooms.filter((b) => latest.includes(b.date)).slice(0, 24);
+  const drift = await readFeed("drift", buildDriftPaths(targets.map((b) => ({
+    id: b.id, lat: b.lat, lon: b.lon, date: b.date,
+  }))), []);
 
   const last30 = stationFilled.slice(-30).map((d) => ({ date: d.date, chl: d.chl, temp: d.temp }));
 

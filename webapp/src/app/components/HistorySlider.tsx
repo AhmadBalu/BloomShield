@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "@/lib/i18n";
+
 /** History slider for the satellite panel.
  *
  * Stops run from the oldest archived year forward to "past 90 d" (the live window).
@@ -12,11 +14,12 @@ export const LIVE_INDEX = SLIDER_STOPS.length - 1;
 export function HistorySlider({
   value, onChange, busy,
 }: { value: number; onChange: (i: number) => void; busy?: boolean }) {
+  const { t } = useI18n();
   const live = value === LIVE_INDEX;
   return (
     <div style={{ marginBottom: 16 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
-        <span className="small" style={{ letterSpacing: ".04em" }}>Satellite history</span>
+        <span className="small" style={{ letterSpacing: ".04em" }}>{t("workspace.satelliteHistory")}</span>
         <span
           className="tag"
           style={{
@@ -25,7 +28,7 @@ export function HistorySlider({
             fontVariantNumeric: "tabular-nums",
           }}
         >
-          {busy ? "loading…" : live ? "past 90 d" : `year ${SLIDER_STOPS[value]}`}
+          {busy ? t("workspace.loadingShort") : live ? t("workspace.recentWindow") : t("workspace.year", { year: SLIDER_STOPS[value] })}
         </span>
       </div>
 
@@ -36,7 +39,7 @@ export function HistorySlider({
         step={1}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        aria-label="Satellite history range"
+        aria-label={t("workspace.satelliteHistory")}
         style={{ width: "100%", accentColor: "var(--accent)", cursor: "pointer" }}
       />
 
@@ -53,15 +56,15 @@ export function HistorySlider({
               fontWeight: i === value ? 600 : 400,
             }}
           >
-            {i === LIVE_INDEX ? "90 d" : s}
+            {i === LIVE_INDEX ? t("workspace.recent90") : s}
           </button>
         ))}
       </div>
 
       <p className="small" style={{ marginTop: 8 }}>
         {live
-          ? "Live window: the most recent 90 days of Sentinel-3A passes, land-masked, detection drawn with the box's own adaptive threshold."
-          : `Archived year ${SLIDER_STOPS[value]}: Sentinel-3A OLCI, land-masked, same detector as the live view. Pick a day below to see that day's field and patches.`}
+          ? t("workspace.liveWindow")
+          : t("workspace.annualWindow", { year: SLIDER_STOPS[value] })}
       </p>
     </div>
   );

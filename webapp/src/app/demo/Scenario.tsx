@@ -1,13 +1,17 @@
 "use client";
 
+import { useI18n } from "@/lib/i18n";
+
 import { useEffect, useRef, useState } from "react";
 import { DAYS, META } from "./data";
 import MapPanel from "./MapPanel";
 
-const fmtDate = (iso: string) =>
-  new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
 export default function Scenario() {
+  const { t, lang } = useI18n();
+  const fmtDate = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString(
+    lang === "ar" ? "ar-SA-u-ca-gregory" : "en-GB", { day: "numeric", month: "short", timeZone: "UTC" }
+  );
   const [i, setI] = useState(8); // 7 Nov, the alert day
   const [playing, setPlaying] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -53,25 +57,25 @@ export default function Scenario() {
           </div>
           <div className="sc-ocap">
             {day.bloom
-              ? "onset question closed — the bloom is here"
-              : "probability of a bloom day within 7 days"}
+              ? t("workspace.closed")
+              : t("workspace.nextSeven")}
           </div>
           <div className={`sc-chip ${level}`}>
-            {day.bloom ? "Bloom day" : alerted ? "Alert open" : "Quiet"}
+            {day.bloom ? t("workspace.bloomDay") : alerted ? t("workspace.alertOpen") : t("workspace.quietDay")}
           </div>
         </div>
-        <div className="sc-placard">Newport Beach pier · California</div>
-        <div className="sc-maplegend"><i /> Bloom extent — schematic, scaled to the pier reading</div>
+        <div className="sc-placard">{t("workspace.eventPlace")}</div>
+        <div className="sc-maplegend"><i /> {t("workspace.schematic")}</div>
       </div>
 
       <div className="sc-controls">
         <button className="sc-play" onClick={() => setPlaying((v) => !v)}>
-          {playing ? "❙❙ Pause" : "▶ Play 30 Oct — 17 Nov"}
+          {playing ? t("workspace.pause") : t("workspace.play")}
         </button>
-        <button className="sc-step" aria-label="Previous day"
-                onClick={() => { setPlaying(false); setI((v) => Math.max(0, v - 1)); }}>‹</button>
-        <button className="sc-step" aria-label="Next day"
-                onClick={() => { setPlaying(false); setI((v) => Math.min(DAYS.length - 1, v + 1)); }}>›</button>
+        <button className="sc-step" aria-label={t("workspace.previous")}
+                onClick={() => { setPlaying(false); setI((v) => Math.max(0, v - 1)); }}>{lang === "ar" ? "›" : "‹"}</button>
+        <button className="sc-step" aria-label={t("workspace.next")}
+                onClick={() => { setPlaying(false); setI((v) => Math.min(DAYS.length - 1, v + 1)); }}>{lang === "ar" ? "‹" : "›"}</button>
         <input
           className="sc-range"
           type="range"
@@ -79,7 +83,7 @@ export default function Scenario() {
           max={DAYS.length - 1}
           value={i}
           onChange={(e) => { setPlaying(false); setI(Number(e.target.value)); }}
-          aria-label="Day"
+          aria-label={t("workspace.day")}
         />
         <span className="sc-count">{i + 1} / {DAYS.length}</span>
       </div>
@@ -87,8 +91,8 @@ export default function Scenario() {
       <div className="sc-row">
         <div className="sc-chart">
           <div className="sc-chart-head">
-            <span>Probability of onset, day by day</span>
-            <span className="sc-legend"><i className="k-alert" /> 9% operating point</span>
+            <span>{t("workspace.dailyRisk")}</span>
+            <span className="sc-legend"><i className="k-alert" /> {t("workspace.operatingPoint")}</span>
           </div>
           <svg viewBox={`0 0 ${W} ${Hh}`} className="sc-area" preserveAspectRatio="none">
             <line x1={padX} x2={W - padX} y1={y(META.operatingPoint)} y2={y(META.operatingPoint)}
@@ -96,8 +100,8 @@ export default function Scenario() {
             <path d={area} fill="rgba(201,100,66,0.12)" />
             <path d={line} fill="none" stroke="#c96442" strokeWidth="2" vectorEffect="non-scaling-stroke" />
             <circle cx={x(i)} cy={y(day.p)} r="4.5" fill="#c96442" stroke="#fff" strokeWidth="1.5" />
-            <text x={x(8)} y={Hh - 4} textAnchor="middle" className="sc-svgtext">7 Nov · alert</text>
-            <text x={x(15)} y={y(0.35)} textAnchor="middle" className="sc-svgtext">13 Nov · onset</text>
+            <text x={x(8)} y={Hh - 4} textAnchor="middle" className="sc-svgtext">{t("workspace.alertDate")}</text>
+            <text x={x(15)} y={y(0.35)} textAnchor="middle" className="sc-svgtext">{t("workspace.onsetDate")}</text>
           </svg>
           <div className="sc-xaxis">
             <span>{fmtDate(DAYS[0].d)}</span>
@@ -105,8 +109,8 @@ export default function Scenario() {
             <span>{fmtDate(DAYS[12].d)}</span>
             <span>{fmtDate(DAYS[18].d)}</span>
           </div>
-          <p className="sc-note">{day.note}</p>
-          {day.action && <p className="sc-action">{day.action}</p>}
+          <p className="sc-note">{lang === "ar" ? day.noteAr : day.note}</p>
+          {day.action && <p className="sc-action">{lang === "ar" ? day.actionAr : day.action}</p>}
         </div>
 
       </div>
@@ -118,7 +122,7 @@ export default function Scenario() {
               <span className="sc-log-date">{fmtDate(d.d)}</span>
               <span className="sc-log-p">{(d.p * 100).toFixed(d.p < 0.01 ? 2 : 0)}%</span>
               <span className="sc-log-bar"><i style={{ width: `${Math.min(100, d.p * 100)}%` }} /></span>
-              <span className="sc-log-chl">{d.chl.toFixed(1)} µg/L</span>
+              <span className="sc-log-chl">{d.chl.toFixed(1)} {t("workspace.concentration")}</span>
             </button>
           </li>
         ))}

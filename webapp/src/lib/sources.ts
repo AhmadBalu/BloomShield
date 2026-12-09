@@ -10,10 +10,19 @@ export function cachedField<T>(key: string, ttlMs: number, fn: () => Promise<T>)
   return cached(key, ttlMs, fn);
 }
 
+const inFlight = new Map<string, Promise<unknown>>();
+
 function cached<T>(key: string, ttlMs: number, fn: () => Promise<T>): Promise<T> {
   const hit = CACHE.get(key);
   if (hit && Date.now() - hit.at < ttlMs) return Promise.resolve(hit.val as T);
-  return fn().then((val) => { CACHE.set(key, { at: Date.now(), val }); return val; });
+  const pending = inFlight.get(key);
+  if (pending) return pending as Promise<T>;
+  const request = fn().then((val) => {
+    CACHE.set(key, { at: Date.now(), val });
+    return val;
+  }).finally(() => inFlight.delete(key));
+  inFlight.set(key, request);
+  return request;
 }
 
 /** ---------- Station: Newport Beach Pier (SCCOOS via CALOOS ERDDAP) ---------- */

@@ -119,8 +119,9 @@ export function advect(
 }
 
 export async function buildDriftPaths(patches: { id: string; lat: number; lon: number; date: string }[]): Promise<DriftPath[]> {
+  if (!patches.length) return [];
   const field = await fetchField();
-  if (!field.length || !patches.length) return [];
+  if (!field.length) return [];
 
   return patches.map((p) => {
     const base = advect(field, p.lat, p.lon, { windage: 0.01, rotateDeg: 25 });
