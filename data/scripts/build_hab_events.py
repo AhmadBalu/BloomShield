@@ -161,7 +161,8 @@ ROWS = [
                 "23 July 2023 because water quality threatened process equipment; production "
                 "resumed at 23:00 on 24 July after 25 hours of monitoring, and the second plant "
                 "restarted as the bloom receded on 25 July.",
-        source_title="Barka Desalination Company SAOG, MSX disclosure BDC/ADMN/MSX/2023/0727/108, 27 Jul 2023",
+        source_title="Barka Desalination Company SAOG, MSX disclosure BDC/ADMN/MSX/2023/0727/108, 27 Jul 2023; "
+                     "Muscat Daily, 'Red tide outbreak impacts water desalination in Barka', 24 Jul 2023",
         source_url="https://argaamplus.s3.amazonaws.com/29acdb8d-1fa2-45b3-bfb6-f6aba067c178.pdf",
         source_type="company disclosure", confidence="high", verification="primary-read",
     ),
@@ -179,6 +180,24 @@ ROWS = [
         source_title="Al Bayan (Ras Al Khaimah), 'Ghaleela plant restarted after the red tide receded', Aug 2023",
         source_url="https://wasluae.el-emarat.com/%D8%A7%D8%B9%D8%A7%D8%AF%D8%A9-%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-%D9%85%D8%AD%D8%B7%D8%A9-%D8%BA%D9%84%D9%8A%D9%84%D8%A9-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%86%D8%AD%D8%B3%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D8%AF/",
         source_type="news", confidence="medium", verification="primary-read",
+    ),
+    dict(
+        id="KW-2025-05-BAY",
+        date_start="2025-05-09", date_end="2025-05",
+        country="Kuwait", site="Kuwait Bay beaches (Al-Salam to Al-Sulaibikhat)",
+        water_body="Arabian Gulf", organism="phytoplankton bloom; KISR later identified Karenia papilionacea, "
+                                            "K. selliformis and Karlodinium ballantinum in Kuwaiti waters",
+        event_type="fish kill",
+        desal_impact="no plant impact disclosed",
+        duration="reported 9 May 2025; EPA describes red tide and fish deaths as a recurring summer event",
+        quantified_impact="not stated",
+        summary="Kuwait's Environment Public Authority linked fish deaths along the bay to a phytoplankton "
+                "bloom and rising sea temperature, and said the phenomenon recurs at the start of each "
+                "summer. No desalination outage was reported.",
+        source_title="KUNA, 'Fish death, red tides annual recurrence -- EPA', 9 May 2025; "
+                     "Times Kuwait, 9 May 2025",
+        source_url="https://www.kuna.net.kw/ArticleDetails.aspx?id=3230683&Language=en",
+        source_type="government", confidence="high", verification="primary-read",
     ),
     dict(
         id="IR-2008-08-HORMUZ",
