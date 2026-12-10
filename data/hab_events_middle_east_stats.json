@@ -1,0 +1,108 @@
+{
+  "stats": [
+    {
+      "metric": "UAE plants shut, 2008-09 bloom",
+      "value": 5,
+      "unit": "plants",
+      "period": "2008-2009",
+      "region": "UAE",
+      "source_title": "Al-Rawajfeh et al., DWTR 290 (2023)",
+      "source_url": "https://www.deswater.com/DWT_articles/vol_290_papers/290_2023_46.pdf",
+      "quote": "forced five seawater desalination plants to shut down because of clogged intake filters, foul reverse osmosis membranes irreversibly"
+    },
+    {
+      "metric": "coastline affected, 2008-09 bloom",
+      "value": 1200,
+      "unit": "km (more than)",
+      "period": "2008-2009",
+      "region": "Arabian Gulf / Gulf of Oman",
+      "source_title": "Al-Rawajfeh et al., DWTR 290 (2023)",
+      "source_url": "https://www.deswater.com/DWT_articles/vol_290_papers/290_2023_46.pdf",
+      "quote": "impacting more than 1,200 km of coastline in the region, killing millions of wild and farmed fishes"
+    },
+    {
+      "metric": "bloom duration, 2008-09",
+      "value": 8,
+      "unit": "months (more than)",
+      "period": "2008-2009",
+      "region": "Arabian Gulf / Gulf of Oman",
+      "source_title": "Richlen et al., Harmful Algae 9:163-172 (2010)",
+      "source_url": "https://doi.org/10.1016/j.hal.2009.08.013",
+      "quote": "has lasted for more than eight months at this writing ... forcing the closure of desalination plants"
+    },
+    {
+      "metric": "Barka plant outage, 2008-09",
+      "value": 55,
+      "unit": "days",
+      "period": "2008-2009",
+      "region": "Oman",
+      "source_title": "Oman Observer, 8 Aug 2023",
+      "source_url": "https://omanobserver.om/article/1141210/business/energy/no-financial-impact-on-desalination-plants-from-algal-bloom",
+      "quote": "the desalination plant at the Barka site ceased operations for 55 days"
+    },
+    {
+      "metric": "production loss at Gulf plants during bloom",
+      "value": "30-40",
+      "unit": "% of output",
+      "period": "2008-2009",
+      "region": "Persian Gulf",
+      "source_title": "IDA World Congress 2011, IDAWC/PER11-219",
+      "source_url": "https://ida.memberclicks.net/assets/docs/917.1.pdf",
+      "quote": "production in some plants in the Persian Gulf decreased by 30 to 40 percent"
+    },
+    {
+      "metric": "industry loss during bloom",
+      "value": 100000,
+      "unit": "USD per day (more than)",
+      "period": "2008-2009",
+      "region": "Abu Dhabi, UAE",
+      "source_title": "IDA World Congress 2011, IDAWC/PER11-219",
+      "source_url": "https://ida.memberclicks.net/assets/docs/917.1.pdf",
+      "quote": "estimated losses of more than US$100,000 (Dh368,000) per day for the industry"
+    },
+    {
+      "metric": "SWRO outage, Fujairah 1",
+      "value": 7,
+      "unit": "days (more than)",
+      "period": "2008-2009",
+      "region": "Fujairah, UAE",
+      "source_title": "IOC Manuals and Guides No. 78 (2017)",
+      "source_url": "https://archimer.ifremer.fr/doc/00407/51837/52438.pdf",
+      "quote": "the SWRO desalination plant had to be shut down for more than one week"
+    },
+    {
+      "metric": "production lost, Shuqaiq",
+      "value": 28,
+      "unit": "% of daily production",
+      "period": "Aug 2021",
+      "region": "Saudi Arabia, Red Sea",
+      "source_title": "Alotaibi et al., DWTR 252 (2022)",
+      "source_url": "https://www.deswater.com/DWT_articles/vol_252_papers/252_2022_1.pdf",
+      "quote": "The overall decline was about 28% of the total daily production, which led to a 30% reduction of the water pumping amount to the Asir and Jazan regions"
+    },
+    {
+      "metric": "documented HAB records, ROPME Sea Area (HAEDAT)",
+      "value": 32,
+      "unit": "events",
+      "period": "1976-2008",
+      "region": "Arabian Gulf / Gulf of Oman",
+      "source_title": "IOC-UNESCO HAEDAT, queried live 2026-12-10",
+      "source_url": "https://haedat.iode.org/browse-events/",
+      "quote": "Kuwait 1 + Oman 25 + Saudi Arabia 4 + Iran 2 + Iraq 0 = 32; no event after 2008 and no country entry for UAE, Qatar or Bahrain"
+    },
+    {
+      "metric": "Oman HAB events recorded",
+      "value": 81,
+      "unit": "red tide events",
+      "period": "1976-2009",
+      "region": "Oman",
+      "source_title": "Al-Gheilani et al., JAMS 16 (2011)",
+      "source_url": "https://doi.org/10.24200/jams.vol16iss0pp23-33",
+      "quote": "about 81 red tide events have been recorded along the coastal waters of Oman; of which 10 incidents have resulted in mass mortality"
+    }
+  ],
+  "trend": {
+    "verdict": "increasing, per regional syntheses, but not quantified",
+    "detail": "ROPME SOMER 2013, Al-Gheilani et al. 2011 and Al-Shehhi & Abdul Samad 2022 all state that HAB occurrence in Omani and Gulf waters has risen since the 1990s. None gives a monitoring-corrected rate, and Al-Gheilani et al. list 'awareness resulting from scientific research' among the causes of the apparent rise. HAEDAT holds only 32 records for the whole area with nothing after 2008, so it cannot support a trend test. For a defensible global rate use Dai et al., Nature 614:281-286 (2023): bloom frequency +59.2% (+2.19%/yr) and extent +13.2% over 2003-2020, from a satellite record that does not depend on reporting effort."
+  }
+}

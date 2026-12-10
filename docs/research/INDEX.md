@@ -32,6 +32,7 @@ v4/
 ├── research/CURRENT_DECISION_LAYER_SAUDI.md ← how the plant side decides today (who/data/actions, graded, 2026-10-13)
 ├── research/CURRENT_DECISION_LAYER_GLOBAL.md ← how bloom decisions are made worldwide (WHO/alert levels/SWRO matrices, graded, 2026-10-13)
 ├── research/INDEX.md                    ← (this file)
+├── research/HAB_EVENTS_MIDDLE_EAST.md   ← sourced Gulf/Red Sea HAB-event dataset + trend verdict
 ├── architecture/SYSTEM_ARCHITECTURE.md  ← three-tier system, data flow, build/buy boundary
 ├── architecture/FCI_MODEL.md            ← FCI equations, defaults, calibration, error bands
 ├── architecture/CONTROLLER_SPEC.md      ← states, setpoints, interlocks, guardrails, tests
