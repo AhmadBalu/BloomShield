@@ -153,11 +153,10 @@ FILL = {
         26: ("السعر تقديري، لم يُختبر مع عميل؛ ما تحقّق هو دقة النموذج لا السعر.", 9),
     },
     10: {
-        13: ("أ.ب", 12), 17: ("م.ف", 12), 21: ("ف.خ", 12), 25: ("أ.ح", 12),
         14: ("أحمد بالبيد، القيادة", 12), 15: ("نمذجة وتحقق: ورقة IEEE وAUC 0.917", 8),
-        18: ("محمد فؤاد، البيانات", 12), 19: ("كلوروفيل وحرارة يوميًا للنموذج", 8),
-        26: ("أحمد حكيم، الذكاء الاصطناعي", 9), 27: ("أنظمة ذكاء اصطناعي، وأبحاث IEEE وWiley", 8),
-        22: ("فيصل الخليلي، التطوير", 12), 23: ("موقع bloom-shield.com منشور", 8),
+        18: ("أحمد حكيم، الذكاء الاصطناعي", 11), 19: ("أنظمة ذكاء اصطناعي، وأبحاث IEEE وWiley", 8),
+        22: ("محمد فؤاد، البيانات", 12), 23: ("كلوروفيل وحرارة يوميًا للنموذج", 8),
+        26: ("فيصل الخليلي، التطوير", 11), 27: ("موقع bloom-shield.com منشور", 8),
         30: ("مسؤول تطوير الحل — أحمد بالبيد", 10),
         32: ("مسؤول التجربة مع العميل — محمد فؤاد", 10),
     },
@@ -237,6 +236,36 @@ def main():
     by_id(prs.slides[0], 10).text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
 
     clear(by_id(prs.slides[5], 47))
+
+    # restore the imagery the mock-up had
+    from pptx.util import Inches as In
+    prs.slides[0].shapes.add_picture("product.png", In(0.8), In(1.55), width=In(5.55))
+    s10 = prs.slides[9]
+    def _card(left_in):
+        for shp in s10.shapes:
+            if abs(shp.left - In(left_in)) < In(0.06) and 2.6 < shp.top / 914400 < 3.0:
+                return shp
+        return None
+    src_card, dst_card = _card(6.67), _card(0.56)
+    if src_card is not None and dst_card is not None:
+        dst_card.fill.solid()
+        dst_card.fill.fore_color.rgb = src_card.fill.fore_color.rgb
+        dst_card.line.color.rgb = src_card.line.color.rgb
+        dst_card.line.width = src_card.line.width
+    faces = [(13, "face_balubaid.png"), (17, "face_hakim.png"),
+             (21, "face_fouad.png"), (25, "face_faisal.png")]
+    for sid, img in faces:
+        sh = by_id(s10, sid)
+        s10.shapes.add_picture(img, sh.left + In(0.04), sh.top + In(0.04),
+                               width=sh.width - In(0.08), height=sh.height - In(0.08))
+    qr = prs.slides[11].shapes.add_picture("mockimg/img-016.png", In(0.85), In(5.18), height=In(0.5))
+    cap = prs.slides[11].shapes.add_textbox(In(1.45), In(5.32), In(3.0), In(0.3))
+    rr = cap.text_frame.paragraphs[0].add_run()
+    rr.text = wrap("bloom-shield.com")
+    rr.font.size = Pt(10)
+    rr.font.name = "Arial"
+    rr.font.underline = False
+    rr.font.color.rgb = RGBColor(0x1F, 0x2A, 0x44)
 
     prs.save(OUT)
     print("wrote", OUT)
